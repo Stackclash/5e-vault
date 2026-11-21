@@ -28,15 +28,30 @@ history: >-
   other fallen knights — back into the world as revenants. Bound by oaths to
   Vladimir, Godfrey has haunted the ruins of Argynvostholt ever since, his honor
   buried under centuries of impotent vengeance.
-relationships: [ { target: "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]", type: member }, { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }, { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: lover }, { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: serves, note: oath-bound as a revenant }, { target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]", type: enemy } ]
+relationships:
+  - target: "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]"
+    type: member
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+  - { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }
+  - { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: lover }
+  - { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: serves, note: oath-bound as a revenant }
+  - { target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]", type: enemy }
 party_relationships:
   Midnight Covenant: Ally
 location: '[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]]'
 gist: "Silver Dragon knight Strahd slew before his beloved Vladimir Horngaard; Redgrave learned in S17 that he was once Godfrey."
-summary: ""
-revealed: {}
+summary: "A knight of the Order of the Silver Dragon, buried at Argynvostholt. Redgrave learned from Godfrey's diary and grave that he was once Godfrey."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+  - text: Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 pronounced: sir GOD-free GWIL-im
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

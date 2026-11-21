@@ -24,12 +24,17 @@ locations:
 fc-end: 973-2-21
 session_number: 19
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
-npcs: []
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
+npcs:
+  - "[[4. World Almanac/NPCs/Vecna.md|Vecna]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -65,14 +70,20 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- A wave of evil overcomes those who approach [[The Amber Temple]]; inside, it drains the life force of everyone but [[Marin]]
+- More wildlings like Karina are at [[Yester Hill]]
+- A lich is imprisoned in amber deep in the temple, feeding on souls through a damaged arcane mechanism
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
-Small description.
+- At the temple door a wave of evil drops everyone but Marin to their knees
+- Inside, the party finds a towering statue of a dark caster whose face is hidden in magical darkness
+- Two wildling men and a wildling woman on a dire wolf attack; the woman briefly recognises [[Yevelda Ovak]] and calls her "Helga"
+- The party kills the men and knocks out the woman, Karina, who says more of her kind are at Yester Hill; the dire wolf bonds with the party
+- A seizure strikes everyone but Marin, draining their life; the exit has vanished
+- Deep in the temple they find a lich imprisoned in amber above a damaged mechanism, and watch it consume Karina's soul through a portal
 
 ```meta-bind-button
 label: Edit all

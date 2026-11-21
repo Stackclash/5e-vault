@@ -22,17 +22,21 @@ tags:
 fc-end: 973-2-21
 locations:
   - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
+  - "[[4. World Almanac/Places of Interest/The Amber Temple.md|The Amber Temple]]"
 session_number: 18
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
 npcs:
   - "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga (COS)]]"
+  - "[[4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md|Baba Lysagas Creeping Hut (COS)]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -68,13 +72,19 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- Fiend's chilli grows at the peak of Mount Ghakis
+- A massive temple is carved into the side of Mount Ghakis
 
 ## Items Of Importance
-Description
+- Fiend's chilli
 
 ## What Happened
+- The party weighs staying in Berez to look for the artifact from Madam Eva's reading, but heads for Mount Ghakis to find fiend's chilli for Seluvis's cure
+- After crossing the Luna River, they camp at the foot of Mount Ghakis; in the night a large tree appears with an old house in its branches
+- [[Baba Lysaga]] visits and, hearing that Strahd expects them for dinner, offers to feed them and teleport them to his castle
+- [[Yevelda Ovak]] insults her and is turned into a goat; [[Redgrave]] claims Strahd would be insulted without Yevelda, and Baba Lysaga turns her back
+- The party slips away up Mount Ghakis, finds fiend's chilli at the peak, and [[Seluvis Felo'melorn]] brews the cure for his lycanthropy
+- Near the peak they find a massive temple carved into the mountain
 - Survival Checks: 4, 17, 6; 12, 23, 17;
 - [[Seluvis Felo'melorn]] Failures: 2
 - [[Yevelda Ovak ]] Failures: 1

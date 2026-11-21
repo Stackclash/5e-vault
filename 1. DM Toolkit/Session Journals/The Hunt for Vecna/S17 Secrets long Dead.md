@@ -25,15 +25,19 @@ locations:
   - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
 session_number: 17
 party_present:
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Ireena Kolyana (COS).md|Ireena Kolyana (COS)]]"
   - "[[4. World Almanac/NPCs/Savid (COS).md|Savid (COS)]]"
+  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
-items: []
+items:
+  - "[[5. Mechanics/Items/Potion Of Invulnerability.md|Potion Of Invulnerability]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]

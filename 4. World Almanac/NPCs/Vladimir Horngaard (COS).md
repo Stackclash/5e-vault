@@ -13,15 +13,25 @@ images:
 aliases:
   - Vladimir Horngaard
 alignment: Lawful Neutral
-relationships: [ { target: "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]", type: leader, note: field commander }, { target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]", type: enemy }, { target: "[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]]", type: home } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]", type: leader, note: field commander }
+  - { target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]", type: enemy }
+  - target: "[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]]"
+    type: home
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 party_relationships:
   Midnight Covenant: Ally
 location: null
 gist: "Revenant commander of the Order of the Silver Dragon at Argynvostholt, Godfrey's beloved, wanting Strahd to suffer forever; met S16."
-summary: ""
-revealed: {}
+summary: "A revenant knight at Argynvostholt who told the party Strahd's suffering must never end, and let them go once they had walked through a wall of fire."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Vladimir Horngaard believes Strahd's suffering must never end.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 pronounced: null
 race: '[[5. Mechanics/Bestiary/Undead/Revenant.md|Revenant]]'
 gender: male

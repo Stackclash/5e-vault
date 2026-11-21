@@ -7,9 +7,11 @@ entity	learned_by	locked	text
 4. World Almanac/Deities/The Trickster God.md	Midnight Covenant:S40	true	The Trickster God is Roark Battleborn's father.
 4. World Almanac/Deities/The Trickster God.md		true	Bound by the gods' ancient non-interference compact, the Trickster God seeks Roark Battleborn's help as his mortal agent.
 4. World Almanac/Factions/Eternal Watch.md		true	Wisp's master is a member of the Eternal Watch, and fell into a coma the instant Vecna's escape broke the ward he maintained.
+4. World Almanac/Factions/Order of the Silver Dragon.md	Midnight Covenant:S16	false	Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.
 4. World Almanac/Factions/Silent Ascendency.md		true	The Silent Ascendency buys stolen magic items, and targets the party's own magical power, to drain them into soul-vessels built from stolen fragments of Eludrax's soul-craft and feed the energy to Vecna's ascension.
 4. World Almanac/Factions/Silent Ascendency.md		true	Eludrax's soul-craft is the same craft that fed the original seal binding Vecna and produced Redgrave's bound soul.
 4. World Almanac/Factions/Silent Ascendency.md	Midnight Covenant:S42	true	The Silent Ascendency has been draining stolen magic items to fuel a ritual.
+4. World Almanac/Factions/Vistani.md	Midnight Covenant:S17	false	The Vistani can leave Barovia, an ability Strahd gave them.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	Midnight Covenant:S13	false	The wand can manipulate and repair the structure of the tower.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	Midnight Covenant:S14	false	Used at growing strength, the wand revealed a hidden door in the tower.
 4. World Almanac/Items/Marrow's Amber Gem.md	Midnight Covenant:S44	false	The gem can hold a creature's essence, and it held Roark Battleborn's.
@@ -27,6 +29,7 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Ezmerelda Davenir (COS).md	Midnight Covenant:S13	false	Ezmerelda is searching for her mentor, Rudolph van Richten.
 4. World Almanac/NPCs/Ezmerelda Davenir (COS).md	Midnight Covenant:S13	false	Ezmerelda tried to assassinate Strahd and failed.
 4. World Almanac/NPCs/Ezmerelda Davenir (COS).md	Midnight Covenant:S15	false	Ezmerelda knows the cure for lycanthropy: wolfsbane, the ground heart of the werewolf that bit the victim, and fiend's chilli from the slopes of Mt. Ghakis.
+4. World Almanac/NPCs/Ezmerelda Davenir (COS).md	Midnight Covenant:S16	false	Ezmerelda left the tower heading east to find van Richten.
 4. World Almanac/NPCs/Gertruda (COS).md	Midnight Covenant:S10	false	Gertruda and Victor Vallakovich were secret lovers.
 4. World Almanac/NPCs/Gertruda (COS).md	Midnight Covenant:S10	false	Gertruda used Victor's teleportation circle and ended up at Castle Ravenloft.
 4. World Almanac/NPCs/Henrik Van Der Voort (COS).md	Midnight Covenant:S6	false	Strahd ordered Henrik to steal St. Andral's bones.
@@ -63,6 +66,9 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Ostwin Reyes.md		false	Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.
 4. World Almanac/NPCs/Ostwin Reyes.md	Midnight Covenant:S46	false	Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
 4. World Almanac/NPCs/Rictavio (COS).md	Midnight Covenant:S14	false	Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
+4. World Almanac/NPCs/Savid (COS).md	Midnight Covenant:S17	false	A ghost killed Savid while he searched for a lost Vistani girl.
+4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	Midnight Covenant:S17	false	Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
+4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	Midnight Covenant:S17	false	Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S6	false	Strahd poses as the nobleman Vasili von Holtz.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S8	false	Strahd led a horde of vampire spawn against St. Andral's Church during the Festival of the Blazing Sun.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S13	false	Strahd's homeland was the kingdom of Mauristatia.
@@ -70,21 +76,33 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S13	false	As a boy, Strahd felt his family's pressure, and a younger sibling was on the way.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S13	false	Strahd's army fought the Order of the Silver Dragon at the village of Zmei.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S13	false	Delus was a commander in Strahd's army.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S17	false	Legend says a dark power keeps Strahd imprisoned in Barovia.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	Midnight Covenant:S17	false	Strahd is hunting for Ireena and questioned the party about where she was.
 4. World Almanac/NPCs/Vecna.md		true	Vecna's end goal is to become the God of Truth and dominate reality.
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S33	true	Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.
 4. World Almanac/NPCs/Vecna.md		true	Vecna's ascension takes two rituals: the World-Truth Working creates a vacant Truth-domain and stakes his claim to it through a built-in exception, and the Ascension Rite executes that claim.
 4. World Almanac/NPCs/Vecna.md		true	Vecna's claim on the Truth-domain is dishonestly won, so a genuinely total, unhedged claimant could override it at the Rite.
+4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S20	false	The entity imprisoned in amber in the Amber Temple is Marin's patron.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S7	false	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S10	false	Victor used a teleportation sigil to visit Gertruda.
+4. World Almanac/NPCs/Vladimir Horngaard (COS).md	Midnight Covenant:S16	false	Vladimir Horngaard believes Strahd's suffering must never end.
+4. World Almanac/Places of Interest/Argynvostholt.md	Midnight Covenant:S16	false	The town of Zmei lies right next to Argynvostholt.
+4. World Almanac/Places of Interest/Argynvostholt.md	Midnight Covenant:S16	false	Argynvost's spirit asked the party to redeem his fallen knights and relight the beacon of Argynvostholt's high tower.
 4. World Almanac/Places of Interest/Castle Ravenloft.md	Midnight Covenant:S10	false	Victor's teleportation circle links to a network that can send travellers to Castle Ravenloft.
 4. World Almanac/Places of Interest/Coffin Maker's Shop.md	Midnight Covenant:S6	false	Vampire spawn lurk at the Coffin Maker's Shop.
 4. World Almanac/Places of Interest/Death House.md	Midnight Covenant:S1	false	The cultists who lived in Death House revered Strahd.
 4. World Almanac/Places of Interest/Death House.md	Midnight Covenant:S1	false	Rose and Thorn were locked in the attic of Death House, and their remains were found there.
 4. World Almanac/Places of Interest/Death House.md	Midnight Covenant:S3	false	The ghosts of Carl and Elisabeth, the house's previous owners, haunt Death House.
+4. World Almanac/Places of Interest/Ruins of Berez.md	Midnight Covenant:S17	false	A witch lives in Berez.
 4. World Almanac/Places of Interest/St. Andral's Church.md	Midnight Covenant:S5	false	The bones of St. Andral protected the church from Barovia's evil until they were stolen from its crypt.
 4. World Almanac/Places of Interest/St. Andral's Church.md	Midnight Covenant:S8	false	St. Andral's bones were stolen again during Father Lucian's sermon; once they were returned, their power drove Strahd and his spawn from the church.
+4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S19	false	A wave of evil overcomes those who approach the Amber Temple, and the temple drains the life force of those inside.
+4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S19	false	A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.
+4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S20	false	Strahd once visited the Amber Temple.
+4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S20	false	The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:S12	false	An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:S14	false	The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.
+4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:S19	false	More wildlings like Karina are at Yester Hill.
 4. World Almanac/Regions/Barovia.md	Midnight Covenant:S13	false	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
 4. World Almanac/Settlements/Thornmere.md		true	Thornmere was only a small-scale prototype of Vecna's truth-magic, not the Working itself.
 4. World Almanac/Settlements/Vallaki.md	Midnight Covenant:S11	false	Fiona Wachter took power in Vallaki with the party's reluctant consent.

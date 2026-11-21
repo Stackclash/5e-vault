@@ -25,10 +25,14 @@ relationships: [ { target: "[[4. World Almanac/Factions/Dusk Elves of Barovia.md
 party_relationships: {}
 location: ''
 gist: "Dead dusk elf under Kasimir's protection, met at Argynvostholt (S16); killed by a ghost while the party was away (S17)."
-summary: ""
-revealed: {}
+summary: "A troubled man the party found hiding from the undead in Argynvostholt while he searched for a missing Vistani girl. A ghost killed him while the party was away."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A ghost killed Savid while he searched for a lost Vistani girl.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 pronounced: SAV-id
 race: '[[5. Mechanics/Races/Elf.md|Elf]]'
 gender: male

@@ -2,10 +2,17 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Barovian mansion of the fallen Order of the Silver Dragon and Vladimir Horngaard's home; holds Argynvost's skull."
-summary: ""
-revealed: {}
+summary: "An ancient castle shrouded in mist, home of the fallen Order of the Silver Dragon. The spirit of the silver dragon Argynvost asked the party to redeem his fallen knights and relight the beacon of its high tower."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The town of Zmei lies right next to Argynvostholt.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+  - text: Argynvost's spirit asked the party to redeem his fallen knights and relight the beacon of Argynvostholt's high tower.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

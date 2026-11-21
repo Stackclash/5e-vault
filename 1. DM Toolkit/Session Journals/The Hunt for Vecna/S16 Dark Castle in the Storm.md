@@ -30,9 +30,12 @@ locations:
   - "[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]]"
 session_number: 16
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
   - "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard (COS)]]"
   - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
   - "[[4. World Almanac/NPCs/Ireena Kolyana (COS).md|Ireena Kolyana (COS)]]"
@@ -40,8 +43,9 @@ npcs:
   - "[[4. World Almanac/NPCs/Savid (COS).md|Savid (COS)]]"
 quests: []
 items: []
-factions: []
-wrapped: false
+factions:
+  - "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -81,7 +85,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - Town of Zmei is right next to [[Argynvostholt]] #remember
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
 - [[Izek Strazni]] and [[Ireena Kolyana]] stay in [[Van Richten's Tower]] 

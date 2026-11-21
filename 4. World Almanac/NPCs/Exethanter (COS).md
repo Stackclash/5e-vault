@@ -29,8 +29,9 @@ party_relationships:
   Midnight Covenant: Acquaintance
 location: '[[The Amber Temple]]'
 gist: "Lich and self-appointed keeper of the Amber Temple, his mind fraying; shared its secrets with Strahd. Met S20."
-summary: ""
-revealed: {}
+summary: "A forgetful lich in the Amber Temple who studies its dark secrets; he showed the party how to escape with their teleportation gem."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 pronounced: ex-ETH-an-ter

@@ -8,8 +8,9 @@ attunement: false
 curse: ""
 images: []
 gist: "A gem keyed to Strahd's teleportation network; dead since Castle Ravenloft fell."
-summary: ""
-revealed: {}
+summary: "A gem keyed to a teleportation network; with Victor's notes, it carried the party out of the Amber Temple to the Tsolenka Pass."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []

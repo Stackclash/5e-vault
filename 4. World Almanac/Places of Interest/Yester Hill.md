@@ -2,10 +2,14 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Hill where the party broke the dark druids' ritual and felled the Gulthias Avatar, recovering the second gem (S29-S30)."
-summary: ""
-revealed: {}
+summary: "A place where, the wildling Karina said, more of her kind can be found."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: More wildlings like Karina are at Yester Hill.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S19 Temple of Darkness.md|S19 Temple of Darkness]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

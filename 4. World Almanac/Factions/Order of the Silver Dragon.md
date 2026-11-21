@@ -10,7 +10,10 @@ summary: "A knightly order whose members defended the village of Zmei against St
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 goals: ""
 resources: ""
 symbol: ""

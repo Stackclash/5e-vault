@@ -30,6 +30,9 @@ facts:
   - text: Vecna's claim on the Truth-domain is dishonestly won, so a genuinely total, unhedged claimant could override it at the Rite.
     learned: {}
     locked: true
+  - text: The entity imprisoned in amber in the Amber Temple is Marin's patron.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
 race: ""
 gender: ""
 age: ""

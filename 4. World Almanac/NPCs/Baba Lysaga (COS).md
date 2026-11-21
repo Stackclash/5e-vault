@@ -32,8 +32,9 @@ party_relationships:
   Midnight Covenant: Enemy
 location: '[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]'
 gist: "Mad witch who believes she is Strahd's true mother; allied with Mab, she hunts the party to avenge him."
-summary: ""
-revealed: {}
+summary: "An old witch who appeared in a house in a tree at the foot of Mount Ghakis. She offered to feed the party and send them to Strahd's castle, and turned Yevelda into a goat for her rudeness."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts:
   - text: Baba Lysaga traded Mab a future favor for a pack of yeth hounds and a glamour that lets her pass as a fey bargain-broker.

@@ -22,16 +22,22 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Places of Interest/The Amber Temple.md|The Amber Temple]]"
+  - "[[4. World Almanac/Places of Interest/Tsolenka Pass.md|Tsolenka Pass]]"
 session_number: 20
 party_present:
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Exethanter (COS).md|Exethanter (COS)]]"
+  - "[[4. World Almanac/NPCs/Vecna.md|Vecna]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Teleportation Gem.md|Teleportation Gem]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -67,14 +73,20 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- [[Exethanter]] studies the dark secrets stored in [[The Amber Temple]]
+- Strahd once visited the Amber Temple
+- The amber stones behind the riddle-locked doors each hold a dark entity or force
 
 ## Items Of Importance
-Description
+- [[Teleportation Gem]]
 
 ## What Happened
-Small description.
+- [[Redgrave]] and [[Seluvis Felo'melorn]] repair the amber prison's mechanism while the entity inside lashes out through it
+- [[Marin]] touches the mechanism and has a vision of the entity, learning it is her patron, and speaks with it in secret
+- With the prison repaired the portal closes; the party breaks Marin's trance, and [[Yevelda Ovak]] confronts her, but Marin says little
+- The party solves the riddles on several amber doors and finds amber stones holding dark entities, while the temple drains more of their life
+- Exethanter, a forgetful lich, tells them Strahd once visited the temple, and points them to Victor's teleportation notes and their teleportation gem
+- The party uses the gem and escapes to the [[Tsolenka Pass]]
 
 ```meta-bind-button
 label: Edit all

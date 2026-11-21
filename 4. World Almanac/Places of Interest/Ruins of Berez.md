@@ -2,10 +2,14 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Swamp ruins in Barovia where Baba Lysaga's creeping hut stood; explored S17-S23, the hut raided in S23."
-summary: ""
-revealed: {}
+summary: "A ruined town haunted by the ghosts of its long-dead villagers. Their burgomaster, Ulrich, the only ghost aware of the living, warned the party of a witch who lives there."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A witch lives in Berez.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

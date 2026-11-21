@@ -2,10 +2,23 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Barovia.md|Barovia]]"
 gist: "Temple where the Eternal Watch imprisoned Vecna; the party repaired the amber prison there (S19-S20). Exethanter and Kasimir remain."
-summary: ""
-revealed: {}
+summary: "A vast, dark temple carved into Mount Ghakis that drains the life of those inside. Riddle-locked amber doors hide stones holding dark entities, and deep within, a lich lies imprisoned in amber."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A wave of evil overcomes those who approach the Amber Temple, and the temple drains the life force of those inside.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S19 Temple of Darkness.md|S19 Temple of Darkness]]"
+  - text: A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S19 Temple of Darkness.md|S19 Temple of Darkness]]"
+  - text: Strahd once visited the Amber Temple.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
+  - text: The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
 images:
   - z_Assets/Amber Temple.png
   - Z_Assets/Locations/Maps/Amber Temple 1

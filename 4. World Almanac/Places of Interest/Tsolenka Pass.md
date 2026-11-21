@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Frozen mountain pass with a ruined fortress, Sangzor's lair; the party sheltered there and read the Tome of Strahd (S21)."
-summary: ""
-revealed: {}
+summary: "A mountain pass where the teleportation gem set the party down after their escape from the Amber Temple."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:

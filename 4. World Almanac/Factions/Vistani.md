@@ -10,7 +10,10 @@ summary: "Barovia's travelling folk. At Tser Pool the party met Magda, who sells
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The Vistani can leave Barovia, an ability Strahd gave them.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 goals: ""
 resources: ""
 symbol: ""
