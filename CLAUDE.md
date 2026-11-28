@@ -6,8 +6,6 @@ Guidance for Claude Code in this repository.
 
 An Obsidian vault for planning and running D&D 5e campaigns. There is no build, test suite, or linter in the software sense. The "code" is Obsidian plugin scripts, Templater templates, and Node utilities. The Obsidian Git plugin commits every 5 minutes (`vault backup: {{date}}`), so the vault must stay usable after every edit.
 
-`.claude/` is ignored by a global gitignore; files there are tracked only if force-added.
-
 ## Rules that bind all work
 
 1. **Read before writing.** Look up what the vault already says about a subject before creating or changing anything.
