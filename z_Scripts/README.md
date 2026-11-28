@@ -66,7 +66,7 @@ Standalone Node.js scripts run outside of Obsidian (from the command line).
 - **link-check.js** — Read-only check of body wikilinks in the vault's note folders.
 - **roundtrip.js** — No-op gate for `fm.js`: parses and re-serializes every note and reports any that would change (`[--diff]`).
 - **process_5etools_files.js** — Processes 5etools compendium data from ttrpg-convert-cli output, applying rename/move/link-update rules.
-- **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Weather Generation.md` frontmatter and writes `weather.json`.
+- **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Generators/Weather Generation.md` frontmatter and writes `weather.json`.
 
 ### `Meta Bind/`
 JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) plugin buttons.

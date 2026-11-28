@@ -102,7 +102,7 @@ if (!only || only.startsWith('note-fields')) {
 // (Configuration.weather.climates once J7 moves them; until then Weather Generation's frontmatter).
 {
   let climates = arr(model.config.weather?.climates)
-  const wg = path.join(model.root, '1. DM Toolkit/Tools/Weather Generation.md')
+  const wg = path.join(model.root, '1. DM Toolkit/Tools/Generators/Weather Generation.md')
   if (!climates.length && fs.existsSync(wg)) {
     try { climates = arr(require(path.join(model.root, 'node_modules', 'gray-matter'))(fs.readFileSync(wg, 'utf8')).data?.climates) } catch { /* reported nowhere: no climates, no check */ }
   }

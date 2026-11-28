@@ -1025,12 +1025,24 @@ return function View() {
 }
 ```
 
-# DM Tools/Calculators
+# DM Tools
 ```datacorejsx
 return function View() {
+  const root = "1. DM Toolkit/Tools/"
   const tools = dc.useQuery(`@page and path("1. DM Toolkit/Tools")`)
+  const groups = {}
+  for (const tool of tools) {
+    const parts = tool.$path.slice(root.length).split("/")
+    const group = parts.length === 1 ? "Other" : parts[0] === "Worlds" ? parts.slice(0, -1).join(" / ") : parts[0]
+    ;(groups[group] ??= []).push(tool)
+  }
 
-  return <dc.List rows={tools} renderer={tool => dc.fileLink(tool.$path)} />
+  return <>{Object.keys(groups).sort().map(group => (
+    <div key={group}>
+      <h4>{group}</h4>
+      <dc.List rows={groups[group]} renderer={tool => dc.fileLink(tool.$path)} />
+    </div>
+  ))}</>
 }
 ```
 
