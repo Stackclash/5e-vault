@@ -1,4 +1,4 @@
-built: 2026-11-28T14:47:02.330Z
+built: 2026-11-28T16:44:36.326Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
 latest session: S49 Willed Into Being (played 2026-11-14; in-world 973-2-31 to 973-2-31; wrapped: true)

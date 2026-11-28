@@ -14,7 +14,6 @@ locations:
   pois: 4. World Almanac/Places of Interest
   shops: 4. World Almanac/Shops
   npcs: 4. World Almanac/NPCs
-  groups: 4. World Almanac/Groups
   monsters: 5. Mechanics/Bestiary
   campaigns: 1. DM Toolkit/Campaigns
   factions: 4. World Almanac/Factions
@@ -1129,7 +1128,6 @@ actions:
 >> >> | Places of Interest | `INPUT[text:locations.pois]` |
 >> >> | Shops | `INPUT[text:locations.shops]` |
 >> >> | NPCs | `INPUT[text:locations.npcs]` |
->> >> | Groups | `INPUT[text:locations.groups]` |
 >> >> | Monsters | `INPUT[text:locations.monsters]` |
 >
 >> [!div-m] Relationship Types
