@@ -1,4 +1,4 @@
-built: 2026-11-28T14:16:24.042Z
+built: 2026-11-28T14:24:33.817Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
 latest session: S49 Willed Into Being (played 2026-11-14; in-world 973-2-31 to 973-2-31; wrapped: true)
@@ -8,5 +8,5 @@ party location (from active PCs): Greyfen Hollow
 recent spotlight: S49: Redgrave, Roark Battleborn; S48: —; S47: —
 active quests: Act I - The World-Truth Working; The Hunt; The Second Ledger
 unfiled live-session logs: none
-counts: 188 entities, 1040 edges, 153 facts, 50 sessions
+counts: 191 entities, 1046 edges, 154 facts, 50 sessions
 legacy shapes still present: 0 (run lint.js for detail)

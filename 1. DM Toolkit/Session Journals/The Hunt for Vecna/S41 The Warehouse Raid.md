@@ -24,9 +24,12 @@ party_present:
 npcs:
   - "[[4. World Almanac/NPCs/Tavish Ironwood.md|Tavish Ironwood]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Penguin Token.md|Penguin Token]]"
+  - "[[4. World Almanac/Items/Trollwax.md|Trollwax]]"
+  - "[[4. World Almanac/Items/Book of Epic Boredom.md|Book of Epic Boredom]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]

@@ -12,7 +12,10 @@ summary: "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send w
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Mistress Lyssandra Veil gave Roark the pendant while the two of them went to collect Corwin Vantor's device.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
 relationships: []
 aliases: []
 tags:
@@ -78,6 +81,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
+> > - Paired: Mistress Lyssandra Veil holds the other half (DM, 2026-11-28).
 
 ```meta-bind-button
 label: ""
