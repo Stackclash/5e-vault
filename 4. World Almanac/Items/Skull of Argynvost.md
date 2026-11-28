@@ -8,11 +8,14 @@ attunement: false
 curse: ""
 images: []
 gist: "The dragon Argynvost's skull, which the party placed in Argynvostholt."
-summary: "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed."
+summary: "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed, and later returned to Argynvostholt."
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The party returned the skull to Argynvostholt.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
 relationships: []
 aliases: []
 tags:

@@ -78,6 +78,9 @@ N/A
 - [[Urwin Martikov (COS)|Urwin]] becomes head elder of the [[Vallaki]] council
 - [[Seluvis Felo'melorn|Seluvis]] and [[Marin]] stay to help rebuild
 
+## Errata
+- 2026-11-27: The party returned the [[Skull of Argynvost]] to [[Argynvostholt]] in this session (DM).
+
 ```meta-bind-button
 label: Edit all
 icon: pencil

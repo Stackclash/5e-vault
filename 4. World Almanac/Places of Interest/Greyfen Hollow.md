@@ -141,7 +141,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
 > > ### Overview
-> > A half-day's poling below Duskferry, the river gives out into a flooded stand of dead trees nobody local will name without spitting first — bad ground, bad water, a place the Ferrymen's Guild's own charts mark only with a blank space and an old convention: *don't.* The trees died standing decades ago, for reasons no one currently living remembers, leaving a maze of grey trunks rising out of black, still water that never quite freezes and never quite warms.
+> > A half-day's poling above Duskferry, the river gives out into a flooded stand of dead trees nobody local will name without spitting first — bad ground, bad water, a place the Ferrymen's Guild's own charts mark only with a blank space and an old convention: *don't.* The trees died standing decades ago, for reasons no one currently living remembers, leaving a maze of grey trunks rising out of black, still water that never quite freezes and never quite warms.
 > >
 > > At the Hollow's center, built into a low rise of drier ground that shouldn't exist in a marsh this flat, sits a squat structure of fitted stone far too old and far too well-made to have been built by the operation currently using it — repurposed, not raised, the same way [[The Cinderworks]] was repurposed rather than built.
 > >

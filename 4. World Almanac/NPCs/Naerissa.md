@@ -17,7 +17,10 @@ facts:
 images:
   - z_Assets/PlaceholderImage.png
 relationships:
-  - { target: "[[4. World Almanac/Factions/The Unbroken Circle.md|The Unbroken Circle]]", type: member }
+  - target: "[[4. World Almanac/Factions/The Unbroken Circle.md|The Unbroken Circle]]"
+    type: member
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
   - target: "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]"
     type: leader
     note: elder

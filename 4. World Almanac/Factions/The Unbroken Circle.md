@@ -6,8 +6,9 @@ location: ""
 bases: []
 images: []
 gist: "Hidden Eilistraee congregation in the Greenfall wilds; Naerissa belongs to it."
-summary: ""
-revealed: {}
+summary: "An order of Eilistraee's faithful that guided people out of the Underdark; Naerissa belongs to it, and an older congregation lives somewhere in the Greenfall wilds."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""
