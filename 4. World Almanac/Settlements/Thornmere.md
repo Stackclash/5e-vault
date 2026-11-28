@@ -2,13 +2,20 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
 gist: "Greenfall farming village on the forest edge, Eamon's home; site of Vecna's truth-magic prototype (S35)."
-summary: ""
-revealed: {}
+summary: "A small Greenfall town whose villagers had been magically made to forget one of their own, Eamon Morcant, until the party broke the rune buried beneath his home."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts:
   - text: Thornmere was only a small-scale prototype of Vecna's truth-magic, not the Working itself.
     learned: {}
     locked: true
+  - text: Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S35 The Forgotten Man of Thornmere.md|S35 The Forgotten Man of Thornmere]]"
+  - text: Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S35 The Forgotten Man of Thornmere.md|S35 The Forgotten Man of Thornmere]]"
 images:
   - z_Assets/Locations/Maps/thornmere.png
 pronounced:

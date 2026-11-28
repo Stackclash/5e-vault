@@ -24,7 +24,7 @@ party_relationships:
   Midnight Covenant: Enemy
 location: null
 gist: "Dead dusk elf chamberlain of Castle Ravenloft and honorary von Zarovich, Strahd's general for centuries; met S13 and S32."
-summary: "Strahd's stern chamberlain, seen in a vision from the Tome of Strahd sparring with the young Strahd."
+summary: "Strahd's stern chamberlain, first seen in a vision from the Tome of Strahd sparring with the young Strahd. He caught the party sneaking into Castle Ravenloft and brought them to the wedding gathering."
 revealed:
   Midnight Covenant: true
 reveal: {}

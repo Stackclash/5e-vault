@@ -1,0 +1,31 @@
+{
+  "journals": {
+    "S31 Preparing for the End": { "party": true, "add": { "npcs": ["4. World Almanac/NPCs/Gadof Blinsky (COS).md"], "locations": ["4. World Almanac/Shops/Blinsky Toys.md"] }, "remove": { "locations": ["4. World Almanac/Places of Interest/The Wizard of Wines.md"] }, "body": "S31.md", "filler": "KLI-filler.md" },
+    "S32 Into the Lion's Den": { "party": true, "add": { "npcs": ["4. World Almanac/NPCs/Strahd Von Zarovich (COS).md"] }, "body": "S32.md", "filler": "KLI-filler.md" },
+    "S33 The Fall of Strahd": { "party": true, "add": { "locations": ["4. World Almanac/Places of Interest/Castle Ravenloft.md"], "npcs": ["4. World Almanac/NPCs/Strahd Von Zarovich (COS).md", "4. World Almanac/NPCs/Ireena Kolyana (COS).md", "4. World Almanac/NPCs/Lady Fiona Wachter (COS).md", "4. World Almanac/NPCs/Vecna.md"], "items": ["4. World Almanac/Items/Holy Symbol of Ravenkind.md", "4. World Almanac/Items/Skull of Argynvost.md"] } },
+    "S34 Farewell to Barovia": { "party": true, "add": { "npcs": ["4. World Almanac/NPCs/Ezmerelda Davenir (COS).md", "4. World Almanac/NPCs/Emil Toranescu (COS).md", "4. World Almanac/NPCs/Urwin Martikov (COS).md"] }, "body": "S34.md", "filler": "S34-filler.md" },
+    "S35 The Forgotten Man of Thornmere": { "party_present": ["Faerah Duskrane", "Redgrave", "Yevelda Ovak"], "add": { "quests": ["3. The Party/Quests/The Ones Who Were Forgotten.md"] }, "body": "S35.md", "filler": "WH-filler.md" }
+  },
+  "entities": {
+    "4. World Almanac/Shops/Blinsky Toys.md": { "summary": "Gadof Blinsky's toy shop in Vallaki, where the party bought a Music Box of Mind Shielding, a Cackling Skull Bomb, and a Jack-in-the-Dark before Strahd's wedding." },
+    "4. World Almanac/NPCs/Rahadin (COS).md": { "replace_summary": true, "summary": "Strahd's stern chamberlain, first seen in a vision from the Tome of Strahd sparring with the young Strahd. He caught the party sneaking into Castle Ravenloft and brought them to the wedding gathering." },
+    "4. World Almanac/Items/Holy Symbol of Ravenkind.md": { "summary": "A holy amulet whose light froze Strahd in place in his brother's tomb, so Redgrave could drive a stake through his heart." },
+    "4. World Almanac/Items/Skull of Argynvost.md": { "summary": "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed." },
+    "4. World Almanac/Places of Interest/Castle Ravenloft.md": { "replace_summary": true, "summary": "Strahd's castle, where a teleportation circle once sent the party by surprise. They broke up Strahd's wedding there and destroyed him in his crypts, and the castle collapsed behind them." },
+    "4. World Almanac/NPCs/Nikolai Wachter (COS).md": { "summary": "Lady Fiona Wachter's son, arrested by the party in Vallaki along with his mother and brother.",
+      "edges": [{ "type": "mother", "target": "4. World Almanac/NPCs/Lady Fiona Wachter (COS).md", "learned": "S33 The Fall of Strahd" }] },
+    "4. World Almanac/NPCs/Karl Wachter (COS).md": { "edges": [
+      { "type": "mother", "target": "4. World Almanac/NPCs/Lady Fiona Wachter (COS).md", "learned": "S33 The Fall of Strahd" },
+      { "type": "brother", "target": "4. World Almanac/NPCs/Nikolai Wachter (COS).md", "learned": "S33 The Fall of Strahd" }] },
+    "4. World Almanac/NPCs/Lady Fiona Wachter (COS).md": { "replace_summary": true, "summary": "A manipulative figure in Vallaki who stirred up the mob that tried to execute Baron Vargas and his wife. The party arrested her and her sons Nikolai and Karl for turning Vallaki to Strahd's cause (S33)." },
+    "4. World Almanac/NPCs/Ezmerelda Davenir (COS).md": { "replace_summary": true, "summary": "A fierce monster hunter who came to the tower looking for her mentor, Rudolph van Richten. The werewolves besieged the tower to take her after she failed to kill Strahd. She stood with the party at Strahd's wedding, and after his fall chose to stay in Barovia hunting the monsters that remain." },
+    "4. World Almanac/NPCs/Rictavio (COS).md": { "replace_summary": true, "summary": "A traveling ringmaster whom Yan's severed head named as his killer. He joined the party's stand at Strahd's wedding, fought beside them as Castle Ravenloft fell, and stayed in Barovia to hunt the monsters that remain." },
+    "4. World Almanac/Settlements/Vallaki.md": { "reveal": ["rulers"] },
+    "4. World Almanac/NPCs/Urwin Martikov (COS).md": { "replace_summary": true, "summary": "A Vallaki innkeeper and wereraven who gave the party Boots of Striding and Springing. After Strahd's fall he became head elder of Vallaki's new council of elders." },
+    "4. World Almanac/Regions/Greenfall.md": { "summary": "The land beyond Barovia's forests, where the party arrived after Strahd's fall." },
+    "4. World Almanac/Settlements/Thornmere.md": { "summary": "A small Greenfall town whose villagers had been magically made to forget one of their own, Eamon Morcant, until the party broke the rune buried beneath his home." },
+    "4. World Almanac/NPCs/Eamon Morcant.md": { "summary": "A man who had lived in Thornmere all his life, yet was shunned as a stranger because the villagers had been made to forget him." },
+    "3. The Party/Quests/The Ones Who Were Forgotten.md": { "summary": "In Thornmere the party found a whole village made to forget Eamon Morcant, and broke the rune that caused it." },
+    "4. World Almanac/Settlements/Bruokdon.md": { "summary": "A bustling Greenfall city and Redgrave's old hometown, home of the Umbral Athenaeum, where the party formally registered as the Midnight Covenant." }
+  }
+}

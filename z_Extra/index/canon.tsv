@@ -12,6 +12,7 @@ entity	hash	text
 4. World Almanac/Factions/Silent Ascendency.md	e629ffe9af	Eludrax's soul-craft is the same craft that fed the original seal binding Vecna and produced Redgrave's bound soul.
 4. World Almanac/Factions/Silent Ascendency.md	c39920badb	The Silent Ascendency has been draining stolen magic items to fuel a ritual.
 4. World Almanac/Factions/Vistani.md	9c379aa37e	The Vistani can leave Barovia, an ability Strahd gave them.
+4. World Almanac/Items/Holy Symbol of Ravenkind.md	dc9222922f	Its light froze Strahd in place.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	e0d26523a4	The wand can manipulate and repair the structure of the tower.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	dad24adf79	Used at growing strength, the wand revealed a hidden door in the tower.
 4. World Almanac/Items/Marrow's Amber Gem.md	b987c25354	The gem can hold a creature's essence, and it held Roark Battleborn's.
@@ -70,12 +71,14 @@ entity	hash	text
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	687864d852	Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	767d641a77	A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'
 4. World Almanac/NPCs/The Abbot (COS).md	ce9421fe6c	The Abbot plans to placate Strahd by giving him a 'perfect' bride.
+4. World Almanac/NPCs/The Abbot (COS).md	873f28f7c9	The Abbot was one of the allies expected to turn on Strahd once the wedding began.
 4. World Almanac/NPCs/Urwin Martikov (COS).md	6428a47992	Urwin is a wereraven.
 4. World Almanac/NPCs/Vecna.md	4e2036448e	Vecna's end goal is to become the God of Truth and dominate reality.
 4. World Almanac/NPCs/Vecna.md	dde97c328e	Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.
 4. World Almanac/NPCs/Vecna.md	ad92b40d10	Vecna's ascension takes two rituals: the World-Truth Working creates a vacant Truth-domain and stakes his claim to it through a built-in exception, and the Ascension Rite executes that claim.
 4. World Almanac/NPCs/Vecna.md	622420e315	Vecna's claim on the Truth-domain is dishonestly won, so a genuinely total, unhedged claimant could override it at the Rite.
 4. World Almanac/NPCs/Vecna.md	4b2abd3f08	The entity imprisoned in amber in the Amber Temple is Marin's patron.
+4. World Almanac/NPCs/Vecna.md	f9a319c724	As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	cd8d16da94	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	7c38322200	Victor used a teleportation sigil to visit Gertruda.
 4. World Almanac/NPCs/Vladimir Horngaard (COS).md	aabb49911f	Vladimir Horngaard believes Strahd's suffering must never end.
@@ -106,7 +109,11 @@ entity	hash	text
 4. World Almanac/Places of Interest/Yester Hill.md	28135495d1	The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.
 4. World Almanac/Places of Interest/Yester Hill.md	7572971014	The vines of the Gulthias Tree seize those who come near and drag them in.
 4. World Almanac/Regions/Barovia.md	a5d65fe2c6	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
+4. World Almanac/Regions/Barovia.md	74a3e33eb8	With Strahd destroyed, the fog that had bound Barovia for centuries lifted.
+4. World Almanac/Settlements/Bruokdon.md	3adb3c23db	Bruokdon lies a couple of days' travel northeast of Thornmere.
 4. World Almanac/Settlements/Thornmere.md	e44831c1db	Thornmere was only a small-scale prototype of Vecna's truth-magic, not the Working itself.
+4. World Almanac/Settlements/Thornmere.md	dcd6fd6685	Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.
+4. World Almanac/Settlements/Thornmere.md	4757e77db7	Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.
 4. World Almanac/Settlements/Vallaki.md	e5b61c2dcc	Fiona Wachter took power in Vallaki with the party's reluctant consent.
 4. World Almanac/Settlements/Vallaki.md	e1a9114a7e	After the party's return, Vallaki no longer welcomed them.
 4. World Almanac/Settlements/Village of Barovia.md	c2dc28c8c3	A wizard once gathered the townsfolk to rise against Strahd.

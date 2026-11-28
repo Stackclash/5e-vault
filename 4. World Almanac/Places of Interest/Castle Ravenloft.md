@@ -2,7 +2,7 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Barovia.md|Barovia]]"
 gist: "Strahd's castle in Barovia, where the party broke up his wedding (S32); Rahadin and Helga Ruvak work there."
-summary: "Strahd's castle. A teleportation circle sent the party there by surprise, and they found Victor inside."
+summary: "Strahd's castle, where a teleportation circle once sent the party by surprise. They broke up Strahd's wedding there and destroyed him in his crypts, and the castle collapsed behind them."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -25,6 +25,7 @@ aliases:
 tags:
   - place-of-interest
   - location
+status: ruined
 ---
 > [!infobox]
 > ```dataviewjs

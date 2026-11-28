@@ -26,7 +26,7 @@ location: >-
   [[4. World Almanac/Places of Interest/Van Richten's Tower.md|Van Richten's
   Tower]]
 gist: "One-legged Vistana monster hunter, Rictavio's former protégé, sworn against Strahd; met S15-S33."
-summary: "A fierce monster hunter who came to the tower looking for her mentor, Rudolph van Richten. The werewolves besieged the tower to take her after she failed to kill Strahd."
+summary: "A fierce monster hunter who came to the tower looking for her mentor, Rudolph van Richten. The werewolves besieged the tower to take her after she failed to kill Strahd. She stood with the party at Strahd's wedding, and after his fall chose to stay in Barovia hunting the monsters that remain."
 revealed:
   Midnight Covenant: true
 reveal: {}

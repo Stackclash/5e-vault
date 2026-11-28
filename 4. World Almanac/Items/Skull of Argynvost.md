@@ -8,8 +8,9 @@ attunement: false
 curse: ""
 images: []
 gist: "The dragon Argynvost's skull, which the party placed in Argynvostholt."
-summary: ""
-revealed: {}
+summary: "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []

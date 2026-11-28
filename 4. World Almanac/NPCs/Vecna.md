@@ -33,6 +33,9 @@ facts:
   - text: The entity imprisoned in amber in the Amber Temple is Marin's patron.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
+  - text: As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
 race: ""
 gender: ""
 age: ""

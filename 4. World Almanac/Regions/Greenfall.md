@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 gist: "Eldoria region holding Bruokdon, Duskferry, Thornmere, and Greyfen Hollow: the Silent Ascendency's smuggling ground."
-summary: ""
-revealed: {}
+summary: "The land beyond Barovia's forests, where the party arrived after Strahd's fall."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:

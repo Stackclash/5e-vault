@@ -15,21 +15,24 @@ prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2025-02-28.md|2025-
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
   - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
+  - "[[4. World Almanac/Shops/Blinsky Toys.md|Blinsky Toys]]"
 session_number: 31
 party_present:
-  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
   - "[[4. World Almanac/NPCs/The Abbot (COS).md|The Abbot (COS)]]"
   - "[[4. World Almanac/NPCs/Rictavio (COS).md|Rictavio (COS)]]"
+  - "[[4. World Almanac/NPCs/Gadof Blinsky (COS).md|Gadof Blinsky (COS)]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -65,11 +68,12 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- [[Rictavio (COS)|Rictavio]], [[Ezmerelda Davenir (COS)|Ezmerelda Davenir]], and [[The Abbot (COS)|the Abbot]] are expected to turn on Strahd once the wedding begins
+- [[Drow Eilistraee (MTF)|Eilistraee]] charged Faerah to "seek out the heart that could grant a boon for the final battle"
 
 ## Items Of Importance
-Description
+- From [[Blinsky Toys]]: Music Box of Mind Shielding, Cackling Skull Bomb, Jack-in-the-Dark
+- Broaches that change color to pass silent signals
 
 ## What Happened
 - Party has broaches that change colors to signal actions

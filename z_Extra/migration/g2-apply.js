@@ -1,7 +1,7 @@
 // G2 (DM-accepted lines only): apply one sitting's spec. Usage: node g2-apply.js <spec.json> [--dry-run]
 // spec: {
-//   journals: { "<journal name>": { add: {field: [vault path]}, remove: {field: [vault path]}, party: true, dedupe: true, body: "<new-sections file>", wrap: true } },
-//   entities: { "<vault path>": { summary: "..." | "keep", public_name: "...", reveal: [fields], edges: [{ type, target: "<vault path>", learned: "<journal name>" }] } },
+//   journals: { "<journal name>": { add: {field: [vault path]}, remove: {field: [vault path]}, party: true | party_present: [PC note names], dedupe: true, body: "<new-sections file>", wrap: true } },
+//   entities: { "<vault path>": { summary: "..." | "keep", replace_summary: true (overwrite an existing summary), public_name: "...", reveal: [fields], edges: [{ type, target: "<vault path>", learned: "<journal name>" }] } },
 //   held_back: ["<vault path>"]
 // }
 // Paths are vault-relative with .md. Ledger links get the file's basename as alias. Edges are matched by type and target path.
@@ -51,6 +51,7 @@ for (const [name, js] of Object.entries(spec.journals || {})) {
     setSeq(note, k, cur)
   }
   if (js.party) setSeq(note, 'party_present', PCS.map(link))
+  if (js.party_present) setSeq(note, 'party_present', js.party_present.map(n => link(`3. The Party/Players/${n}.md`)))
   if (js.body) {
     const text = fs.readFileSync(path.join(path.dirname(specFile), js.body), 'utf8')
     const filler = js.filler ? fs.readFileSync(path.join(path.dirname(specFile), js.filler), 'utf8') : FILLER
@@ -65,7 +66,7 @@ for (const [rel, es] of Object.entries(spec.entities || {})) {
   const note = open(rel)
   if (es.reveal_entity !== false) note.doc.set('revealed', note.doc.createNode({ [P]: true }))
   if (es.summary === 'keep') { if (!note.doc.get('summary')) throw new Error(rel + ': expected a summary') }
-  else if (es.summary) { if (note.doc.get('summary')) throw new Error(rel + ': summary not empty'); note.doc.set('summary', es.summary) }
+  else if (es.summary) { if (note.doc.get('summary') && !es.replace_summary) throw new Error(rel + ': summary not empty'); note.doc.set('summary', es.summary) }
   if (es.public_name) setAfter(note, 'public_name', { [P]: es.public_name }, 'reveal')
   if (es.reveal) note.doc.set('reveal', note.doc.createNode({ [P]: es.reveal }))
   for (const e of es.edges || []) {

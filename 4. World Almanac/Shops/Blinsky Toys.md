@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
 gist: "Gadof Blinsky's toy shop in Vallaki, stocked as a general store."
-summary: ""
-revealed: {}
+summary: "Gadof Blinsky's toy shop in Vallaki, where the party bought a Music Box of Mind Shielding, a Cackling Skull Bomb, and a Jack-in-the-Dark before Strahd's wedding."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 owners:

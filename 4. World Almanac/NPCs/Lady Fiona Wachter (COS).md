@@ -46,7 +46,7 @@ party_relationships:
   Midnight Covenant: Enemy
 location: '[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]'
 gist: "Head of House Wachter and Vallaki's secret devil cult, Baron Vallakovich's rival; now captured at Vallaki."
-summary: "A manipulative figure in Vallaki who stirred up the mob that tried to execute Baron Vargas and his wife."
+summary: "A manipulative figure in Vallaki who stirred up the mob that tried to execute Baron Vargas and his wife. The party arrested her and her sons Nikolai and Karl for turning Vallaki to Strahd's cause (S33)."
 revealed:
   Midnight Covenant: true
 reveal: {}

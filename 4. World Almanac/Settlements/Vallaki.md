@@ -1,10 +1,12 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Barovia.md|Barovia]]"
-gist: "Barovian town ruled by Baron Vargas Vallakovich, 12.7 miles from Van Richten's Tower."
+gist: "Barovian town governed by a council of elders under head elder Urwin Martikov since Strahd's fall; 12.7 miles from Van Richten's Tower."
 revealed:
   Midnight Covenant: true
-reveal: {}
+reveal:
+  Midnight Covenant:
+    - rulers
 facts:
   - text: Fiona Wachter took power in Vallaki with the party's reluctant consent.
     learned:

@@ -10,6 +10,9 @@ facts:
   - text: Many Barovians have no souls; souls in Barovia are reborn into new bodies.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+  - text: With Strahd destroyed, the fog that had bound Barovia for centuries lifted.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
 images:
   - z_Assets/Barovia_Banner.webp
 pronounced: Bar - o - via

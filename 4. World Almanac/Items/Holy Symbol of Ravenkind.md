@@ -8,10 +8,14 @@ attunement: true
 curse: ""
 images: []
 gist: "The sun-bright amulet of the Fortunes of Ravenloft; Redgrave used it to hold Strahd for the stake (S33)."
-summary: ""
-revealed: {}
+summary: "A holy amulet whose light froze Strahd in place in his brother's tomb, so Redgrave could drive a stake through his heart."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Its light froze Strahd in place.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
 relationships: []
 aliases: []
 tags:

@@ -15,19 +15,30 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
+  - "[[4. World Almanac/Places of Interest/Castle Ravenloft.md|Castle Ravenloft]]"
 session_number: 33
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
   - "[[4. World Almanac/NPCs/Nikolai Wachter (COS).md|Nikolai Wachter (COS)]]"
   - "[[4. World Almanac/NPCs/Emil Toranescu (COS).md|Emil Toranescu (COS)]]"
   - "[[4. World Almanac/NPCs/Rictavio (COS).md|Rictavio (COS)]]"
   - "[[4. World Almanac/NPCs/Karl Wachter (COS).md|Karl Wachter (COS)]]"
+  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
+  - "[[4. World Almanac/NPCs/Ireena Kolyana (COS).md|Ireena Kolyana (COS)]]"
+  - "[[4. World Almanac/NPCs/Lady Fiona Wachter (COS).md|Lady Fiona Wachter (COS)]]"
+  - "[[4. World Almanac/NPCs/Vecna.md|Vecna]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Holy Symbol of Ravenkind.md|Holy Symbol of Ravenkind]]"
+  - "[[4. World Almanac/Items/Skull of Argynvost.md|Skull of Argynvost]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -72,7 +83,7 @@ Who Did They Meet?
 ## What Happened
 - The party finds [[Ezmerelda Davenir (COS)]] and [[Emil Toranescu (COS)]]
 	- [[Emil Toranescu (COS)]] agrees that the werewolf den needs to move on and out of [[Barovia]]
-- The party goes to [[Vallaki]] and arrests [[Fiona Wachter]], [[Nikolai Wachter (COS)]], and [[Karl Wachter (COS)|Karl Wachter]]
+- The party goes to [[Vallaki]] and arrests [[Lady Fiona Wachter (COS)|Fiona Wachter]], [[Nikolai Wachter (COS)]], and [[Karl Wachter (COS)|Karl Wachter]]
 - A council of elders are formed with:
 	- Haran Dista
 	- Dom Besk

@@ -18,7 +18,7 @@ party_relationships:
   Midnight Covenant: Ally
 location: '[[4. World Almanac/Settlements/Village of Barovia.md|Village of Barovia]]'
 gist: "Rudolph van Richten disguised as a carnival ringmaster; vampire hunter and Ezmerelda's mentor, met S6-S34."
-summary: "A traveler whom Yan's severed head named as his killer."
+summary: "A traveling ringmaster whom Yan's severed head named as his killer. He joined the party's stand at Strahd's wedding, fought beside them as Castle Ravenloft fell, and stayed in Barovia to hunt the monsters that remain."
 revealed:
   Midnight Covenant: true
 reveal: {}

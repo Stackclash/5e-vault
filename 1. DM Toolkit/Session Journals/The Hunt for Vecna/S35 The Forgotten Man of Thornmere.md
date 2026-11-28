@@ -17,13 +17,16 @@ locations:
   - "[[4. World Almanac/Settlements/Thornmere.md|Thornmere]]"
 session_number: 35
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Eamon Morcant.md|Eamon Morcant]]"
-quests: []
+quests:
+  - "[[3. The Party/Quests/The Ones Who Were Forgotten.md|The Ones Who Were Forgotten]]"
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -68,7 +71,10 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 Description
 
 ## What Happened
-Small description.
+- The party leaves Barovia's forests and reaches [[Thornmere]] in Greenfall
+- The town's children know the party's exploits and intimate details about each of them
+- The party finds [[Eamon Morcant]], a lifelong villager the town has been made to forget
+- A rune buried beneath Eamon's home is broken, restoring the villagers' memories; Redgrave cures the children
 
 ```meta-bind-button
 label: Edit all

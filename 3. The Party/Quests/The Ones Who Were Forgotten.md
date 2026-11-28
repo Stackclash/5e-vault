@@ -26,8 +26,9 @@ tags:
   - quest
 kind: quest
 gist: "Completed quest in Thornmere (S35): the villagers were made to forget Eamon Morcant, by a rune buried under his home."
-summary: ""
-revealed: {}
+summary: "In Thornmere the party found a whole village made to forget Eamon Morcant, and broke the rune that caused it."
+revealed:
+  Midnight Covenant: true
 facts: []
 giver: ""
 locations:

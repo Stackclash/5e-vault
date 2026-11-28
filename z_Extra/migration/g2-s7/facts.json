@@ -1,0 +1,10 @@
+{
+  "4. World Almanac/NPCs/The Abbot (COS).md": [{ "text": "The Abbot was one of the allies expected to turn on Strahd once the wedding began.", "learned": "S31 Preparing for the End", "locked": false }],
+  "4. World Almanac/Items/Holy Symbol of Ravenkind.md": [{ "text": "Its light froze Strahd in place.", "learned": "S33 The Fall of Strahd", "locked": false }],
+  "4. World Almanac/NPCs/Vecna.md": [{ "text": "As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.", "learned": "S33 The Fall of Strahd", "locked": false }],
+  "4. World Almanac/Regions/Barovia.md": [{ "text": "With Strahd destroyed, the fog that had bound Barovia for centuries lifted.", "learned": "S34 Farewell to Barovia", "locked": false }],
+  "4. World Almanac/Settlements/Thornmere.md": [
+    { "text": "Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.", "learned": "S35 The Forgotten Man of Thornmere", "locked": false },
+    { "text": "Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.", "learned": "S35 The Forgotten Man of Thornmere", "locked": false }],
+  "4. World Almanac/Settlements/Bruokdon.md": [{ "text": "Bruokdon lies a couple of days' travel northeast of Thornmere.", "learned": "S35 The Forgotten Man of Thornmere", "locked": false }]
+}

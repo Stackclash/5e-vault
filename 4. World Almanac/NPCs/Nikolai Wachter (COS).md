@@ -28,12 +28,19 @@ history: >-
   at the Blue Water Inn, and their recklessness has already caused real trouble
   in town: sneaking into Arasek's Stockyard on a bet, one of the brothers rocked
   a caged saber-toothed tiger's wagon and let it loose on Vallaki's streets.
-relationships: [ { target: "[[4. World Almanac/Factions/House Wachter.md|House Wachter]]", type: member }, { target: "[[4. World Almanac/NPCs/Lady Fiona Wachter (COS).md|Lady Fiona Wachter]]", type: mother }, { target: "[[4. World Almanac/NPCs/Stella Wachter (COS).md|Stella Wachter]]", type: sister } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/House Wachter.md|House Wachter]]", type: member }
+  - target: "[[4. World Almanac/NPCs/Lady Fiona Wachter (COS).md|Lady Fiona Wachter]]"
+    type: mother
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
+  - { target: "[[4. World Almanac/NPCs/Stella Wachter (COS).md|Stella Wachter]]", type: sister }
 party_relationships: {}
 location: '[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]'
 gist: "Fiona Wachter's thrill-seeking son, a nobleman of House Wachter; captured with his family at Vallaki."
-summary: ""
-revealed: {}
+summary: "Lady Fiona Wachter's son, arrested by the party in Vallaki along with his mother and brother."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 pronounced: NIK-oh-lye VAHK-ter

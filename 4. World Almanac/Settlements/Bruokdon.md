@@ -2,10 +2,14 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
 gist: "Council-run Greenfall charm-making city of 3,700, where the party broke the Ascendency's cell (S40-S44)."
-summary: ""
-revealed: {}
+summary: "A bustling Greenfall city and Redgrave's old hometown, home of the Umbral Athenaeum, where the party formally registered as the Midnight Covenant."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Bruokdon lies a couple of days' travel northeast of Thornmere.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S35 The Forgotten Man of Thornmere.md|S35 The Forgotten Man of Thornmere]]"
 images:
   - z_Assets/Locations/bruokdon.png
 pronounced:

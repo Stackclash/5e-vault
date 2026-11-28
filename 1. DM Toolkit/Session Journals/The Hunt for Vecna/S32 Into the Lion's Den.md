@@ -2,8 +2,7 @@
 obsidianUIMode: preview
 date: 2025-03-15
 summary: |-
-  Party teleports to Castle Ravenloft and tries to sneak in but is caught and brought to the main chamber with the rest of the guests.
-  Breaks up Strahd's wedding
+  The party teleported to Castle Ravenloft and tried to sneak in, but Rahadin caught them and brought them to the main chamber with the rest of the wedding guests. There they met Rictavio, and the wedding began.
 fc-date: 973-2-24
 fc-end: 973-2-24
 timelines:
@@ -18,15 +17,21 @@ tags:
 locations:
   - "[[4. World Almanac/Places of Interest/Castle Ravenloft.md|Castle Ravenloft]]"
 session_number: 32
-party_present: []
+party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
   - "[[4. World Almanac/NPCs/Rictavio (COS).md|Rictavio (COS)]]"
   - "[[4. World Almanac/NPCs/Rahadin (COS).md|Rahadin (COS)]]"
+  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -62,11 +67,10 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- [[Rahadin (COS)|Rahadin]] caught the party at a secret door and brought them to the wedding guests
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
 - The party teleports to [[Castle Ravenloft]]

@@ -24,6 +24,9 @@ facts:
   - text: The Abbot plans to placate Strahd by giving him a 'perfect' bride.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
+  - text: The Abbot was one of the allies expected to turn on Strahd once the wedding began.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S31 Preparing for the End.md|S31 Preparing for the End]]"
 pronounced: null
 race: Deva (celestial)
 gender: male
