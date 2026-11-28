@@ -5,13 +5,16 @@ description: Rebuild the agent index and run the vault health check for this D&D
 
 # Vault lint and index
 
-Two read-only scripts over note frontmatter. They share `scripts/vaultModel.js`. Neither edits a vault note.
+Three read-only scripts over note frontmatter. They share `scripts/vaultModel.js`. None edits a vault note.
 
 ```bash
 node .claude/skills/vault-lint/scripts/buildIndex.js          # writes z_Extra/index/
 node .claude/skills/vault-lint/scripts/lint.js --summary      # counts per rule
 node .claude/skills/vault-lint/scripts/lint.js --rule <id> --max 999   # every finding for one rule
+node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <dir> [--dry-run]   # site JSON
 ```
+
+`export.js` writes the player site's data to `<dir>/<site_slug>/` (`entities.json`, `sessions.json`, `meta.json`, `images/`), replacing that folder. It refuses to run while the lint has errors. It exports only revealed entities (name is `public_name` or the note name without its source suffix; `pronounced` is withheld behind a `public_name`), learned facts and relationships, `## Public` sections, fields listed in `reveal`, a place's `location` when both ends are revealed, and journals with `publish: true`. Wikilinks become `[text](entity:<slug>)` for revealed targets and plain text otherwise. `--dry-run` prints what is newly visible since the last export in `<dir>` and writes nothing.
 
 Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. Both take `--root <vault>`; the lint takes `--index <dir>`, the index builder `--out <dir>`.
 
@@ -25,7 +28,7 @@ Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. 
 
 | File | Use |
 |---|---|
-| `state.md` | Latest session, in-world date, location, active quests, unfiled live-session logs |
+| `state.md` | Latest session, in-world date, location, party location (from active PCs), recent spotlight, active quests, unfiled live-session logs |
 | `entities.tsv` | One row per entity: type, name, aliases, path, parent, status, revealed_to, gist |
 | `edges.tsv` | Every link: source, type, target, learned_by, note |
 | `sessions.tsv` | One row per journal with ledger counts and summary |
@@ -43,9 +46,15 @@ Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. 
 | `public-text-links-unrevealed` | error | Player-facing text links something the party has not been shown |
 | `learned-not-a-journal`, `learned-on-unrevealed`, `learned-edge-to-unrevealed` | error | Knowledge state is inconsistent |
 | `journal-no-party`, `location-cotag` | error | Views and exports will miss the note |
-| `ledger-entity-undecided` | warn | In a wrapped journal's ledger, neither revealed nor held back |
+| `ledger-entity-undecided` | warn | In any journal's ledger, neither revealed nor held back. Cleared by a DM decision either way (reveal with a `summary`, or `revealed: false`), never automatically; `reveal-review` backfill works through it |
 | `legacy: …` | warn | A pre-migration shape; see `z_Extra/Vault Design/03 Migration Plan.md` |
-| `missing-gist`, `journal-untitled`, `journal-no-fc-end`, `journal-no-prep-link`, `mirrored-edge`, `image-path`, `step-played-no-outcome` | warn | Housekeeping |
+| `enum-value` | warn | A `note_fields` field holds a value missing from its enum. Propose an enum addition or a corrected value; never change the enum silently |
+| `climate-unknown` | warn | `climate` is not a weather climate (Weather Generation's frontmatter) |
+| `wealth-not-settlement` | warn | `wealth` on a note that is not a settlement |
+| `pinned-unresolved` | warn | A shop's `pinned_items` entry points at nothing |
+| `spotlight-not-present` | warn | A journal's `spotlight` PC is missing from `party_present` |
+| `party-location-field` | warn | A party note carries `location`; party location is derived from active PCs |
+| `missing-gist`, `journal-untitled`, `journal-no-fc-end`, `journal-no-prep-link`, `mirrored-edge`, `image-path`, `step-played-no-outcome`, `key-case`, `note-fields` | warn | Housekeeping |
 
 ## What to do with findings
 

@@ -3,7 +3,7 @@ const fs = require('fs')
 const path = require('path')
 
 const vaultRoot = path.resolve(__dirname, '../../')
-const { tempFlux, seasons, months, climates, states } = matter(fs.readFileSync(path.join(vaultRoot, '1. DM Toolkit/Tools/Weather Generation.md'), 'utf8')).data
+const { tempFlux, seasons, months, climates, states } = matter(fs.readFileSync(path.join(vaultRoot, '1. DM Toolkit/Tools/Generators/Weather Generation.md'), 'utf8')).data
 
 // Fraction (0–1) by which the running temperature moves toward the seasonal target each day.
 // A value of 0.3 means each day closes 30% of the gap, producing a multi-day transition

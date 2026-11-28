@@ -1,9 +1,4 @@
-/* hide property on collapse, hover top to reveal  */
-.metadata-properties-heading.is-collapsed:not(:hover) {
-    transition: linear .3s;
-    opacity: 0;
-    height: 0em;
-}
+/* Collapsed Properties stay as one visible line (the hide-and-reveal-on-hover rule was removed 2026-11-28). */
 
 
  .metadata-properties, .metadata-properties *, .metadata-add-button, .metadata-properties-heading {

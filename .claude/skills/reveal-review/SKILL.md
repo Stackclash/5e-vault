@@ -36,12 +36,14 @@ For each journal:
    - anything the journal shows the party did **not** learn that a note presents as known.
 3. After acceptance: write, set `wrapped: true` on the journal if the DM confirms it is final, move to the next session.
 
-Draft from journals only. Never use `secrets`, `history`, `description`, or module text in `6. Resources/` as evidence of what the party knows.
+Draft from journals only. Never use `## DM Notes`, `history`, `description`, other DM-voice fields, or module text in `6. Resources/` as evidence of what the party knows.
+
+When proposing a `reveal` list, consider the expansion fields: `appearance`, `atmosphere`, `symbol`, `motto`, `title` are often safe once seen; `hazards` that describe traps, `standing`, `stakes`, and `deadline` usually are not; `curse` never is (`references/knowledge-model.md`).
 
 ## Pre-publish review
 
 1. Run the lint. Any `public-text-links-unrevealed`, `revealed-no-summary`, or `learned-*` error blocks a publish.
-2. List what is newly visible since the last export: entities, facts, edges, images.
+2. List what is newly visible since the last export: `node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <site data dir> --dry-run` (entities, facts, relationships, images, sessions).
 3. Read each new `summary` and fact as a player would. Flag names the party should not know, links to unrevealed notes, and spoiler note titles that need a `public_name`.
 
 ## Rules

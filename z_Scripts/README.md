@@ -5,43 +5,68 @@ Custom scripts and automation code for the D&D 5e Obsidian Vault. Organized by t
 ## Directory Structure
 
 ### `Datacore/`
-React (TSX) components for the [Datacore](https://github.com/blacksmithgu/datacore) plugin.
-- **FilterTable.tsx** — Reusable filterable data table component.
+React (TSX) components for the [Datacore](https://github.com/blacksmithgu/datacore) plugin, loaded with `dc.require()`.
+- **FactsTable.tsx** — Edits the current note's `facts` list in place (text, learned by the active party, locked, delete).
+- **QuestSteps.tsx** — Edits the current quest's `steps` list in place (completed, text, status, outcome, reorder, delete).
+- **ShopInventory.tsx** — Shop inventory table with per-item details, pricing, and a remove button per row.
 
 ### `Dataview/`
 Scripts executed by the [Dataview](https://github.com/blacksmithgu/obsidian-dataview) plugin using `dv.view()`.
-
-- **pcSessionMentions.js** — Lists sessions where a player character is mentioned.
-- **sessionDetails.js** — Extracts session details from journal tags.
 - **soundBoard.js** — Interactive music/audio player organized by category.
 
+#### `Dataview/data/`
+Vault queries that return plain objects and never render.
+- **locations.js** — Location lists, child locations, and breadcrumb paths.
+- **npcs.js** — NPCs at a location or its children.
+- **players.js** — Player characters, filtered by party and active status.
+
+#### `Dataview/render/`
+- **tables.js** — Table and header rendering helpers; take a container and prepared data, never query the vault.
+
 #### `Dataview/utils/`
-Shared utility functions used across Dataview scripts.
-- **generateMetaBindInput.js** — Generates Meta Bind input fields dynamically.
-- **metaBindInput.js** — Renders Meta Bind inputs for nested frontmatter fields.
+Shared utility functions used across Dataview and Datacore scripts.
+- **helpers.js** — Link path and text helpers, grouping, currency formatting, item price calculation.
+- **generateMetaBindInput.js** — Builds Meta Bind input markdown for a field path.
+- **metaBindInput.js** — Renders a Meta Bind input for a nested frontmatter field.
+- **noteFields.js** — Reads `Configuration.note_fields` (each note type's editable fields).
+- **noteFieldInput.js** — Renders the Meta Bind input for one note field as `note_fields` defines it.
 - **leafletConfig.js** — Leaflet map configuration helper.
 
 #### `Dataview/views/`
 Display-focused Dataview scripts, called via `dv.view("views/...")`.
-- **editingView.js** — Editing mode view helpers.
+- **campaignNow.js** — Campaign "Now" panel: latest session, in-world date, active quests.
+- **dmPanel.js** — DM tab: facts the active party has not learned.
 - **encounterBenchmark.js** — Encounter difficulty calculator.
+- **entityHeader.js** — Shared note header: breadcrumb, images, name, state chips, knowledge badge.
 - **imageCarousel.js** — Renders image carousels from frontmatter `images` field.
+- **itemPrice.js** — Calculated price for an item from its rarity and Configuration pricing.
+- **journalPicker.js** — Session prep's journal picker, limited to the prep's campaign and party.
+- **learnedThisSession.js** — Facts and relationships whose `learned` link points at this journal.
 - **listsGroupedByTag.js** — Groups and displays items by tag.
 - **locationBreadcrumbs.js** — Location hierarchy breadcrumb trail.
 - **locations.js** — Child location listing for a parent location.
 - **monsterHarvesterTable.js** — Monster parts/harvesting table.
-- **npcRelationships.js** — NPC relationship network display.
+- **npcRelationships.js** — Relationship graph for the current note (outbound and inbound edges).
 - **npcsInLocation.js** — Lists NPCs present at a location.
 - **partyLocation.js** — Shows current party location.
-- **shopInventory.js** — Shop inventory with pricing.
-- **travelTimes.js** — Travel distance/time calculations.
+- **prepPanel.js** — Session prep side panel: where we left off, plan in play, spotlight, live logs.
+- **sectionBar.js** — One line of links to the note's level-2 headings.
+- **sessionNav.js** — Previous / next session links for a journal.
+- **travelTimes.js** — Routes touching a location, with travel time at the active party's pace.
+- **worldMembers.js** — Factions and deities present in a world.
 
 ### `JS/`
 Standalone Node.js scripts run outside of Obsidian (from the command line).
+- **c6-templates.js** — Generates the entity templates in `z_Templates/Templater/World Building/`. `[--dry-run]`.
+- **c8-partials.js** — Generates `z_Templates/Partials/` (tab boxes and the Player-Facing panel). `[--dry-run]`.
 - **calendarDate.js** — Custom fantasy calendar date utilities.
-- **editFrontmatter.js** — Bulk frontmatter editing across vault files.
+- **e8-facts.js** — Appends facts to notes from a sitting JSON (`<sitting.json> [--dry-run]`); `"locked": false` omits `locked`.
+- **editFrontmatter.js** — Broken one-off bulk frontmatter editor. Do not run: it duplicates frontmatter.
+- **fm.js** — Shared frontmatter helper (yaml v2 Document API); unchanged keys keep their source text and bodies stay byte-identical. Use it for every scripted frontmatter edit.
+- **link-check.js** — Read-only check of body wikilinks in the vault's note folders.
+- **roundtrip.js** — No-op gate for `fm.js`: parses and re-serializes every note and reports any that would change (`[--diff]`).
 - **process_5etools_files.js** — Processes 5etools compendium data from ttrpg-convert-cli output, applying rename/move/link-update rules.
-- **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Weather Generation.md` frontmatter.
+- **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Generators/Weather Generation.md` frontmatter and writes `weather.json`.
 
 ### `Meta Bind/`
 JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) plugin buttons.
@@ -49,6 +74,11 @@ JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian
 - **addItem.js** — Adds items to frontmatter arrays. *(Legacy — use arrayActions.js for new buttons)*
 - **removeItem.js** — Removes items from frontmatter arrays by index. *(Legacy)*
 - **moveUp.js** / **moveDown.js** — Reorders items within frontmatter arrays. *(Legacy)*
+- **addShopItem.js** — Adds one item to a frontmatter array from a fuzzy search of a folder.
+- **generateShopInventory.js** — Generates a shop's `items` from its type, size, and Configuration settings.
+- **editAll.js** — "Edit all" pop-up for a note's flat fields, in `note_fields` order.
+- **editSection.js** — Edits a body section inside a callout (e.g. DM Notes) as plain markdown in a modal.
+- **popOutEditor.js** — Pop-out editor for long text fields.
 
 ### `Templater/`
 Helper modules used by [Templater](https://github.com/SilentVoid13/Templater) templates.

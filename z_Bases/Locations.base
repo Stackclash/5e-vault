@@ -2,7 +2,7 @@ filters:
   and:
     - file.tags.contains("location")
 formulas:
-  type: tags.filter(['#place-of-interest', '#region', '#settlement', '#shop', '#world'].contains(value)).map(value.slice(1))
+  type: tags.filter(['#place-of-interest', '#region', '#settlement', '#shop', '#world', '#plane'].contains(value)).map(value.slice(1))
 views:
   - type: table
     name: Overview
@@ -39,3 +39,33 @@ views:
     filters:
       and:
         - formula.type == ["world"]
+  - type: table
+    name: Planes
+    filters:
+      and:
+        - formula.type == ["plane"]
+  - type: table
+    name: Edit
+    filters:
+      and:
+        - or:
+            - file.hasTag("region")
+            - file.hasTag("settlement")
+            - file.hasTag("place-of-interest")
+        - '!file.inFolder("5. Mechanics")'
+        - '!file.inFolder("z_Templates")'
+    order:
+      - file.name
+      - formula.type
+      - status
+      - gist
+      - location
+      - population
+      - terrain
+      - climate
+      - wealth
+    sort:
+      - property: location
+        direction: ASC
+      - property: file.name
+        direction: ASC

@@ -7,6 +7,8 @@ description: Answer D&D 5e rules, monster, spell, magic item, feat, class, and m
 
 Answer from the compendium in `5. Mechanics/`, not from memory — the vault's versions reflect the DM's sources and any errata baked into them. When the compendium's structured entries don't cover it, fall back to the full sourcebook and module text in `6. Resources/`. Both folders are generated (ttrpg-convert-cli): **never create or edit files there.**
 
+Inside Obsidian the DM has the same sources in `1. DM Toolkit/Tools/At the Table/Rules & Spells.md` (pinned in the right sidebar; search box on the DM Screen). Point the DM there for a lookup without typing; this skill's method is unchanged.
+
 ## Where things are
 
 | Folder | Contents |

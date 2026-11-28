@@ -13,7 +13,7 @@ A consolidated reference of useful tools, techniques, and information for runnin
 - [ ] Check Session Prep notes for today
 - [ ] Confirm party location and active quests
 - [ ] Have NPC voice/personality notes ready
-- [ ] Prepare ambient music on [[1. DM Toolkit/Sound Board]]
+- [ ] Prepare ambient music on [[1. DM Toolkit/Tools/At the Table/Sound Board]]
 - [ ] Set weather via [[Weather Generation]]
 - [ ] Note party passive Perceptions
 - [ ] Review active conditions/effects on PCs
@@ -111,29 +111,9 @@ Make rewards more interesting:
 - **Titles:** Knighthood, guild membership, noble title
 - **Story Hooks:** Cursed items, mysterious keys, incomplete ritual components
 
-## Useful Frontmatter Fields for Note Types
-
-### NPC Notes — Consider Adding
-- `motivation:` — What drives this NPC right now?
-- `secret:` — What are they hiding?
-- `voiceNotes:` — Accent, cadence, catchphrases
-- `lastInteraction:` — When did the party last meet them?
-
-### Location Notes — Consider Adding
-- `mood:` — The overall atmosphere (eerie, bustling, sacred)
-- `sounds:` — Ambient audio description
-- `hazards:` — Environmental dangers
-- `hiddenFeatures:` — Secrets the players haven't discovered
-
-### Session Journal — Consider Adding
-- `xpAwarded:` — Track experience per session
-- `goldSpent:` — Economic tracking
-- `decisionsToTrack:` — Key player choices with future consequences
-- `openThreads:` — Unresolved plot hooks from this session
-
 ## Resources
 - [[DM Screen]] — Rules quick-reference
-- [[1. DM Toolkit/Sound Board]] — Session music management
+- [[1. DM Toolkit/Tools/At the Table/Sound Board]] — Session music management
 - [[Weather Generation]] — Procedural weather for immersion
 - [[Encounter Generator]] — Combat encounter building
 - [[Critical Tables]] — Critical hit/fumble tables
