@@ -81,7 +81,8 @@ const TEMPLATES = {
       'personality: ""', 'ideal: ""', 'bond: ""', 'flaw: ""', 'goals: ""', 'likes: ""', 'dislikes: ""', 'party_relationships: {}'],
     infobox: [...group('Bio', [row('Race', 'race'), row('Gender', 'gender'), row('Age', 'age'), row('Alignment', 'alignment')]),
       ...group('Info', [rawRow('Alias(es)', 'INPUT[inlineList:aliases]'), row('Occupation(s)', 'occupation'), row('Current Location', 'location'),
-        rawRow('Group(s)', 'INPUT[inlineList:groups]'), rawRow('Religion(s)', 'INPUT[inlineList:religions]')])],
+        rawRow('Faction(s)', '$= (dv.current().relationships ?? []).filter(r => r && ["member","leader","founder","agent","former-member"].includes(r.type)).map(r => r.target).join(", ")'),
+        rawRow('Religion(s)', '$= (dv.current().relationships ?? []).filter(r => r && ["worships","cleric-of"].includes(r.type)).map(r => r.target).join(", ")')])],
     tabs: 'NPC', stats: true,
   }),
   'World Building/Location.md': template({
@@ -125,10 +126,10 @@ const TEMPLATES = {
   }),
   'World Building/Faction.md': template({
     create: creation({ title: 'Faction Setup', locationKey: 'factions', fields: ['fields.name("Faction Name", "Name of Faction")', GIST_FIELD,
-      'fields.tagSelect(dataview, "location", "Base", \'#location\', "Where the faction is based (optional)", false)'] }),
-    fm: ['kind: ""', 'status: active', 'location: ' + q('data.location ?? ""'), 'images: []', ...COMMON_FM, 'goals: ""', 'resources: ""',
+      'fields.tagSelect(dataview, "location", "Base", \'#location\', "Headquarters (optional); add other bases in the note", false)'] }),
+    fm: ['kind: ""', 'status: active', 'location: ' + q('data.location ?? ""'), 'bases: []', 'images: []', ...COMMON_FM, 'goals: ""', 'resources: ""',
       'symbol: ""', 'motto: ""', 'clock: []', 'standing: {}', 'renown: {}', 'relationships: []', 'aliases: []', 'tags:', '  - faction'],
-    infobox: [...group('Overview', [row('Kind', 'kind'), row('Base', 'location'), row('Renown', 'renown')])],
+    infobox: [...group('Overview', [row('Kind', 'kind'), row('Base', 'location'), row('Other bases', 'bases'), row('Renown', 'renown')])],
     tabs: 'Faction',
   }),
   'World Building/Item.md': template({
@@ -139,15 +140,19 @@ const TEMPLATES = {
     tabs: 'Story Item',
   }),
   'World Building/Deity.md': template({
-    create: creation({ title: 'Deity Setup', locationKey: 'deities', fields: ['fields.name("Deity Name", "Name of Deity")', GIST_FIELD] }),
-    fm: ['mechanics: ""', 'title: ""', 'symbol: ""', 'alignment: ""', 'domains: []', 'images: []', ...COMMON_FM, 'relationships: []',
+    create: creation({ title: 'Deity Setup', locationKey: 'deities', fields: ['fields.name("Deity Name", "Name of Deity")', GIST_FIELD,
+      'fields.tagMultiSelect(dataview, "worlds", "Worlds", \'#world\', "Worlds where this deity is known", false)'],
+      after: `  const worldNames = data.worlds ?? []
+  data.worlds = dataview.pages('#world').where(p => worldNames.includes(p.file.name)).map(p => p.file.link.toString()).array()
+  await init.moveFile(tp, config.locations.deities, data.name)` }),
+    fm: ['worlds: ' + q('data.worlds ?? []'), 'mechanics: ""', 'title: ""', 'symbol: ""', 'alignment: ""', 'domains: []', 'images: []', ...COMMON_FM, 'relationships: []',
       'aliases: []', 'tags:', '  - story-deity'],
     tabs: 'Deity',
   }),
   'World Building/Creature.md': template({
     create: creation({ title: 'Creature Setup', locationKey: 'creatures', fields: ['fields.name("Creature Name", "Name of the kind of creature")', GIST_FIELD] }),
     fm: ['statblock: inline', 'base_creature: ""', 'cr: ""', 'size: ""', 'type: ""', 'environments: []', 'description: ""', 'images: []',
-      ...COMMON_FM, 'relationships: []', 'aliases: []', 'tags:', '  - story-creature'],
+      COMMON_FM[0], 'relationships: []', 'aliases: []', 'tags:', '  - story-creature'],
     tabs: 'Creature', stats: true,
   }),
   'Campaign/Quest.md': template({
