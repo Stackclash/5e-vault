@@ -4,13 +4,23 @@ statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: healthy
 gist: "Disgraced half-elf historian and the Trickster God's agent, protecting Roark and tracking how knowledge of Vecna changes; met S39."
-summary: ""
-revealed: {}
+summary: "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion. Kidnappers disguised as guards took him; the party freed him from their hideout. Roark had heard he might know where his father is."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Martin Thricefold is a follower of the god who is Roark's father.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]", type: ally, note: protects him until his lineage matters }, { target: "[[4. World Almanac/Deities/The Trickster God.md|The Trickster God]]", type: worships, note: acts as the god's indirect agent } ]
+relationships:
+  - { target: "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]", type: ally, note: protects him until his lineage matters }
+  - target: "[[4. World Almanac/Deities/The Trickster God.md|The Trickster God]]"
+    type: worships
+    note: acts as the god's indirect agent
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
 tags:
   - npc
 aliases: []

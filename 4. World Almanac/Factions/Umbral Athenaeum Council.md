@@ -6,8 +6,9 @@ location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umb
 bases: []
 images: []
 gist: "Governing council of Bruokdon's Umbral Athenaeum, including Velmont, Gousse, Lyssandra Veil, and five other masters."
-summary: ""
-revealed: {}
+summary: "The council of masters who govern Bruokdon's Umbral Athenaeum."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""

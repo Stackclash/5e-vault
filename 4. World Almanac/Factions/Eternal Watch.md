@@ -6,8 +6,9 @@ location: ""
 bases: []
 images: []
 gist: "The order that imprisoned Vecna in the Amber Temple and watched the seal; Wisp's master is a member."
-summary: ""
-revealed: {}
+summary: "A name that surfaced again and again in the Umbral Athenaeum's library beside the Silent Ascendency's, whenever the party searched for Vecna."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts:
   - text: Wisp's master is a member of the Eternal Watch, and fell into a coma the instant Vecna's escape broke the ward he maintained.

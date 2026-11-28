@@ -4,13 +4,18 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
 gist: "Aarakocra Councilor of Conjuration at the Umbral Athenaeum studying the Barovian surge; planned giver of The Well of Many Worlds."
-summary: ""
-revealed: {}
+summary: "A council member of the Umbral Athenaeum who sensed the pulse of energy released from Barovia, granted the party the run of its library, and has worked with them against the Silent Ascendency in Bruokdon."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/NPCs/Gousse Windcaller.png
-relationships: [ { target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]", type: member } ]
+relationships:
+  - target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
+    type: member
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S36 The Big City.md|S36 The Big City]]"
 tags:
   - npc
 aliases:

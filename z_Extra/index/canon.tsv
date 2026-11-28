@@ -11,6 +11,7 @@ entity	hash	text
 4. World Almanac/Factions/Silent Ascendency.md	a47fc5c884	The Silent Ascendency buys stolen magic items, and targets the party's own magical power, to drain them into soul-vessels built from stolen fragments of Eludrax's soul-craft and feed the energy to Vecna's ascension.
 4. World Almanac/Factions/Silent Ascendency.md	e629ffe9af	Eludrax's soul-craft is the same craft that fed the original seal binding Vecna and produced Redgrave's bound soul.
 4. World Almanac/Factions/Silent Ascendency.md	c39920badb	The Silent Ascendency has been draining stolen magic items to fuel a ritual.
+4. World Almanac/Factions/Silent Ascendency.md	2e4bda4a18	The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
 4. World Almanac/Factions/Vistani.md	9c379aa37e	The Vistani can leave Barovia, an ability Strahd gave them.
 4. World Almanac/Items/Holy Symbol of Ravenkind.md	dc9222922f	Its light froze Strahd in place.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	e0d26523a4	The wand can manipulate and repair the structure of the tower.
@@ -49,6 +50,7 @@ entity	hash	text
 4. World Almanac/NPCs/Marrow.md	799892ce1a	Marrow captured and impersonated Lord Caldris Velmont, then Professor Gousse Windcaller, and escaped into a crowd when Faerah saw through it.
 4. World Almanac/NPCs/Marrow.md	4fdc2175d8	Marrow took Roark Battleborn's identity; Faerah saw through it and killed Marrow in single combat.
 4. World Almanac/NPCs/Marrow.md	f533b7fc4c	The dwarf's confession to leading the Bruokdon cell was a lie.
+4. World Almanac/NPCs/Martin Thricefold.md	3a8383ea84	Martin Thricefold is a follower of the god who is Roark's father.
 4. World Almanac/NPCs/Milivoj (COS).md	8db54c76ec	Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.
 4. World Almanac/NPCs/Ostwin Reyes.md	58ffe8f308	Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
 4. World Almanac/NPCs/Rictavio (COS).md	028deb73b1	Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
@@ -79,6 +81,7 @@ entity	hash	text
 4. World Almanac/NPCs/Vecna.md	622420e315	Vecna's claim on the Truth-domain is dishonestly won, so a genuinely total, unhedged claimant could override it at the Rite.
 4. World Almanac/NPCs/Vecna.md	4b2abd3f08	The entity imprisoned in amber in the Amber Temple is Marin's patron.
 4. World Almanac/NPCs/Vecna.md	f9a319c724	As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
+4. World Almanac/NPCs/Vecna.md	4b57057e70	References to Vecna vanish from the page as soon as a reader draws near them.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	cd8d16da94	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	7c38322200	Victor used a teleportation sigil to visit Gertruda.
 4. World Almanac/NPCs/Vladimir Horngaard (COS).md	aabb49911f	Vladimir Horngaard believes Strahd's suffering must never end.
@@ -98,6 +101,8 @@ entity	hash	text
 4. World Almanac/Places of Interest/The Amber Temple.md	40f782e3a3	A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.
 4. World Almanac/Places of Interest/The Amber Temple.md	8d5cacbf92	Strahd once visited the Amber Temple.
 4. World Almanac/Places of Interest/The Amber Temple.md	b1e9285023	The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
+4. World Almanac/Places of Interest/The Umbral Athenaeum.md	4a3420dced	A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.
+4. World Almanac/Places of Interest/The Umbral Athenaeum.md	2b13ce4bd9	Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.
 4. World Almanac/Places of Interest/The Wizard of Wines.md	b58637e4e0	Dark druids took over the winery, and blights rose from the ground around it.
 4. World Almanac/Places of Interest/Tsolenka Pass.md	a7f1ec97eb	A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	edfd504fbd	An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.

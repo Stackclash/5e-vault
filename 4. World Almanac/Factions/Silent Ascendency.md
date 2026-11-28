@@ -21,6 +21,9 @@ facts:
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S42 Unmasking Lord Velmont.md|S42 Unmasking Lord Velmont]]"
     locked: true
+  - text: The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S40 Secrets of the Silent Ascendency.md|S40 Secrets of the Silent Ascendency]]"
 goals: ""
 resources: ""
 symbol: ""

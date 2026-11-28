@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-04-11
-summary: "Hurled through the corrupted teleport circle, the Midnight Covenant found themselves inside the kidnappers' own hideout. They fought their way through the main body of the enemy — a mix of assassins, thieves, and spellcasters — and pressed deeper into the complex, searching room after room and disarming the traps strung throughout. The trail led at last to an underground river port, where the captured old man was being held aboard a waiting boat. As battle broke out against his captors, one of the enemy conjured a wall of ice, cutting the party off from Redgrave and their quarry. Undaunted, Redgrave worked his magic upon the very boat, raising it into a towering giant of timber and hull — and set the old man safe inside it to weather the fight. Among the hideout they uncovered notes revealing the group's purpose: they were smuggling enchanted objects stolen from the Umbral Aethenaeum and moving them across the city."
+summary: "Hurled through the corrupted teleport circle, the Midnight Covenant found themselves inside the kidnappers' own hideout. They fought their way through the main body of the enemy — a mix of assassins, thieves, and spellcasters — and pressed deeper into the complex, searching room after room and disarming the traps strung throughout. The trail led at last to an underground river port, where the captured old man was being held aboard a waiting boat. As battle broke out against his captors, one of the enemy conjured a wall of ice, cutting the party off from Redgrave and their quarry. Undaunted, Redgrave worked his magic upon the very boat, raising it into a towering giant of timber and hull — and set the old man safe inside it to weather the fight. Among the hideout they uncovered notes revealing the group's purpose: they were smuggling enchanted objects stolen from the Umbral Athenaeum and moving them across the city."
 fc-date: 973-2-25
 fc-end: 973-2-25
 timelines:
@@ -16,12 +16,17 @@ locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 session_number: 38
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
-npcs: []
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
+npcs:
+  - "[[4. World Almanac/NPCs/Martin Thricefold.md|Martin Thricefold]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -57,14 +62,15 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- The kidnappers were smuggling enchanted objects stolen from [[The Umbral Athenaeum]] across the city
 
 ## Items Of Importance
-Description
+- Notes from the hideout describing the smuggling
 
 ## What Happened
-Small description.
+- The party fights through the main body of the kidnappers (assassins, thieves, and spellcasters) and disarms the traps through the complex
+- The trail leads to an underground river port, where the old man is held aboard a waiting boat
+- A wall of ice cuts the party off from Redgrave and the old man; Redgrave raises the boat into a towering giant of timber and hull and sets the old man safe inside it
 
 ```meta-bind-button
 label: Edit all

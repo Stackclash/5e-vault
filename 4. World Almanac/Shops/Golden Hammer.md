@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 gist: "Large Bruokdon blacksmith selling weapons, armor, and minor magic items."
-summary: ""
-revealed: {}
+summary: "A Bruokdon smithy run by Redgrave's old friend Arnoth, a goliath, where the party outfitted themselves with enchanted gear."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 resources: []

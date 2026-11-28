@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-05-16
-summary: "Deep in research at the Umbral Aethenaeum, the party combed the library for anything tied to Vecna. The pages fought them — words slipping away as they read — but two names surfaced again and again before vanishing: the Silent Ascendency and the Eternal Watch. Little more than the names would reveal itself. Professor Gousse agreed to let the party use the Well of Many Worlds for their coming journey into the planes of existence. Among their finds were several spell scrolls and a few curious magic items: the Jaded Necklace, an Amulet of Dragonkin, and a Necklace of Adaptation."
+summary: "Deep in research at the Umbral Athenaeum, the party combed the library for anything tied to Vecna. The pages fought them — words slipping away as they read — but two names surfaced again and again before vanishing: the Silent Ascendency and the Eternal Watch. Little more than the names would reveal itself. Professor Gousse agreed to let the party use the Well of Many Worlds for their coming journey into the planes of existence. Among their finds were several spell scrolls and a few curious magic items: the Jaded Necklace, an Amulet of Dragonkin, and a Necklace of Adaptation."
 fc-date: 973-2-25
 fc-end: 973-2-27
 timelines:
@@ -14,15 +14,27 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+  - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 session_number: 40
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Professor Gousse Windcaller.md|Professor Gousse Windcaller]]"
-quests: []
-items: []
-factions: []
-wrapped: false
+quests:
+  - "[[3. The Party/Quests/The Well of Many Worlds.md|The Well of Many Worlds]]"
+items:
+  - "[[5. Mechanics/Items/Amulet Of Dragonkin (HHHVII).md|Amulet Of Dragonkin (HHHVII)]]"
+  - "[[5. Mechanics/Items/Necklace Of Adaptation.md|Necklace Of Adaptation]]"
+  - "[[5. Mechanics/Items/Spell Scroll Cantrip.md|Spell Scroll Cantrip]]"
+  - "[[5. Mechanics/Items/Spell Scroll 2nd Level.md|Spell Scroll 2nd Level]]"
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+  - "[[4. World Almanac/Factions/Eternal Watch.md|Eternal Watch]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -65,7 +77,9 @@ Who Did They Meet?
 Description
 
 ## What Happened
-Small description.
+- The party searches [[The Umbral Athenaeum]]'s library for anything tied to Vecna; two names surface again and again before vanishing: the Silent Ascendency and the Eternal Watch
+- [[Professor Gousse Windcaller|Professor Gousse]] agrees to let the party use the Well of Many Worlds for their coming journey into the planes
+- Finds: spell scrolls, the Jaded Necklace, an [[Amulet Of Dragonkin (HHHVII)|Amulet of Dragonkin]], and a [[Necklace Of Adaptation]]
 
 The silent ascendency - Vecna cult
 The Eternal Watch - Group that captured Vecna

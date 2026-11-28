@@ -2,10 +2,17 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 gist: "Bruokdon's magic academy under the Umbral Athenaeum Council; the party exposed the Ascendency's Bruokdon cell leader there (S44)."
-summary: ""
-revealed: {}
+summary: "Bruokdon's school of magic, governed by a council of masters, whose vast library the party searched for answers about Vecna."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S37 The Vanishing Scholar.md|S37 The Vanishing Scholar]]"
+  - text: Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S38 Into the Kidnappers' Den.md|S38 Into the Kidnappers' Den]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:

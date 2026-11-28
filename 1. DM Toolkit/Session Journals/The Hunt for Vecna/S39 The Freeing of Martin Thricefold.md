@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-05-02
-summary: In the kidnappers' headquarters the party finished off their foes, taking several prisoner and freeing the captive old man at last — Martin Thricefold, who revealed himself a follower of the same deity Roark's father served. Within the hideout they also came upon an alchemist's lab, abandoned by its owner. They brought Martin back to the safety of Redgrave's house and delivered the prisoners to the Umbral Aethenaeum. Returning to their research, the party scoured the library for any reference to Vecna — but each time they drew near, the words would vanish from the page before their eyes.
+summary: In the kidnappers' headquarters the party finished off their foes, taking several prisoner and freeing the captive old man at last — Martin Thricefold, who revealed himself a follower of the god who is Roark's father. Within the hideout they also came upon an alchemist's lab, abandoned by its owner. They brought Martin back to the safety of Redgrave's house and delivered the prisoners to the Umbral Athenaeum. Returning to their research, the party scoured the library for any reference to Vecna — but each time they drew near, the words would vanish from the page before their eyes.
 fc-date: 973-2-25
 fc-end: 973-2-25
 timelines:
@@ -14,15 +14,20 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+  - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 session_number: 39
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Martin Thricefold.md|Martin Thricefold]]"
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -58,14 +63,17 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- The old man is [[Martin Thricefold]], a follower of the god who is Roark's father
+- References to Vecna vanish from the page whenever the party draws near them
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
-Small description.
+- The party finishes off the kidnappers, takes several prisoner, and frees [[Martin Thricefold]]
+- They find an alchemist's lab in the hideout, abandoned by its owner
+- They bring Martin to Redgrave's house and deliver the prisoners to [[The Umbral Athenaeum]]
+- Back in the library, every reference to Vecna vanishes from the page as they read
 
 ```meta-bind-button
 label: Edit all

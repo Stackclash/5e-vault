@@ -11,6 +11,7 @@ entity	learned_by	locked	text
 4. World Almanac/Factions/Silent Ascendency.md		true	The Silent Ascendency buys stolen magic items, and targets the party's own magical power, to drain them into soul-vessels built from stolen fragments of Eludrax's soul-craft and feed the energy to Vecna's ascension.
 4. World Almanac/Factions/Silent Ascendency.md		true	Eludrax's soul-craft is the same craft that fed the original seal binding Vecna and produced Redgrave's bound soul.
 4. World Almanac/Factions/Silent Ascendency.md	Midnight Covenant:S42	true	The Silent Ascendency has been draining stolen magic items to fuel a ritual.
+4. World Almanac/Factions/Silent Ascendency.md	Midnight Covenant:S40	false	The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
 4. World Almanac/Factions/Vistani.md	Midnight Covenant:S17	false	The Vistani can leave Barovia, an ability Strahd gave them.
 4. World Almanac/Items/Holy Symbol of Ravenkind.md	Midnight Covenant:S33	false	Its light froze Strahd in place.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	Midnight Covenant:S13	false	The wand can manipulate and repair the structure of the tower.
@@ -65,6 +66,7 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Marrow.md		false	The dwarf was Marrow's frame, a cultist primed to take the fall.
 4. World Almanac/NPCs/Marrow.md		false	Marrow took Lyssandra for her illusion mastery, earmarked for future ward-work.
 4. World Almanac/NPCs/Marrow.md		false	Marrow knew Vecna only by title: the Whispered One, God of Secrets, the Undying King.
+4. World Almanac/NPCs/Martin Thricefold.md	Midnight Covenant:S39	false	Martin Thricefold is a follower of the god who is Roark's father.
 4. World Almanac/NPCs/Milivoj (COS).md	Midnight Covenant:S6	false	Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.
 4. World Almanac/NPCs/Naerissa.md		false	Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.
 4. World Almanac/NPCs/Naerissa.md		false	The larger Unbroken Circle congregation lives in the Greenfall wilds.
@@ -99,6 +101,7 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Vecna.md		true	Vecna's claim on the Truth-domain is dishonestly won, so a genuinely total, unhedged claimant could override it at the Rite.
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S20	false	The entity imprisoned in amber in the Amber Temple is Marin's patron.
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S33	false	As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
+4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S39	false	References to Vecna vanish from the page as soon as a reader draws near them.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S7	false	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S10	false	Victor used a teleportation sigil to visit Gertruda.
 4. World Almanac/NPCs/Vladimir Horngaard (COS).md	Midnight Covenant:S16	false	Vladimir Horngaard believes Strahd's suffering must never end.
@@ -118,6 +121,8 @@ entity	learned_by	locked	text
 4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S19	false	A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.
 4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S20	false	Strahd once visited the Amber Temple.
 4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:S20	false	The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
+4. World Almanac/Places of Interest/The Umbral Athenaeum.md	Midnight Covenant:S37	false	A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.
+4. World Almanac/Places of Interest/The Umbral Athenaeum.md	Midnight Covenant:S38	false	Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.
 4. World Almanac/Places of Interest/The Wizard of Wines.md	Midnight Covenant:S27	false	Dark druids took over the winery, and blights rose from the ground around it.
 4. World Almanac/Places of Interest/Tsolenka Pass.md	Midnight Covenant:S21	false	A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:S12	false	An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.
