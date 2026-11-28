@@ -7,7 +7,7 @@ Done and committed: everything through G3. G2 closed (S41 wrapped, 2546696f8f); 
 1. H1-H7. Before H6 deletes this folder: move the deferred items below into the campaign note Plan Changelog as open items, and decide which migration scripts (fm.js, the static renderers, e8-facts.js) to keep in z_Scripts/JS/.
 
 ## S49 follow-ups: done (36736abdf9)
-- Hand ledger swapped to the story item; Hand held back; Izek DM text rewritten; his CR 17 stat block and monster tags removed. Still stale: Izek General Notes "Stat block redesign (2026-11-13)" paragraph describes the removed block (propose striking it).
+- Hand ledger swapped to the story item; Hand held back; Izek DM text rewritten; his CR 17 stat block and monster tags removed. The Stat block redesign notes were struck (6e5fbce986).
 
 ## Deferred to a later session (DM, 2026-11-28)
 - Campaign updates: rework Act II Arc 3 "Claim a Vessel" (Izek is no longer a candidate; Vecna has the Hand back). Options offered: A the Hand seeks a new bearer (Anastrasya), Izek as informant; B Vecna reclaims a trace in Izek (now ruled out: no veining left); C Redgrave as counter-vessel / the Order notices his Limbo remaking. Recommended A+C. Touches the bible's Act II Arc 3, Yevelda and Redgrave tie-ins, the Act II quest step; each change gets a Plan Changelog line.
