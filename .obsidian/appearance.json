@@ -3,15 +3,15 @@
   "enabledCssSnippets": [
     "dnd5e-compendium",
     "ITS-Theme",
-    "Multiple Property Columns",
     "rift",
     "S - Encoded Fonts",
     "S - Encoded Icons",
     "TabsInObsidian",
     "zatannamisdirection",
-    "Custom Styles",
     "booksanity",
-    "supercharged-links-gen"
+    "supercharged-links-gen",
+    "Multiple Property Columns",
+    "Custom Styles"
   ],
   "showRibbon": true
 }
