@@ -4,7 +4,7 @@ Continue the vault migration in this repo (5e-vault, branch v2). Read CLAUDE.md 
 Done and committed: everything through G3. G2 closed (S41 wrapped, 2546696f8f); G3 closed (S44 log filed, S49 wrapped as "S49 Willed Into Being", cc2b6c6599). Every played journal is wrapped; state.md shows no unfiled logs. New location type `plane` (00946eeb4d): 4. World Almanac/Planes, tags plane + location, template World Building/Plane.md; Limbo is the first note. Lint 0 errors, 57 warnings. Check git status first; the tree should be clean apart from .obsidian/.
 
 ## Next
-1. H1-H7. Before H6 deletes this folder: move the deferred items below into the campaign note Plan Changelog as open items, and decide which migration scripts (fm.js, the static renderers, e8-facts.js) to keep in z_Scripts/JS/.
+1. H1, H4-H7 (H3 done cb51b95bc6; H2 done 4ce61a076e: nine dead scripts deleted, README rewritten; views/locationBreadcrumbs.js and soundBoard.js kept though unreferenced). Before H6 deletes this folder: move the deferred items below into the campaign note Plan Changelog as open items, and decide which migration scripts (fm.js, the static renderers, e8-facts.js) to keep in z_Scripts/JS/.
 
 ## S49 follow-ups: done (36736abdf9)
 - Hand ledger swapped to the story item; Hand held back; Izek DM text rewritten; his CR 17 stat block and monster tags removed. The Stat block redesign notes were struck (6e5fbce986).
