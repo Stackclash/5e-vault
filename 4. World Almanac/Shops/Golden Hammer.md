@@ -1,8 +1,8 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
-gist: "Large Bruokdon blacksmith selling weapons, armor, and minor magic items."
-summary: "A Bruokdon smithy run by Redgrave's old friend Arnoth, a goliath, where the party outfitted themselves with enchanted gear."
+gist: Large Bruokdon blacksmith selling weapons, armor, and minor magic items.
+summary: A Bruokdon smithy run by Redgrave's old friend Arnoth, a goliath, where the party outfitted themselves with enchanted gear.
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -12,31 +12,35 @@ owners: []
 staff: []
 cost_modifier: 1
 items:
-  - "[[5. Mechanics/Items/Pike.md|Pike]]"
-  - "[[5. Mechanics/Items/Battleaxe.md|Battleaxe]]"
-  - "[[5. Mechanics/Items/Club.md|Club]]"
-  - "[[5. Mechanics/Items/Greataxe.md|Greataxe]]"
-  - "[[5. Mechanics/Items/Studded Leather Armor.md|Studded Leather Armor]]"
+  - "[[5. Mechanics/Items/Flail.md|Flail]]"
+  - "[[5. Mechanics/Items/Longsword.md|Longsword]]"
+  - "[[5. Mechanics/Items/Plate Armor.md|Plate Armor]]"
+  - "[[5. Mechanics/Items/Chain Shirt.md|Chain Shirt]]"
+  - "[[5. Mechanics/Items/Mace.md|Mace]]"
   - "[[5. Mechanics/Items/Silver Star Cane (GRIFFONSSADDLEBAG2).md|Silver Star Cane (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Smoldering Armor (XGE).md|Smoldering Armor (XGE)]]"
-  - "[[5. Mechanics/Items/Armor Of Gleaming (XGE).md|Armor Of Gleaming (XGE)]]"
-  - "[[5. Mechanics/Items/Moon Touched Sword (XGE).md|Moon Touched Sword (XGE)]]"
-  - "[[5. Mechanics/Items/Redsmith Hammer (GRIFFONSSADDLEBAG2).md|Redsmith Hammer (GRIFFONSSADDLEBAG2)]]"
+  - "[[5. Mechanics/Items/Intrepid Knife (GRIFFONSSADDLEBAG4).md|Intrepid Knife (GRIFFONSSADDLEBAG4)]]"
+  - "[[5. Mechanics/Items/Cast Off Armor (XGE).md|Cast Off Armor (XGE)]]"
   - "[[5. Mechanics/Items/Shield Of Expression (XGE).md|Shield Of Expression (XGE)]]"
   - "[[5. Mechanics/Items/Campers Crutch (GRIFFONSSADDLEBAG2).md|Campers Crutch (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Cast Off Armor (XGE).md|Cast Off Armor (XGE)]]"
-  - "[[5. Mechanics/Items/Weapon Of Showmanship (TGS1).md|Weapon Of Showmanship (TGS1)]]"
-  - "[[5. Mechanics/Items/Intrepid Knife (GRIFFONSSADDLEBAG4).md|Intrepid Knife (GRIFFONSSADDLEBAG4)]]"
-  - "[[5. Mechanics/Items/Bane Shield (GRIFFONSSADDLEBAG2).md|Bane Shield (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Scorpion Lasher (GRIFFONSSADDLEBAG2).md|Scorpion Lasher (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Wildskin Armor (GRIFFONSSADDLEBAG2).md|Wildskin Armor (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Club Of Dancing (GRIFFONSSADDLEBAG2).md|Club Of Dancing (GRIFFONSSADDLEBAG2)]]"
-  - "[[5. Mechanics/Items/Armor Of Vulnerability Slashing.md|Armor Of Vulnerability Slashing]]"
+  - "[[5. Mechanics/Items/Moon Touched Sword (XGE).md|Moon Touched Sword (XGE)]]"
+  - "[[5. Mechanics/Items/Sun And Moon Shield (GRIFFONSSADDLEBAG3).md|Sun And Moon Shield (GRIFFONSSADDLEBAG3)]]"
+  - "[[5. Mechanics/Items/Armor Of Gleaming (XGE).md|Armor Of Gleaming (XGE)]]"
+  - "[[5. Mechanics/Items/Weapon Of Warning.md|Weapon Of Warning]]"
+  - "[[5. Mechanics/Items/Remorhaz Javelin (GRIFFONSSADDLEBAG3).md|Remorhaz Javelin (GRIFFONSSADDLEBAG3)]]"
+  - "[[5. Mechanics/Items/Ol Stumpy (GRIFFONSSADDLEBAG2).md|Ol Stumpy (GRIFFONSSADDLEBAG2)]]"
+  - "[[5. Mechanics/Items/Mandible Bident (GRIFFONSSADDLEBAG2).md|Mandible Bident (GRIFFONSSADDLEBAG2)]]"
+  - "[[5. Mechanics/Items/Retaliating Bloom Shield (TGS1).md|Retaliating Bloom Shield (TGS1)]]"
+  - "[[5. Mechanics/Items/Glaive.md|Glaive]]"
+  - "[[5. Mechanics/Items/Scimitar.md|Scimitar]]"
+  - "[[5. Mechanics/Items/Pike.md|Pike]]"
 tags:
   - shop
   - location
 type: Blacksmith
 size: Large
+buy_rate:
+pinned_items: []
+last_stocked: 973-2-24
 ---
 > [!infobox]
 > ```dataviewjs

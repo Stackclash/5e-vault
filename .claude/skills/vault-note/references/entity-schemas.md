@@ -83,6 +83,8 @@ resources: []
 
 The fields are `type` and `size` (that is what the inventory scripts read), not `shop_type`/`shop_size`.
 
+Generate Inventory replaces `items` only: it fills around `pinned_items`, never removes a pin, and stamps `last_stocked` (fc-date text, `year-month-day`). Pin or unpin with the row's pin button, not by hand-moving links. A missing `buy_rate` reads as `Configuration.shop_defaults.buy_rate`; agents don't backfill it. Buy prices include the parent settlement's `wealth` multiplier (`Configuration.settlement_wealth`), found by walking up `location`.
+
 ## World — `world`, `location`
 
 `economic_scale`, `calendar`. No parent.

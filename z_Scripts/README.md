@@ -8,7 +8,7 @@ Custom scripts and automation code for the D&D 5e Obsidian Vault. Organized by t
 React (TSX) components for the [Datacore](https://github.com/blacksmithgu/datacore) plugin, loaded with `dc.require()`.
 - **FactsTable.tsx** — Edits the current note's `facts` list in place (text, learned by the active party, locked, delete).
 - **QuestSteps.tsx** — Edits the current quest's `steps` list in place (completed, text, status, outcome, reorder, delete).
-- **ShopInventory.tsx** — Shop inventory table with per-item details, pricing, and a remove button per row.
+- **ShopInventory.tsx** — Shop inventory table: pinned items then stock, buy and sell prices (world `economic_scale` × settlement `wealth` × `cost_modifier`; sell × `buy_rate`), pin and remove buttons per row, and an unsaved haggle % input.
 
 ### `Dataview/`
 Scripts executed by the [Dataview](https://github.com/blacksmithgu/obsidian-dataview) plugin using `dv.view()`.
@@ -70,12 +70,12 @@ Standalone Node.js scripts run outside of Obsidian (from the command line).
 
 ### `Meta Bind/`
 JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) plugin buttons.
-- **arrayActions.js** — **Unified dispatcher** for frontmatter array operations. Supports `add`, `remove`, `moveUp`, and `moveDown` actions via a single `action` argument. Replaces the need for separate per-action files.
+- **arrayActions.js** — **Unified dispatcher** for frontmatter array operations. Supports `add`, `remove`, `moveUp`, `moveDown`, and `transfer` (move an entry to the array named in `to`) actions via a single `action` argument. Replaces the need for separate per-action files.
 - **addItem.js** — Adds items to frontmatter arrays. *(Legacy — use arrayActions.js for new buttons)*
 - **removeItem.js** — Removes items from frontmatter arrays by index. *(Legacy)*
 - **moveUp.js** / **moveDown.js** — Reorders items within frontmatter arrays. *(Legacy)*
 - **addShopItem.js** — Adds one item to a frontmatter array from a fuzzy search of a folder.
-- **generateShopInventory.js** — Generates a shop's `items` from its type, size, and Configuration settings.
+- **generateShopInventory.js** — Generates a shop's `items` from its type, size, and Configuration settings, around its `pinned_items` (never removed or duplicated), and stamps `last_stocked` with the in-world date.
 - **editAll.js** — "Edit all" pop-up for a note's flat fields, in `note_fields` order.
 - **editSection.js** — Edits a body section inside a callout (e.g. DM Notes) as plain markdown in a modal.
 - **popOutEditor.js** — Pop-out editor for long text fields.

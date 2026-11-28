@@ -4,6 +4,8 @@
  * Reads shop_types and shop_sizes from the Configuration note frontmatter,
  * selects items from 5. Mechanics/Items that match the shop type's filter
  * rules, and writes the result to the shop note's `items` frontmatter.
+ * `pinned_items` are never touched and never duplicated into `items`.
+ * `last_stocked` is stamped with the current in-world date from Calendarium.
  *
  * Filter model
  * ------------
@@ -171,18 +173,44 @@ for (const file of allItems) {
     }
 }
 
+// Pins are always stocked, so the generator fills around them.
+const linkPath = (l) => {
+    const m = String(l ?? '').match(/^\[\[([^|\]#]+)/)
+    const p = m ? m[1] : String(l ?? '')
+    return app.metadataCache.getFirstLinkpathDest(p, context.file.path)?.path ?? p
+}
+const pins = Array.isArray(shopFM.pinned_items) ? shopFM.pinned_items : (shopFM.pinned_items ? [shopFM.pinned_items] : [])
+const pinnedPaths = new Set(pins.map(linkPath))
+
+// Current in-world date as fc-date text (year-month-day, month 1-based).
+// Calendarium's API months are 0-based.
+function inWorldToday() {
+    try {
+        const dv = app.plugins.getPlugin('dataview')?.api
+        const calendarName = dv?.page(dv.page(dv.page('Configuration').active_campaign).world)?.calendar
+        const cal = app.plugins.getPlugin('calendarium')?.api?.getAPI(calendarName)
+        const d = cal?.getCurrentDate()
+        if (d && d.year != null) return `${d.year}-${d.month + 1}-${d.day}`
+    } catch (e) {
+        console.warn('generateShopInventory: no in-world date', e)
+    }
+    return null
+}
+
 const selectedItems = []
 for (const stockEntry of sizeStock) {
     const rarity = (stockEntry.rarity ?? 'none').toLowerCase()
     const count = rollDice(stockEntry.count)
 
-    const rarityItems = matchingItems.filter(item => item.rarity === rarity)
+    const rarityItems = matchingItems.filter(item => item.rarity === rarity && !pinnedPaths.has(item.path))
     if (rarityItems.length === 0) continue
 
     const selected = shuffle(rarityItems).slice(0, Math.min(count, rarityItems.length))
     selectedItems.push(...selected.map(item => `[[${item.path}|${item.name}]]`))
 }
 
+const stocked = inWorldToday()
 app.fileManager.processFrontMatter(context.file, (fm) => {
     fm.items = selectedItems
+    if (stocked) fm.last_stocked = stocked
 })

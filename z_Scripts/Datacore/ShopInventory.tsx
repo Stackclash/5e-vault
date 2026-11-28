@@ -1,5 +1,12 @@
-// Reusable Datacore view: renders a shop note's `items` inventory as a table
-// with per-item detail columns and a Meta Bind remove button per row.
+// Reusable Datacore view: renders a shop note's `pinned_items` and `items` as
+// one inventory table with buy and sell prices, pin and remove buttons per row,
+// and a haggle input that is not saved.
+//
+// Buy price: item price × world economic_scale × settlement wealth multiplier
+// (Configuration.settlement_wealth, found by walking up `location`) × shop
+// cost_modifier. Sell price: buy price × buy_rate (shop, else
+// Configuration.shop_defaults.buy_rate). Haggle N% lowers buy and raises sell
+// by N% for the scene.
 //
 // Load from a shop note's `datacorejsx` block:
 //   const { ShopInventory } = await dc.require("z_Scripts/Datacore/shopInventory.tsx")
@@ -13,23 +20,29 @@
 const { calculateItemPrice, formatCurrency, capitalize } =
   await self.require.import("z_Scripts/Dataview/utils/helpers.js")
 
-/** Meta Bind remove button (Obsidian markdown) that drops item `index`. */
-function removeButtonMarkdown(index) {
+/** Meta Bind array-action button (Obsidian markdown) for entry `index` of `field`. */
+function arrayButtonMarkdown({ action, field, index, to, icon, tooltip, style = "default" }) {
   return [
     "```meta-bind-button",
-    "style: destructive",
+    `style: ${style}`,
     'label: ""',
-    "icon: x",
-    "tooltip: Remove item",
+    `icon: ${icon}`,
+    `tooltip: ${tooltip}`,
     "actions:",
     "  - type: js",
     "    file: z_Scripts/Meta Bind/arrayActions.js",
     "    args:",
-    "      action: remove",
-    "      field: items",
+    `      action: ${action}`,
+    `      field: ${field}`,
     `      index: ${index}`,
+    ...(to ? [`      to: ${to}`] : []),
     "```",
   ].join("\n")
+}
+
+function linkList(value) {
+  const list = Array.isArray(value) ? value : value ? [value] : []
+  return list.filter((l) => l && l.path)
 }
 
 /** Pull the fields calculateItemPrice needs off a Datacore page. */
@@ -47,13 +60,18 @@ function priceFields(page) {
 function ShopInventory() {
   const shop = dc.useCurrentFile()
   const sourcePath = shop.$path
+  const [haggle, setHaggle] = dc.useState(0)
 
-  // Ordered list of item links from the shop's frontmatter.
-  let itemLinks = shop.value("items") ?? []
-  if (!Array.isArray(itemLinks)) itemLinks = [itemLinks]
-  itemLinks = itemLinks.filter((l) => l && l.path)
+  // Pins first, then generated stock; a pinned path is not listed twice.
+  const pinLinks = linkList(shop.value("pinned_items"))
+  const pinPaths = new Set(pinLinks.map((l) => l.path))
+  const entries = [
+    ...pinLinks.map((link, index) => ({ link, index, field: "pinned_items" })),
+    ...linkList(shop.value("items"))
+      .map((link, index) => ({ link, index, field: "items" }))
+      .filter((e) => !pinPaths.has(e.link.path)),
+  ]
 
-  // Resolve pricing config and the active world's economic scale.
   const config = dc.useQuery(`@page and $name = "Configuration"`)[0]
   const pricing = config?.value("item_pricing")
 
@@ -64,27 +82,64 @@ function ShopInventory() {
   const world = dc.useQuery(`@page and $path = "${worldPath}"`)[0]
   const economicScale = world?.value("economic_scale") ?? 1
 
-  const costModifier = shop.value("cost_modifier") ?? 1
+  // Walk up `location` to the first settlement for its wealth multiplier.
+  const locations = dc.useQuery(`@page and #location`)
+  const locationByPath = new Map(locations.map((p) => [p.$path, p]))
+  let settlement = null
+  let cursor = shop.value("location")?.path
+  for (let hops = 0; cursor && hops < 10 && !settlement; hops++) {
+    const page = locationByPath.get(cursor)
+    if (!page) break
+    const tags = page.$tags ?? []
+    if (tags.includes("#settlement") || tags.includes("settlement")) settlement = page
+    cursor = page.value("location")?.path
+  }
+  const wealthName = settlement?.value("wealth") ?? ""
+  const wealthRow = (config?.value("settlement_wealth") ?? []).find((w) => w?.name === wealthName)
+  const wealthMultiplier = wealthRow?.price ?? 1
 
-  // Resolve every item page in one query, then index by path.
-  const pathClause = itemLinks.map((l) => `$path = "${l.path}"`).join(" or ")
+  const costModifier = shop.value("cost_modifier") ?? 1
+  const rawRate = shop.value("buy_rate")
+  const buyRate =
+    rawRate !== undefined && rawRate !== null && rawRate !== ""
+      ? Number(rawRate)
+      : config?.value("shop_defaults")?.buy_rate ?? 0.5
+  const haggleFactor = (Number(haggle) || 0) / 100
+
+  const pathClause = entries.map((e) => `$path = "${e.link.path}"`).join(" or ")
   const itemPages = dc.useQuery(
     pathClause ? `@page and (${pathClause})` : `@page and $path = ""`
   )
   const pageByPath = new Map(itemPages.map((p) => [p.$path, p]))
 
-  const rows = itemLinks.map((link, index) => {
-    const page = pageByPath.get(link.path)
+  const rows = entries.map((entry) => {
+    const page = pageByPath.get(entry.link.path)
     const basePrice = page ? calculateItemPrice(priceFields(page), pricing) : 0
+    const list = basePrice * economicScale * wealthMultiplier * costModifier
     return {
-      index,
-      link,
+      ...entry,
       page,
-      cost: Math.round(basePrice * economicScale * costModifier),
+      pinned: entry.field === "pinned_items",
+      cost: Math.round(list * (1 - haggleFactor)),
+      sell: Math.round(list * buyRate * (1 + haggleFactor)),
     }
   })
 
   const columns = [
+    {
+      id: "",
+      value: (row) => (
+        <dc.Markdown
+          content={arrayButtonMarkdown(
+            row.pinned
+              ? { action: "transfer", field: "pinned_items", index: row.index, to: "items", icon: "pin-off", tooltip: "Unpin (Generate Inventory may replace it)" }
+              : { action: "transfer", field: "items", index: row.index, to: "pinned_items", icon: "pin", tooltip: "Pin (kept when Generate Inventory runs)" }
+          )}
+          sourcePath={sourcePath}
+          inline={false}
+        />
+      ),
+    },
     { id: "Item", value: (row) => (row.page ? row.page.$link : row.link) },
     { id: "Type", value: (row) => capitalize(row.page?.value("type") ?? "") },
     { id: "Rarity", value: (row) => capitalize(row.page?.value("rarity") ?? "") },
@@ -99,12 +154,13 @@ function ShopInventory() {
         return w != null && w !== "" ? `${w} lb.` : ""
       },
     },
-    { id: "Cost", value: (row) => formatCurrency(row.cost) },
+    { id: "Buy", value: (row) => formatCurrency(row.cost) },
+    { id: "Sell to Shop", value: (row) => formatCurrency(row.sell) },
     {
-      id: "",
+      id: " ",
       value: (row) => (
         <dc.Markdown
-          content={removeButtonMarkdown(row.index)}
+          content={arrayButtonMarkdown({ action: "remove", field: row.field, index: row.index, icon: "x", tooltip: "Remove item", style: "destructive" })}
           sourcePath={sourcePath}
           inline={false}
         />
@@ -112,11 +168,31 @@ function ShopInventory() {
     },
   ]
 
-  if (rows.length === 0) {
-    return <p>No items in inventory.</p>
-  }
+  const lastStocked = shop.value("last_stocked")
+  const notes = [
+    settlement ? `${settlement.$name}: ${wealthName || "wealth not set"} (×${wealthMultiplier})` : "No settlement found",
+    `buy rate ${buyRate}`,
+    lastStocked ? `stocked ${lastStocked}` : null,
+  ].filter(Boolean)
 
-  return <dc.Table rows={rows} columns={columns} />
+  return (
+    <div>
+      <p>
+        <label>
+          Haggle %{" "}
+          <input
+            type="number"
+            step="5"
+            style={{ width: "5em" }}
+            value={haggle}
+            onInput={(e) => setHaggle(e.currentTarget.value)}
+          />
+        </label>{" "}
+        <small>(positive favours the party; not saved) · {notes.join(" · ")}</small>
+      </p>
+      {rows.length === 0 ? <p>No items in inventory.</p> : <dc.Table rows={rows} columns={columns} />}
+    </div>
+  )
 }
 
 return { ShopInventory }

@@ -1,8 +1,8 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
-gist: "Council-run Greenfall charm-making city of 3,700, where the party broke the Ascendency's cell (S40-S44)."
-summary: "A bustling Greenfall city and Redgrave's old hometown, home of the Umbral Athenaeum, where the party formally registered as the Midnight Covenant."
+gist: Council-run Greenfall charm-making city of 3,700, where the party broke the Ascendency's cell (S40-S44).
+summary: A bustling Greenfall city and Redgrave's old hometown, home of the Umbral Athenaeum, where the party formally registered as the Midnight Covenant.
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -27,6 +27,7 @@ aliases:
 tags:
   - location
   - settlement
+wealth: prosperous
 ---
 > [!infobox]
 > ```dataviewjs
