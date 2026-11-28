@@ -40,7 +40,7 @@ Rules and stats — `5. Mechanics/`:
 | Condition, action, skill | Grep `^## <Name>` in `5. Mechanics/Rules/Conditions.md`, `Actions.md`, `Skills.md`; read that section only |
 | Anything else | Grep the folder that fits; `5. Mechanics/Tables/` for tables |
 
-Quote the rule briefly; say which source if two versions exist.
+Quote the rule briefly; say which source if two versions exist. For a quick rule check without typing to you, the DM has the Rules & Spells note pinned in Obsidian's right sidebar (`1. DM Toolkit/Tools/At the Table/Rules & Spells.md`).
 
 ## Improvising
 

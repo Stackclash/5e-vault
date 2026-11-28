@@ -376,6 +376,12 @@ rules_lookup:
   sources:
     - path: 5. Mechanics/Spells
       kind: Spell
+    - path: 5. Mechanics/Rules/Conditions.md
+      kind: Condition
+      sections: true
+    - path: 5. Mechanics/Rules/Actions.md
+      kind: Action
+      sections: true
     - path: 5. Mechanics/Rules
       kind: Rule
       sections: true

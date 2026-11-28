@@ -1,4 +1,22 @@
+// Pin the Rules & Spells lookup in the right sidebar once per vault open (J1); never a second copy.
+function pinRulesLookup() {
+  const notePath = '1. DM Toolkit/Tools/At the Table/Rules & Spells.md'
+  app.workspace.onLayoutReady(async () => {
+    try {
+      const file = app.vault.getAbstractFileByPath(notePath)
+      if (!file) return
+      if (app.workspace.getLeavesOfType('markdown').some(l => l.view?.file?.path === notePath)) return
+      const leaf = app.workspace.getRightLeaf(false)
+      await leaf.openFile(file, { active: false })
+      leaf.setPinned(true)
+    } catch (e) {
+      console.error(`Rules lookup pin failed: ${e.message}`)
+    }
+  })
+}
+
 function startup() {
+  pinRulesLookup()
   try {
     const path = require('path')
     const fs = require('fs')

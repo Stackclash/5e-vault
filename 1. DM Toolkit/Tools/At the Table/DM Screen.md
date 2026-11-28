@@ -1,6 +1,11 @@
 ---
 obsidianUIMode: preview
 ---
+```datacorejsx
+const { RulesSearchBox } = await dc.require("z_Scripts/Datacore/RulesLookup.tsx")
+return function View() { return <RulesSearchBox /> }
+```
+
 > [!tip]- Actions
 > ![[Actions#Attack]]
 > ![[Actions#Dash]]
