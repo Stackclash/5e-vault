@@ -1,0 +1,11 @@
+// DM 2026-11-28: strike Izek's "Stat block redesign (2026-11-13)" paragraph and its CR bullets (the block was removed).
+const path = require('path')
+const { VAULT, read, write } = require('../fm')
+const n = read(path.join(VAULT, '4. World Almanac/NPCs/Izek Strazni (COS).md'))
+const s = n.body.indexOf('> > **Stat block redesign (2026-11-13).**')
+const e = n.body.indexOf('> > **His Barovia-era stat block**')
+if (s < 0 || e < s) throw new Error('span not found')
+const span = n.body.slice(s, e)
+if (!/^(> > (\*\*Stat block redesign|- \*\*(Offense|Defense|Verdict)).*\n){4}> >\n$/.test(span)) throw new Error('unexpected span:\n' + span)
+n.body = n.body.slice(0, s) + n.body.slice(e)
+console.log(write(n))
