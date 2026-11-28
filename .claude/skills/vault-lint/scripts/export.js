@@ -122,6 +122,14 @@ const entities = revealed.map(e => {
   }
 }).sort((a, b) => a.slug.localeCompare(b.slug))
 
+// ---- campaigns: every campaign of the party; a published session belongs to the campaign its folder names
+const campaignByName = new Map(model.campaigns.filter(c => c.party === party).map(c => [c.name, c]))
+for (const s of published) {
+  const c = campaignByName.get(s.campaign)
+  if (!c) fail(`S${s.number} is in folder "${s.campaign}", which names no campaign of ${party}`)
+  if (!c.siteSlug) fail(`campaign "${c.name}" has no site_slug (needed for its published sessions)`)
+}
+
 // ---- sessions
 const sessions = published.map(s => {
   const note = model.noteByPath.get(s.path)
@@ -129,7 +137,7 @@ const sessions = published.map(s => {
   for (const ed of model.edges) if (ed.source === s.path && ledgerTypes.has(ed.type) && revealedPath.has(ed.target))
     entityRefs.push({ role: ed.type.replace(/^session-/, ''), target: slugOf.get(ed.target) })
   return {
-    number: s.number, slug: `s${s.number}-${slugify(s.title)}`, title: s.title, date: s.date,
+    number: s.number, slug: `s${s.number}-${slugify(s.title)}`, campaign: campaignByName.get(s.campaign).siteSlug, title: s.title, date: s.date,
     fcDate: String(s.fcDate ?? ''), fcEnd: String(s.fcEnd ?? ''),
     summary: convertText(s.summary), publicBody: publicSection(note.body), entities: entityRefs,
   }
@@ -139,6 +147,12 @@ const meta = {
   campaign: campaign.name, slug: slugDir, party,
   summary: convertText(campaign.fm.summary),
   latestSession: sessions.length ? sessions[sessions.length - 1].number : null,
+  // Ordered by first session. A campaign with no published session is listed with null session bounds.
+  campaigns: [...campaignByName.values()].map(c => {
+    const nums = sessions.filter(s => s.campaign === c.siteSlug).map(s => s.number)
+    return { name: c.name, slug: c.siteSlug, summary: convertText(model.noteByPath.get(c.path).fm.summary), status: c.status,
+      levelRange: c.levelRange, firstSession: nums.length ? Math.min(...nums) : null, lastSession: nums.length ? Math.max(...nums) : null }
+  }),
   exportedAt: new Date().toISOString(),
   counts: { entities: entities.length, sessions: sessions.length, facts: entities.reduce((n, e) => n + e.facts.length, 0), images: images.length },
 }
@@ -159,6 +173,7 @@ if (dryRun) {
   section('New relationships', entities.flatMap(e => e.relationships.filter(r => !oldEdge.has(`${e.slug}|${r.type}|${r.target}`)).map(r => `${e.slug} ${r.type} ${r.target}`)))
   section('New images', entities.flatMap(e => e.images.filter(i => !oldImg.has(i))))
   section('New sessions', sessions.filter(s => !oldSes.has(s.number)).map(s => `S${s.number} ${s.title}`))
+  section('Campaigns', meta.campaigns.map(c => `${c.name} (${c.slug}): ${c.firstSession === null ? 'no published sessions' : `S${c.firstSession}–S${c.lastSession}`}${c.status ? ', ' + c.status : ''}`))
   process.exit(0)
 }
 

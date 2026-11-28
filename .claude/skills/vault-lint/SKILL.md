@@ -16,6 +16,8 @@ node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <dir>
 
 `export.js` writes the player site's data to `<dir>/<site_slug>/` (`entities.json`, `sessions.json`, `meta.json`, `images/`), replacing that folder. It refuses to run while the lint has errors. It exports only revealed entities (name is `public_name` or the note name without its source suffix; `pronounced` is withheld behind a `public_name`), learned facts and relationships, `## Public` sections, fields listed in `reveal`, a place's `location` when both ends are revealed, and journals with `publish: true`. Wikilinks become `[text](entity:<slug>)` for revealed targets and plain text otherwise. `--dry-run` prints what is newly visible since the last export in `<dir>` and writes nothing.
 
+`--campaign` names the site's home campaign (its `site_slug` is the output folder and the top-level `meta` fields). The export covers every published journal of that campaign's party, across all of the party's campaigns, as one compendium. Each session carries `campaign` (its campaign's `site_slug`, from the journal's folder), and `meta.campaigns` lists the party's campaigns in order of first session: `name, slug, summary, status, levelRange, firstSession, lastSession` (session bounds are null when none is published). The export stops if a published journal's folder names no campaign of the party, or that campaign has no `site_slug`.
+
 Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. Both take `--root <vault>`; the lint takes `--index <dir>`, the index builder `--out <dir>`.
 
 ## Order

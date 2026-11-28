@@ -191,6 +191,8 @@ Verify: run the exporter into a scratch folder and diff against the S0 baseline.
 
 Rollback: `git checkout <SHA> -- .claude/skills/vault-lint`.
 
+**Done 2026-11-28.** Against the S0 baseline: `entities.json` and `images/` byte-identical; `sessions.json` identical once `campaign` is removed (placed after `slug`; `curse-of-strahd` S0–S34, 35 sessions; `hunt-for-vecna` S35–S49, 15); `meta.json` identical apart from `campaigns` and `exportedAt`; no raw vault syntax in `campaigns`. Dry run: nothing new is visible, plus the new Campaigns section. The site's current `data-contract` and `export` tests pass on the new export (40 tests; `data/` restored afterwards, clean). Missing-`site_slug` guard tested on a scratch copy. `vault-lint/SKILL.md` documents `session.campaign` and `meta.campaigns`.
+
 ---
 
 ## S7 [M] Docs and agent guidance
