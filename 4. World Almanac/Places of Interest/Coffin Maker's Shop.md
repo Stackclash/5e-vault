@@ -9,7 +9,7 @@ reveal: {}
 facts:
   - text: Vampire spawn lurk at the Coffin Maker's Shop.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

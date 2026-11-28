@@ -42,7 +42,7 @@ reveal: {}
 facts:
   - text: Once freed, Emil returned to the werewolf pack and took control of it.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
     locked: true
 pronounced: EH-mil tor-uh-NES-koo
 race: '[[5. Mechanics/Races/Human.md|Human]]'

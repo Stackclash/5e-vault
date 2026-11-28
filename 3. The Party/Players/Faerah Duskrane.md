@@ -733,7 +733,7 @@ summary: ""
 facts:
   - text: Faerah is a servant of Eilistraee.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
     locked: true
   - text: Faerah's sister may have survived and escaped the Underdark.
     learned: {}

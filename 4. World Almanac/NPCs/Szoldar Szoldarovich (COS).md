@@ -28,7 +28,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Yevgeni Krushkin (COS).md|Yevgeni Krushkin]]"
     type: friend
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Sanctuary.md|S12 Sanctuary]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S12 Sanctuary.md|S12 Sanctuary]]"
 party_relationships: {}
 location: '[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]'
 gist: "Grim Vallaki wolf hunter, Yevgeni Krushkin's partner, selling wolf meat to feed his family; met S12."

@@ -13,7 +13,7 @@ reveal: {}
 facts:
   - text: Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 goals: ""
 resources: ""
 symbol: ""

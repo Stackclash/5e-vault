@@ -1,7 +1,10 @@
 ---
 obsidianUIMode: preview
-date: 2024-10-05
-summary: The party begins to make their way to Vallaki to plan their next move. Having arrived at Vallaki they find that they are no longer welcome. Though with the help of their old friend Urwin, who turns out is a wereraven a part of a secret organization fighting against Strahd in the shadows.
+date: 2024-09-14
+summary: |-
+  Under the cover of night, the party executed their daring plan to infiltrate Baba Lysaga’s creeping hut, its twisted branches looming like a dark sentinel in the murky swamps of Berez. With Redgrave’s silence spell masking their approach, they disarmed the magical alarms guarding the treehouse, slipping inside undetected. As they scoured the mystical hut, they discovered a strange crystal, pulsing with dark energy, appearing to be the very heart of the magical tree. Yet another mystery lay in the ethereal chest, unreachable by their mortal hands. Seizing what they could, they fled north, eager to return to the safety of their home base in the wizard’s tower.
+
+  However, when they arrived, a scene of devastation awaited them. The tower, once a sanctuary, now lay in smoking ruin, its stones scattered like the aftermath of some great force. Among the debris, an envelope, once ornate, pinned to a fallen stone, contained a chilling message—an invitation to Strahd’s wedding. The groom: Strahd von Zarovich. The bride: Tatiana. In the party’s absence, Strahd had taken Tatiana, and now, with the looming wedding, the stakes were higher than ever. The final battle with the vampire lord felt closer than ever, his sinister hand already in motion.
 fc-date: 973-2-22
 fc-end: 973-2-22
 timelines:
@@ -10,12 +13,13 @@ aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-10-05.md|2024-10-05]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-09-14.md|2024-09-14]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
-session_number: 24
+  - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
+  - "[[4. World Almanac/Places of Interest/Van Richten's Tower.md|Van Richten's Tower]]"
+session_number: 23
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
@@ -23,13 +27,12 @@ party_present:
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Urwin Martikov (COS).md|Urwin Martikov (COS)]]"
+  - "[[4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md|Baba Lysagas Creeping Hut (COS)]]"
+  - "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga (COS)]]"
 quests: []
 items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
-  - "[[5. Mechanics/Items/Eyes Of Minute Seeing.md|Eyes Of Minute Seeing]]"
-factions:
-  - "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
+  - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
+factions: []
 wrapped: true
 publish: true
 ---
@@ -66,27 +69,18 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- [[Urwin Martikov]] is a member of the Keepers of the Feather
+- A crystal pulsing with dark energy was the heart of [[Baba Lysagas Creeping Hut (COS)|Baba Lysaga's creeping hut]]
+- Strahd has invited the party to his wedding to Tatiana
 
 ## Items Of Importance
-- [[Tome of Strahd]]
+- The crystal from the heart of the hut
 
 ## What Happened
-- The party reads chapter The Corruption of Yester Hill of the Tome of Strahd
-- The party returns to [[Vallaki]] and finds it no longer welcomes them
-- [[Urwin Martikov]] helps them, revealing he is a wereraven and a member of the Keepers of the Feather, a secret order fighting Strahd
-
-## Inventory
-[[Seluvis Felo'melorn]]
-- 4 [[Potion Of Invulnerability]]
-- [[Eyes Of Minute Seeing]]
-- Amber Temple Loot
-- [[Amulet Of Health]]
-[[Redgrave]]
-- 
-[[Marin]]
-[[Faerah Duskrane]]
-[[Yevelda Ovak ]]
+- The party plans to sneak into [[Baba Lysagas Creeping Hut (COS)|Baba Lysagas Creeping Hut]] when [[Baba Lysaga]] is talking to shadow Strahd
+- Under [[Redgrave]]'s silence spell, the party disarms the hut's magical alarms and slips inside
+- They find a crystal pulsing with dark energy at the heart of the tree, and an ethereal chest they cannot reach
+- [[Seluvis Felo'melorn]] pulls the crystal, and the party flees north to [[Van Richten's Tower]]
+- The tower lies in smoking ruin; pinned among the debris is an invitation to Strahd's wedding to Tatiana
 
 ```meta-bind-button
 label: Edit all

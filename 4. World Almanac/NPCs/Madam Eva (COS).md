@@ -26,7 +26,7 @@ reveal:
 facts:
   - text: Madam Eva knows things about the party's pasts that she has no ordinary way of knowing.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S4 Knowing the Road.md|S4 Knowing the Road]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S4 Knowing the Road.md|S4 Knowing the Road]]"
 pronounced: MAD-ame EE-vah
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: female

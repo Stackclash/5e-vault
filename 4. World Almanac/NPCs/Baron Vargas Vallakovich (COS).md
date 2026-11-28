@@ -37,12 +37,12 @@ relationships:
   - target: "[[4. World Almanac/Factions/House Vallakovich.md|House Vallakovich]]"
     type: leader
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }
   - target: "[[4. World Almanac/NPCs/Lady Lydia Petrovna (COS).md|Lady Lydia Petrovna]]"
     type: wife
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
 party_relationships:
   Midnight Covenant: Friendly
 location: '[[4. World Almanac/Settlements/Village of Barovia.md|Village of Barovia]]'
@@ -54,13 +54,13 @@ reveal: {}
 facts:
   - text: Baron Vargas believes his festivals' enforced happiness will free Vallaki from Strahd.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - text: Baron Vargas proposed that Ireena marry his son Victor.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - text: Baron Vargas hid in his mansion under guard during Strahd's attack, which enraged Vallaki's villagers.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
 pronounced: VAR-gas val-lah-KO-vich
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

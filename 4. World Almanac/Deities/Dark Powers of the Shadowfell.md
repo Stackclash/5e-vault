@@ -16,7 +16,7 @@ reveal: {}
 facts:
   - text: Marin accepted power from the Dark Powers to bring Yan's head to life permanently.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
 relationships: []
 aliases: []
 tags:

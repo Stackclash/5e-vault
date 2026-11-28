@@ -22,7 +22,7 @@ facts:
     locked: true
   - text: Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
     locked: true
   - text: "Vecna's ascension takes two rituals: the World-Truth Working creates a vacant Truth-domain and stakes his claim to it through a built-in exception, and the Ascension Rite executes that claim."
     learned: {}
@@ -32,10 +32,10 @@ facts:
     locked: true
   - text: The entity imprisoned in amber in the Amber Temple is Marin's patron.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S20 Escape the Darkness.md|S20 Escape the Darkness]]"
   - text: As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
   - text: References to Vecna vanish from the page as soon as a reader draws near them.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"

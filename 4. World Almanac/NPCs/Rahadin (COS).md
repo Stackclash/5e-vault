@@ -18,7 +18,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]"
     type: serves
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - { target: "[[4. World Almanac/Places of Interest/Castle Ravenloft.md|Castle Ravenloft]]", type: works-at, note: chamberlain }
 party_relationships:
   Midnight Covenant: Enemy

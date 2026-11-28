@@ -9,19 +9,19 @@ reveal: {}
 facts:
   - text: More wildlings like Karina are at Yester Hill.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S19 Temple of Darkness.md|S19 Temple of Darkness]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S19 Temple of Darkness.md|S19 Temple of Darkness]]"
   - text: The dark druids planned a ritual on top of Yester Hill.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S28 The Siege on the Winery.md|S28 The Siege on the Winery]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S28 The Siege on the Winery.md|S28 The Siege on the Winery]]"
   - text: The Gulthias Tree stands among standing stones at the crown of Yester Hill.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
   - text: The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
   - text: The vines of the Gulthias Tree seize those who come near and drag them in.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

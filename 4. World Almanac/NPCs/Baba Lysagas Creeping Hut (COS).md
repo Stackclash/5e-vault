@@ -24,10 +24,10 @@ reveal: {}
 facts:
   - text: A crystal pulsing with dark energy was the heart of the hut.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
   - text: An ethereal chest inside could not be reached by mortal hands.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
 pronounced: null
 race: Animated Construct
 gender: null

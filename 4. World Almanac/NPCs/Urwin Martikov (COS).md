@@ -21,7 +21,7 @@ relationships:
     type: member
     note: high-ranking
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S24 Secret Allies.md|S24 Secret Allies]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S24 Secret Allies.md|S24 Secret Allies]]"
   - target: "[[4. World Almanac/Shops/Blue Water Inn.md|Blue Water Inn]]"
     type: works-at
 party_relationships:
@@ -35,7 +35,7 @@ reveal: {}
 facts:
   - text: Urwin is a wereraven.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S24 Secret Allies.md|S24 Secret Allies]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S24 Secret Allies.md|S24 Secret Allies]]"
 pronounced: UR-win MAR-ti-kov
 race: '[[5. Mechanics/Bestiary/Humanoid/Wereraven (VRGR).md|Wereraven]]'
 gender: male

@@ -40,7 +40,7 @@ reveal: {}
 facts:
   - text: Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
 pronounced: MIL-ih-voy
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

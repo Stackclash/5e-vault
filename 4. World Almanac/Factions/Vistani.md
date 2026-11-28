@@ -13,7 +13,7 @@ reveal: {}
 facts:
   - text: The Vistani can leave Barovia, an ability Strahd gave them.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 goals: ""
 resources: ""
 symbol: ""

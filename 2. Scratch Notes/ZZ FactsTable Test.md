@@ -9,7 +9,7 @@ facts:
     learned: {}
   - text: Test
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S30 Second Gem Found.md|S30 Second Gem Found]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S30 Second Gem Found.md|S30 Second Gem Found]]"
 ---
 Scratch note for the C7 FactsTable test. Delete after testing.
 

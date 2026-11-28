@@ -9,7 +9,7 @@ reveal: {}
 facts:
   - text: A wizard once gathered the townsfolk to rise against Strahd.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:

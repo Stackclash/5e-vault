@@ -15,7 +15,7 @@ reveal: {}
 facts:
   - text: Its light froze Strahd in place.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
 relationships: []
 aliases: []
 tags:

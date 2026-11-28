@@ -25,7 +25,7 @@ reveal: {}
 facts:
   - text: Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
 pronounced: rik-TAH-vee-oh
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

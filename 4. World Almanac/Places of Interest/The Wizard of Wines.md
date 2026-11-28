@@ -9,7 +9,7 @@ reveal: {}
 facts:
   - text: Dark druids took over the winery, and blights rose from the ground around it.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

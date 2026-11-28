@@ -27,7 +27,7 @@ relationships:
     type: friend
     note: she flirted with him in Vallaki (S9)
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
 party_relationships:
   Midnight Covenant: Friendly
 location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"

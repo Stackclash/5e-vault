@@ -41,7 +41,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md|Baron Vargas Vallakovich]]"
     type: rival
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
 party_relationships:
   Midnight Covenant: Enemy
 location: '[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]'
@@ -53,10 +53,10 @@ reveal: {}
 facts:
   - text: Fiona Wachter openly admitted her allegiance to Strahd.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
   - text: Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
 pronounced: FEE-oh-nuh VAHK-ter
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: female

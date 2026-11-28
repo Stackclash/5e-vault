@@ -17,7 +17,7 @@ aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-07-13.md|2024-07-13]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-07-13.md|2024-07-13]]"
 tags:
   - session-journal
 locations:
