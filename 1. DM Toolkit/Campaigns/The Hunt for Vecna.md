@@ -215,6 +215,8 @@ COS
 ## Plan Changelog
 - 2026-11-17: Active Threads, Marrow bullet: the amber gem is no longer unexamined. Redgrave examined Marrow's body and took the gem in S44, and the party knows it can hold a creature's essence and held Roark's (DM correction, E6 follow-up).
 - 2026-11-17: Locked Canon reopened by the DM (E8): the Izek bullet no longer says he serves Vecna (freed in S49); the Marrow bullet records its death in S44 and what the party knows.
+- 2026-11-28 (open): Act II Arc 3 "Claim a Vessel" needs rework. Izek is no longer a candidate (freed in S49, no veining left) and Vecna has the Hand back. Options: A, the Hand seeks a new bearer (Anastrasya) with Izek as informant; C, Redgrave as counter-vessel, with the Order noticing his Limbo remaking. B is ruled out. Touches Act II Arc 3, the Yevelda and Redgrave tie-ins, and the Act II quest step. Not decided.
+- 2026-11-28 (open): The Well of Many Worlds' Limbo leg needs rethinking now that the party has been to Limbo (S49); see that quest's Plan Changelog. Not decided.
 
 ```meta-bind-button
 label: Edit all
