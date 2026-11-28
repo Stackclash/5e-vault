@@ -44,7 +44,7 @@ items:
   - "[[5. Mechanics/Items/Eyes Of Minute Seeing.md|Eyes Of Minute Seeing]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

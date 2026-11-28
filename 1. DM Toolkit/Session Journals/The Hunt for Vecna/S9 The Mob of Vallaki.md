@@ -38,7 +38,7 @@ items: []
 factions:
   - "[[4. World Almanac/Factions/House Vallakovich.md|House Vallakovich]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

@@ -43,7 +43,7 @@ When proposing a `reveal` list, consider the expansion fields: `appearance`, `at
 ## Pre-publish review
 
 1. Run the lint. Any `public-text-links-unrevealed`, `revealed-no-summary`, or `learned-*` error blocks a publish.
-2. List what is newly visible since the last export: entities, facts, edges, images.
+2. List what is newly visible since the last export: `node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <site data dir> --dry-run` (entities, facts, relationships, images, sessions).
 3. Read each new `summary` and fact as a player would. Flag names the party should not know, links to unrevealed notes, and spoiler note titles that need a `public_name`.
 
 ## Rules

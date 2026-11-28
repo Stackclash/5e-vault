@@ -50,7 +50,7 @@ factions:
   - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
   - "[[4. World Almanac/Factions/Ferrymen's Guild.md|Ferrymen's Guild]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

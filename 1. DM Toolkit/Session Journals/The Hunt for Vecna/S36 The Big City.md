@@ -34,7 +34,7 @@ items:
   - "[[5. Mechanics/Items/1 Shield.md|1 Shield]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

@@ -35,7 +35,7 @@ factions:
   - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
   - "[[4. World Almanac/Factions/Eternal Watch.md|Eternal Watch]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

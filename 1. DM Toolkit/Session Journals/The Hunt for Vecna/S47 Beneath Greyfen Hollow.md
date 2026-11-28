@@ -28,7 +28,7 @@ tags:
   - session-journal
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

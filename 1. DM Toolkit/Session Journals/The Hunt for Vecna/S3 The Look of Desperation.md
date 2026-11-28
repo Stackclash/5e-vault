@@ -37,7 +37,7 @@ items:
   - "[[5. Mechanics/Items/Dagger.md|Dagger]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

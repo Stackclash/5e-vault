@@ -5,7 +5,7 @@ world: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 tags:
   - campaign
 summary: ""
-site_slug: ""
+site_slug: "hunt-for-vecna"
 ---
 > [!infobox]
 > ###### Summary (player-safe)

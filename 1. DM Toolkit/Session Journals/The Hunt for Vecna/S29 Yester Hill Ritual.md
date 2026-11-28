@@ -31,7 +31,7 @@ items:
   - "[[4. World Almanac/Items/Gulthias Staff.md|Gulthias Staff]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

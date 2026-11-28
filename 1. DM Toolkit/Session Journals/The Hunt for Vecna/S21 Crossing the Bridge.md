@@ -32,7 +32,7 @@ items:
   - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

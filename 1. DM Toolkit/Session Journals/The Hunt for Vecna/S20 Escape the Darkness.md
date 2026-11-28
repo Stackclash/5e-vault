@@ -38,7 +38,7 @@ items:
   - "[[4. World Almanac/Items/Teleportation Gem.md|Teleportation Gem]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

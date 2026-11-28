@@ -34,7 +34,7 @@ items:
 factions:
   - "[[4. World Almanac/Factions/Vistani.md|Vistani]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

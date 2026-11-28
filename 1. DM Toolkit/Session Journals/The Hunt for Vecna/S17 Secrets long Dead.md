@@ -38,7 +38,7 @@ items:
   - "[[5. Mechanics/Items/Potion Of Invulnerability.md|Potion Of Invulnerability]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

@@ -34,7 +34,7 @@ items:
 factions:
   - "[[4. World Almanac/Factions/Belview Family.md|Belview Family]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

@@ -30,7 +30,7 @@ items:
   - "[[4. World Almanac/Items/Book of Epic Boredom.md|Book of Epic Boredom]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

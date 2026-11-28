@@ -34,7 +34,7 @@ items:
   - "[[5. Mechanics/Items/Amulet Of Health.md|Amulet Of Health]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

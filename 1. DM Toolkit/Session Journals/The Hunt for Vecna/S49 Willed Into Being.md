@@ -41,7 +41,7 @@ items:
 factions:
   - "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
 wrapped: true
-publish: false
+publish: true
 tags:
   - session-journal
 ---

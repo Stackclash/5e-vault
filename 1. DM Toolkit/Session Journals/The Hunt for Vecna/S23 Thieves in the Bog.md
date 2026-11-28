@@ -34,7 +34,7 @@ items:
   - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

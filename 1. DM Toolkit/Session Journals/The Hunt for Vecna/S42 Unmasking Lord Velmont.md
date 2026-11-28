@@ -33,7 +33,7 @@ items: []
 factions:
   - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

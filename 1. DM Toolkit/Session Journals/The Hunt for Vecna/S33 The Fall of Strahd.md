@@ -39,7 +39,7 @@ items:
   - "[[4. World Almanac/Items/Skull of Argynvost.md|Skull of Argynvost]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

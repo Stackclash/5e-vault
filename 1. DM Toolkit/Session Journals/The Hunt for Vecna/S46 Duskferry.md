@@ -40,7 +40,7 @@ factions:
   - "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]"
   - "[[4. World Almanac/Factions/Ferrymen's Guild.md|Ferrymen's Guild]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

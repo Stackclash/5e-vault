@@ -34,7 +34,7 @@ items:
   - "[[4. World Almanac/Items/Yester Hill Axe.md|Yester Hill Axe]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

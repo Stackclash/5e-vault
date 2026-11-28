@@ -44,7 +44,7 @@ factions:
   - "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]"
   - "[[4. World Almanac/Factions/Children of Mother Night.md|Children of Mother Night]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

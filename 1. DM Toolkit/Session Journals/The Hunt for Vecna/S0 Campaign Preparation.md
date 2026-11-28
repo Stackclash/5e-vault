@@ -12,7 +12,7 @@ quests: []
 items: []
 factions: []
 wrapped: false
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

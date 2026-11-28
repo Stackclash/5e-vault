@@ -30,7 +30,7 @@ items:
   - "[[5. Mechanics/Items/Courters Perfume (HHBH).md|Courters Perfume (HHBH)]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

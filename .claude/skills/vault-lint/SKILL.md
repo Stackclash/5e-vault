@@ -5,13 +5,16 @@ description: Rebuild the agent index and run the vault health check for this D&D
 
 # Vault lint and index
 
-Two read-only scripts over note frontmatter. They share `scripts/vaultModel.js`. Neither edits a vault note.
+Three read-only scripts over note frontmatter. They share `scripts/vaultModel.js`. None edits a vault note.
 
 ```bash
 node .claude/skills/vault-lint/scripts/buildIndex.js          # writes z_Extra/index/
 node .claude/skills/vault-lint/scripts/lint.js --summary      # counts per rule
 node .claude/skills/vault-lint/scripts/lint.js --rule <id> --max 999   # every finding for one rule
+node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <dir> [--dry-run]   # site JSON
 ```
+
+`export.js` writes the player site's data to `<dir>/<site_slug>/` (`entities.json`, `sessions.json`, `meta.json`, `images/`), replacing that folder. It refuses to run while the lint has errors. It exports only revealed entities (name is `public_name` or the note name without its source suffix; `pronounced` is withheld behind a `public_name`), learned facts and relationships, `## Public` sections, fields listed in `reveal`, a place's `location` when both ends are revealed, and journals with `publish: true`. Wikilinks become `[text](entity:<slug>)` for revealed targets and plain text otherwise. `--dry-run` prints what is newly visible since the last export in `<dir>` and writes nothing.
 
 Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. Both take `--root <vault>`; the lint takes `--index <dir>`, the index builder `--out <dir>`.
 

@@ -39,7 +39,7 @@ items:
   - "[[5. Mechanics/Items/Potion Of Healing.md|Potion Of Healing]]"
 factions: []
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep

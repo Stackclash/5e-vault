@@ -31,7 +31,7 @@ items:
 factions:
   - "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
 wrapped: true
-publish: false
+publish: true
 ---
 > [!infobox]
 > ###### Prep
