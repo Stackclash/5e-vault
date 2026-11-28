@@ -1,21 +1,23 @@
 ---
 obsidianUIMode: preview
-date: 2024-10-26
-summary: The party spends the day in the town shopping for supplies, suspecting that this may be their last chance. They buy multiple potions and Yevelda buys a hand axe with thorns along the handle. Faerah helps a tailor shop keeper prove that one of his rivals is stealing his designs and in return he gives her a pair of winged boots.
+date: 2025-02-21
+summary: |-
+  With the second gem recovered and Yester Hill behind them, the party turned to planning their next move against Strahd. Much of the day was spent in council — weighing what they had learned, taking stock of their allies and resources, and deciding how and where to make their stand.
 fc-date: 973-2-23
-fc-end: 973-2-23
+fc-end: 973-2-24
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-10-26.md|2024-10-26]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2025-02-21.md|2025-02-21]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
-session_number: 26
+  - "[[4. World Almanac/Places of Interest/Yester Hill.md|Yester Hill]]"
+  - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
+session_number: 30
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
@@ -25,13 +27,7 @@ party_present:
 npcs: []
 quests: []
 items:
-  - "[[5. Mechanics/Items/Potion Of Superior Healing.md|Potion Of Superior Healing]]"
-  - "[[5. Mechanics/Items/Potion Of Growth.md|Potion Of Growth]]"
-  - "[[5. Mechanics/Items/Potion Of Hill Giant Strength.md|Potion Of Hill Giant Strength]]"
-  - "[[5. Mechanics/Items/Potion Of Greater Healing.md|Potion Of Greater Healing]]"
-  - "[[5. Mechanics/Items/Potion Of Invisibility.md|Potion Of Invisibility]]"
-  - "[[5. Mechanics/Items/Winged Boots.md|Winged Boots]]"
-  - "[[4. World Almanac/Items/Yester Hill Axe.md|Yester Hill Axe]]"
+  - "[[5. Mechanics/Items/Courters Perfume (HHBH).md|Courters Perfume (HHBH)]]"
 factions: []
 wrapped: true
 publish: true
@@ -72,25 +68,12 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 N/A
 
 ## Items Of Importance
-- [[Winged Boots]], from the owner of The Sleek Search, for Faerah's help
-- Potions from The Gracious Pixy
+7: [[Courters Perfume (HHBH)]]
+
 
 ## What Happened
-- The Gracious Pixy
-	- 1 [[Potion Of Superior Healing]] 300gp
-	- 1 [[Potion Of Growth]] 100 gp
-	- 2 [[Potion Of Hill Giant Strength]] 100gp (50gp)
-	- 1 [[Potion Of Greater Healing]] 50gp (50gp)
-	- = 550 gp
-	- 2 [[Potion Of Invisibility]] (1 lasts for 2 hours)
-		- [[Seluvis Felo'melorn]] helps the herbalist make a [[Potion Of Invisibility]] to get the recipe
-- Grate Axpectations
-	- 1 [[Yester Hill Axe]]
-	- 
-- The Sleek Search
-	- [[Faerah Duskrane]] helps owner to get [[Winged Boots]]
-- The Grumpy Owl
-- 
+- With the second gem recovered, the party spends the day in council, weighing what they have learned, taking stock of allies and resources, and deciding where to make their stand against Strahd
+- The party finishes at [[Yester Hill]] and returns to [[Vallaki]]
 
 ```meta-bind-button
 label: Edit all

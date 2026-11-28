@@ -15,7 +15,7 @@ reveal: {}
 facts:
   - text: The party returned the skull to Argynvostholt.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S34 Farewell to Barovia.md|S34 Farewell to Barovia]]"
 relationships: []
 aliases: []
 tags:

@@ -9,13 +9,13 @@ reveal: {}
 facts:
   - text: A witch lives in Berez.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
   - text: The burgomaster and priest of Berez killed Marina to save her from Strahd's thrall, and in his fury Strahd sent a tidal wave that ruined the town into a swamp.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S22 Ghostly Past.md|S22 Ghostly Past]]"
   - text: The ghosts of Berez relive Marina's fate at night.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S22 Ghostly Past.md|S22 Ghostly Past]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

@@ -32,7 +32,7 @@ relationships:
   - target: "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]"
     type: member
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
   - { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }
   - { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: lover }
   - { target: "[[4. World Almanac/NPCs/Vladimir Horngaard (COS).md|Vladimir Horngaard]]", type: serves, note: oath-bound as a revenant }
@@ -48,10 +48,10 @@ reveal: {}
 facts:
   - text: Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
   - text: Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 pronounced: sir GOD-free GWIL-im
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

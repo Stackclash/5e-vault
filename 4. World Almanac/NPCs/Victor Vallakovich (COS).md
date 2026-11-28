@@ -24,11 +24,11 @@ relationships:
   - target: "[[4. World Almanac/Factions/House Vallakovich.md|House Vallakovich]]"
     type: member
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - target: "[[4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md|Baron Vargas Vallakovich]]"
     type: father
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - { target: "[[4. World Almanac/NPCs/Lady Lydia Petrovna (COS).md|Lady Lydia Petrovna]]", type: mother }
 party_relationships:
   Midnight Covenant: Ally
@@ -41,10 +41,10 @@ reveal: {}
 facts:
   - text: Victor is a self-taught necromancer who practises in his attic room.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S7 Making Friends with the Necromancer.md|S7 Making Friends with the Necromancer]]"
   - text: Victor used a teleportation sigil to visit Gertruda.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 Finding Victor.md|S10 Finding Victor]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S10 Finding Victor.md|S10 Finding Victor]]"
 pronounced: VIK-tor val-lah-KO-vich
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

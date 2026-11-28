@@ -1,37 +1,34 @@
 ---
 obsidianUIMode: preview
-date: 2024-08-17
+date: 2025-01-19
 summary: |-
-  After descending the perilous cliffs of Mount Ghakis, the party delved deeper into the dark past of Barovia through the Tome of Strahd. The first chapter revealed Strahd’s ominous journey to the Amber Temple, where he forged a pact with a malevolent entity, though the full extent of his corruption had yet to unfold. But it was the second chapter that struck a deeper chord—the wedding of Sergei and Tatiana, a day meant for joy, shattered by mercenary violence. As Sergei lay wounded, Strahd seized the moment, killing his brother and offering himself to Tatiana. His monstrous transformation began before her eyes, and in terror, Tatiana fled, falling to her death from the heights of Castle Ravenloft.
-
-  The weight of this tragedy hung over the party as they arrived in the haunted ruins of Berez. There, amidst the fog and decay, they witnessed ghostly figures reliving the grim fate of Marina, who had fallen under Strahd’s thrall. Desperate to save her from becoming yet another victim of the vampire’s curse, the Burgomaster and the priest took her life, an act that enraged Strahd. In his fury, he summoned a devastating tidal wave that swept Berez into ruin, leaving it a desolate swamp. Now, the echoes of past sins and the specter of Strahd’s vengeance loomed larger than ever, a grim reminder of the power they faced.
-fc-date: 973-2-22
-fc-end: 973-2-22
+  With the captured druid broken by Seluvis's interrogation, the party stormed the crown of Yester Hill and shattered the dark druids' ritual before it could be completed. In the fighting the druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down among the standing stones. As Faerah approached the Gulthias Tree its vines seized her and began dragging her in — but she called on Eilistraee, and a shaft of moonlight lanced down, driving the vines back. At the tree's base they recovered the second of the Wizard of Wines' stolen gems, along with the Blood Rage Axe and the Gulthias Staff.
+fc-date: 973-2-23
+fc-end: 973-2-23
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-08-17.md|2024-08-17]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2025-01-19.md|2025-01-19]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
-session_number: 22
+  - "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
+  - "[[4. World Almanac/Places of Interest/Yester Hill.md|Yester Hill]]"
+session_number: 29
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-npcs:
-  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
+npcs: []
 quests: []
 items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
-  - "[[5. Mechanics/Items/Helm Of The Minotaur (HHHVI).md|Helm Of The Minotaur (HHHVI)]]"
-  - "[[5. Mechanics/Items/Amulet Of Health.md|Amulet Of Health]]"
+  - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
+  - "[[4. World Almanac/Items/Gulthias Staff.md|Gulthias Staff]]"
 factions: []
 wrapped: true
 publish: true
@@ -69,19 +66,24 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- [[4. World Almanac/NPCs/Strahd Von Zarovich (COS)|Strahd Von Zarovich]] is jealous of Sergei Von Zarovich
-- Tatyana is an early reincarnation of Ireena
-- [[4. World Almanac/NPCs/Strahd Von Zarovich (COS)|Strahd Von Zarovich]] fell in love with Tatyana
+- The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree
 
 ## Items Of Importance
-- [[5. Mechanics/Items/Helm Of The Minotaur (HHHVI)|Helm of the Minotaur]]
-- [[Amulet Of Health]]
+- [[Wizard of Wines Gems|The second Wizard of Wines gem]]
+- [[Gulthias Staff]]
+- Blood Rage Axe
 
 ## What Happened
+- [[Seluvis Felo'melorn]] - makes captured druid shit himself
+- The Gulthias Avatar is summoned
+- The party storms the crown of [[Yester Hill]], breaks the dark druids' ritual, and cuts down the Gulthias Avatar among the standing stones
+- The Gulthias Tree's vines seize [[Faerah Duskrane]], but she calls on Eilistraee and a shaft of moonlight drives them back
+- At the tree's base the party recovers the second gem and the Gulthias Staff
 
-- The party makes it's way back to their horses and cart
-- They decrypt and read 2 chapters in the Tome of Strahd
-- The party makes its way back to the [[Ruins of Berez]] and watches the drama play out in the night
+## Notes
+### Item Cards
+- [[Yester Hill Axe]]
+- [[Gulthias Staff]]
 
 ```meta-bind-button
 label: Edit all

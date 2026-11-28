@@ -51,7 +51,7 @@ prep_notes: "[[1. DM Toolkit/Session Prep/<Campaign>/<date>.md|<date>]]"
 fc-date: 973-2-31
 fc-end: 973-2-31
 fc-category: Session
-timelines: [COS]
+timelines: [HFV]              # the campaign's timeline (Curse of Strahd: COS, The Hunt for Vecna: HFV)
 aat-render-enabled: true
 party_present: []             # ledger arrays: links to what was actually encountered
 locations: []
@@ -66,7 +66,7 @@ publish: false                # true = the recap may go to the site
 tags: [session-journal]
 ```
 
-Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importance`, `## What Happened`, optional `## Public`, `## Errata`. DM-only asides use `> [!dm]`. The field is `party`, not `campaign`.
+Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importance`, `## What Happened`, optional `## Public`, `## Errata`. DM-only asides use `> [!dm]`. The field is `party`, not `campaign`: the campaign is the journal's folder, so never add a `campaign` field. Session numbers continue across a party's campaigns (Curse of Strahd ends at S34; The Hunt for Vecna starts at S35), and no two journals of a party share a number (lint `session-number-duplicate`).
 
 ## Session prep — `session-prep`
 
@@ -75,6 +75,8 @@ Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importanc
 ## Campaign — `campaign`
 
 `party`, `world`, `summary` (player-safe premise), `site_slug`, `status` (Configuration.enums.campaign_statuses), `level_range` (e.g. "3–12"). The body is the campaign bible and is DM-only in whole. Exception: agents may draft or edit the campaign `summary` without a proposal line when the work calls for it (DM, 2026-11-16); it stays player-safe. It carries `## Plan Changelog`.
+
+One note per campaign; several may share a party. A finished campaign has `status: finished`; its journals and preps stay in its own folders. Lint `journal-folder-campaign` and `prep-folder-campaign` check that each folder names a campaign note with the journal's party.
 
 ## Party — `party`
 

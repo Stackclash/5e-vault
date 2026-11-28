@@ -38,12 +38,12 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Thornboldt Thorn Durst (COS).md|Thornboldt Thorn Durst]]"
     type: brother
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
   - target: "[[4. World Almanac/Places of Interest/Death House.md|Death House]]"
     type: home
     note: her ghost lingers there
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
 party_relationships: {}
 location: null
 gist: "Ghost of the elder Durst child at Death House, protective of her little brother Thorn."

@@ -19,7 +19,7 @@ relationships:
   - target: "[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]]"
     type: home
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 party_relationships:
   Midnight Covenant: Ally
 location: null
@@ -31,7 +31,7 @@ reveal: {}
 facts:
   - text: Vladimir Horngaard believes Strahd's suffering must never end.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 pronounced: null
 race: '[[5. Mechanics/Bestiary/Undead/Revenant.md|Revenant]]'
 gender: male

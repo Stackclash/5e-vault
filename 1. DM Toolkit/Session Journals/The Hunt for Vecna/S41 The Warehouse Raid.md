@@ -5,7 +5,7 @@ summary: "Acting on the note recovered from the smugglers' hideout, Faerah had s
 fc-date: 973-2-27
 fc-end: 973-2-27
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

@@ -7,8 +7,15 @@ const path = require('path')
 const { VAULT, read, write } = require('./fm')
 const dryRun = process.argv.includes('--dry-run')
 const sitting = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'))
-const J = '1. DM Toolkit/Session Journals/The Hunt for Vecna'
+const J = '1. DM Toolkit/Session Journals'
 const PARTY = 'Midnight Covenant'
+// Journals live in one folder per campaign; find the journal by file name across all of them.
+const journalPath = name => {
+  const hits = fs.readdirSync(path.join(VAULT, J), { withFileTypes: true }).filter(d => d.isDirectory())
+    .map(d => `${J}/${d.name}/${name}.md`).filter(p => fs.existsSync(path.join(VAULT, p)))
+  if (hits.length !== 1) throw new Error(`${hits.length ? 'ambiguous' : 'missing'} journal ${name}${hits.length ? ': ' + hits.join(', ') : ''}`)
+  return hits[0]
+}
 
 for (const [rel, facts] of Object.entries(sitting)) {
   const note = read(path.join(VAULT, rel))
@@ -19,8 +26,7 @@ for (const [rel, facts] of Object.entries(sitting)) {
     if (list.items.some(it => it.get && it.get('text') === f.text)) { console.log(`skip (exists): ${rel}: ${f.text.slice(0, 50)}`); continue }
     let learned = {}
     if (f.learned) {
-      const jp = `${J}/${f.learned}.md`
-      if (!fs.existsSync(path.join(VAULT, jp))) throw new Error('missing journal ' + jp)
+      const jp = journalPath(f.learned)
       learned = { [PARTY]: `[[${jp}|${f.learned}]]` }
     }
     const fact = f.locked === false ? { text: f.text, learned } : { text: f.text, learned, locked: true }

@@ -13,7 +13,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Stefania Martikov.md|Stefania Martikov]]"
     type: wife
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
 tags:
   - npc
   - compendium/src/5e/cos

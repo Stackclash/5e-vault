@@ -1,28 +1,32 @@
 ---
 obsidianUIMode: preview
-date: 2025-01-11
-summary: The party fortifies themselves in the winery while the leader of the dark druids has their tree blights surround the winery. When the group refuses to come out the cultists and the creatures attack. The party fights through waves of enemies and ends up capturing the leader and interrogates him. He reveals their plans for a ritual on top of Yester Hill.
-fc-date: 973-2-23
-fc-end: 973-2-23
+date: 2025-12-21
+summary: With Strahd destroyed, the fog that had bound Barovia for centuries at last lifted. The party gathered their allies to look to the future. Rictavio and Ezmerelda chose to remain behind, hunting the monsters that still lurked so the villages could finally know peace. Emil returned to his den to reclaim leadership of his werewolves, vowing to be no threat to the people of Barovia. Urwin became head elder of the Vallaki council, pledging to help the town prosper. Seluvis and Marin also elected to stay and help rebuild. Their work in Barovia complete, the Midnight Covenant prepared to move on — closing the book on the horrors of Barovia.
+fc-date: 973-2-24
+fc-end: 973-2-24
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
+calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2025-01-11.md|2025-01-11]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2025-12-21.md|2025-12-21]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
-calendar: Eldoria Calendar
-session_number: 28
+  - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
+session_number: 34
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-npcs: []
+npcs:
+  - "[[4. World Almanac/NPCs/Rictavio (COS).md|Rictavio (COS)]]"
+  - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
+  - "[[4. World Almanac/NPCs/Emil Toranescu (COS).md|Emil Toranescu (COS)]]"
+  - "[[4. World Almanac/NPCs/Urwin Martikov (COS).md|Urwin Martikov (COS)]]"
 quests: []
 items: []
 factions: []
@@ -62,16 +66,20 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- The dark druids plan a ritual on top of [[Yester Hill]]
+- The fog that bound [[Barovia]] for centuries lifted with Strahd's death
 
 ## Items Of Importance
 N/A
 
 ## What Happened
-- [[Yevelda Ovak]] and [[Redgrave]] explore the basement of [[The Wizard of Wines]] and come across a singular [[5. Mechanics/Bestiary/Humanoid/Druid|Druid]] and a group of [[5. Mechanics/Bestiary/Plant/Needle Blight|Needle Blight]]
-	- An encounter ensues and [[Yevelda Ovak]] and [[Redgrave]] finishes them off.
-- The dark druids have the blights surround the winery and tells the party that have a limited time to give themselves up.
-- The party fights through the ambush and captures the leader of the druids
+- The fog over [[Barovia]] lifts with Strahd's death
+- [[Rictavio (COS)|Rictavio]] and [[Ezmerelda Davenir (COS)|Ezmerelda]] stay behind to hunt the monsters that remain
+- [[Emil Toranescu (COS)|Emil]] returns to lead his werewolves, vowing to be no threat to Barovia's people
+- [[Urwin Martikov (COS)|Urwin]] becomes head elder of the [[Vallaki]] council
+- [[Seluvis Felo'melorn|Seluvis]] and [[Marin]] stay to help rebuild
+
+## Errata
+- 2026-11-27: The party returned the [[Skull of Argynvost]] to [[Argynvostholt]] in this session (DM).
 
 ```meta-bind-button
 label: Edit all

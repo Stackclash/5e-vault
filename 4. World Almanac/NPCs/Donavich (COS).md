@@ -29,7 +29,7 @@ reveal: {}
 facts:
   - text: Donavich's son is a vampire spawn, and the screams beneath the church are his.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
 pronounced: DON-a-vich
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

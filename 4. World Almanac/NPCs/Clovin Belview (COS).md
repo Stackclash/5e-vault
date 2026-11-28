@@ -34,7 +34,7 @@ relationships:
   - target: "[[4. World Almanac/Places of Interest/Abbey of Saint Markovia.md|Abbey of Saint Markovia]]"
     type: works-at
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
 party_relationships:
   Midnight Covenant: Acquaintance
 location: >-

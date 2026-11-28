@@ -1,10 +1,10 @@
 ---
 obsidianUIMode: preview
-date: 2024-09-14
+date: 2024-08-17
 summary: |-
-  Under the cover of night, the party executed their daring plan to infiltrate Baba Lysaga’s creeping hut, its twisted branches looming like a dark sentinel in the murky swamps of Berez. With Redgrave’s silence spell masking their approach, they disarmed the magical alarms guarding the treehouse, slipping inside undetected. As they scoured the mystical hut, they discovered a strange crystal, pulsing with dark energy, appearing to be the very heart of the magical tree. Yet another mystery lay in the ethereal chest, unreachable by their mortal hands. Seizing what they could, they fled north, eager to return to the safety of their home base in the wizard’s tower.
+  After descending the perilous cliffs of Mount Ghakis, the party delved deeper into the dark past of Barovia through the Tome of Strahd. The first chapter revealed Strahd’s ominous journey to the Amber Temple, where he forged a pact with a malevolent entity, though the full extent of his corruption had yet to unfold. But it was the second chapter that struck a deeper chord—the wedding of Sergei and Tatiana, a day meant for joy, shattered by mercenary violence. As Sergei lay wounded, Strahd seized the moment, killing his brother and offering himself to Tatiana. His monstrous transformation began before her eyes, and in terror, Tatiana fled, falling to her death from the heights of Castle Ravenloft.
 
-  However, when they arrived, a scene of devastation awaited them. The tower, once a sanctuary, now lay in smoking ruin, its stones scattered like the aftermath of some great force. Among the debris, an envelope, once ornate, pinned to a fallen stone, contained a chilling message—an invitation to Strahd’s wedding. The groom: Strahd von Zarovich. The bride: Tatiana. In the party’s absence, Strahd had taken Tatiana, and now, with the looming wedding, the stakes were higher than ever. The final battle with the vampire lord felt closer than ever, his sinister hand already in motion.
+  The weight of this tragedy hung over the party as they arrived in the haunted ruins of Berez. There, amidst the fog and decay, they witnessed ghostly figures reliving the grim fate of Marina, who had fallen under Strahd’s thrall. Desperate to save her from becoming yet another victim of the vampire’s curse, the Burgomaster and the priest took her life, an act that enraged Strahd. In his fury, he summoned a devastating tidal wave that swept Berez into ruin, leaving it a desolate swamp. Now, the echoes of past sins and the specter of Strahd’s vengeance loomed larger than ever, a grim reminder of the power they faced.
 fc-date: 973-2-22
 fc-end: 973-2-22
 timelines:
@@ -13,13 +13,12 @@ aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-09-14.md|2024-09-14]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-08-17.md|2024-08-17]]"
 tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
-  - "[[4. World Almanac/Places of Interest/Van Richten's Tower.md|Van Richten's Tower]]"
-session_number: 23
+session_number: 22
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
@@ -27,11 +26,12 @@ party_present:
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md|Baba Lysagas Creeping Hut (COS)]]"
-  - "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga (COS)]]"
+  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
 items:
-  - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
+  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+  - "[[5. Mechanics/Items/Helm Of The Minotaur (HHHVI).md|Helm Of The Minotaur (HHHVI)]]"
+  - "[[5. Mechanics/Items/Amulet Of Health.md|Amulet Of Health]]"
 factions: []
 wrapped: true
 publish: true
@@ -69,18 +69,19 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- A crystal pulsing with dark energy was the heart of [[Baba Lysagas Creeping Hut (COS)|Baba Lysaga's creeping hut]]
-- Strahd has invited the party to his wedding to Tatiana
+- [[4. World Almanac/NPCs/Strahd Von Zarovich (COS)|Strahd Von Zarovich]] is jealous of Sergei Von Zarovich
+- Tatyana is an early reincarnation of Ireena
+- [[4. World Almanac/NPCs/Strahd Von Zarovich (COS)|Strahd Von Zarovich]] fell in love with Tatyana
 
 ## Items Of Importance
-- The crystal from the heart of the hut
+- [[5. Mechanics/Items/Helm Of The Minotaur (HHHVI)|Helm of the Minotaur]]
+- [[Amulet Of Health]]
 
 ## What Happened
-- The party plans to sneak into [[Baba Lysagas Creeping Hut (COS)|Baba Lysagas Creeping Hut]] when [[Baba Lysaga]] is talking to shadow Strahd
-- Under [[Redgrave]]'s silence spell, the party disarms the hut's magical alarms and slips inside
-- They find a crystal pulsing with dark energy at the heart of the tree, and an ethereal chest they cannot reach
-- [[Seluvis Felo'melorn]] pulls the crystal, and the party flees north to [[Van Richten's Tower]]
-- The tower lies in smoking ruin; pinned among the debris is an invitation to Strahd's wedding to Tatiana
+
+- The party makes it's way back to their horses and cart
+- They decrypt and read 2 chapters in the Tome of Strahd
+- The party makes its way back to the [[Ruins of Berez]] and watches the drama play out in the night
 
 ```meta-bind-button
 label: Edit all

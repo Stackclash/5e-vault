@@ -97,8 +97,17 @@ function load(rootArg) {
   const partyPath = campaign && resolve(linkTargets(campaign.fm.party)[0] || '')
   const party = partyPath ? path.posix.basename(partyPath, '.md') : null
 
+  // A journal's or prep's campaign is its folder under locations.journals / locations.preps (split plan S1).
+  const folderCampaign = (rel, dir) => {
+    const base = String(dir ?? '').replace(/\\/g, '/').replace(/^\/+|\/+$/g, '')
+    if (!base || !rel.startsWith(base + '/')) return null
+    const rest = rel.slice(base.length + 1)
+    return rest.includes('/') ? rest.split('/')[0] : null
+  }
+  const locs = config.locations || {}
+
   const model = { root, config, relTypes, notes, noteByPath, resolve, party, campaign: campaign ? campaign.name : null,
-    entities: [], edges: [], facts: [], sessions: [], legacy: [], unresolved: [] }
+    entities: [], edges: [], facts: [], sessions: [], preps: [], campaigns: [], legacy: [], unresolved: [] }
   const legacy = (n, what) => model.legacy.push({ path: n.path, what })
   const edge = (n, type, target, extra = {}) => {
     const to = resolve(target)
@@ -116,6 +125,7 @@ function load(rootArg) {
       model.sessions.push({ path: n.path, number: fm.session_number ?? (m ? +m[1] : null), title: m ? m[2] : n.name,
         date: fm.date instanceof Date ? fm.date.toISOString().slice(0, 10) : String(fm.date ?? ''), fcDate: fm['fc-date'] ?? '', fcEnd: fm['fc-end'] ?? '',
         party: linkTargets(fm.party)[0] ? path.posix.basename(resolve(linkTargets(fm.party)[0]) || '', '.md') : null,
+        campaign: folderCampaign(n.path, locs.journals),
         wrapped: fm.wrapped === true, publish: fm.publish === true, summary: String(fm.summary ?? '').replace(/\s+/g, ' ').trim(),
         counts: Object.fromEntries(Object.keys(LEDGER).map(k => [k, arr(fm[k]).length])) })
       if ('campaign' in fm) legacy(n, 'journal uses campaign: (should be party:)')
@@ -123,7 +133,11 @@ function load(rootArg) {
       for (const v of linkTargets(fm.prep_notes)) edge(n, 'prep', v, { field: 'prep_notes' })
       continue
     }
-    if (n.type === 'session-prep') { for (const v of linkTargets(fm.journal)) edge(n, 'journal', v, { field: 'journal' }); continue }
+    if (n.type === 'session-prep') {
+      model.preps.push({ path: n.path, campaign: folderCampaign(n.path, locs.preps), journal: resolve(linkTargets(fm.journal)[0] || '') || null })
+      for (const v of linkTargets(fm.journal)) edge(n, 'journal', v, { field: 'journal' })
+      continue
+    }
 
     // ---- entity
     const summary = fm.summary ?? fm.player_impression ?? fm.player_summary ?? fm.public_premise ?? ''
@@ -164,6 +178,16 @@ function load(rootArg) {
     for (const f of arr(fm.facts)) if (f && f.text) model.facts.push({ path: n.path, text: String(f.text).replace(/\s+/g, ' ').trim(), learned: f.learned || {}, locked: f.locked === true, hash: hash(f.text) })
   }
   model.sessions.sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
+
+  // Every campaign note, ordered by its first session; a party can run through more than one.
+  for (const n of notes.filter(x => x.type === 'campaign')) {
+    const p = resolve(linkTargets(n.fm.party)[0] || '')
+    model.campaigns.push({ name: n.name, path: n.path, party: p ? path.posix.basename(p, '.md') : null,
+      siteSlug: String(n.fm.site_slug ?? '').trim(), status: String(n.fm.status ?? ''), levelRange: String(n.fm.level_range ?? ''),
+      sessions: model.sessions.filter(s => s.campaign === n.name).map(s => s.number) })
+  }
+  const first = c => c.sessions.length ? Math.min(...c.sessions) : Infinity
+  model.campaigns.sort((a, b) => first(a) - first(b) || a.name.localeCompare(b.name))
   return model
 }
 

@@ -5,7 +5,7 @@ summary: "Deep in research at the Umbral Athenaeum, the party combed the library
 fc-date: 973-2-25
 fc-end: 973-2-27
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

@@ -32,7 +32,7 @@ reveal: {}
 facts:
   - text: A ghost killed Savid while he searched for a lost Vistani girl.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
 pronounced: SAV-id
 race: '[[5. Mechanics/Races/Elf.md|Elf]]'
 gender: male

@@ -9,7 +9,7 @@ reveal: {}
 facts:
   - text: Victor's teleportation circle links to a network that can send travellers to Castle Ravenloft.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 Finding Victor.md|S10 Finding Victor]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S10 Finding Victor.md|S10 Finding Victor]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

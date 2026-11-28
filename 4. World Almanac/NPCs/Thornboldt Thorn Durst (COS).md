@@ -37,7 +37,7 @@ relationships:
     type: home
     note: his ghost lingers there
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
 party_relationships: {}
 location: null
 gist: "Ghost of the younger Durst child at Death House, clinging to his sister Rose."

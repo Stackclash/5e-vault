@@ -9,13 +9,13 @@ reveal: {}
 facts:
   - text: The cultists who lived in Death House revered Strahd.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
   - text: Rose and Thorn were locked in the attic of Death House, and their remains were found there.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md|S1 Welcome to Barovia]]"
   - text: The ghosts of Carl and Elisabeth, the house's previous owners, haunt Death House.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

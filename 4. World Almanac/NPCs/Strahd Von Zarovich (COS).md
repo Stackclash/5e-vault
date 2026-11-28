@@ -24,49 +24,49 @@ revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
-  - { text: Strahd poses as the nobleman Vasili von Holtz., learned: { Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]" } }
+  - { text: Strahd poses as the nobleman Vasili von Holtz., learned: { Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]" } }
   - text: Strahd led a horde of vampire spawn against St. Andral's Church during the Festival of the Blazing Sun.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S8 Meeting Strahd.md|S8 Meeting Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S8 Meeting Strahd.md|S8 Meeting Strahd]]"
   - text: Strahd's homeland was the kingdom of Mauristatia.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: Strahd's childhood was in the year 473.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: As a boy, Strahd felt his family's pressure, and a younger sibling was on the way.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: Strahd's army fought the Order of the Silver Dragon at the village of Zmei.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: Delus was a commander in Strahd's army.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: Legend says a dark power keeps Strahd imprisoned in Barovia.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
   - text: Strahd is hunting for Ireena and questioned the party about where she was.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
   - text: In his tome, Strahd dedicates himself to Barovia, the land he conquered.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
   - text: Strahd journeyed to the Amber Temple and made a pact with a malevolent entity there.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S22 Ghostly Past.md|S22 Ghostly Past]]"
   - text: Strahd was jealous of his brother Sergei and fell in love with Sergei's bride, Tatyana.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S22 Ghostly Past.md|S22 Ghostly Past]]"
   - text: At Sergei's wedding, Strahd killed his brother and offered himself to Tatyana; in terror she fled and fell to her death from Castle Ravenloft.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S22 Ghostly Past.md|S22 Ghostly Past]]"
   - text: Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
   - text: "A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'"
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
     rumor: false
 pronounced: strahd von zah-ROH-vich
 race: '[[5. Mechanics/Bestiary/Undead/Vampire|Vampire]]'

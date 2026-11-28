@@ -181,6 +181,25 @@ for (const s of model.sessions) {
   }
 }
 
+// Campaign folders (split plan S1): a journal's or prep's folder names a campaign note, and the journal's party is that campaign's.
+const campaignByName = new Map(model.campaigns.map(c => [c.name, c]))
+for (const s of model.sessions) {
+  const c = s.campaign && campaignByName.get(s.campaign)
+  if (!c) E('journal-folder-campaign', s.path, s.campaign ? `folder "${s.campaign}" names no campaign note` : 'not in a campaign folder')
+  else if (s.number !== 0 && s.party && c.party !== s.party) E('journal-folder-campaign', s.path, `party ${s.party} is not ${c.name}'s party (${c.party})`)
+}
+for (const p of model.preps) {
+  if (!p.campaign || !campaignByName.has(p.campaign)) { E('prep-folder-campaign', p.path, p.campaign ? `folder "${p.campaign}" names no campaign note` : 'not in a campaign folder'); continue }
+  const j = p.journal && model.sessions.find(s => s.path === p.journal)
+  if (j && j.campaign !== p.campaign) E('prep-folder-campaign', p.path, `links a journal in folder "${j.campaign}" but sits in folder "${p.campaign}"`)
+}
+const numbered = new Map()
+for (const s of model.sessions) if (s.party && s.number !== null && s.number !== undefined) {
+  const k = s.party + '|' + s.number
+  if (numbered.has(k)) E('session-number-duplicate', s.path, `S${s.number} is also ${numbered.get(k)}`)
+  else numbered.set(k, s.path)
+}
+
 for (const n of model.notes.filter(x => x.type === 'quest')) for (const st of arr(n.fm.steps)) if (st && st.status === 'played' && !st.outcome) W('step-played-no-outcome', n.path, String(st.text || '').slice(0, 50))
 
 // Canon drift: learned/locked fact text that changed or vanished since the last index build.

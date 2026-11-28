@@ -19,7 +19,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich]]"
     type: enemy
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
 party_relationships:
   Midnight Covenant: Ally
 location: >-
@@ -33,16 +33,16 @@ reveal: {}
 facts:
   - text: Ezmerelda is searching for her mentor, Rudolph van Richten.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: Ezmerelda tried to assassinate Strahd and failed.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 The History of Strahd.md|S13 The History of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S13 The History of Strahd.md|S13 The History of Strahd]]"
   - text: "Ezmerelda knows the cure for lycanthropy: wolfsbane, the ground heart of the werewolf that bit the victim, and fiend's chilli from the slopes of Mt. Ghakis."
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 The Seige of the Werewolves.md|S15 The Seige of the Werewolves]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S15 The Seige of the Werewolves.md|S15 The Seige of the Werewolves]]"
   - text: Ezmerelda left the tower heading east to find van Richten.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
 pronounced: ez-meh-REL-da dah-veh-NEER
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: female

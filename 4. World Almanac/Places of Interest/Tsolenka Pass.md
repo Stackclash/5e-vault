@@ -9,7 +9,7 @@ reveal: {}
 facts:
   - text: A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

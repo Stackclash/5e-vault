@@ -33,7 +33,7 @@ relationships:
   - target: "[[4. World Almanac/NPCs/Lady Fiona Wachter (COS).md|Lady Fiona Wachter]]"
     type: mother
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
   - { target: "[[4. World Almanac/NPCs/Stella Wachter (COS).md|Stella Wachter]]", type: sister }
 party_relationships: {}
 location: '[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]'

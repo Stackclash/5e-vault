@@ -1,35 +1,37 @@
 ---
 obsidianUIMode: preview
-date: 2024-07-27
-summary: |-
-  In the frozen ruins of Tsolenka Pass, the party took shelter in the crumbling battlements, the howling winds of Mount Ghakis and thick snowfall surrounding them. With the desolate fortress abandoned, Redgrave seized the quiet moment to decode the second chapter of the Tome of Strahd. As the group gathered around, they read Strahd's chilling dedication to Barovia, his land, newly conquered yet cursed by his own ambitions. The weight of the ancient vampire’s words lingered in the cold air, as the dawn’s faint light struggled to pierce the storm.
-
-  The next day, their journey led them across a perilous bridge spanning a great chasm, but a monstrous bird descended from the peaks, seeking to make them its prey. Desperation drove them to cast the body of a dead Vistani to distract the creature, but its hunger could not be sated. In a vicious clash, Redgrave summoned a swirling vortex of snow, ensnaring the beast, while Seluvis, standing fearlessly in its midst, shattered its talon with his magical fists. Cawing in agony, the bird retreated, leaving the party victorious but shaken. With the mountain looming above and the Luna River far below, they chose a bold plan—using magic to leap from the cliffs, gently floating toward the river, and the next stage of their treacherous journey through Barovia.
-fc-date: 973-2-21
-fc-end: 973-2-22
+date: 2024-10-26
+summary: The party spends the day in the town shopping for supplies, suspecting that this may be their last chance. They buy multiple potions and Yevelda buys a hand axe with thorns along the handle. Faerah helps a tailor shop keeper prove that one of his rivals is stealing his designs and in return he gives her a pair of winged boots.
+fc-date: 973-2-23
+fc-end: 973-2-23
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-07-27.md|2024-07-27]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-10-26.md|2024-10-26]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Places of Interest/Tsolenka Pass.md|Tsolenka Pass]]"
-session_number: 21
+  - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
+session_number: 26
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-npcs:
-  - "[[4. World Almanac/NPCs/Savid (COS).md|Savid (COS)]]"
+npcs: []
 quests: []
 items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+  - "[[5. Mechanics/Items/Potion Of Superior Healing.md|Potion Of Superior Healing]]"
+  - "[[5. Mechanics/Items/Potion Of Growth.md|Potion Of Growth]]"
+  - "[[5. Mechanics/Items/Potion Of Hill Giant Strength.md|Potion Of Hill Giant Strength]]"
+  - "[[5. Mechanics/Items/Potion Of Greater Healing.md|Potion Of Greater Healing]]"
+  - "[[5. Mechanics/Items/Potion Of Invisibility.md|Potion Of Invisibility]]"
+  - "[[5. Mechanics/Items/Winged Boots.md|Winged Boots]]"
+  - "[[4. World Almanac/Items/Yester Hill Axe.md|Yester Hill Axe]]"
 factions: []
 wrapped: true
 publish: true
@@ -67,20 +69,28 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- In the [[Tome of Strahd]], Strahd dedicates himself to Barovia, the land he conquered
+N/A
 
 ## Items Of Importance
-- [[Tome of Strahd]]
+- [[Winged Boots]], from the owner of The Sleek Search, for Faerah's help
+- Potions from The Gracious Pixy
 
 ## What Happened
-- [[Seluvis Felo'melorn]] investigates from the top of the guard tower at [[Tsolenka Pass]]
-- [[Redgrave]] decodes chapter 2 from the Tome of Strahd while the party has a long rest
-- The party reads chapter 2 from the [[5. Mechanics/Items/Tome Of Strahd (COS)|Tome of Strahd]]
-- The party goes to cross the bridge across the Luna River and are a attacked by a giant bird
-- [[Marin]] takes out the decaying body of  [[Savid]] and uses it as a distraction
-- After eating the body of [[Savid]] the bird begins to cross the bridge and Redgrave creates a whirlwind of snow to trap it
-- [[Seluvis Felo'melorn]] gets trapped with the bird and begins to barge it with punches, one of which brakes it's talon
-- The giant bird decides they are not worth the trouble and flies away
+- The Gracious Pixy
+	- 1 [[Potion Of Superior Healing]] 300gp
+	- 1 [[Potion Of Growth]] 100 gp
+	- 2 [[Potion Of Hill Giant Strength]] 100gp (50gp)
+	- 1 [[Potion Of Greater Healing]] 50gp (50gp)
+	- = 550 gp
+	- 2 [[Potion Of Invisibility]] (1 lasts for 2 hours)
+		- [[Seluvis Felo'melorn]] helps the herbalist make a [[Potion Of Invisibility]] to get the recipe
+- Grate Axpectations
+	- 1 [[Yester Hill Axe]]
+	- 
+- The Sleek Search
+	- [[Faerah Duskrane]] helps owner to get [[Winged Boots]]
+- The Grumpy Owl
+- 
 
 ```meta-bind-button
 label: Edit all

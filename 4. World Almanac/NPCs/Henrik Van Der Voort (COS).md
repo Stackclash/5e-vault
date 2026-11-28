@@ -36,7 +36,7 @@ relationships:
     type: patron
     note: as Vasili von Holtz
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
 party_relationships: {}
 location: null
 gist: "Vallaki's coffin maker, whose shop Strahd (as Vasili von Holtz) made a vampire-spawn lair; Milivoj's employer."
@@ -47,10 +47,10 @@ reveal: {}
 facts:
   - text: Strahd ordered Henrik to steal St. Andral's bones.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
   - text: Henrik knew his patron only as the nobleman Vasili von Holtz, and later learned he was Strahd.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S6 Best Weapon against Vampires are Old Men.md|S6 Best Weapon against Vampires are Old Men]]"
 pronounced: HEN-rik van der VOHRT
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male

@@ -692,7 +692,7 @@ summary: ""
 facts:
   - text: Redgrave carries the soul of a member of the Order of the Silver Dragon.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
     locked: true
   - text: In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
     learned:

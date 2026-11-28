@@ -432,7 +432,7 @@ summary: ""
 facts:
   - text: Yevelda's parents died defending Barovia.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
     locked: true
 tagline: ""
 tags:

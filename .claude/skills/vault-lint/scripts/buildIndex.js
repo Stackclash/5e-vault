@@ -23,8 +23,8 @@ tsv('entities.tsv', ['type', 'name', 'aliases', 'path', 'parent', 'status', 'rev
 tsv('edges.tsv', ['source', 'type', 'target', 'learned_by', 'note'],
   model.edges.map(e => [e.source, e.type, e.target + (e.resolved ? '' : ' (UNRESOLVED)'), learnedIn(e.learned), e.note]))
 
-tsv('sessions.tsv', ['number', 'title', 'date', 'fc_date', 'fc_end', 'party', 'wrapped', 'publish', 'path', 'ledger_counts', 'summary'],
-  model.sessions.map(s => [s.number, s.title, s.date, s.fcDate, s.fcEnd, s.party || '', s.wrapped, s.publish, s.path,
+tsv('sessions.tsv', ['number', 'title', 'date', 'fc_date', 'fc_end', 'party', 'campaign', 'wrapped', 'publish', 'path', 'ledger_counts', 'summary'],
+  model.sessions.map(s => [s.number, s.title, s.date, s.fcDate, s.fcEnd, s.party || '', s.campaign || '', s.wrapped, s.publish, s.path,
     Object.entries(s.counts).map(([k, v]) => `${k}=${v}`).join(' '), s.summary]))
 
 tsv('facts.tsv', ['entity', 'learned_by', 'locked', 'text'], model.facts.map(f => [f.path, learnedIn(f.learned), f.locked, f.text]))
@@ -53,6 +53,7 @@ const where = lastNote ?[].concat(lastNote.fm.locations || []).map(l => String(l
 fs.writeFileSync(path.join(out, 'state.md'), [
   `built: ${new Date().toISOString()}`,
   `campaign: ${model.campaign}`, `party: ${model.party}`,
+  `campaigns (party): ${model.campaigns.filter(c => c.party === model.party).map(c => `${c.name} ${c.sessions.length ? `S${Math.min(...c.sessions)}–S${Math.max(...c.sessions)}` : 'no sessions'}${c.status ? ' ' + c.status : ''}`).join('; ') || 'none'}`,
   last ? `latest session: S${last.number} ${last.title} (played ${last.date}; in-world ${last.fcDate}${last.fcEnd ? ' to ' + last.fcEnd : ''}; wrapped: ${last.wrapped})` : 'latest session: none',
   `latest session locations: ${where}`,
   `latest session path: ${last ? last.path : ''}`,

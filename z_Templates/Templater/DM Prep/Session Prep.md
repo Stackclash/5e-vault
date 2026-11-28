@@ -7,35 +7,28 @@ let sessionNumber = ''
 try {
   const init = tp.user.templateInit()
   const fields = tp.user.formFields()
-  const { dataview, modalForm, config, path } = init.getPlugins(tp, ['preps', 'journals', 'parties', 'campaigns'])
+  const { dataview, modalForm, config, path } = init.getPlugins(tp, ['preps', 'journals', 'campaigns'])
 
+  // The campaign decides the folder and the party; it defaults to the active campaign.
+  const choices = init.campaignChoices(dataview, config)
   const data = await init.openForm(modalForm, {
     title: "Session Prep Setup",
     name: "session-setup",
     fields: [
-      fields.folderSelect(dataview, "party", "Party", config.locations.parties, "Campaign Party"),
-      fields.date("Date", "Date of Session"),
+      fields.pageSelect("campaign", "Campaign", choices.pages, "Campaign this session belongs to"),
+      fields.date("Date", "Date of the session being prepped", true),
     ],
-    version: "1"
-  })
+    version: "2"
+  }, { values: { campaign: choices.active } })
 
   formattedDate = moment(data.date).format("YYYY-MM-DD")
-  selectedParty = dataview.page(data.party)
+  const ctx = init.sessionContext(dataview, config, data.campaign)
+  await init.confirmIfFinished(tp, ctx.campaign)
+  selectedCampaign = ctx.campaign
+  selectedParty = ctx.party
 
-  // Prep notes are organized by campaign. Resolve the campaign that owns the selected party,
-  // preferring the active campaign when a party has carried on into a new one.
-  const ownsParty = c => c.party && c.party.path === selectedParty.file.path
-  const activeCampaign = dataview.page(config.active_campaign?.path ?? "")
-  selectedCampaign = activeCampaign && ownsParty(activeCampaign) ? activeCampaign : dataview.pages(`"${config.locations.campaigns}"`).find(ownsParty)
-  if (!selectedCampaign) {
-    throw new Error(`No campaign found whose party is ${selectedParty.file.name}`)
-  }
-
-  // The session this prep targets: one after the latest journal for this campaign and party.
-  const journals = dataview.pages(`"${path.posix.join(config.locations.journals, selectedCampaign.file.name)}"`)
-    .where(j => j.party?.path === selectedParty.file.path && j.session_number != null)
-    .sort(j => Number(j.session_number), 'desc').array()
-  sessionNumber = journals.length ? Number(journals[0].session_number) + 1 : 0
+  // The session this prep targets: one after the party's latest journal, in any of its campaigns.
+  sessionNumber = ctx.nextNumber
 
   await init.moveFile(tp, path.posix.join(config.locations.preps, selectedCampaign.file.name), formattedDate)
 } catch (e) {

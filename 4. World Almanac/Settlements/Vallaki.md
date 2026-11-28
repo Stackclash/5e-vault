@@ -10,10 +10,10 @@ reveal:
 facts:
   - text: Fiona Wachter took power in Vallaki with the party's reluctant consent.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S11 Deal with the Devil.md|S11 Deal with the Devil]]"
   - text: After the party's return, Vallaki no longer welcomed them.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S24 Secret Allies.md|S24 Secret Allies]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S24 Secret Allies.md|S24 Secret Allies]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:

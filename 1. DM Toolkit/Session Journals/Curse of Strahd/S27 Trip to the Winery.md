@@ -1,22 +1,22 @@
 ---
 obsidianUIMode: preview
-date: 2025-03-15
-summary: |-
-  The party teleported to Castle Ravenloft and tried to sneak in, but Rahadin caught them and brought them to the main chamber with the rest of the wedding guests. There they met Rictavio, and the wedding began.
-fc-date: 973-2-24
-fc-end: 973-2-24
+date: 2024-12-06
+summary: The party goes to the Wizard of Wines and finds the Martikov family hold up in a small cottage away from the winery beaten and bruised. They agree to clear out the dark druids that have taken over the winery. When they arrive tons of twig blights and needle blights come out of the ground surrounding the winery. There are also several dark druids that fight against the party. As the party fights a flickering portal appears in the field and a wizard appears and immediately joins the fight. After a short scuffle the party clears out the winery and barricades the winery doors.
+fc-date: 973-2-23
+fc-end: 973-2-23
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2025-03-15.md|2025-03-15]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-12-06.md|2024-12-06]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Places of Interest/Castle Ravenloft.md|Castle Ravenloft]]"
-session_number: 32
+  - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
+  - "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
+session_number: 27
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
@@ -24,10 +24,12 @@ party_present:
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Ezmerelda Davenir (COS).md|Ezmerelda Davenir (COS)]]"
-  - "[[4. World Almanac/NPCs/Rictavio (COS).md|Rictavio (COS)]]"
-  - "[[4. World Almanac/NPCs/Rahadin (COS).md|Rahadin (COS)]]"
-  - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
+  - "[[4. World Almanac/NPCs/Davian Martikov (COS).md|Davian Martikov (COS)]]"
+  - "[[4. World Almanac/NPCs/Elvir Martikov.md|Elvir Martikov]]"
+  - "[[4. World Almanac/NPCs/Adrian Martikov.md|Adrian Martikov]]"
+  - "[[4. World Almanac/NPCs/Stefania Martikov.md|Stefania Martikov]]"
+  - "[[4. World Almanac/NPCs/Dag Tomescu.md|Dag Tomescu]]"
+  - "[[4. World Almanac/NPCs/The Mad Mage Of Mount Baratok (COS).md|The Mad Mage Of Mount Baratok (COS)]]"
 quests: []
 items: []
 factions: []
@@ -67,15 +69,17 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- [[Rahadin (COS)|Rahadin]] caught the party at a secret door and brought them to the wedding guests
+- Dark druids have taken over [[The Wizard of Wines]], and the Martikov family is hiding in a nearby cottage
 
 ## Items Of Importance
 N/A
 
 ## What Happened
-- The party teleports to [[Castle Ravenloft]]
-- When going through a secret door they came across [[Rahadin (COS)]] who brings them to the gathering
-- They meet  [[Rictavio (COS)]] who unknown to the party is there to save [[Ezmerelda Davenir (COS)]]
+- The party finds the Martikov family holed up in a small cottage away from [[The Wizard of Wines]], beaten and bruised
+- They agree to clear the dark druids out of the winery
+- Twig blights and needle blights rise from the ground around the winery, and dark druids join the fight
+- A flickering portal opens in the field, and a wizard steps through and joins the fight
+- The party clears out the winery and barricades its doors
 
 ```meta-bind-button
 label: Edit all

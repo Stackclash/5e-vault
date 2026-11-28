@@ -170,9 +170,24 @@ function folderSelect(dv, fieldName, label, folderPath, description) {
     }
 }
 
+/** Select over given Dataview pages; the value is the page's path (pre-fill it with openForm's values). */
+function pageSelect(fieldName, label, pages, description, required = true) {
+    return {
+        name: fieldName,
+        label,
+        description: description || label,
+        isRequired: required,
+        input: {
+            type: "select",
+            options: pages.map(p => ({ label: p.file.name, value: p.file.path })),
+            source: "fixed"
+        }
+    }
+}
+
 module.exports = function() {
     return {
         name, alignment, gender, age, text, textArea, date,
-        tagSelect, tagMultiSelect, folderSelect
+        tagSelect, tagMultiSelect, folderSelect, pageSelect
     }
 }

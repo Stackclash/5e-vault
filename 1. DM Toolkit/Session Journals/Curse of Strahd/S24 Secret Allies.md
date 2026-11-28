@@ -1,22 +1,21 @@
 ---
 obsidianUIMode: preview
-date: 2024-12-06
-summary: The party goes to the Wizard of Wines and finds the Martikov family hold up in a small cottage away from the winery beaten and bruised. They agree to clear out the dark druids that have taken over the winery. When they arrive tons of twig blights and needle blights come out of the ground surrounding the winery. There are also several dark druids that fight against the party. As the party fights a flickering portal appears in the field and a wizard appears and immediately joins the fight. After a short scuffle the party clears out the winery and barricades the winery doors.
-fc-date: 973-2-23
-fc-end: 973-2-23
+date: 2024-10-05
+summary: The party begins to make their way to Vallaki to plan their next move. Having arrived at Vallaki they find that they are no longer welcome. Though with the help of their old friend Urwin, who turns out is a wereraven a part of a secret organization fighting against Strahd in the shadows.
+fc-date: 973-2-22
+fc-end: 973-2-22
 timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2024-12-06.md|2024-12-06]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/Curse of Strahd/2024-10-05.md|2024-10-05]]"
 tags:
   - session-journal
 locations:
-  - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
-  - "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
-session_number: 27
+  - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
+session_number: 24
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
@@ -24,15 +23,13 @@ party_present:
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Davian Martikov (COS).md|Davian Martikov (COS)]]"
-  - "[[4. World Almanac/NPCs/Elvir Martikov.md|Elvir Martikov]]"
-  - "[[4. World Almanac/NPCs/Adrian Martikov.md|Adrian Martikov]]"
-  - "[[4. World Almanac/NPCs/Stefania Martikov.md|Stefania Martikov]]"
-  - "[[4. World Almanac/NPCs/Dag Tomescu.md|Dag Tomescu]]"
-  - "[[4. World Almanac/NPCs/The Mad Mage Of Mount Baratok (COS).md|The Mad Mage Of Mount Baratok (COS)]]"
+  - "[[4. World Almanac/NPCs/Urwin Martikov (COS).md|Urwin Martikov (COS)]]"
 quests: []
-items: []
-factions: []
+items:
+  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+  - "[[5. Mechanics/Items/Eyes Of Minute Seeing.md|Eyes Of Minute Seeing]]"
+factions:
+  - "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
 wrapped: true
 publish: true
 ---
@@ -69,17 +66,27 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- Dark druids have taken over [[The Wizard of Wines]], and the Martikov family is hiding in a nearby cottage
+- [[Urwin Martikov]] is a member of the Keepers of the Feather
 
 ## Items Of Importance
-N/A
+- [[Tome of Strahd]]
 
 ## What Happened
-- The party finds the Martikov family holed up in a small cottage away from [[The Wizard of Wines]], beaten and bruised
-- They agree to clear the dark druids out of the winery
-- Twig blights and needle blights rise from the ground around the winery, and dark druids join the fight
-- A flickering portal opens in the field, and a wizard steps through and joins the fight
-- The party clears out the winery and barricades its doors
+- The party reads chapter The Corruption of Yester Hill of the Tome of Strahd
+- The party returns to [[Vallaki]] and finds it no longer welcomes them
+- [[Urwin Martikov]] helps them, revealing he is a wereraven and a member of the Keepers of the Feather, a secret order fighting Strahd
+
+## Inventory
+[[Seluvis Felo'melorn]]
+- 4 [[Potion Of Invulnerability]]
+- [[Eyes Of Minute Seeing]]
+- Amber Temple Loot
+- [[Amulet Of Health]]
+[[Redgrave]]
+- 
+[[Marin]]
+[[Faerah Duskrane]]
+[[Yevelda Ovak ]]
 
 ```meta-bind-button
 label: Edit all
