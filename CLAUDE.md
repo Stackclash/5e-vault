@@ -55,8 +55,6 @@ Full schemas live in `.claude/skills/vault-note/references/`. The essentials:
 - `relationships` is a list of typed, directed links stored on one side only. Factions, deities, story items, and custom creatures are notes, not strings. Campaign-made notes use the tags `story-item`, `story-deity`, `story-creature`; the bare `item`, `deity`, and `monster` tags belong to generated content in `5. Mechanics/`.
 - Session journals are the record of play. Their link arrays (`party_present`, `locations`, `npcs`, `quests`, `items`, `factions`) are the ledger of what was actually encountered.
 
-**Migration in progress.** The vault is moving to these schemas per `z_Extra/Vault Design/03 Migration Plan.md`. Until it finishes, older shapes exist (`groups`, `religions`, `"Name|type"` relationship strings, `player_impression`, `player_summary`, `public_premise`, journal `campaign:`, `travel`, `secrets`). The index normalizes them; the lint lists them. Do not write the old shapes, and do not convert notes piecemeal outside the migration.
-
 ## Agents, skills, commands
 
 | Agent | Use |
