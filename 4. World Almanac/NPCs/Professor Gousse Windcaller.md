@@ -8,7 +8,10 @@ summary: "A council member of the Umbral Athenaeum who sensed the pulse of energ
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
 images:
   - z_Assets/NPCs/Gousse Windcaller.png
 relationships:

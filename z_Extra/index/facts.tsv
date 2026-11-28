@@ -2,6 +2,7 @@ entity	learned_by	locked	text
 3. The Party/Players/Faerah Duskrane.md	Midnight Covenant:S14	true	Faerah is a servant of Eilistraee.
 3. The Party/Players/Faerah Duskrane.md		true	Faerah's sister may have survived and escaped the Underdark.
 3. The Party/Players/Redgrave.md	Midnight Covenant:S16	true	Redgrave carries the soul of a member of the Order of the Silver Dragon.
+3. The Party/Players/Redgrave.md	Midnight Covenant:S49	false	In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
 3. The Party/Players/Yevelda Ovak.md	Midnight Covenant:S29	true	Yevelda's parents died defending Barovia.
 4. World Almanac/Deities/Dark Powers of the Shadowfell.md	Midnight Covenant:S14	false	Marin accepted power from the Dark Powers to bring Yan's head to life permanently.
 4. World Almanac/Deities/The Trickster God.md	Midnight Covenant:S40	true	The Trickster God is Roark Battleborn's father.
@@ -48,12 +49,14 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:S3	false	Ireena's adoptive father had just died, and she wanted him buried before she left.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:S22	false	Tatyana is an early reincarnation of Ireena.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:S23	false	While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.
-4. World Almanac/NPCs/Izek Strazni (COS).md		true	Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
+4. World Almanac/NPCs/Izek Strazni (COS).md	Midnight Covenant:S49	true	Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Izek's fiendish arm was a gift from Vecna, granted from inside the Amber Temple.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Izek's arm is the Hand of Vecna, grafted onto the stump the dire wolf left.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Vecna speaks to Izek through the Hand, and Izek obeys out of debt, not compulsion.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	The amber under Izek's skin is the same Eludrax soul-craft as the Amber Wardens' conduits and Marrow's graft.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Izek knows what the casked distillate leaving Greyfen Hollow is for.
+4. World Almanac/NPCs/Izek Strazni (COS).md	Midnight Covenant:S49	false	Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
+4. World Almanac/NPCs/Izek Strazni (COS).md	Midnight Covenant:S49	false	In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	Midnight Covenant:S11	false	Fiona Wachter openly admitted her allegiance to Strahd.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	Midnight Covenant:S11	false	Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.
 4. World Almanac/NPCs/Lord Caldris Velmont.md	Midnight Covenant:S43	false	The Silent Ascendency captured Velmont and took over his magic-item smuggling operation.
@@ -75,6 +78,7 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Ostwin Reyes.md		false	Reyes falsifies or omits manifest entries for 'special cargo' shipments in exchange for payment.
 4. World Almanac/NPCs/Ostwin Reyes.md	Midnight Covenant:S46	false	Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.
 4. World Almanac/NPCs/Ostwin Reyes.md	Midnight Covenant:S46	false	Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
+4. World Almanac/NPCs/Professor Gousse Windcaller.md	Midnight Covenant:S49	false	Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.
 4. World Almanac/NPCs/Rictavio (COS).md	Midnight Covenant:S14	false	Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
 4. World Almanac/NPCs/Savid (COS).md	Midnight Covenant:S17	false	A ghost killed Savid while he searched for a lost Vistani girl.
 4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	Midnight Covenant:S17	false	Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
@@ -104,6 +108,7 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S20	false	The entity imprisoned in amber in the Amber Temple is Marin's patron.
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S33	false	As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
 4. World Almanac/NPCs/Vecna.md	Midnight Covenant:S39	false	References to Vecna vanish from the page as soon as a reader draws near them.
+4. World Almanac/NPCs/Vecna.md		true	After dropping Izek, Redgrave, and Yevelda in Limbo, the severed Hand teleported back to Vecna.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S7	false	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	Midnight Covenant:S10	false	Victor used a teleportation sigil to visit Gertruda.
 4. World Almanac/NPCs/Vladimir Horngaard (COS).md	Midnight Covenant:S16	false	Vladimir Horngaard believes Strahd's suffering must never end.
@@ -137,6 +142,7 @@ entity	learned_by	locked	text
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:S29	false	The Gulthias Tree stands among standing stones at the crown of Yester Hill.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:S29	false	The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:S29	false	The vines of the Gulthias Tree seize those who come near and drag them in.
+4. World Almanac/Planes/Limbo.md	Midnight Covenant:S49	false	In Limbo, reality exists only through force of will.
 4. World Almanac/Regions/Barovia.md	Midnight Covenant:S13	false	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
 4. World Almanac/Regions/Barovia.md	Midnight Covenant:S34	false	With Strahd destroyed, the fog that had bound Barovia for centuries lifted.
 4. World Almanac/Settlements/Bruokdon.md	Midnight Covenant:S35	false	Bruokdon lies a couple of days' travel northeast of Thornmere.

@@ -1,12 +1,12 @@
-built: 2026-11-28T13:58:40.414Z
+built: 2026-11-28T14:01:44.704Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
-latest session: S49 New Session Journal (played 2026-11-14; in-world 973-2-31; wrapped: false)
-latest session locations: 
-latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 New Session Journal.md
-party location (from active PCs): Bruokdon
-recent spotlight: S49: —; S48: —; S47: —
+latest session: S49 Willed Into Being (played 2026-11-14; in-world 973-2-31 to 973-2-31; wrapped: true)
+latest session locations: Greyfen Hollow, Limbo
+latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md
+party location (from active PCs): Greyfen Hollow
+recent spotlight: S49: Redgrave, Roark Battleborn; S48: —; S47: —
 active quests: Act I - The World-Truth Working; The Hunt; The Second Ledger
-unfiled live-session logs: S49 Live Session - Improvised Facts.md
-counts: 186 entities, 1022 edges, 147 facts, 50 sessions
+unfiled live-session logs: none
+counts: 188 entities, 1040 edges, 153 facts, 50 sessions
 legacy shapes still present: 0 (run lint.js for detail)

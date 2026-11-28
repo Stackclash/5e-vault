@@ -563,7 +563,7 @@ condition: healthy
 tags:
   - player
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 gist: ""
 summary: ""
 facts: []

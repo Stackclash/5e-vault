@@ -8,8 +8,9 @@ attunement: true
 curse: ""
 images: []
 gist: "The radiant blade of the Fortunes of Ravenloft; Redgrave carries it."
-summary: ""
-revealed: {}
+summary: "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (S49)."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []

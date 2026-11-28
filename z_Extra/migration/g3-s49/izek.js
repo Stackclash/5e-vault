@@ -1,0 +1,12 @@
+// Lines 16 and 25: Izek's locked "freed" fact learned in S49; occupation marked former.
+const path = require('path')
+const { VAULT, read, write } = require('../fm')
+const note = read(path.join(VAULT, '4. World Almanac/NPCs/Izek Strazni (COS).md'))
+const fact = note.doc.get('facts').items.find(f => f.get('text').endsWith('the party freed him from Vecna\'s control (S49).'))
+if (!fact || !fact.get('locked')) throw new Error('locked fact not found')
+fact.set('learned', note.doc.createNode({ 'Midnight Covenant': '[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]' }))
+const occ = note.doc.get('occupation')
+const i = occ.items.findIndex(s => String(s.value ?? s) === 'Hand of the Whispered One')
+if (i < 0) throw new Error('occupation not found')
+occ.set(i, 'Hand of the Whispered One (former)')
+console.log(write(note) ? 'changed' : 'UNCHANGED')

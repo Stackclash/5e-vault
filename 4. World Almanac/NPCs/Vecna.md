@@ -39,6 +39,9 @@ facts:
   - text: References to Vecna vanish from the page as soon as a reader draws near them.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
+  - text: After dropping Izek, Redgrave, and Yevelda in Limbo, the severed Hand teleported back to Vecna.
+    learned: {}
+    locked: true
 race: ""
 gender: ""
 age: ""

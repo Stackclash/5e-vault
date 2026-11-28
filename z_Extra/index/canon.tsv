@@ -2,6 +2,7 @@ entity	hash	text
 3. The Party/Players/Faerah Duskrane.md	a57c857495	Faerah is a servant of Eilistraee.
 3. The Party/Players/Faerah Duskrane.md	da5e138129	Faerah's sister may have survived and escaped the Underdark.
 3. The Party/Players/Redgrave.md	26fa388d00	Redgrave carries the soul of a member of the Order of the Silver Dragon.
+3. The Party/Players/Redgrave.md	d51780b842	In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
 3. The Party/Players/Yevelda Ovak.md	82d32e6440	Yevelda's parents died defending Barovia.
 4. World Almanac/Deities/Dark Powers of the Shadowfell.md	ff0ad255b9	Marin accepted power from the Dark Powers to bring Yan's head to life permanently.
 4. World Almanac/Deities/The Trickster God.md	f4b82c9635	The Trickster God is Roark Battleborn's father.
@@ -42,6 +43,8 @@ entity	hash	text
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	ef444bd41e	Tatyana is an early reincarnation of Ireena.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	37f072052c	While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.
 4. World Almanac/NPCs/Izek Strazni (COS).md	9da45a241f	Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
+4. World Almanac/NPCs/Izek Strazni (COS).md	7864ce82e9	Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
+4. World Almanac/NPCs/Izek Strazni (COS).md	1aead57996	In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	fc4fa209c4	Fiona Wachter openly admitted her allegiance to Strahd.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	b4f8aa8a13	Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.
 4. World Almanac/NPCs/Lord Caldris Velmont.md	34adac6484	The Silent Ascendency captured Velmont and took over his magic-item smuggling operation.
@@ -58,6 +61,7 @@ entity	hash	text
 4. World Almanac/NPCs/Naerissa.md	6bbf818e61	The larger Unbroken Circle congregation lives in the Greenfall wilds.
 4. World Almanac/NPCs/Ostwin Reyes.md	f831e0321c	Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.
 4. World Almanac/NPCs/Ostwin Reyes.md	58ffe8f308	Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
+4. World Almanac/NPCs/Professor Gousse Windcaller.md	16617c2ab0	Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.
 4. World Almanac/NPCs/Rictavio (COS).md	028deb73b1	Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
 4. World Almanac/NPCs/Savid (COS).md	e8197712df	A ghost killed Savid while he searched for a lost Vistani girl.
 4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	9095cfd42e	Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
@@ -87,6 +91,7 @@ entity	hash	text
 4. World Almanac/NPCs/Vecna.md	4b2abd3f08	The entity imprisoned in amber in the Amber Temple is Marin's patron.
 4. World Almanac/NPCs/Vecna.md	f9a319c724	As he broke free, Vecna's voice thanked the party for delivering the last piece he needed, and promised ruin and destruction upon the world.
 4. World Almanac/NPCs/Vecna.md	4b57057e70	References to Vecna vanish from the page as soon as a reader draws near them.
+4. World Almanac/NPCs/Vecna.md	98f14c6315	After dropping Izek, Redgrave, and Yevelda in Limbo, the severed Hand teleported back to Vecna.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	cd8d16da94	Victor is a self-taught necromancer who practises in his attic room.
 4. World Almanac/NPCs/Victor Vallakovich (COS).md	7c38322200	Victor used a teleportation sigil to visit Gertruda.
 4. World Almanac/NPCs/Vladimir Horngaard (COS).md	aabb49911f	Vladimir Horngaard believes Strahd's suffering must never end.
@@ -119,6 +124,7 @@ entity	hash	text
 4. World Almanac/Places of Interest/Yester Hill.md	7cf01ba0af	The Gulthias Tree stands among standing stones at the crown of Yester Hill.
 4. World Almanac/Places of Interest/Yester Hill.md	28135495d1	The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.
 4. World Almanac/Places of Interest/Yester Hill.md	7572971014	The vines of the Gulthias Tree seize those who come near and drag them in.
+4. World Almanac/Planes/Limbo.md	937b23207c	In Limbo, reality exists only through force of will.
 4. World Almanac/Regions/Barovia.md	a5d65fe2c6	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
 4. World Almanac/Regions/Barovia.md	74a3e33eb8	With Strahd destroyed, the fog that had bound Barovia for centuries lifted.
 4. World Almanac/Settlements/Bruokdon.md	3adb3c23db	Bruokdon lies a couple of days' travel northeast of Thornmere.

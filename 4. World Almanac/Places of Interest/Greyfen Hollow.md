@@ -245,6 +245,8 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Tier 2 clue lives here (see Secrets):** the draw tallies. Volume distilled, volume consumed by the Foundry, volume casked. The numbers don't reconcile, and they don't reconcile *consistently*.
 > >
+> > **State after S49 (2026-11-14):** Redgrave destroyed the feed lines into the pool, and Roark destroyed the dormant Wardens. The pool is still active; Professor Gousse has agreed to investigate it.
+> >
 > > #### D2 — Izek's Watch
 > > A side chamber above the Reservoir with a clear view down over the basin. Sparse to the point of bleakness: a cot that hasn't been slept in, a whetstone, an unstoppered bottle of Vallakian wine gone to vinegar, and a battleaxe leaning where a person could reach it without getting up.
 > >

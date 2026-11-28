@@ -686,7 +686,7 @@ condition: healthy
 tags:
   - player
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 gist: ""
 summary: ""
 facts:
@@ -694,6 +694,9 @@ facts:
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Dark Castle in the Storm.md|S16 Dark Castle in the Storm]]"
     locked: true
+  - text: In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
 tagline: ""
 feat_spells: []
 ---

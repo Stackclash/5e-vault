@@ -35,13 +35,14 @@ party_relationships:
   Midnight Covenant: Friendly
 location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 gist: "Ireena's brother, his arm the Hand of Vecna; ran Vecna's works at Greyfen Hollow until the party freed him (S49)."
-summary: "A man from Vallaki whom Yevelda flirted with during the mob; he left town with the party and fought beside them in the werewolf siege at the tower. Long after Barovia, the party found him standing before a glowing green pool in the caves beneath Greyfen Hollow."
+summary: "A man from Vallaki whom Yevelda flirted with during the mob; he fought beside the party in the werewolf siege at the tower. Long after Barovia they found him guarding a glowing green pool beneath Greyfen Hollow, with a fiendish arm, and fought him. Redgrave cut the arm away, and in Limbo he remade Izek fully human."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
   - text: Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
     locked: true
   - text: Izek's fiendish arm was a gift from Vecna, granted from inside the Amber Temple.
     learned: {}
@@ -53,12 +54,18 @@ facts:
     learned: {}
   - text: Izek knows what the casked distillate leaving Greyfen Hollow is for.
     learned: {}
+  - text: Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+  - text: In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
 pronounced: EYE-zek STRAHZ-nee
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male
 age: 34
 occupation:
-  - Hand of the Whispered One
+  - Hand of the Whispered One (former)
   - Enforcer to Baron Vallakovich (former)
 personality: >-
   Quieter than he was. The old volatility has gone somewhere colder — he no

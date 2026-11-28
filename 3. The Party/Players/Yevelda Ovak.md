@@ -426,7 +426,7 @@ inventory:
     armor_class: ""
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 condition: healthy
-location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 gist: ""
 summary: ""
 facts:
