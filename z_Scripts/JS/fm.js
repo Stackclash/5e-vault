@@ -1,4 +1,4 @@
-// Shared frontmatter helper for the vault migration (03 Migration Plan, working rule 4).
+// Shared frontmatter helper (written for the 03 Migration Plan, working rule 4).
 // Parse and edit with the yaml v2 Document API. On write, every top-level key whose
 // value is unchanged is emitted as its original source text (toString would re-wrap
 // folded scalars and drop trailing spaces); only changed or new keys are re-serialized.

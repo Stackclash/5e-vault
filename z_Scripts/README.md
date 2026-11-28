@@ -57,9 +57,14 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 
 ### `JS/`
 Standalone Node.js scripts run outside of Obsidian (from the command line).
+- **c6-templates.js** — Generates the entity templates in `z_Templates/Templater/World Building/`. `[--dry-run]`.
+- **c8-partials.js** — Generates `z_Templates/Partials/` (tab boxes and the Player-Facing panel). `[--dry-run]`.
 - **calendarDate.js** — Custom fantasy calendar date utilities.
+- **e8-facts.js** — Appends facts to notes from a sitting JSON (`<sitting.json> [--dry-run]`); `"locked": false` omits `locked`.
 - **editFrontmatter.js** — Broken one-off bulk frontmatter editor. Do not run: it duplicates frontmatter.
+- **fm.js** — Shared frontmatter helper (yaml v2 Document API); unchanged keys keep their source text and bodies stay byte-identical. Use it for every scripted frontmatter edit.
 - **link-check.js** — Read-only check of body wikilinks in the vault's note folders.
+- **roundtrip.js** — No-op gate for `fm.js`: parses and re-serializes every note and reports any that would change (`[--diff]`).
 - **process_5etools_files.js** — Processes 5etools compendium data from ttrpg-convert-cli output, applying rename/move/link-update rules.
 - **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Weather Generation.md` frontmatter and writes `weather.json`.
 

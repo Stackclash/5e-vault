@@ -1,6 +1,6 @@
 // E8 (DM, 2026-11-17): Locked Canon bullets as locked facts, written only from accepted lines.
 // Appends to each note's facts; learned is set only where the DM accepted a session. "locked": false omits locked.
-// Usage: node e8-facts.js <sitting.json> [--dry-run]
+// Usage: node z_Scripts/JS/e8-facts.js <sitting.json> [--dry-run]
 // sitting.json: { "<note path>": [{ "text": "...", "learned": "<journal file name without .md>" | null }] }
 const fs = require('fs')
 const path = require('path')

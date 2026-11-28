@@ -1,5 +1,5 @@
 // No-op round-trip gate: parse and re-serialize every note; report any that would change.
-// Usage: node z_Extra/migration/roundtrip.js [--diff]
+// Usage: node z_Scripts/JS/roundtrip.js [--diff]
 const path = require('path')
 const { VAULT, read, serialize, walk } = require('./fm')
 
