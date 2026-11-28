@@ -4,9 +4,6 @@ statblock: inline
 tags:
   - npc
   - compendium/src/5e/cos
-  - monster/cr/17
-  - monster/size/large
-  - monster/type/humanoid/human
 condition: healthy
 images:
   - 4. World Almanac/NPCs/img/izek-strazni.webp
@@ -77,23 +74,13 @@ bond: >-
   no one else would. I owe him my life. He isn't family either.
 flaw: 'I would do anything, kill anything, to find my sister.'
 goals: >-
-  Serve the debt. Keep the works at Greyfen Hollow running and unnoticed. Avoid,
-  for as long as it can be avoided, having to kill anyone he drank with in
-  Vallaki.
+  Undecided after S49. With the Hand gone, the debt to Vecna is broken; what he wants now, and what he owes the party, is still open.
 likes: 'Wine, fire, the fear he inspires, carving badly'
 dislikes: >-
   Being pitied, being thanked, being asked why — and above all, being made to
   explain himself to people who used to like him
 description: >-
-  Bigger than they remember, and wrong in more places. The fiendish left arm is still
-  there — barbed, taloned, red, ending in a withered black hand that doesn't
-  match the rest of it — but it is no longer the only thing. A second
-  growth has come up over the opposite shoulder and down the ribs in plates that
-  don't sit flush; his jaw has lengthened; he stands a head taller than a man
-  should and moves like the extra size is something he's still learning. Beneath
-  all of it, under the skin where it stretches thin, run thread-thin veins of
-  amber — the same amber as the conduits in the Wardens, the same amber as the
-  gem at the nape of Marrow's neck.
+  Human again. In Limbo (S49) Redgrave rebuilt his body and stripped out everything demonic: the fiendish arm, the plated growth over the ribs, the lengthened jaw, the amber veining. He has a whole human left arm and stands at an ordinary man's height.
 history: >-
   Izek lost his arm and his baby sister to a dire wolf attack as a boy, and grew
   up an orphaned sociopath in Vallaki until Baron Vallakovich pardoned his
@@ -215,76 +202,8 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ```
 >
 > > [!tab|no-t] Stats
-> > *His current form, as of Greyfen Hollow. **CR 17**: a brute-caster who fights with the Hand of Vecna's strength and reality-bending magic from it. Built for a real fight against the whole party that ends when the Hand recalls him at half HP. His Barovia-era block is preserved in DM Notes below if it's ever needed for a flashback.*
 > > ```statblock
-> > name: Izek Strazni (COS)
-> > size: Large
-> > type: humanoid
-> > subtype: human
-> > alignment: Neutral Evil
-> > ac: 18
-> > ac_class: natural armor
-> > hp: 325
-> > hit_dice: 31d10 + 155
-> > modifier: 2
-> > speed: 40 ft.
-> > stats:
-> >   - 22
-> >   - 14
-> >   - 20
-> >   - 11
-> >   - 12
-> >   - 18
-> > saves:
-> >   - strength: 12
-> >   - constitution: 11
-> >   - charisma: 10
-> > skillsaves:
-> >   - name: "[[/5. Mechanics/Rules/Skills.md#Intimidation|Intimidation]]"
-> >     desc: "+10"
-> >   - name: "[[/5. Mechanics/Rules/Skills.md#Perception|Perception]]"
-> >     desc: "+7"
-> > damage_resistances: fire, cold
-> > condition_immunities: "[[/5. Mechanics/Rules/Conditions.md#Charmed|charmed]], [[/5. Mechanics/Rules/Conditions.md#Frightened|frightened]]"
-> > gear:
-> >   - "[[/5. Mechanics/Items/Battleaxe.md|battleaxe]]"
-> >   - "[[/5. Mechanics/Items/Hand Of Vecna.md|Hand of Vecna]]"
-> > senses: "[[/5. Mechanics/Rules/Senses.md#Darkvision|darkvision]] 120 ft., passive Perception 17"
-> > languages: Common
-> > cr: "17"
-> > traits:
-> >   - name: The Hand of Vecna
-> >     desc: "Izek's left arm ends in the [[/5. Mechanics/Items/Hand Of Vecna.md|Hand of Vecna]], and the fiend-flesh has grown out of it up his shoulder and across his ribs. His melee weapon attacks deal an extra 9 (2d8) cold damage (included below). The Hand has 8 charges and regains 1d4 + 4 at dawn. Izek can expend charges to cast [[/5. Mechanics/Spells/Finger Of Death.md|finger of death]] (5 charges) or [[/5. Mechanics/Spells/Teleport.md|teleport]] (3 charges) from it (save DC 18). Through the Hand, Vecna can speak to Izek at any time; no one else hears him."
-> >   - name: Amber-Threaded
-> >     desc: "Izek regains 10 hit points at the start of his turn if he has at least 1 hit point. If he took radiant damage since the end of his last turn, this trait doesn't function at the start of his next turn."
-> >   - name: Magic Resistance
-> >     desc: Izek has advantage on saving throws against spells and other magical effects.
-> >   - name: Legendary Resistance (3/Day)
-> >     desc: If Izek fails a saving throw, he can choose to succeed instead.
-> >   - name: Recalled by the Hand
-> >     desc: "The first time Izek is reduced to half his hit points or fewer, the Hand begins to pull him home: green smoke pours off him and the Hand spends 3 charges. At the start of Izek's next turn, he teleports to a place of Vecna's choosing. This is not a spell and can't be dispelled, counterspelled, or prevented by any condition. Until he vanishes, Izek can't be reduced below 1 hit point and takes no actions except Unwritten Step."
-> >   - name: Spellcasting
-> >     desc: "Izek casts spells through the Hand, using Charisma as his spellcasting ability (spell save DC 18, +10 to hit with spell attacks). He requires no material components. He can cast [[/5. Mechanics/Spells/Reset (KPDM).md|reset]] as a bonus action.\n\n3/day each: [[/5. Mechanics/Spells/Counterspell.md|counterspell]], [[/5. Mechanics/Spells/Reset (KPDM).md|reset]]\n\n1/day each: [[/5. Mechanics/Spells/Alter Time Flow (KPDM).md|alter time flow]], [[/5. Mechanics/Spells/Chaotic World (KPDM).md|chaotic world]], [[/5. Mechanics/Spells/Swift Exchange (KPDM).md|swift exchange]], [[/5. Mechanics/Spells/Synaptic Static (XGE).md|synaptic static]], [[/5. Mechanics/Spells/Time Slippage (KPDM).md|time slippage]]"
-> > actions:
-> >   - name: Multiattack
-> >     desc: "Izek makes one Battleaxe attack and one Hand of Vecna attack. He can replace either attack with casting a spell."
-> >   - name: Battleaxe
-> >     desc: "*Melee Weapon Attack:* +12 to hit, reach 10 ft., one target. *Hit:* 15 (2d8 + 6) slashing damage plus 9 (2d8) cold damage."
-> >   - name: Hand of Vecna
-> >     desc: "*Melee Weapon Attack:* +12 to hit, reach 10 ft., one target. *Hit:* 13 (2d6 + 6) slashing damage plus 9 (2d8) cold damage."
-> >   - name: The Whispered Truth (Recharge 5-6)
-> >     desc: "Vecna's voice comes out of Izek's mouth. Each creature of Izek's choice within 60 feet of him that can hear him must make a DC 18 saving throw, using whichever of its saving throw modifiers is lowest. On a failed save, a creature takes 27 (6d8) psychic damage and is Exposed until the end of its next turn: attack rolls against it have advantage, and it can't take reactions. On a successful save, it takes half as much damage and isn't Exposed."
-> > legendary_description: "Legendary Action Uses: 3. Immediately after another creature's turn, Izek can expend a use to take one of the following actions. He regains all expended uses at the start of each of his turns."
-> > legendary_actions:
-> >   - name: Unwritten Step
-> >     desc: Izek teleports, along with any equipment he is wearing or carrying, to an unoccupied space he can see within 30 feet of him.
-> >   - name: Grasp (Costs 2 Actions)
-> >     desc: "Izek makes one Hand of Vecna attack. On a hit, he can drag the target up to 10 feet in a straight line toward a hazard he can see."
-> >   - name: Stir the Pool (Costs 2 Actions)
-> >     desc: "Izek drives his will into the raw magic around him. If a pool of distillate is within 60 feet of him, he chooses one of its surge effects to take place immediately."
-> > source:
-> >   - Homebrew
-> > image: "/4. World Almanac/NPCs/token/izek-strazni-cos.webp"
+> >
 > > ```
 >
 > > [!dm] DM
@@ -299,22 +218,11 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ### Plot Hooks
 > > - He is the party's first proof that Vecna takes people *personally* — not as a distant cosmic threat but as someone who reached into Barovia, picked a specific dying man out of the rubble, and kept him.
 > > - He is [[Yevelda Ovak]]'s thread. She flirted with him in Vallaki (S9); he held a tower door against werewolves alongside [[Faerah Duskrane]] (S15). Every person in the party has a reason to hesitate.
-> > - The amber under his skin is the same craft as the [[Amber Warden]] conduits and [[Marrow]]'s graft. That connection is available *by sight*, with no roll, to anyone who looks at all three — and Marrow's corpse is still sitting uninvestigated in Bruokdon custody, which makes this a reason to finally go look at it.
+> > - The amber under his skin is the same craft as the [[Amber Warden]] conduits and [[Marrow]]'s graft. That connection is available *by sight*, with no roll, to anyone who looks at all three.
 > >
 > > ### Hidden Details
 > >
-> > **How he plays the scene at [[Greyfen Hollow]] (revised 2026-11-13; replaces the earlier "he does not fight" design).** He knows the party is in the caves almost from the moment they come down the Gullet. He can feel the soul-craft move, and very little down there escapes his notice. He doesn't raise the alarm. He waits for them at the Reservoir, in front of the pool, which is where S48 ended.
-> >
-> > 1. **He tells them to leave.** Once, briefly, with no explanation.
-> > 2. **When they don't, Vecna speaks through the Hand.** The party hears only Izek's side of the conversation. Short answers, a pause after each one, the green veining in the arm flaring whenever the other voice speaks.
-> > 3. **Vecna orders him to stop them.** The table should see him hesitate. Then he obeys, and he fights in earnest.
-> > 4. **The Hand recalls him at half HP.** He slams the Hand into the pool to wake the Wardens, and at the start of his next turn he's gone. The escape is guaranteed (see *Recalled by the Hand* in the block). The party's attempts to stop him still matter: they're how the courier case gets torn loose. See the 2026-11-14 session prep.
-> >
-> > **The hesitation beat.** Once during the fight, Vecna demands *finger of death* on [[Yevelda Ovak]]. Izek turns the Hand aside at the last instant and uses something else. Run it as dialogue the party can hear. *Finger of death* averages 61 damage, which is lethal to [[Wisp]], so it's the DM's lever, not a routine action.
-> >
-> > **What he will not do:** gloat, explain, monologue, or answer questions about what the casked distillate is for. He knows. He isn't telling. Play him as a man declining to have a conversation, not a villain withholding a secret.
-> >
-> > **Party relationship.** `partyRelationships` still reads *Friendly* and should stay that way until the S49 fight actually happens — as of now the party has no reason to think he's anything but a man who fought beside them and went missing. Flip it after Greyfen Hollow, and "Enemy" may still be the wrong word for it.
+> > S49 (2026-11-14): defeated; Redgrave severed the Hand with the Sunsword and remade him fully human in Limbo. The Hand returned to Vecna. He still carries the courier case.
 > >
 > > **Campaign-bible dependency.** The bible currently slots Izek into Act II, Arc 3 ("Claim a Vessel") as a rescue-or-mercy dilemma. This early reappearance changes that; the DM has said the bible will be revised but is not making that change yet, so the Act II text stands as written for now.
 > >
@@ -327,8 +235,6 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > He is NOT controlled, charmed, or compelled. He is lucid, and he is choosing this. Vecna gave him the arm when he was nothing, and saved his life at Ravenloft when he was dying, and Izek pays what he owes — the same bond he had to Vallakovich, transplanted whole onto a worse master. He is not happy. He is not conflicted enough to stop.
 > >
 > > He knows what the casked distillate leaving Greyfen Hollow is for. He will not say, and he cannot be made to.
-> >
-> > [[Yevelda Ovak]] does not know any of this yet.
 > >
 > > ### General Notes
 > > **Stat block redesign (2026-11-13).** Rebuilt again at the DM's direction. The CR 17 deterrent below was too weak to stand up to the whole party solo, and the scene is now a real fight. Changes: HP raised to 325. A Hand of Vecna trait adds +2d8 cold to every hit, *finger of death* and *teleport* from charges, and cold resistance. Spellcasting adds Deep Magic (KPDM) reality-bending spells (*alter time flow*, *chaotic world*, *time slippage*, *reset*, *swift exchange*) plus *synaptic static* and *counterspell*. **The Whispered Truth** replaces Pyre of the Whispered One: each target saves with its *lowest* modifier. Regeneration is 10 per round, and radiant damage switches it off. The guaranteed exit is now **Recalled by the Hand**.

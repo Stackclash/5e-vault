@@ -3,16 +3,15 @@ obsidianUIMode: preview
 date: 2026-11-14
 session_number: 49
 party_level: 11
-summary: "Izek fought the party across the glowing green pool, and they fought back hard. Redgrave smashed the feed pipes that ran into the pool while the battle raged. When Izek finally fell, the fiendish hand on his arm began a spell to carry him away, and Redgrave brought the Sunsword down and sheared the arm off. The severed arm rose into the air and seized Izek; Redgrave and Yevelda grabbed hold, and all four vanished.
-
+summary: |-
+  Izek fought the party across the glowing green pool, and they fought back hard. Redgrave smashed the feed pipes that ran into the pool while the battle raged. When Izek finally fell, the fiendish hand on his arm began a spell to carry him away, and Redgrave brought the Sunsword down and sheared the arm off. The severed arm rose into the air and seized Izek; Redgrave and Yevelda grabbed hold, and all four vanished.
 
   They came to in a place with no shape, which they later learned was Limbo, where nothing held together except by force of will. As their very selves began to drift apart, Redgrave prayed to Gond, and Gond answered: anything was possible here, if Redgrave would only exert his will. Redgrave built a road leading to a door, drew Yevelda and Izek to himself, and remade Izek's body, stripping away everything demonic until he was fully human again. The arm was gone. Then Redgrave willed a portal open and brought the three of them home.
 
-
-  Back in the caves, Wisp, Faerah, and Roark had no way to follow. Roark smashed the dormant Wardens, then used the pendant Mistress Lyssandra Veil had given him to reach the Umbral Athenaeum. Redgrave, Yevelda, and Izek returned as members of the Athenaeum's Council arrived. The party told them everything, and Professor Gousse agreed to investigate the green pool."
+  Back in the caves, Wisp, Faerah, and Roark had no way to follow. Roark smashed the dormant Wardens, then used the pendant Mistress Lyssandra Veil had given him to reach the Umbral Athenaeum. Redgrave, Yevelda, and Izek returned as members of the Athenaeum's Council arrived. The party told them everything, and Professor Gousse agreed to investigate the green pool.
 fc-date: 973-2-31
 fc-end: 973-2-31
-timelines: 
+timelines:
   - COS
 aat-render-enabled: true
 fc-category: Session
@@ -38,7 +37,7 @@ quests:
 items:
   - "[[4. World Almanac/Items/Sunsword.md|Sunsword]]"
   - "[[4. World Almanac/Items/Lyssandra's Pendant.md|Lyssandra's Pendant]]"
-  - "[[5. Mechanics/Items/Hand Of Vecna.md|Hand Of Vecna]]"
+  - "[[4. World Almanac/Items/The Hand of Vecna.md|The Hand of Vecna]]"
 factions:
   - "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
 wrapped: true

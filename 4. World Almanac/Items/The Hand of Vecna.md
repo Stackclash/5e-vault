@@ -9,7 +9,8 @@ curse: ""
 images: []
 gist: "Vecna's severed hand, grafted to Izek Strazni as his fiend arm until Redgrave cut it off (S49); it has escaped back to Vecna."
 summary: ""
-revealed: {}
+revealed:
+  Midnight Covenant: false
 reveal: {}
 facts: []
 relationships: []
