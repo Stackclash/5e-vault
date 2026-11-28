@@ -4,7 +4,7 @@ party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 world: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 tags:
   - campaign
-summary: ""
+summary: "Drawn into the mists of Barovia, the Midnight Covenant destroyed Strahd von Zarovich, only to learn that his fall was the last thing Vecna needed to break free of his amber prison. Now, in the lands beyond the mists, they hunt Vecna and the followers working in his shadow before he can bring the ruin he promised upon the world."
 site_slug: "hunt-for-vecna"
 ---
 > [!infobox]
