@@ -14,26 +14,29 @@ function pinRulesLookup() {
   })
 }
 
-// Collapse Properties once each time a note opens in a pane or switches mode; clicking
-// "Properties" still expands them, and they stay open until the pane shows another note or mode.
+// Keep Properties collapsed whenever a pane shows a note, unless the DM expanded them there.
+// A click by the DM on the Properties heading counts for that pane until it shows another note
+// or mode. Programmatic clicks (ours) are not trusted events, so they never count.
 function collapsePropertiesOnOpen() {
-  const handled = new WeakMap()
+  const userToggled = new WeakMap()
   let queued = false
+  const keyOf = view => `${view.file.path}|${view.getMode()}`
   const visible = el => el.offsetParent !== null
   const run = () => {
     queued = false
     for (const leaf of app.workspace.getLeavesOfType('markdown')) {
       const view = leaf.view
-      if (!view?.file) continue
-      const key = `${view.file.path}|${view.getMode()}`
-      if (handled.get(leaf) === key) continue
+      if (!view?.file || userToggled.get(leaf) === keyOf(view)) continue
       const box = [...view.containerEl.querySelectorAll('.metadata-container')].find(visible)
-      if (!box) continue
-      handled.set(leaf, key)
-      if (!box.classList.contains('is-collapsed')) box.querySelector('.metadata-properties-heading')?.click()
+      if (box && !box.classList.contains('is-collapsed')) box.querySelector('.metadata-properties-heading')?.click()
     }
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run) } }
+  document.addEventListener('click', ev => {
+    if (!ev.isTrusted || !ev.target.closest?.('.metadata-properties-heading')) return
+    const leaf = app.workspace.getLeavesOfType('markdown').find(l => l.view?.containerEl.contains(ev.target))
+    if (leaf?.view?.file) userToggled.set(leaf, keyOf(leaf.view))
+  }, true)
   new MutationObserver(queue).observe(document.body, { childList: true, subtree: true })
   app.workspace.on('layout-change', queue)
   app.workspace.on('file-open', queue)
