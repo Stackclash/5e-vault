@@ -332,3 +332,6 @@
 
 /* Gist-strip callouts (e.g. the PC tagline): the input reads as a line of text */
 .callout[data-callout="gist"] input { background: transparent; border: none; box-shadow: none; width: 100%; }
+
+/* Rules & Spells lookup (J1): no Properties header above the search box */
+.rules-lookup .metadata-container { display: none; }

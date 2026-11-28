@@ -7,16 +7,41 @@ function pinRulesLookup() {
       if (!file) return
       if (app.workspace.getLeavesOfType('markdown').some(l => l.view?.file?.path === notePath)) return
       const leaf = app.workspace.getRightLeaf(false)
-      await leaf.openFile(file, { active: false })
-      leaf.setPinned(true)
+      await leaf.setViewState({ type: 'markdown', state: { file: file.path, mode: 'preview' }, pinned: true })
     } catch (e) {
       console.error(`Rules lookup pin failed: ${e.message}`)
     }
   })
 }
 
+// Collapse Properties once each time a note opens in a pane or switches mode; clicking
+// "Properties" still expands them, and they stay open until the pane shows another note or mode.
+function collapsePropertiesOnOpen() {
+  const handled = new WeakMap()
+  let queued = false
+  const visible = el => el.offsetParent !== null
+  const run = () => {
+    queued = false
+    for (const leaf of app.workspace.getLeavesOfType('markdown')) {
+      const view = leaf.view
+      if (!view?.file) continue
+      const key = `${view.file.path}|${view.getMode()}`
+      if (handled.get(leaf) === key) continue
+      const box = [...view.containerEl.querySelectorAll('.metadata-container')].find(visible)
+      if (!box) continue
+      handled.set(leaf, key)
+      if (!box.classList.contains('is-collapsed')) box.querySelector('.metadata-properties-heading')?.click()
+    }
+  }
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(run) } }
+  new MutationObserver(queue).observe(document.body, { childList: true, subtree: true })
+  app.workspace.on('layout-change', queue)
+  app.workspace.on('file-open', queue)
+}
+
 function startup() {
   pinRulesLookup()
+  collapsePropertiesOnOpen()
   try {
     const path = require('path')
     const fs = require('fs')

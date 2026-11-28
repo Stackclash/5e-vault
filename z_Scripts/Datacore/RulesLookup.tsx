@@ -74,8 +74,7 @@ async function openLookup(query) {
   let leaf = app.workspace.getLeavesOfType("markdown").find((l) => l.view?.file?.path === RULES_NOTE)
   if (!leaf) {
     leaf = app.workspace.getRightLeaf(false)
-    await leaf.openFile(file)
-    leaf.setPinned(true)
+    await leaf.setViewState({ type: "markdown", state: { file: file.path, mode: "preview" }, pinned: true })
   }
   app.workspace.revealLeaf(leaf)
   window.dispatchEvent(new CustomEvent(SEARCH_EVENT, { detail: query }))
