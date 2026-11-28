@@ -1,10 +1,10 @@
 Continue the vault migration in this repo (5e-vault, branch v2). Read CLAUDE.md and z_Extra/Vault Design/03 Migration Plan.md first; load the vault-note skill before any note write.
 
 ## Where things stand (2026-11-27)
-Done and committed: everything through G1, and G2 sittings 1-5 (S1-S25 wrapped; last commit 6ff4197a22). Lint 0 errors, 101 warnings (ledger-entity-undecided 38). Index: 185 entities, 889 edges, 125 facts. Check git status first; the tree should be clean apart from .obsidian/.
+Done and committed: everything through G1, and G2 sittings 1-6 (S1-S30 wrapped; last commit e420072add). Lint 0 errors, 97 warnings (ledger-entity-undecided 34). Index: 185 entities, 926 edges, 131 facts. Check git status first; the tree should be clean apart from .obsidian/.
 
 ## Next
-G2: session-by-session reveals, S26 to S48 (sitting 6 = S26-S30).
+G2: session-by-session reveals, S31 to S48 (sitting 7 = S31-S35).
 
 ## How I work with you
 - Proposal first: numbered lines, each with the quoted source passage. I answer by number; write only accepted lines. Silence on a line is not acceptance. If I only list exceptions, the rest are accepted.
@@ -24,8 +24,11 @@ G2: session-by-session reveals, S26 to S48 (sitting 6 = S26-S30).
 - Savid is dead (S17), no location. Lydia and the Vallakovichs are in the Village of Barovia. Izek serves Vecna is former.
 - The Well of Many Worlds is planned, not yet given (active false). Gadof no longer makes Izek dolls. Emil leads the pack; Zuleika stands with him.
 - S23 party present: Redgrave, Seluvis, Yevelda, Marin, Faerah; Seluvis pulled the hut gem.
-- G2 pattern: write a spec (see g2-s2/spec.json) and run g2-apply.js <spec> (ledgers, party, body fill, reveals, public_name, learned edges, wrap), then e8-facts.js <facts.json>. Every entity added to a ledger needs a reveal decision and summary in the same proposal. Many ledgers were name-matched from embedded prep: check each NPC against the record (summary, Events, New NPCs, End of Session Notes), never the Plan or Keep in Mind. Unfilled bodies get filled from the summary, drafted in the proposal. party_present S1-S25: all PCs but Wisp and Roark (DM); they first appear S36. Mechanics items (magic items, notable loot) go in journal items ledgers (DM). Izek travels with the party S12-S16; from S16 he stays with Ireena at Van Richten's Tower (DM), so he is not in S17+ ledgers unless a journal names him. e8-facts.js takes "rumor": false. In body links, Strahd needs [[Strahd Von Zarovich (COS)|...]]; run z_Scripts/JS/link-check.js on new text.
+- G2 pattern: write a spec (see g2-s2/spec.json) and run g2-apply.js <spec> (ledgers, party, body fill, reveals, public_name, learned edges, wrap), then e8-facts.js <facts.json>. Every entity added to a ledger needs a reveal decision and summary in the same proposal. Many ledgers were name-matched from embedded prep: check each NPC against the record (summary, Events, New NPCs, End of Session Notes), never the Plan or Keep in Mind. Unfilled bodies get filled from the summary, drafted in the proposal. party_present S1-S30: all PCs but Wisp and Roark (DM); they first appear S36. Mechanics items (magic items, notable loot) go in journal items ledgers (DM). Izek travels with the party S12-S16; from S16 he stays with Ireena at Van Richten's Tower (DM), so he is not in S17+ ledgers unless a journal names him. e8-facts.js takes "rumor": false. In body links, Strahd needs [[Strahd Von Zarovich (COS)|...]]; run z_Scripts/JS/link-check.js on new text.
 - S23: Strahd took Ireena from Van Richten's Tower and left it in ruin (fact only, no status field). Later the party waved Khazan's Wand of Secrets and the tower slowly began to rebuild itself (DM): file it in the session the journals record it.
+- Yester Hill Axe: Yevelda bought it in Krezk (S26). The axe from the Gulthias Tree (S29) is the Blood Rage Axe (S36 "Bloodrage Axe"); it has no note, plain text only (DM).
+- The wizard from the S27 portal is Mordenkainen (The Mad Mage Of Mount Baratok (COS)), improvised for a visiting player; revealed as public_name "The Portal Wizard" (DM). Remove the public name only when a journal shows the party learning who he is.
+- The Martikovs at the Wizard of Wines (Davian, Elvir, Adrian, Stefania, Dag) were met S27; their Keepers membership edges are still unlearned.
 - NPC notes have no Plan Changelog section; plan changes to NPCs are logged in the commit message.
 
 ## Deferred to the S49 wrap (raise each as a proposal line)
