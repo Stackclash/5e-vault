@@ -23,6 +23,8 @@ An Obsidian vault for planning and running D&D 5e campaigns. There is no build, 
 
 `1. DM Toolkit/Configuration.md` frontmatter key `active_campaign` is the single source of truth. The active world and party are the `world` and `party` fields on that campaign note. Never hardcode them. Per-party state is always a map keyed by the party note's name.
 
+A party can run through more than one campaign (the Midnight Covenant: Curse of Strahd S0–S34, then The Hunt for Vecna from S35). A journal's or prep's campaign is its folder under `Session Journals/` or `Session Prep/`; session numbers continue across a party's campaigns; `active_campaign` names the one being played.
+
 The campaign note is the campaign bible and is DM-only in whole.
 
 ## Finding things
@@ -34,7 +36,7 @@ Read `z_Extra/index/` first. It is generated from frontmatter by the `vault-lint
 | `state.md` | Campaign, party, latest session, in-world date, active quests, unfiled live-session logs, build time |
 | `entities.tsv` | Every NPC, place, faction, item, deity, quest, PC: type, name, aliases, path, parent, status, revealed-to, gist |
 | `edges.tsv` | Every relationship and link: source, type, target, learned-by |
-| `sessions.tsv` | Every journal: number, title, dates, ledger counts, summary |
+| `sessions.tsv` | Every journal: number, title, dates, party, campaign, ledger counts, summary |
 | `facts.tsv` | Every learnable fact and who has learned it |
 
 If the index is missing or older than the newest journal, say so and read frontmatter directly. Dataview, Datacore, and Meta Bind blocks do not render outside Obsidian: resolve rosters and lists from frontmatter, never from query blocks. For NPCs, quests, and factions the content is in frontmatter; the body is view scaffolding.

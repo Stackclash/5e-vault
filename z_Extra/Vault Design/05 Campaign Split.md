@@ -206,6 +206,8 @@ Paths: `CLAUDE.md`, `.claude/skills/vault-note/references/campaign-schemas.md`, 
 
 Rollback: `git checkout <SHA> --` the listed files.
 
+**Done 2026-11-28.** `CLAUDE.md`: the multi-campaign sentence, and `sessions.tsv` row now names party and campaign. `campaign-schemas.md`: journal (folder is the campaign; numbering continues; duplicate rule) and campaign (one note per campaign; `finished`; folder lint rules). `folders-tags.md`: already correct, unchanged. `session-wrap`, `campaign-planner`, `dm-assistant`: no folder or numbering assumptions; unchanged. `session-prep/SKILL.md` and `agents/table-assistant.md`: placeholders now say the template asks for the campaign / the active campaign's folder. Remaining `The Hunt for Vecna` hits in `.claude`, `z_Scripts`, `z_Templates`: the S46 examples (still valid) and this split's own text.
+
 ---
 
 ## S8 [M] Site (5e-vault-site, separate repo)
@@ -223,6 +225,8 @@ Run as an OpenSpec change in that repo (`openspec/changes/`). Runs after S6 is m
 Verify: `yarn test`, `yarn build`, `yarn dev`. Check that the sessions page shows two groups (S0–S34 and S35–S49), that S12 and S46 detail pages still resolve at their old URLs, and that the entity count matches the S0 baseline.
 
 Rollback: revert the change's commits in the site repo. The vault export stays compatible with the old site (S6 only adds fields).
+
+**Progress 2026-11-28 (built before the vault merge, at the DM's request).** Site branch `campaign-parts`, OpenSpec change `openspec/changes/site-groups-sessions-by-campaign/` (proposal, tasks). Implemented as planned; `data/` refreshed from vault `campaign-split@daa1729b34` (only `meta.json` and `sessions.json` changed). Tests: 43 pass on the old export (campaign checks skipped), 45 on the new one. Build passes; no lint errors in the changed files (repo-wide lint noise comes from the untracked `vault/` folder). Checked in the browser on the production build: `/sessions` shows The Hunt for Vecna (S49–S35, 15) above Curse of Strahd (S34–S0, 35); the home strip links to `/sessions/#<slug>` and lands on the group; S0, S12, S46 resolve at their old URLs; no console errors. Not changed: the site title and description still name The Hunt for Vecna (DM's call). Order risk: if the site branch merges before the vault's `main` has the split, the daily sync replaces `data/` with an export without campaigns and `/sessions` falls back to the flat list until the vault merge. Not committed.
 
 ---
 

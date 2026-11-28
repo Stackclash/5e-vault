@@ -38,7 +38,7 @@ New or expanded lore goes into the entity's own note. The prep note links to it.
 
 ## 4. Assemble the prep note
 
-Created from the Session Prep template (`1. DM Toolkit/Session Prep/<Campaign>/<YYYY-MM-DD>.md`). Keep its headings: Resources, Details to Remember, Strong Start, Scenes, Secrets and Clues, Fantastic Locations, Important NPCs, Potential Monsters, Potential Treasure.
+Created from the Session Prep template (`1. DM Toolkit/Session Prep/<Campaign>/<YYYY-MM-DD>.md`; the template asks for the campaign and defaults to the active one). Keep its headings: Resources, Details to Remember, Strong Start, Scenes, Secrets and Clues, Fantastic Locations, Important NPCs, Potential Monsters, Potential Treasure.
 
 - Set `session_number` to the session it targets; link `journal` once that journal exists.
 - **Fantastic Locations** draw on each place's `atmosphere`, `hazards`, and `climate` (for weather).

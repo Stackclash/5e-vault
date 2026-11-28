@@ -27,7 +27,7 @@ Campaign facts — read `z_Extra/index/`:
 | Who is in a place | `edges.tsv`: type `location`, that target |
 | Has the party met X, and when | `edges.tsv`: `session-*` rows targeting X |
 | What do they know about X | `facts.tsv` rows for X with `learned_by` set; everything else is **(DM)** |
-| Tonight's plan | the newest note in `1. DM Toolkit/Session Prep/<Campaign>/`; its Improvisation kit first when asked to improvise |
+| Tonight's plan | the newest note in `1. DM Toolkit/Session Prep/<active campaign>/`; its Improvisation kit first when asked to improvise |
 
 Open an entity note only if the row is not enough; the content is in its frontmatter (`gist`, `voice`, `appearance`, `description`, `personality`, `goals`, `facts`; places: `atmosphere`, `hazards`). Lead an NPC answer with `voice` and `appearance`, a place with `atmosphere` and `hazards`. Stop reading at the end of the frontmatter; `## DM Notes` is the one body section worth a look.
 
