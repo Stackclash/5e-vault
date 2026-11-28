@@ -2,10 +2,14 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Martikov winery and Keepers of the Feather base; the party held it against the dark druids' siege (S28)."
-summary: ""
-revealed: {}
+summary: "The Martikov family's winery. Dark druids took it over and drove the family into a small cottage nearby, until the party cleared them out."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: Dark druids took over the winery, and blights rose from the ground around it.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

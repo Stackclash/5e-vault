@@ -16,13 +16,20 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Places of Interest/Yester Hill.md|Yester Hill]]"
+  - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
 session_number: 30
-party_present: []
+party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs: []
 quests: []
-items: []
+items:
+  - "[[5. Mechanics/Items/Courters Perfume (HHBH).md|Courters Perfume (HHBH)]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -58,15 +65,15 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+N/A
 
 ## Items Of Importance
 7: [[Courters Perfume (HHBH)]]
 
 
 ## What Happened
-Small description.
+- With the second gem recovered, the party spends the day in council, weighing what they have learned, taking stock of allies and resources, and deciding where to make their stand against Strahd
+- The party finishes at [[Yester Hill]] and returns to [[Vallaki]]
 
 ```meta-bind-button
 label: Edit all

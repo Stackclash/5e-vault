@@ -30,9 +30,12 @@ relationships: [ { target: "[[4. World Almanac/Factions/Circle of Eight.md|Circl
 party_relationships: {}
 location: null
 gist: "Mordenkainen, maddened former Circle of Eight leader, beaten by Strahd; his staff and spellbook lost at Tser Falls."
-summary: ""
-revealed: {}
+summary: "A wizard who stepped through a flickering portal in the Wizard of Wines' fields and fought beside the party against the dark druids."
+revealed:
+  Midnight Covenant: true
 reveal: {}
+public_name:
+  Midnight Covenant: The Portal Wizard
 facts: []
 pronounced: BAR-uh-tok
 race: '[[5. Mechanics/Races/Human.md|Human]]'

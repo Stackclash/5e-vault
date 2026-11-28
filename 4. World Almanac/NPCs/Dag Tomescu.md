@@ -4,13 +4,16 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
 condition: healthy
 gist: "Stefania Martikov's husband, living at the Wizard of Wines."
-summary: ""
-revealed: {}
+summary: "Stefania Martikov's husband, whom the party found hiding with the Martikov family near the Wizard of Wines."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships:
   - target: "[[4. World Almanac/NPCs/Stefania Martikov.md|Stefania Martikov]]"
     type: wife
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
 tags:
   - npc
   - compendium/src/5e/cos

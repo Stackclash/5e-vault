@@ -8,8 +8,9 @@ attunement: true
 curse: ""
 images: []
 gist: "The blighted staff taken from the Gulthias Tree on Yester Hill (S29)."
-summary: ""
-revealed: {}
+summary: "A staff the party recovered from the base of the Gulthias Tree on Yester Hill."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []

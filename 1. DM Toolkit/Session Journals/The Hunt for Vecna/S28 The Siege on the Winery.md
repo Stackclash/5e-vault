@@ -17,13 +17,16 @@ locations:
 calendar: Eldoria Calendar
 session_number: 28
 party_present:
-  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs: []
 quests: []
 items: []
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -59,11 +62,10 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- The dark druids plan a ritual on top of [[Yester Hill]]
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
 - [[Yevelda Ovak]] and [[Redgrave]] explore the basement of [[The Wizard of Wines]] and come across a singular [[5. Mechanics/Bestiary/Humanoid/Druid|Druid]] and a group of [[5. Mechanics/Bestiary/Plant/Needle Blight|Needle Blight]]

@@ -17,13 +17,23 @@ locations:
   - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
 session_number: 26
 party_present:
-  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs: []
 quests: []
-items: []
+items:
+  - "[[5. Mechanics/Items/Potion Of Superior Healing.md|Potion Of Superior Healing]]"
+  - "[[5. Mechanics/Items/Potion Of Growth.md|Potion Of Growth]]"
+  - "[[5. Mechanics/Items/Potion Of Hill Giant Strength.md|Potion Of Hill Giant Strength]]"
+  - "[[5. Mechanics/Items/Potion Of Greater Healing.md|Potion Of Greater Healing]]"
+  - "[[5. Mechanics/Items/Potion Of Invisibility.md|Potion Of Invisibility]]"
+  - "[[5. Mechanics/Items/Winged Boots.md|Winged Boots]]"
+  - "[[4. World Almanac/Items/Yester Hill Axe.md|Yester Hill Axe]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -59,10 +69,11 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- 
+N/A
 
 ## Items Of Importance
-Description
+- [[Winged Boots]], from the owner of The Sleek Search, for Faerah's help
+- Potions from The Gracious Pixy
 
 ## What Happened
 - The Gracious Pixy

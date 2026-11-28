@@ -4,13 +4,16 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
 condition: healthy
 gist: "Davian Martikov's son, a vintner at the Wizard of Wines and a member of the Keepers of the Feather."
-summary: ""
-revealed: {}
+summary: "Davian Martikov's son, whom the party found hiding with his family near the Wizard of Wines."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships:
   - target: "[[4. World Almanac/NPCs/Davian Martikov (COS).md|Davian Martikov]]"
     type: father
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
   - target: "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
     type: member
   - target: "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"

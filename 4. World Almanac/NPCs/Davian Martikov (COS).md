@@ -28,15 +28,23 @@ history: >-
   remain estranged. In recent weeks Baba Lysaga's scarecrows and a band of evil
   druids have stolen the remaining two gems and driven Davian's family from the
   winery entirely, leaving the vineyard's future in doubt.
-relationships: [ { target: "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]", type: member, note: senior }, { target: "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]", type: home, note: owner }, { target: "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga]]", type: enemy } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]", type: member, note: senior }
+  - target: "[[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of Wines]]"
+    type: home
+    note: owner
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S27 Trip to the Winery.md|S27 Trip to the Winery]]"
+  - { target: "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga]]", type: enemy }
 party_relationships:
   Midnight Covenant: Ally
 location: >-
   [[4. World Almanac/Places of Interest/The Wizard of Wines.md|The Wizard of
   Wines]]
 gist: "Wereraven patriarch who owns the Wizard of Wines; senior Keeper, estranged from Urwin over a stolen vineyard gem."
-summary: ""
-revealed: {}
+summary: "The head of the Martikov family of the Wizard of Wines. Dark druids drove the family from their winery and left them hiding in a nearby cottage, until the party cleared the druids out."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 pronounced: DAY-vee-an MAR-ti-kov

@@ -1,0 +1,14 @@
+{
+  "4. World Almanac/Places of Interest/The Wizard of Wines.md": [
+    { "text": "Dark druids took over the winery, and blights rose from the ground around it.", "learned": "S27 Trip to the Winery", "locked": false }
+  ],
+  "4. World Almanac/Places of Interest/Yester Hill.md": [
+    { "text": "The dark druids planned a ritual on top of Yester Hill.", "learned": "S28 The Siege on the Winery", "locked": false },
+    { "text": "The Gulthias Tree stands among standing stones at the crown of Yester Hill.", "learned": "S29 Yester Hill Ritual", "locked": false },
+    { "text": "The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.", "learned": "S29 Yester Hill Ritual", "locked": false },
+    { "text": "The vines of the Gulthias Tree seize those who come near and drag them in.", "learned": "S29 Yester Hill Ritual", "locked": false }
+  ],
+  "4. World Almanac/Items/Wizard of Wines Gems.md": [
+    { "text": "The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree on Yester Hill.", "learned": "S29 Yester Hill Ritual", "locked": false }
+  ]
+}

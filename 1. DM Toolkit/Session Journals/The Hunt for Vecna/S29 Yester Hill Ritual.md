@@ -2,7 +2,7 @@
 obsidianUIMode: preview
 date: 2025-01-19
 summary: |-
-  With the captured druid broken by Seluvis's interrogation, the party stormed the crown of Yester Hill and shattered the dark druids' ritual before it could be completed. In the fighting the druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down among the standing stones. As Faerah approached the Gulthias Tree its vines seized her and began dragging her in — but she called on Eilistraee, and a shaft of moonlight lanced down, driving the vines back. At the tree's base they recovered the second of the Wizard of Wines' stolen gems, along with the Yester Hill Axe and the Gulthias Staff.
+  With the captured druid broken by Seluvis's interrogation, the party stormed the crown of Yester Hill and shattered the dark druids' ritual before it could be completed. In the fighting the druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down among the standing stones. As Faerah approached the Gulthias Tree its vines seized her and began dragging her in — but she called on Eilistraee, and a shaft of moonlight lanced down, driving the vines back. At the tree's base they recovered the second of the Wizard of Wines' stolen gems, along with the Blood Rage Axe and the Gulthias Staff.
 fc-date: 973-2-23
 fc-end: 973-2-23
 timelines:
@@ -19,12 +19,18 @@ locations:
   - "[[4. World Almanac/Places of Interest/Yester Hill.md|Yester Hill]]"
 session_number: 29
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs: []
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
+  - "[[4. World Almanac/Items/Gulthias Staff.md|Gulthias Staff]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -60,16 +66,19 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree
 
 ## Items Of Importance
-Description
+- [[Wizard of Wines Gems|The second Wizard of Wines gem]]
+- [[Gulthias Staff]]
+- Blood Rage Axe
 
 ## What Happened
 - [[Seluvis Felo'melorn]] - makes captured druid shit himself
 - The Gulthias Avatar is summoned
-- 
+- The party storms the crown of [[Yester Hill]], breaks the dark druids' ritual, and cuts down the Gulthias Avatar among the standing stones
+- The Gulthias Tree's vines seize [[Faerah Duskrane]], but she calls on Eilistraee and a shaft of moonlight drives them back
+- At the tree's base the party recovers the second gem and the Gulthias Staff
 
 ## Notes
 ### Item Cards

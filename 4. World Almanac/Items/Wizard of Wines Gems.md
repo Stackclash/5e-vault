@@ -12,7 +12,10 @@ summary: "Magic gems tied to the Wizard of Wines vineyard. The party pulled one,
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree on Yester Hill.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S29 Yester Hill Ritual.md|S29 Yester Hill Ritual]]"
 relationships: []
 aliases: []
 tags:

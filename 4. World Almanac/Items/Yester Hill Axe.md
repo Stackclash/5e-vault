@@ -7,9 +7,10 @@ rarity: ""
 attunement: false
 curse: ""
 images: []
-gist: "The greataxe taken from the Gulthias Tree on Yester Hill (S29); Yevelda carries it."
-summary: ""
-revealed: {}
+gist: "The thorn-handled hand axe Yevelda bought at Grate Axpectations in Krezk (S26)."
+summary: "A hand axe with thorns along its handle, which Yevelda bought at Grate Axpectations in Krezk."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []
