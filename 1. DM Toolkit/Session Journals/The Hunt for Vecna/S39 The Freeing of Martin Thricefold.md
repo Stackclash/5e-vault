@@ -5,7 +5,7 @@ summary: In the kidnappers' headquarters the party finished off their foes, taki
 fc-date: 973-2-25
 fc-end: 973-2-25
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

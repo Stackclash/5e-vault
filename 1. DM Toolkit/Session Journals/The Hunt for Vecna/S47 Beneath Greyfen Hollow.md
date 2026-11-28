@@ -6,8 +6,8 @@ summary: |-
   The party found an elevator that carried them down into a cave system. They tried to explore the entrance area quietly, but were discovered and had to fight a group of guards. The party defeated them, closing out the session.
 fc-date: 973-2-31
 fc-end: 973-2-31
-timelines: 
-  - COS
+timelines:
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

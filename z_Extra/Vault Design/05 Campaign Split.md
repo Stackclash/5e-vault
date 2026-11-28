@@ -169,6 +169,10 @@ Paths: S35–S49 journals, `3. The Party/Parties/Midnight Covenant.md`.
 
 Verify: the DM opens both campaign notes and the party note in Obsidian and checks that each timeline shows the right sessions.
 
+**Progress 2026-11-28.** Script `z_Extra/migration/split-timelines.js`; dry run: 15 journals, each output equal to the raw file with only `COS` → `HFV` under `timelines` (S47 and S48 also lose a trailing space after `timelines:`). Changed from the plan: the party note uses one block `COS,HFV` (the timeline plugin's block separator is `,`), which renders both campaigns as one chronology, instead of two blocks. The Hunt for Vecna campaign note's block `COS` → `HFV` moved here from S4. Not touched: `z_Templates/Templater/Party/Party Dashboard.md` renders a timeline named after the party, a separate convention no note uses. Waiting on the DM's approval.
+
+**Done 2026-11-28 (DM approved).** 15 journals retagged; the diff is exactly 15 `COS` → `HFV` lines plus the two trailing-space lines. Campaign note block `HFV`; party note block `COS,HFV`; the schema example (session 48) now reads `timelines: [HFV]` with a comment naming both. Lint 0 errors, 57 warnings; `facts.tsv`/`canon.tsv` identical; roundtrip 0 differ; export byte-identical. Dataview and Datacore reloaded; Dataview counts 34 `COS` (S0 has no timeline, as before), 15 `HFV`. `entities.tsv` changes only by The Hunt for Vecna's new `status` (from S4). Rendering is the DM's to check.
+
 Rollback: `git checkout <SHA> --` the 15 journals and the party note.
 
 ---

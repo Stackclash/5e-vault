@@ -154,7 +154,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false, e
 >
 > > [!tab|no-t] Timelines
 > > ```aat-vertical
-> > COS
+> > COS,HFV
 > > ```
 
 # Notes

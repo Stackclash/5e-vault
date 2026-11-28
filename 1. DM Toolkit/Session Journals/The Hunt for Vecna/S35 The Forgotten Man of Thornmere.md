@@ -5,7 +5,7 @@ summary: "Emerging from the forests of Barovia, the party stepped into a new lan
 fc-date: 973-2-24
 fc-end: 973-2-24
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 calendar: Eldoria Calendar

@@ -5,7 +5,7 @@ summary: "Hurled through the corrupted teleport circle, the Midnight Covenant fo
 fc-date: 973-2-25
 fc-end: 973-2-25
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

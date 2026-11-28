@@ -6,8 +6,8 @@ summary: |-
   The party fought their way deeper into the caves beneath Greyfen Hollow. They found the devices the cult uses to melt down stolen magic items and followed the pipes leading away from them to a glowing green pool crackling with arcane energy. Standing in front of the pool was Izek Strazni. The session ended there.
 fc-date: 973-2-31
 fc-end: 973-2-31
-timelines: 
-  - COS
+timelines:
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

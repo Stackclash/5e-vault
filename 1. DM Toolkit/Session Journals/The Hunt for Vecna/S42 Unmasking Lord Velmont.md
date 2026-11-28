@@ -8,7 +8,7 @@ summary: |-
 fc-date: 973-2-27
 fc-end: 973-2-28
 timelines:
-  - COS
+  - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"

@@ -1,7 +1,7 @@
-built: 2026-11-28T20:33:00.454Z
+built: 2026-11-28T21:10:24.477Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
-campaigns (party): Curse of Strahd S0–S34 finished; The Hunt for Vecna S35–S49
+campaigns (party): Curse of Strahd S0–S34 finished; The Hunt for Vecna S35–S49 active
 latest session: S49 Willed Into Being (played 2026-11-14; in-world 973-2-31 to 973-2-31; wrapped: true)
 latest session locations: Greyfen Hollow, Limbo
 latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md

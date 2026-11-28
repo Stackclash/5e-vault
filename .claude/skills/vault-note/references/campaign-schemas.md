@@ -51,7 +51,7 @@ prep_notes: "[[1. DM Toolkit/Session Prep/<Campaign>/<date>.md|<date>]]"
 fc-date: 973-2-31
 fc-end: 973-2-31
 fc-category: Session
-timelines: [COS]
+timelines: [HFV]              # the campaign's timeline (Curse of Strahd: COS, The Hunt for Vecna: HFV)
 aat-render-enabled: true
 party_present: []             # ledger arrays: links to what was actually encountered
 locations: []
