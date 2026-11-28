@@ -13,6 +13,9 @@ facts:
   - text: The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 Secrets of the Tower.md|S14 Secrets of the Tower]]"
+  - text: While the party was away, the tower was left in smoking ruin.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

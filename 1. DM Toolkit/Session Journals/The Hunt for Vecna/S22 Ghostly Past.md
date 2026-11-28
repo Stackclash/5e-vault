@@ -19,13 +19,21 @@ tags:
 locations:
   - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
 session_number: 22
-party_present: []
+party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+  - "[[5. Mechanics/Items/Helm Of The Minotaur (HHHVI).md|Helm Of The Minotaur (HHHVI)]]"
+  - "[[5. Mechanics/Items/Amulet Of Health.md|Amulet Of Health]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]

@@ -15,19 +15,25 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Places of Interest/Abbey of Saint Markovia.md|Abbey of Saint Markovia]]"
+  - "[[4. World Almanac/Settlements/Krezk.md|Krezk]]"
 session_number: 25
 party_present:
-  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
-  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/The Abbot (COS).md|The Abbot (COS)]]"
+  - "[[4. World Almanac/NPCs/Clovin Belview (COS).md|Clovin Belview (COS)]]"
 quests: []
-items: []
-factions: []
-wrapped: false
+items:
+  - "[[4. World Almanac/Items/Teleportation Gem.md|Teleportation Gem]]"
+  - "[[5. Mechanics/Items/Potion Of Healing.md|Potion Of Healing]]"
+  - "[[5. Mechanics/Items/Potion Of Greater Healing.md|Potion Of Greater Healing]]"
+factions:
+  - "[[4. World Almanac/Factions/Belview Family.md|Belview Family]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -63,11 +69,12 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- [[The Abbot]] plans to placate Strahd by giving him a "perfect" bride
+- [[Redgrave]]'s divination: "When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest."
 
 ## Items Of Importance
-Description
+- [[Teleportation Gem]]
+- Potions of healing and greater healing from [[The Abbot]] and Seluvis's crafting
 
 ## What Happened
 - [[Seluvis Felo'melorn]] crafts the following:

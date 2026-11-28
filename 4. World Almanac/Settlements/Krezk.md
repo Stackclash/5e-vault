@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Regions/Barovia.md|Barovia]]'
 gist: "Barovian village around the Abbey of Saint Markovia; the party visited in S26-S27."
-summary: ""
-revealed: {}
+summary: "A Barovian village, home to the Abbey of Saint Markovia. The party reached it by teleportation gem."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:

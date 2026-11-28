@@ -6,7 +6,10 @@ summary: "A mountain pass where the teleportation gem set the party down after t
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: 

@@ -16,6 +16,8 @@ entity	hash	text
 4. World Almanac/Items/Khazan's Wand of Secrets.md	dad24adf79	Used at growing strength, the wand revealed a hidden door in the tower.
 4. World Almanac/Items/Marrow's Amber Gem.md	b987c25354	The gem can hold a creature's essence, and it held Roark Battleborn's.
 4. World Almanac/NPCs/Anastrasya Karelova (COS).md	dffc886b9b	Anastrasya survived Strahd's wedding-night battle and fled, and Vecna's forces are courting her.
+4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md	951a4a4d05	A crystal pulsing with dark energy was the heart of the hut.
+4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md	bf2104fa9c	An ethereal chest inside could not be reached by mortal hands.
 4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md	540e07e4ee	Baron Vargas believes his festivals' enforced happiness will free Vallaki from Strahd.
 4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md	257a49bca3	Baron Vargas proposed that Ireena marry his son Victor.
 4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md	68eb81064c	Baron Vargas hid in his mansion under guard during Strahd's attack, which enraged Vallaki's villagers.
@@ -32,6 +34,8 @@ entity	hash	text
 4. World Almanac/NPCs/Hesper Crane.md	029c87a380	Hesper Crane's ledger named the network's next contact in Duskferry, known only as 'the Tallyman.'
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	ccf47ae7c9	Strahd wants Ireena and has bitten her twice.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	862f909cab	Ireena's adoptive father had just died, and she wanted him buried before she left.
+4. World Almanac/NPCs/Ireena Kolyana (COS).md	ef444bd41e	Tatyana is an early reincarnation of Ireena.
+4. World Almanac/NPCs/Ireena Kolyana (COS).md	37f072052c	While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.
 4. World Almanac/NPCs/Izek Strazni (COS).md	9da45a241f	Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	fc4fa209c4	Fiona Wachter openly admitted her allegiance to Strahd.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	b4f8aa8a13	Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.
@@ -58,6 +62,14 @@ entity	hash	text
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	fd7077ce01	Delus was a commander in Strahd's army.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	2c3f182ee1	Legend says a dark power keeps Strahd imprisoned in Barovia.
 4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	9d23cc1faf	Strahd is hunting for Ireena and questioned the party about where she was.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	2e6783a70c	In his tome, Strahd dedicates himself to Barovia, the land he conquered.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	35c4d14509	Strahd journeyed to the Amber Temple and made a pact with a malevolent entity there.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	d28cc2ec2d	Strahd was jealous of his brother Sergei and fell in love with Sergei's bride, Tatyana.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	e93486f7e7	At Sergei's wedding, Strahd killed his brother and offered himself to Tatyana; in terror she fled and fell to her death from Castle Ravenloft.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	687864d852	Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.
+4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	767d641a77	A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'
+4. World Almanac/NPCs/The Abbot (COS).md	ce9421fe6c	The Abbot plans to placate Strahd by giving him a 'perfect' bride.
+4. World Almanac/NPCs/Urwin Martikov (COS).md	6428a47992	Urwin is a wereraven.
 4. World Almanac/NPCs/Vecna.md	4e2036448e	Vecna's end goal is to become the God of Truth and dominate reality.
 4. World Almanac/NPCs/Vecna.md	dde97c328e	Redgrave's killing blow on Strahd drew out Strahd's soul, and that was the final piece that freed Vecna from the Amber Temple.
 4. World Almanac/NPCs/Vecna.md	ad92b40d10	Vecna's ascension takes two rituals: the World-Truth Working creates a vacant Truth-domain and stakes his claim to it through a built-in exception, and the Ascension Rite executes that claim.
@@ -74,16 +86,21 @@ entity	hash	text
 4. World Almanac/Places of Interest/Death House.md	f8bcc41f7e	Rose and Thorn were locked in the attic of Death House, and their remains were found there.
 4. World Almanac/Places of Interest/Death House.md	e9e88fe728	The ghosts of Carl and Elisabeth, the house's previous owners, haunt Death House.
 4. World Almanac/Places of Interest/Ruins of Berez.md	277e490ea7	A witch lives in Berez.
+4. World Almanac/Places of Interest/Ruins of Berez.md	df66c625bd	The burgomaster and priest of Berez killed Marina to save her from Strahd's thrall, and in his fury Strahd sent a tidal wave that ruined the town into a swamp.
+4. World Almanac/Places of Interest/Ruins of Berez.md	70299efa3d	The ghosts of Berez relive Marina's fate at night.
 4. World Almanac/Places of Interest/St. Andral's Church.md	72dd37e617	The bones of St. Andral protected the church from Barovia's evil until they were stolen from its crypt.
 4. World Almanac/Places of Interest/St. Andral's Church.md	8e5c570cf6	St. Andral's bones were stolen again during Father Lucian's sermon; once they were returned, their power drove Strahd and his spawn from the church.
 4. World Almanac/Places of Interest/The Amber Temple.md	9b1f5f0d17	A wave of evil overcomes those who approach the Amber Temple, and the temple drains the life force of those inside.
 4. World Almanac/Places of Interest/The Amber Temple.md	40f782e3a3	A lich is imprisoned in amber deep in the temple, above a damaged arcane mechanism whose portal draws in souls for it to consume.
 4. World Almanac/Places of Interest/The Amber Temple.md	8d5cacbf92	Strahd once visited the Amber Temple.
 4. World Almanac/Places of Interest/The Amber Temple.md	b1e9285023	The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
+4. World Almanac/Places of Interest/Tsolenka Pass.md	a7f1ec97eb	A ruined fortress stands at Tsolenka Pass, where a bridge spans a great chasm high above the Luna River.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	edfd504fbd	An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	472bfddf7c	The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.
+4. World Almanac/Places of Interest/Van Richten's Tower.md	bc798bba68	While the party was away, the tower was left in smoking ruin.
 4. World Almanac/Places of Interest/Yester Hill.md	7ee9bcf3ad	More wildlings like Karina are at Yester Hill.
 4. World Almanac/Regions/Barovia.md	a5d65fe2c6	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
 4. World Almanac/Settlements/Thornmere.md	e44831c1db	Thornmere was only a small-scale prototype of Vecna's truth-magic, not the Working itself.
 4. World Almanac/Settlements/Vallaki.md	e5b61c2dcc	Fiona Wachter took power in Vallaki with the party's reluctant consent.
+4. World Almanac/Settlements/Vallaki.md	e1a9114a7e	After the party's return, Vallaki no longer welcomed them.
 4. World Almanac/Settlements/Village of Barovia.md	c2dc28c8c3	A wizard once gathered the townsfolk to rise against Strahd.

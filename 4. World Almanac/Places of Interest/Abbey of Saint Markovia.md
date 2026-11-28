@@ -2,8 +2,9 @@
 obsidianUIMode: preview
 location: '[[4. World Almanac/Settlements/Krezk.md|Krezk]]'
 gist: "The Abbot's abbey in Krezk, home to Vasilka and the Belview family; the party visited in S25."
-summary: ""
-revealed: {}
+summary: "The abbey at Krezk, where the Abbot lives with several mongrelfolk, among them Clovin."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:

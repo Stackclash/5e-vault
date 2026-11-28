@@ -43,6 +43,12 @@ facts:
   - text: Ireena's adoptive father had just died, and she wanted him buried before she left.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S3 The Look of Desperation.md|S3 The Look of Desperation]]"
+  - text: Tatyana is an early reincarnation of Ireena.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+  - text: While the party was away, Strahd took Ireena from Van Richten's Tower and meant to marry her as Tatiana.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
 pronounced: ee-REE-nah kohl-YAH-nah
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: female

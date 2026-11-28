@@ -17,17 +17,20 @@ locations:
   - "[[4. World Almanac/Settlements/Vallaki.md|Vallaki]]"
 session_number: 24
 party_present:
-  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
-  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Urwin Martikov (COS).md|Urwin Martikov (COS)]]"
 quests: []
-items: []
-factions: []
-wrapped: false
+items:
+  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+  - "[[5. Mechanics/Items/Eyes Of Minute Seeing.md|Eyes Of Minute Seeing]]"
+factions:
+  - "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -66,10 +69,12 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - [[Urwin Martikov]] is a member of the Keepers of the Feather
 
 ## Items Of Importance
-Description
+- [[Tome of Strahd]]
 
 ## What Happened
 - The party reads chapter The Corruption of Yester Hill of the Tome of Strahd
+- The party returns to [[Vallaki]] and finds it no longer welcomes them
+- [[Urwin Martikov]] helps them, revealing he is a wereraven and a member of the Keepers of the Feather, a secret order fighting Strahd
 
 ## Inventory
 [[Seluvis Felo'melorn]]

@@ -6,8 +6,9 @@ location: ""
 bases: []
 images: []
 gist: "Krezk family living at the Abbey of Saint Markovia: Clovin, Cyrus, Marzena, Mishka, Otto, and Zygfrek Belview."
-summary: ""
-revealed: {}
+summary: "A family of mongrelfolk who live at the Abbey of Saint Markovia and serve the Abbot. Clovin is one of them."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""

@@ -27,15 +27,23 @@ history: >-
   as the Abbot's manservant, ringing the abbey bell (area S17) to call the
   mongrelfolk to dinner and doling out meals to the sixty-odd madhouse captives
   at his own discretion — which the starving prefer to call cruelty.
-relationships: [ { target: "[[4. World Almanac/Factions/Belview Family.md|Belview Family]]", type: member }, { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }, { target: "[[4. World Almanac/NPCs/The Abbot (COS).md|The Abbot]]", type: serves }, { target: "[[4. World Almanac/Places of Interest/Abbey of Saint Markovia.md|Abbey of Saint Markovia]]", type: works-at } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/Belview Family.md|Belview Family]]", type: member }
+  - { target: "[[5. Mechanics/Deities/Forgotten Realms Lathander.md|The Morninglord]]", type: worships }
+  - { target: "[[4. World Almanac/NPCs/The Abbot (COS).md|The Abbot]]", type: serves }
+  - target: "[[4. World Almanac/Places of Interest/Abbey of Saint Markovia.md|Abbey of Saint Markovia]]"
+    type: works-at
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
 party_relationships:
   Midnight Covenant: Acquaintance
 location: >-
   [[4. World Almanac/Places of Interest/Abbey of Saint Markovia.md|Abbey of
   Saint Markovia]]
 gist: "Mongrelfolk caretaker and manservant to the Abbot at the Abbey of Saint Markovia; rings the bell and doles out meals."
-summary: ""
-revealed: {}
+summary: "A mongrelfolk who lives at the Abbey of Saint Markovia."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 pronounced: CLOH-vin BEL-view

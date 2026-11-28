@@ -18,20 +18,22 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Places of Interest/Ruins of Berez.md|Ruins of Berez]]"
+  - "[[4. World Almanac/Places of Interest/Van Richten's Tower.md|Van Richten's Tower]]"
 session_number: 23
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Marin.md|Marin]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-  - "[[3. The Party/Players/Marin.md|Marin]]"
-  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
 npcs:
   - "[[4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md|Baba Lysagas Creeping Hut (COS)]]"
   - "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Lysaga (COS)]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Wizard of Wines Gems.md|Wizard of Wines Gems]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -67,15 +69,18 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- A crystal pulsing with dark energy was the heart of [[Baba Lysagas Creeping Hut (COS)|Baba Lysaga's creeping hut]]
+- Strahd has invited the party to his wedding to Tatiana
 
 ## Items Of Importance
-Description
+- The crystal from the heart of the hut
 
 ## What Happened
-- The party plans to sneak into [[Baba Lysagas Creeping Hut]] when [[Baba Lysaga]] is talking to shadow Strahd
-- 
+- The party plans to sneak into [[Baba Lysagas Creeping Hut (COS)|Baba Lysagas Creeping Hut]] when [[Baba Lysaga]] is talking to shadow Strahd
+- Under [[Redgrave]]'s silence spell, the party disarms the hut's magical alarms and slips inside
+- They find a crystal pulsing with dark energy at the heart of the tree, and an ethereal chest they cannot reach
+- [[Seluvis Felo'melorn]] pulls the crystal, and the party flees north to [[Van Richten's Tower]]
+- The tower lies in smoking ruin; pinned among the debris is an invitation to Strahd's wedding to Tatiana
 
 ```meta-bind-button
 label: Edit all

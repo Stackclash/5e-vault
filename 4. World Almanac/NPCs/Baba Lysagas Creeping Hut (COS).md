@@ -17,10 +17,17 @@ relationships: [ { target: "[[4. World Almanac/NPCs/Baba Lysaga (COS).md|Baba Ly
 party_relationships: {}
 location: null
 gist: "Baba Lysaga's animated hut at the Ruins of Berez, inert since Seluvis pulled out its stolen Wizard of Wines gem (S23)."
-summary: ""
-revealed: {}
+summary: "Baba Lysaga's house, perched in the branches of a great tree that appeared out of nowhere at the foot of Mount Ghakis. A crystal pulsing with dark energy lay at its heart."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: A crystal pulsing with dark energy was the heart of the hut.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
+  - text: An ethereal chest inside could not be reached by mortal hands.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
 pronounced: null
 race: Animated Construct
 gender: null

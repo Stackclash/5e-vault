@@ -49,6 +49,25 @@ facts:
   - text: Strahd is hunting for Ireena and questioned the party about where she was.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S17 Secrets long Dead.md|S17 Secrets long Dead]]"
+  - text: In his tome, Strahd dedicates himself to Barovia, the land he conquered.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S21 Crossing the Bridge.md|S21 Crossing the Bridge]]"
+  - text: Strahd journeyed to the Amber Temple and made a pact with a malevolent entity there.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+  - text: Strahd was jealous of his brother Sergei and fell in love with Sergei's bride, Tatyana.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+  - text: At Sergei's wedding, Strahd killed his brother and offered himself to Tatyana; in terror she fled and fell to her death from Castle Ravenloft.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S22 Ghostly Past.md|S22 Ghostly Past]]"
+  - text: Strahd invited the party to his wedding to Tatiana, leaving the invitation in the ruins of their tower.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S23 Thieves in the Bog.md|S23 Thieves in the Bog]]"
+  - text: "A divination told Redgrave: 'When the heart no longer beats, the lord's reign will end, but only where he was born will he find rest.'"
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
+    rumor: false
 pronounced: strahd von zah-ROH-vich
 race: '[[5. Mechanics/Bestiary/Undead/Vampire|Vampire]]'
 gender: male

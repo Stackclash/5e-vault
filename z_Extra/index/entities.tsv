@@ -1,6 +1,6 @@
 type	name	aliases	path	parent	status	revealed_to	gist
 campaign	The Hunt for Vecna		1. DM Toolkit/Campaigns/The Hunt for Vecna.md				
-faction:family	Belview Family		4. World Almanac/Factions/Belview Family.md		active		Krezk family living at the Abbey of Saint Markovia: Clovin, Cyrus, Marzena, Mishka, Otto, and Zygfrek Belview.
+faction:family	Belview Family		4. World Almanac/Factions/Belview Family.md		active	Midnight Covenant	Krezk family living at the Abbey of Saint Markovia: Clovin, Cyrus, Marzena, Mishka, Otto, and Zygfrek Belview.
 faction:other	Children of Mother Night		4. World Almanac/Factions/Children of Mother Night.md		active		Barovia's werewolf pack, worshippers of Mother Night; Kiril led it, and Emil Toranescu now does.
 faction:other	Circle of Eight		4. World Almanac/Factions/Circle of Eight.md		active		Faction led by the Mad Mage of Mount Baratok.
 faction:other	Clergy of the Morninglord		4. World Almanac/Factions/Clergy of the Morninglord.md		active		The Morninglord's clergy in Barovia; Donavich is a member.
@@ -14,7 +14,7 @@ faction:house	House Petrovich		4. World Almanac/Factions/House Petrovich.md		act
 faction:house	House Vallakovich		4. World Almanac/Factions/House Vallakovich.md		active	Midnight Covenant	Vallaki's former ruling house under Baron Vargas Vallakovich; Izek Strazni once served it.
 faction:house	House von Zarovich		4. World Almanac/Factions/House von Zarovich.md		active		Strahd's house: Rahadin and Strahd's brides, all dead but Anastrasya Karelova, who escaped, and Gertruda.
 faction:house	House Wachter		4. World Almanac/Factions/House Wachter.md	4. World Almanac/Places of Interest/Wachterhaus.md	active		Lady Fiona Wachter's noble house at Wachterhaus in Vallaki, with Nikolai, Karl, Stella, and the imp Majesto.
-faction:order	Keepers of the Feather		4. World Almanac/Factions/Keepers of the Feather.md		active		The Martikovs' wereraven order secretly fighting Strahd; holds the Wizard of Wines gems, allied with Rictavio.
+faction:order	Keepers of the Feather		4. World Almanac/Factions/Keepers of the Feather.md		active	Midnight Covenant	The Martikovs' wereraven order secretly fighting Strahd; holds the Wizard of Wines gems, allied with Rictavio.
 faction:other	Morgantha's Coven		4. World Almanac/Factions/Morgantha's Coven.md		active		Night hag coven led by Morgantha.
 faction:order	Order of the Silver Dragon		4. World Almanac/Factions/Order of the Silver Dragon.md		active	Midnight Covenant	Fallen knightly order of Argynvostholt under Vladimir Horngaard; Redgrave carries one member's soul.
 faction:cult	Silent Ascendency		4. World Almanac/Factions/Silent Ascendency.md		active	Midnight Covenant	Vecna's mortal cult, draining stolen magic into soul-vessels for his ascension; its Bruokdon cell fell in S44.
@@ -31,13 +31,13 @@ npc	Archmortician Valeris Thorne	Valeris Thorne	4. World Almanac/NPCs/Archmortic
 npc	Archwarden Selvara Kain		4. World Almanac/NPCs/Archwarden Selvara Kain.md	4. World Almanac/Places of Interest/The Umbral Athenaeum.md	healthy		The Umbral Athenaeum's Councilor of Abjuration; a cautious warden who wants dangerous magic kept contained.
 npc	Arrigal (COS)	Arrigal	4. World Almanac/NPCs/Arrigal (COS).md	4. World Almanac/Settlements/Vallaki.md	healthy		Luvash's brother and co-leader of the Vallaki Vistani camp; a cunning assassin sworn to Strahd.
 npc	Baba Lysaga (COS)	Baba Lysaga	4. World Almanac/NPCs/Baba Lysaga (COS).md	4. World Almanac/Places of Interest/Ruins of Berez.md	healthy	Midnight Covenant	Mad witch who believes she is Strahd's true mother; allied with Mab, she hunts the party to avenge him.
-npc	Baba Lysagas Creeping Hut (COS)	Baba Lysaga's Creeping Hut	4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md		dead		Baba Lysaga's animated hut at the Ruins of Berez, inert since Seluvis pulled out its stolen Wizard of Wines gem (S23).
+npc	Baba Lysagas Creeping Hut (COS)	Baba Lysaga's Creeping Hut	4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md		dead	Midnight Covenant	Baba Lysaga's animated hut at the Ruins of Berez, inert since Seluvis pulled out its stolen Wizard of Wines gem (S23).
 npc	Baron Vargas Vallakovich (COS)	Baron Vargas Vallakovich	4. World Almanac/NPCs/Baron Vargas Vallakovich (COS).md	4. World Almanac/Settlements/Village of Barovia.md	healthy	Midnight Covenant	Vallaki's paranoid former burgomaster, head of House Vallakovich and Izek's employer; now alive in the Village of Barovia.
 npc	Beucephalus (COS)	Beucephalus	4. World Almanac/NPCs/Beucephalus (COS).md		healthy		Strahd's nightmare steed, entombed in Crypt 39 beneath Castle Ravenloft.
 npc	Bluto Krogarov (COS)	Bluto Krogarov	4. World Almanac/NPCs/Bluto Krogarov (COS).md	4. World Almanac/Places of Interest/Lake Zarovich.md	healthy		Vallaki's hard-luck drunk fisherman on Lake Zarovich, who kidnapped Arabelle hoping drowning her would change his luck.
 npc	Bray Martikov (COS)	Bray Martikov	4. World Almanac/NPCs/Bray Martikov (COS).md	4. World Almanac/Shops/Blue Water Inn.md	healthy		Urwin and Danika's elder son, a young wereraven at the Blue Water Inn eager to prove himself a Keeper.
 npc	Brom Martikov (COS)	Brom Martikov	4. World Almanac/NPCs/Brom Martikov (COS).md	4. World Almanac/Shops/Blue Water Inn.md	healthy		Urwin and Danika's younger son at the Blue Water Inn, still unaware of his family's Keeper secret.
-npc	Clovin Belview (COS)	Clovin Belview	4. World Almanac/NPCs/Clovin Belview (COS).md	4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	healthy		Mongrelfolk caretaker and manservant to the Abbot at the Abbey of Saint Markovia; rings the bell and doles out meals.
+npc	Clovin Belview (COS)	Clovin Belview	4. World Almanac/NPCs/Clovin Belview (COS).md	4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	healthy	Midnight Covenant	Mongrelfolk caretaker and manservant to the Abbot at the Abbey of Saint Markovia; rings the bell and doles out meals.
 npc	Corwin Vantor		4. World Almanac/NPCs/Corwin Vantor.md	4. World Almanac/Settlements/Bruokdon.md	dead		Dead monster-hunter who built a doppelganger-detecting heartbeat device for Lyssandra Veil; killed by Ascendency agents at the handoff (S44).
 npc	Cyrus Belview (COS)	Cyrus Belview	4. World Almanac/NPCs/Cyrus Belview (COS).md	4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	healthy		Mongrelfolk servant keeping the Abbey of Saint Markovia in order for the Abbot; Morgantha counts him an asset.
 npc	Dag Tomescu		4. World Almanac/NPCs/Dag Tomescu.md	4. World Almanac/Places of Interest/The Wizard of Wines.md	healthy		Stefania Martikov's husband, living at the Wizard of Wines.
@@ -104,7 +104,7 @@ npc	Stella Wachter (COS)	Stella Wachter	4. World Almanac/NPCs/Stella Wachter (CO
 npc	Strahd Von Zarovich (COS)	Strahd von Zarovich; Vasili von Holtz	4. World Almanac/NPCs/Strahd Von Zarovich (COS).md		dead	Midnight Covenant	Vampire count of Barovia and master of Castle Ravenloft, destroyed by the party (S33); sometimes posed as Vasili von Holtz.
 npc	Strahds Animated Armor (COS)	Strahd's Animated Armor	4. World Almanac/NPCs/Strahds Animated Armor (COS).md		healthy		Strahd's old war armor, animated to defend Castle Ravenloft; masterless now, still patrolling the parapets.
 npc	Szoldar Szoldarovich (COS)	Szoldar Szoldarovich	4. World Almanac/NPCs/Szoldar Szoldarovich (COS).md	4. World Almanac/Settlements/Vallaki.md	healthy	Midnight Covenant	Grim Vallaki wolf hunter, Yevgeni Krushkin's partner, selling wolf meat to feed his family; met S12.
-npc	The Abbot (COS)	The Abbot	4. World Almanac/NPCs/The Abbot (COS).md		healthy		Deva master of the Abbey of Saint Markovia who made the Belviews mongrelfolk and built Vasilka as Strahd's bride.
+npc	The Abbot (COS)	The Abbot	4. World Almanac/NPCs/The Abbot (COS).md		healthy	Midnight Covenant	Deva master of the Abbey of Saint Markovia who made the Belviews mongrelfolk and built Vasilka as Strahd's bride.
 npc	The Mad Mage Of Mount Baratok (COS)	The Mad Mage of Mount Baratok	4. World Almanac/NPCs/The Mad Mage Of Mount Baratok (COS).md		healthy		Mordenkainen, maddened former Circle of Eight leader, beaten by Strahd; his staff and spellbook lost at Tser Falls.
 npc	Thornboldt Thorn Durst (COS)	Thornboldt "Thorn" Durst	4. World Almanac/NPCs/Thornboldt Thorn Durst (COS).md		healthy	Midnight Covenant	Ghost of the younger Durst child at Death House, clinging to his sister Rose.
 npc	Urwin Martikov (COS)	Urwin Martikov	4. World Almanac/NPCs/Urwin Martikov (COS).md	4. World Almanac/Shops/Blue Water Inn.md	healthy	Midnight Covenant	Head elder of Vallaki's council and keeper of the Blue Water Inn; wereraven Keeper estranged from his father Davian.
@@ -118,7 +118,7 @@ npc	Yevgeni Krushkin (COS)	Yevgeni Krushkin	4. World Almanac/NPCs/Yevgeni Krushk
 npc	Zuleika Toranescu (COS)	Zuleika Toranescu	4. World Almanac/NPCs/Zuleika Toranescu (COS).md		healthy		Emil Toranescu's mate in the Children of Mother Night, keeper of the Shrine of Mother Night and its kidnapped children.
 npc	Zygfrek Belview (COS)	Zygfrek Belview	4. World Almanac/NPCs/Zygfrek Belview (COS).md	4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	healthy		Mongrelfolk Belview who guards the Abbey of Saint Markovia's north gate and digs up Krezk graves with Otto.
 party	Midnight Covenant		3. The Party/Parties/Midnight Covenant.md				
-place-of-interest	Abbey of Saint Markovia		4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	4. World Almanac/Settlements/Krezk.md			The Abbot's abbey in Krezk, home to Vasilka and the Belview family; the party visited in S25.
+place-of-interest	Abbey of Saint Markovia		4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	4. World Almanac/Settlements/Krezk.md		Midnight Covenant	The Abbot's abbey in Krezk, home to Vasilka and the Belview family; the party visited in S25.
 place-of-interest	Argynvostholt		4. World Almanac/Places of Interest/Argynvostholt.md	4. World Almanac/Regions/Barovia.md		Midnight Covenant	Barovian mansion of the fallen Order of the Silver Dragon and Vladimir Horngaard's home; holds Argynvost's skull.
 place-of-interest	Castle Ravenloft		4. World Almanac/Places of Interest/Castle Ravenloft.md	4. World Almanac/Regions/Barovia.md		Midnight Covenant	Strahd's castle in Barovia, where the party broke up his wedding (S32); Rahadin and Helga Ruvak work there.
 place-of-interest	Coffin Maker's Shop		4. World Almanac/Places of Interest/Coffin Maker's Shop.md	4. World Almanac/Settlements/Vallaki.md		Midnight Covenant	Henrik Van Der Voort's coffin shop in Vallaki; a teleport stone dropped the party there (S10).
@@ -155,7 +155,7 @@ region	Barovia		4. World Almanac/Regions/Barovia.md	4. World Almanac/Worlds/Eldo
 region	Greenfall		4. World Almanac/Regions/Greenfall.md	4. World Almanac/Worlds/Eldoria.md			Eldoria region holding Bruokdon, Duskferry, Thornmere, and Greyfen Hollow: the Silent Ascendency's smuggling ground.
 settlement	Bruokdon	The Spellforge City	4. World Almanac/Settlements/Bruokdon.md	4. World Almanac/Regions/Greenfall.md			Council-run Greenfall charm-making city of 3,700, where the party broke the Ascendency's cell (S40-S44).
 settlement	Duskferry		4. World Almanac/Settlements/Duskferry.md	4. World Almanac/Regions/Greenfall.md			Ferrymen's Guild river town under Anselm Corrow; the Ascendency's checkpoint, where the Tallyman works.
-settlement	Krezk		4. World Almanac/Settlements/Krezk.md	4. World Almanac/Regions/Barovia.md			Barovian village around the Abbey of Saint Markovia; the party visited in S26-S27.
+settlement	Krezk		4. World Almanac/Settlements/Krezk.md	4. World Almanac/Regions/Barovia.md		Midnight Covenant	Barovian village around the Abbey of Saint Markovia; the party visited in S26-S27.
 settlement	Thornmere		4. World Almanac/Settlements/Thornmere.md	4. World Almanac/Regions/Greenfall.md			Greenfall farming village on the forest edge, Eamon's home; site of Vecna's truth-magic prototype (S35).
 settlement	Vallaki		4. World Almanac/Settlements/Vallaki.md	4. World Almanac/Regions/Barovia.md		Midnight Covenant	Barovian town ruled by Baron Vargas Vallakovich, 12.7 miles from Van Richten's Tower.
 settlement	Village of Barovia		4. World Almanac/Settlements/Village of Barovia.md	4. World Almanac/Regions/Barovia.md		Midnight Covenant	Barovian village of 300 where the party arrived in S1, returning in S10.
@@ -181,6 +181,6 @@ story-item	Sunsword		4. World Almanac/Items/Sunsword.md				The radiant blade of 
 story-item	Teleportation Gem		4. World Almanac/Items/Teleportation Gem.md			Midnight Covenant	A gem keyed to Strahd's teleportation network; dead since Castle Ravenloft fell.
 story-item	The Hand of Vecna		4. World Almanac/Items/The Hand of Vecna.md				Vecna's severed hand, grafted to Izek Strazni as his fiend arm until Redgrave cut it off (S49); it has escaped back to Vecna.
 story-item	Tome of Strahd		4. World Almanac/Items/Tome of Strahd.md			Midnight Covenant	Strahd's own history, written in his hand; the party found it in Van Richten's Tower (S12) and has been reading it chapter by chapter.
-story-item	Wizard of Wines Gems		4. World Almanac/Items/Wizard of Wines Gems.md				The Martikovs' stolen vineyard gems, now returned to the Keepers of the Feather.
+story-item	Wizard of Wines Gems		4. World Almanac/Items/Wizard of Wines Gems.md			Midnight Covenant	The Martikovs' stolen vineyard gems, now returned to the Keepers of the Feather.
 story-item	Yester Hill Axe		4. World Almanac/Items/Yester Hill Axe.md				The greataxe taken from the Gulthias Tree on Yester Hill (S29); Yevelda carries it.
 world	Eldoria		4. World Almanac/Worlds/Eldoria.md				

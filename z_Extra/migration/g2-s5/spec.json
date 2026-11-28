@@ -1,0 +1,21 @@
+{
+  "journals": {
+    "S21 Crossing the Bridge": { "add": { "items": ["4. World Almanac/Items/Tome of Strahd.md"] }, "party": true, "body": "S21.md", "filler": "S21-filler.md" },
+    "S22 Ghostly Past": { "add": { "items": ["4. World Almanac/Items/Tome of Strahd.md", "5. Mechanics/Items/Helm Of The Minotaur (HHHVI).md", "5. Mechanics/Items/Amulet Of Health.md"] }, "party": true },
+    "S23 Thieves in the Bog": { "add": { "locations": ["4. World Almanac/Places of Interest/Van Richten's Tower.md"], "items": ["4. World Almanac/Items/Wizard of Wines Gems.md"] }, "party": true, "body": "S23.md", "filler": "S23-filler.md" },
+    "S24 Secret Allies": { "add": { "factions": ["4. World Almanac/Factions/Keepers of the Feather.md"], "items": ["4. World Almanac/Items/Tome of Strahd.md", "5. Mechanics/Items/Eyes Of Minute Seeing.md"] }, "party": true, "body": "S24.md", "filler": "S24-filler.md" },
+    "S25 The Calm before the Storm": { "add": { "locations": ["4. World Almanac/Settlements/Krezk.md"], "npcs": ["4. World Almanac/NPCs/Clovin Belview (COS).md"], "factions": ["4. World Almanac/Factions/Belview Family.md"],
+      "items": ["4. World Almanac/Items/Teleportation Gem.md", "5. Mechanics/Items/Potion Of Healing.md", "5. Mechanics/Items/Potion Of Greater Healing.md"] }, "party": true, "body": "S25.md", "filler": "S25-filler.md" }
+  },
+  "entities": {
+    "4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md": { "summary": "Baba Lysaga's house, perched in the branches of a great tree that appeared out of nowhere at the foot of Mount Ghakis. A crystal pulsing with dark energy lay at its heart." },
+    "4. World Almanac/Items/Wizard of Wines Gems.md": { "summary": "Magic gems tied to the Wizard of Wines vineyard. The party pulled one, a crystal pulsing with dark energy, from the heart of Baba Lysaga's creeping hut." },
+    "4. World Almanac/Factions/Keepers of the Feather.md": { "summary": "A secret order that fights Strahd from the shadows. Urwin Martikov, a wereraven, is one of its members." },
+    "4. World Almanac/NPCs/Urwin Martikov (COS).md": { "summary": "keep", "edges": [{ "type": "member", "target": "4. World Almanac/Factions/Keepers of the Feather.md", "learned": "S24 Secret Allies" }] },
+    "4. World Almanac/Settlements/Krezk.md": { "summary": "A Barovian village, home to the Abbey of Saint Markovia. The party reached it by teleportation gem." },
+    "4. World Almanac/Places of Interest/Abbey of Saint Markovia.md": { "summary": "The abbey at Krezk, where the Abbot lives with several mongrelfolk, among them Clovin." },
+    "4. World Almanac/NPCs/The Abbot (COS).md": { "summary": "The master of the Abbey of Saint Markovia, who has a plan to placate Strahd by giving him the 'perfect' bride." },
+    "4. World Almanac/NPCs/Clovin Belview (COS).md": { "summary": "A mongrelfolk who lives at the Abbey of Saint Markovia.", "edges": [{ "type": "works-at", "target": "4. World Almanac/Places of Interest/Abbey of Saint Markovia.md", "learned": "S25 The Calm before the Storm" }] },
+    "4. World Almanac/Factions/Belview Family.md": { "summary": "A family of mongrelfolk who live at the Abbey of Saint Markovia and serve the Abbot. Clovin is one of them." }
+  }
+}

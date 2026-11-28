@@ -16,10 +16,14 @@ relationships: [ { target: "[[4. World Almanac/Places of Interest/Abbey of Saint
 party_relationships: {}
 location: null
 gist: "Deva master of the Abbey of Saint Markovia who made the Belviews mongrelfolk and built Vasilka as Strahd's bride."
-summary: ""
-revealed: {}
+summary: "The master of the Abbey of Saint Markovia, who has a plan to placate Strahd by giving him the 'perfect' bride."
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The Abbot plans to placate Strahd by giving him a 'perfect' bride.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S25 The Calm before the Storm.md|S25 The Calm before the Storm]]"
 pronounced: null
 race: Deva (celestial)
 gender: male

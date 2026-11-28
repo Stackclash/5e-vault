@@ -6,8 +6,9 @@ location: ""
 bases: []
 images: []
 gist: "The Martikovs' wereraven order secretly fighting Strahd; holds the Wizard of Wines gems, allied with Rictavio."
-summary: ""
-revealed: {}
+summary: "A secret order that fights Strahd from the shadows. Urwin Martikov, a wereraven, is one of its members."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""

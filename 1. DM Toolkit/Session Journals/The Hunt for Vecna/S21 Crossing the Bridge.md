@@ -20,15 +20,18 @@ locations:
   - "[[4. World Almanac/Places of Interest/Tsolenka Pass.md|Tsolenka Pass]]"
 session_number: 21
 party_present:
-  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Marin.md|Marin]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Seluvis Felo'melorn.md|Seluvis Felo'melorn]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Savid (COS).md|Savid (COS)]]"
 quests: []
-items: []
+items:
+  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -64,11 +67,10 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- In the [[Tome of Strahd]], Strahd dedicates himself to Barovia, the land he conquered
 
 ## Items Of Importance
-Description
+- [[Tome of Strahd]]
 
 ## What Happened
 - [[Seluvis Felo'melorn]] investigates from the top of the guard tower at [[Tsolenka Pass]]

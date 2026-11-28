@@ -8,8 +8,9 @@ attunement: false
 curse: ""
 images: []
 gist: "The Martikovs' stolen vineyard gems, now returned to the Keepers of the Feather."
-summary: ""
-revealed: {}
+summary: "Magic gems tied to the Wizard of Wines vineyard. The party pulled one, a crystal pulsing with dark energy, from the heart of Baba Lysaga's creeping hut."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 relationships: []

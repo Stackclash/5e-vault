@@ -23,7 +23,9 @@ for (const [rel, facts] of Object.entries(sitting)) {
       if (!fs.existsSync(path.join(VAULT, jp))) throw new Error('missing journal ' + jp)
       learned = { [PARTY]: `[[${jp}|${f.learned}]]` }
     }
-    list.items.push(note.doc.createNode(f.locked === false ? { text: f.text, learned } : { text: f.text, learned, locked: true }))
+    const fact = f.locked === false ? { text: f.text, learned } : { text: f.text, learned, locked: true }
+    if (f.rumor === false) fact.rumor = false
+    list.items.push(note.doc.createNode(fact))
   }
   write(note, { dryRun })
   console.log(`${dryRun ? '[dry] ' : ''}${rel}: +${facts.length}`)
