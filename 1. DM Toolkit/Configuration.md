@@ -8,6 +8,7 @@ locations:
   players: 3. The Party/Players
   quests: 3. The Party/Quests
   worlds: 4. World Almanac/Worlds
+  planes: 4. World Almanac/Planes
   regions: 4. World Almanac/Regions
   settlements: 4. World Almanac/Settlements
   pois: 4. World Almanac/Places of Interest
@@ -594,6 +595,29 @@ note_fields:
       tab: infobox
       enum: settlement_wealth
       bulk: true
+  plane:
+    - field: status
+      input: inlineSelect
+      tab: header
+      enum: location_statuses
+      chip: true
+      bulk: true
+    - field: pronounced
+      input: text
+      tab: header
+    - field: gist
+      input: text
+      tab: gist
+      bulk: true
+    - field: atmosphere
+      input: textArea
+      tab: At the Table
+    - field: hazards
+      input: textArea
+      tab: At the Table
+    - field: summary
+      input: textArea
+      tab: Player-Facing
   place-of-interest:
     - field: status
       input: inlineSelect
@@ -1099,6 +1123,7 @@ actions:
 >> >> |||
 >> >> |:---:|:---:|
 >> >> | Worlds | `INPUT[text:locations.worlds]` |
+>> >> | Planes | `INPUT[text:locations.planes]` |
 >> >> | Regions | `INPUT[text:locations.regions]` |
 >> >> | Settlements | `INPUT[text:locations.settlements]` |
 >> >> | Places of Interest | `INPUT[text:locations.pois]` |

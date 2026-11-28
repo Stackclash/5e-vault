@@ -19,8 +19,8 @@ const E = (r, f, m) => add('ERROR', r, f, m), W = (r, f, m) => add('WARN', r, f,
 const ent = new Map(model.entities.map(e => [e.path, e]))
 const isRevealed = p => { const e = ent.get(p); return !e || e.type === 'player' || e.type === 'party' || e.type === 'campaign' || e.type === 'world' || e.revealed.includes(party) }
 const isJournal = p => { const n = model.noteByPath.get(p); return n && n.type === 'session-journal' }
-const ENTITY_TYPES = ['npc', 'region', 'settlement', 'place-of-interest', 'shop', 'faction', 'story-item', 'story-deity', 'story-creature', 'quest']
-const LOCATION_TYPES = ['region', 'settlement', 'place-of-interest', 'shop', 'world']
+const ENTITY_TYPES = ['npc', 'region', 'settlement', 'place-of-interest', 'shop', 'plane', 'faction', 'story-item', 'story-deity', 'story-creature', 'quest']
+const LOCATION_TYPES = ['region', 'settlement', 'place-of-interest', 'shop', 'world', 'plane']
 
 for (const n of model.notes) {
   if (n.error) E('yaml-parse', n.path, n.error)

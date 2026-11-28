@@ -5,7 +5,7 @@ const fs = require('fs')
 const path = require('path')
 const crypto = require('crypto')
 
-const TYPE_TAGS = ['npc', 'region', 'settlement', 'place-of-interest', 'shop', 'world', 'faction',
+const TYPE_TAGS = ['npc', 'region', 'settlement', 'place-of-interest', 'shop', 'world', 'plane', 'faction',
   'story-item', 'story-deity', 'story-creature', 'quest', 'player', 'party', 'campaign', 'session-journal', 'session-prep']
 const SCAN_DIRS = ['1. DM Toolkit/Campaigns', '1. DM Toolkit/Session Journals', '1. DM Toolkit/Session Prep',
   '3. The Party', '4. World Almanac']

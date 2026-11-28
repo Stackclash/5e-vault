@@ -87,6 +87,20 @@ The fields are `type` and `size` (that is what the inventory scripts read), not 
 
 `economic_scale`, `calendar`. No parent.
 
+## Plane — `4. World Almanac/Planes/` — `plane`, `location`
+
+A plane of existence (DM, 2026-11-28). No parent: `location` stays empty, like a world. Places inside a plane name it as their `location`.
+
+```yaml
+pronounced:
+status: ""                    # Configuration.enums.location_statuses
+atmosphere: ""                # the read-aloud line
+hazards: ""                   # what the plane does to visitors
+relationships: []
+```
+
+Plus the common keys (`gist`, `summary`, `revealed`, `reveal`, `facts`, `images`, `aliases`). Unlike a world, a plane is revealed only by an accepted line.
+
 ## Faction — `4. World Almanac/Factions/` — `faction`
 
 ```yaml

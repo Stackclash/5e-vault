@@ -128,6 +128,15 @@ const PARTIALS = {
       'defaultZoom: -1', 'zoomDelta: 0.5', 'unit: miles', 'scale: 1', 'lock: true', 'recenter: true', 'noScrollZoom: true', 'darkMode: false', '```']) },
     dm(),
   ],
+  // Planes (DM, 2026-11-28): no parent, routes, or climate; what is here and who visited.
+  'Tabs - Plane': () => [
+    { name: 'At the Table', lines: [...textArea('atmosphere', 'Atmosphere'), ...textArea('hazards', 'Hazards')] },
+    { name: "What’s Here", lines: [...block(['```dataviewjs', 'await dv.view("views/locations", {current: dv.current()})', '```']), '',
+      ...block(['```dataviewjs', 'await dv.view("views/npcsInLocation", {current: dv.current()})', '```']), '',
+      derived('Visits'), ...sessionsWith('locations')] },
+    player,
+    dm(),
+  ],
   'Tabs - Faction': () => [
     { name: 'At the Table', lines: [...textArea('goals', 'Goals'), ...textArea('resources', 'Resources'), ...text('symbol', 'Symbol'), ...text('motto', 'Motto')] },
     { name: 'Members', lines: inbound(['leader', 'founder', 'member', 'agent', 'former-member'], 'Members') },

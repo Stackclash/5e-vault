@@ -12,10 +12,10 @@ const campaign = dv.page(getLinkPath(config?.active_campaign) ?? "")
 const partyPage = dv.page(getLinkPath(campaign?.party) ?? "")
 const party = partyPage?.file.name ?? ""
 
-const TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "world", "faction", "story-item",
+const TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "world", "plane", "faction", "story-item",
     "story-deity", "story-creature", "quest", "player", "party", "session-journal", "session-prep", "campaign"]
-const LOCATION_TYPES = ["region", "settlement", "place-of-interest", "shop", "world"]
-const ENTITY_TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "faction", "story-item",
+const LOCATION_TYPES = ["region", "settlement", "place-of-interest", "shop", "world", "plane"]
+const ENTITY_TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "plane", "faction", "story-item",
     "story-deity", "story-creature", "quest"]
 // Creatures are never published and PCs show whenever they are in the party, so neither gets a Revealed toggle.
 const REVEAL_TYPES = ENTITY_TYPES.filter(t => t !== "story-creature")
@@ -30,6 +30,7 @@ const DEFAULT_CHIPS = {
     settlement: [{ field: "status", input: "inlineSelect", enum: "location_statuses" }],
     "place-of-interest": [{ field: "status", input: "inlineSelect", enum: "location_statuses" }],
     shop: [{ field: "status", input: "inlineSelect", enum: "location_statuses" }],
+    plane: [{ field: "status", input: "inlineSelect", enum: "location_statuses" }],
     faction: [{ field: "standing", input: "inlineSelect", enum: "party_standings", per_party: true },
               { field: "status", input: "inlineSelect", enum: "faction_statuses" }],
     quest: [{ field: "active", input: "toggle", per_party: true, label: "Active" },

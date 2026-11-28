@@ -1,7 +1,7 @@
 // Shared reader for Configuration.note_fields (one field list per note type; 04 Expansion §2.6).
 // ESM: import with self.require.import("z_Scripts/Dataview/utils/noteFields.js").
 
-export const TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "world", "faction", "story-item",
+export const TYPES = ["npc", "region", "settlement", "place-of-interest", "shop", "world", "plane", "faction", "story-item",
     "story-deity", "story-creature", "quest", "player", "party", "session-journal", "session-prep", "campaign"]
 
 /** Canonical note type from a page's tags (Dataview page or plain frontmatter tags array). */
