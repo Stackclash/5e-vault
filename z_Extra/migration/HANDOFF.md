@@ -4,13 +4,10 @@ Continue the vault migration in this repo (5e-vault, branch v2). Read CLAUDE.md 
 Done and committed: everything through G3. G2 closed (S41 wrapped, 2546696f8f); G3 closed (S44 log filed, S49 wrapped as "S49 Willed Into Being", cc2b6c6599). Every played journal is wrapped; state.md shows no unfiled logs. New location type `plane` (00946eeb4d): 4. World Almanac/Planes, tags plane + location, template World Building/Plane.md; Limbo is the first note. Lint 0 errors, 57 warnings. Check git status first; the tree should be clean apart from .obsidian/.
 
 ## Next
-1. Open S49 follow-ups (below), then H1-H7.
+1. H1-H7. Before H6 deletes this folder: move the deferred items below into the campaign note Plan Changelog as open items, and decide which migration scripts (fm.js, the static renderers, e8-facts.js) to keep in z_Scripts/JS/.
 
-## Open S49 follow-ups (raise each as a proposal line)
-- S49 ledger links 5. Mechanics/Items/Hand Of Vecna.md; the story item 4. World Almanac/Items/The Hand of Vecna.md already exists (holder Vecna, unrevealed). Proposal: swap the ledger entry (wrapped journal: DM must reopen it, or note under Errata) and hold the story item back (revealed: false).
-- Izek DM text (line 26 of the S49 wrap): DM gave the facts (left arm intact, no amber veining, fully human); final wording not yet approved. Drafts: description, goals, Plot Hooks (strike the Marrow's-corpse clause), Hidden Details (replace the scene block, Party relationship paragraph, and "Yevelda does not know" line with one dated S49 line; keep the arm's-origin paragraphs and the bible-dependency note).
-- Izek stat block: the CR 17 block was for the Hand; DM said "maybe it is no longer needed". Propose removing the statblock and monster/cr, monster/size, monster/type facet tags, or replacing it with a plain human block.
-- Izek facts F2-9 to F2-13 stay unlearned (DM accepted).
+## S49 follow-ups: done (36736abdf9)
+- Hand ledger swapped to the story item; Hand held back; Izek DM text rewritten; his CR 17 stat block and monster tags removed. Still stale: Izek General Notes "Stat block redesign (2026-11-13)" paragraph describes the removed block (propose striking it).
 
 ## Deferred to a later session (DM, 2026-11-28)
 - Campaign updates: rework Act II Arc 3 "Claim a Vessel" (Izek is no longer a candidate; Vecna has the Hand back). Options offered: A the Hand seeks a new bearer (Anastrasya), Izek as informant; B Vecna reclaims a trace in Izek (now ruled out: no veining left); C Redgrave as counter-vessel / the Order notices his Limbo remaking. Recommended A+C. Touches the bible's Act II Arc 3, Yevelda and Redgrave tie-ins, the Act II quest step; each change gets a Plan Changelog line.
