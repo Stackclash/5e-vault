@@ -1,11 +1,13 @@
 ---
 obsidianUIMode: preview
-location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
 gist: "Condemned Bruokdon charm-foundry the Silent Ascendency uses to move stolen magic items out of the city; raided in S45."
 revealed:
   Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: The wagon the party turned off its route in S44 was bound for The Cinderworks.
+    learned: {}
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:
