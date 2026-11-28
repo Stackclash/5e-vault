@@ -4,12 +4,17 @@ statblock: inline
 location: "[[4. World Almanac/Settlements/Duskferry.md|Duskferry]]"
 condition: healthy
 gist: "Drow worshipper of Eilistraee at Duskferry who brought Faerah to Naerissa's shrine (S46); her own ties are undecided."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[5. Mechanics/Deities/Drow Eilistraee (MTF).md|Eilistraee]]", type: worships } ]
+relationships:
+  - target: "[[5. Mechanics/Deities/Drow Eilistraee (MTF).md|Eilistraee]]"
+    type: worships
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
 tags:
   - npc
 aliases:
@@ -34,7 +39,7 @@ dislikes: ""
 party_relationships:
   Midnight Covenant: Friendly
 summary: |-
-  A drow woman the party met at Duskferry, who recognized something in Faerah worth acting on and brought her to Naerissa and the shrine. She didn't explain herself further, and the party hasn't learned much about her yet.
+  A drow woman at Duskferry who brought Faerah to Naerissa and the shrine of Eilistraee.
 secrets: ""
 ---
 > [!infobox]

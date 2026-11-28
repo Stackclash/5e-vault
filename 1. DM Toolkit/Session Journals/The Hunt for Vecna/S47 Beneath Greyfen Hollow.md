@@ -5,7 +5,7 @@ session_number: 47
 summary: |-
   The party found an elevator that carried them down into a cave system. They tried to explore the entrance area quietly, but were discovered and had to fight a group of guards. The party defeated them, closing out the session.
 fc-date: 973-2-31
-fc-end: 
+fc-end: 973-2-31
 timelines: 
   - COS
 aat-render-enabled: true
@@ -13,11 +13,11 @@ fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 prep_notes: ""
 party_present:
-  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-  - "[[3. The Party/Players/Wisp.md|Wisp]]"
-  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
-  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 locations:
   - "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 npcs: []
@@ -27,7 +27,7 @@ items: []
 tags:
   - session-journal
 factions: []
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
@@ -63,7 +63,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- The party descended by elevator into a cave system, which is presumably beneath [[Greyfen Hollow]] (to confirm).
+- The party descended by elevator into a cave system beneath [[Greyfen Hollow]].
 - The entrance area is guarded.
 
 Who Did They Meet?

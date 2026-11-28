@@ -4,7 +4,8 @@ statblock: inline
 location: "[[4. World Almanac/Settlements/Duskferry.md|Duskferry]]"
 condition: healthy
 gist: "Elder of Duskferry's dusk elves and Eilistraee shrine-keeper; Faerah's sister guided her out of the Underdark."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts:
   - text: Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.
@@ -13,7 +14,17 @@ facts:
     learned: {}
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[4. World Almanac/Factions/The Unbroken Circle.md|The Unbroken Circle]]", type: member }, { target: "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]", type: leader, note: elder }, { target: "[[5. Mechanics/Deities/Drow Eilistraee (MTF).md|Eilistraee]]", type: cleric-of } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/The Unbroken Circle.md|The Unbroken Circle]]", type: member }
+  - target: "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]"
+    type: leader
+    note: elder
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+  - target: "[[5. Mechanics/Deities/Drow Eilistraee (MTF).md|Eilistraee]]"
+    type: cleric-of
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
 tags:
   - npc
 aliases:

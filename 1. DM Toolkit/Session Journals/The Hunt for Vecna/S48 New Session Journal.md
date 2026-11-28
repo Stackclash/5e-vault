@@ -5,14 +5,19 @@ session_number: 48
 summary: |-
   The party fought their way deeper into the caves beneath Greyfen Hollow. They found the devices the cult uses to melt down stolen magic items and followed the pipes leading away from them to a glowing green pool crackling with arcane energy. Standing in front of the pool was Izek Strazni. The session ended there.
 fc-date: 973-2-31
-fc-end: 
+fc-end: 973-2-31
 timelines: 
   - COS
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-10-17.md|2026-10-17]]"
-party_present: []
+party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 locations:
   - "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 npcs:
@@ -22,8 +27,9 @@ quests:
 items: []
 tags:
   - session-journal
-factions: []
-wrapped: false
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]

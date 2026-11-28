@@ -1,0 +1,18 @@
+{
+  "journals": {
+    "S46 New Session Journal": { "party_present": ["Faerah Duskrane", "Redgrave", "Roark Battleborn", "Wisp", "Yevelda Ovak"], "add": { "npcs": ["4. World Almanac/NPCs/Ostwin Reyes.md"], "factions": ["4. World Almanac/Factions/Dusk Elves of Duskferry.md", "4. World Almanac/Factions/Ferrymen's Guild.md"] }, "body": "S46.md", "filler": "KLI-filler.md", "wrap": false },
+    "S47 New Session Journal": { "party_present": ["Faerah Duskrane", "Redgrave", "Roark Battleborn", "Wisp", "Yevelda Ovak"] },
+    "S48 New Session Journal": { "party_present": ["Faerah Duskrane", "Redgrave", "Roark Battleborn", "Wisp", "Yevelda Ovak"], "add": { "factions": ["4. World Almanac/Factions/Silent Ascendency.md"] } }
+  },
+  "entities": {
+    "4. World Almanac/Settlements/Duskferry.md": { "replace_summary": true, "summary": "A river town between Bruokdon and Greyfen Hollow, where a checkpoint inspects every manifest. A small community of dusk elves tends a shrine to Eilistraee at its edge." },
+    "4. World Almanac/NPCs/Nimrie.md": { "replace_summary": true, "summary": "A drow woman at Duskferry who brought Faerah to Naerissa and the shrine of Eilistraee.",
+      "edges": [{ "type": "worships", "target": "5. Mechanics/Deities/Drow Eilistraee (MTF).md", "learned": "S46 New Session Journal" }] },
+    "4. World Almanac/NPCs/Naerissa.md": { "summary": "keep", "edges": [
+      { "type": "cleric-of", "target": "5. Mechanics/Deities/Drow Eilistraee (MTF).md", "learned": "S46 New Session Journal" },
+      { "type": "leader", "target": "4. World Almanac/Factions/Dusk Elves of Duskferry.md", "learned": "S46 New Session Journal" }] },
+    "4. World Almanac/Factions/Dusk Elves of Duskferry.md": { "summary": "A small community of dusk elves at the edge of Duskferry who tend a shrine to Eilistraee." },
+    "4. World Almanac/Places of Interest/Greyfen Hollow.md": { "replace_summary": true, "summary": "Grey trunks rising out of black water in the marsh beyond Duskferry, with no sound of anything living. An elevator beneath it leads down into caves where the Silent Ascendency melts down stolen magic items." },
+    "4. World Almanac/NPCs/Izek Strazni (COS).md": { "replace_summary": true, "summary": "A man from Vallaki whom Yevelda flirted with during the mob; he left town with the party and fought beside them in the werewolf siege at the tower. Long after Barovia, the party found him standing before a glowing green pool in the caves beneath Greyfen Hollow." }
+  }
+}

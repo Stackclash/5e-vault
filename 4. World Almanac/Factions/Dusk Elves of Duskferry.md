@@ -6,8 +6,9 @@ location: "[[4. World Almanac/Settlements/Duskferry.md|Duskferry]]"
 bases: []
 images: []
 gist: "Reclusive enclave of Underdark escapees and their descendants at Duskferry, led by Naerissa."
-summary: ""
-revealed: {}
+summary: "A small community of dusk elves at the edge of Duskferry who tend a shrine to Eilistraee."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""

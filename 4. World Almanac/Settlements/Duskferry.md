@@ -2,13 +2,14 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
 gist: "Ferrymen's Guild river town under Anselm Corrow; the Ascendency's checkpoint, where the Tallyman works."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:
-summary: A river-crossing trade town downstream of Bruokdon, run by a ferrymen's guild that profits from asking no questions — the last reliable checkpoint before goods leave Greenfall.
+summary: A river town between Bruokdon and Greyfen Hollow, where a checkpoint inspects every manifest. A small community of dusk elves tends a shrine to Eilistraee at its edge.
 resources: []
 population: 450
 terrain: riverside, marshland fringe

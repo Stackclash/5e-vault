@@ -2,13 +2,17 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
 gist: "Drowned deadwood in the Greenfall marsh over the Silent Ascendency's caves, where stolen magic is unmade; Izek waits there (S48)."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
-facts: []
+facts:
+  - text: In the caves beneath Greyfen Hollow, the cult melts stolen magic items down in machines and pipes the result to a glowing green pool crackling with arcane energy.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 New Session Journal.md|S48 New Session Journal]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: GRAY-fen
-summary: A drowned stand of dead trees deep in the Greenfall marsh below Duskferry — officially nothing, unofficially the mouth of a cave system where the Silent Ascendency unmakes stolen magic items into raw magic.
+summary: Grey trunks rising out of black water in the marsh beyond Duskferry, with no sound of anything living. An elevator beneath it leads down into caves where the Silent Ascendency melts down stolen magic items.
 resources: []
 population: 20
 terrain: marsh, flooded deadwood, sinkhole ground, limestone caves
