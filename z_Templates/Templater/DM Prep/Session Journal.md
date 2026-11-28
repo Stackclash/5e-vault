@@ -4,46 +4,40 @@ let formattedDate = ''
 let selectedParty = null
 let selectedCampaign = null
 let latestJournal = null
+let campaignJournal = null
 let newSessionNumber = 0
 let prepNote = null
 try {
   const init = tp.user.templateInit()
   const fields = tp.user.formFields()
-  const { dataview, modalForm, config, path } = init.getPlugins(tp, ['journals', 'preps', 'parties', 'campaigns'])
+  const { dataview, modalForm, config, path } = init.getPlugins(tp, ['journals', 'preps', 'campaigns'])
 
+  // The campaign decides the folder and the party; it defaults to the active campaign.
+  const choices = init.campaignChoices(dataview, config)
   const data = await init.openForm(modalForm, {
     title: "Session Journal Setup",
     name: "session-setup",
     fields: [
-      fields.folderSelect(dataview, "party", "Party", config.locations.parties, "Campaign Party"),
-      fields.date("Date", "Date of Session"),
+      fields.pageSelect("campaign", "Campaign", choices.pages, "Campaign this session belongs to"),
+      fields.date("Date", "Date the session was played", true),
     ],
-    version: "1"
-  })
+    version: "2"
+  }, { values: { campaign: choices.active } })
 
   formattedDate = moment(data.date).format("YYYY-MM-DD")
-  selectedParty = dataview.page(data.party)
+  const ctx = init.sessionContext(dataview, config, data.campaign)
+  await init.confirmIfFinished(tp, ctx.campaign)
+  selectedCampaign = ctx.campaign
+  selectedParty = ctx.party
 
-  // Journals are organized by campaign. Resolve the campaign that owns the selected party,
-  // preferring the active campaign when a party has carried on into a new one.
-  const ownsParty = c => c.party && c.party.path === selectedParty.file.path
-  const activeCampaign = dataview.page(config.active_campaign?.path ?? "")
-  selectedCampaign = activeCampaign && ownsParty(activeCampaign) ? activeCampaign : dataview.pages(`"${config.locations.campaigns}"`).find(ownsParty)
-  if (!selectedCampaign) {
-    throw new Error(`No campaign found whose party is ${selectedParty.file.name}`)
-  }
+  // Numbers continue across all of the party's campaigns. The in-world date and level carry over from the
+  // party's latest journal; the timeline from this campaign's latest journal.
+  latestJournal = ctx.partyLatest
+  campaignJournal = ctx.campaignLatest
+  newSessionNumber = ctx.nextNumber
 
-  // Numbering is per campaign and party: a campaign rerun with a new party starts again at S0.
-  const journals = dataview.pages(`"${path.posix.join(config.locations.journals, selectedCampaign.file.name)}"`)
-    .where(j => j.party?.path === selectedParty.file.path && j.session_number != null)
-    .sort(j => Number(j.session_number), 'desc')
-
-  if (journals.length > 0) {
-    latestJournal = journals[0]
-    newSessionNumber = Number(latestJournal.session_number) + 1
-  }
-
-  const sessionNotes = dataview.pages(`"${config.locations.preps}"`).filter(p => p.file.name === formattedDate)
+  const prepFolder = path.posix.join(config.locations.preps, selectedCampaign.file.name)
+  const sessionNotes = dataview.pages(`"${prepFolder}"`).filter(p => p.file.name === formattedDate)
 
   if (sessionNotes.length > 0) {
     prepNote = sessionNotes[0].file.link
@@ -55,7 +49,7 @@ try {
   //  }
   //  prepNote = dataview.fileLink(newPrepNote.path, false, newPrepNote.basename)
   // }
-  await tp.file.move(path.posix.join(config.locations.journals, selectedCampaign.file.name, `S${newSessionNumber} New Session Journal`), tp.file.find_tfile(tp.file.title))
+  await init.moveFile(tp, path.posix.join(config.locations.journals, selectedCampaign.file.name), `S${newSessionNumber} New Session Journal`)
 } catch (e) {
   templateError = e.message
   console.error(e)
@@ -71,7 +65,7 @@ party_level: <% latestJournal?.party_level ?? '""' %>
 summary: ""
 fc-date: <% latestJournal ? latestJournal['fc-end'] || latestJournal['fc-date'] : '' %>
 fc-end: 
-timelines: <% latestJournal ? `\n  - ${latestJournal.timelines[0]}` : '' %>
+timelines: <% campaignJournal?.timelines?.[0] ? `\n  - ${campaignJournal.timelines[0]}` : '[]' %>
 aat-render-enabled: true
 fc-category: Session
 party: "<% selectedParty ? selectedParty.file.link : '' %>"
