@@ -151,6 +151,10 @@ Propose, then write only the accepted lines:
 
 Rollback: `git checkout <SHA> -- "1. DM Toolkit/Campaigns/The Hunt for Vecna.md"`.
 
+**Progress 2026-11-28.** Proposal sent to the DM. Item 5 (Timelines `COS` → `HFV`) is proposed for S5 instead, so the campaign note's timeline is not empty between batches. Flagged, not resolved: the bible's Power Level says level 10, and S49 (wrapped) records `party_level: 11`.
+
+**Done 2026-11-28.** DM accepted lines 1–7 and resolved the flag: the party is level 11, so the Power Level line now says 11 (plan text; S49 unchanged). Written: `summary` kept; Premise sentence; Fortunes list replaced by a pointer; Baba Lysaga link; `status: active`; `level_range: "10–"` (open upper end, from the S34 end level, since the DM gave no upper bound); two Plan Changelog lines. Lint 0 errors.
+
 ---
 
 ## S5 [J then M] Timelines (D5)

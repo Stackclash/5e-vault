@@ -2,6 +2,8 @@
 obsidianUIMode: preview
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 world: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
+status: active
+level_range: "10–"
 tags:
   - campaign
 summary: "Drawn into the mists of Barovia, the Midnight Covenant destroyed Strahd von Zarovich, only to learn that his fall was the last thing Vecna needed to break free of his amber prison. Now, in the lands beyond the mists, they hunt Vecna and the followers working in his shadow before he can bring the ruin he promised upon the world."
@@ -36,7 +38,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 
 The **[[Midnight Covenant]]** unknowingly freed **[[Vecna]]**, the Whispered One. In the halls of Castle Ravenloft, [[Redgrave]] drove the final blow into Strahd von Zarovich, drawing his soul out with the Amulet of Ravenkind and a stake through the heart. As the castle fell, a beam of purple energy erupted from Mount Ghakis, where the Amber Temple lies — Strahd's death was "the final piece," a voice told them, that broke the seal binding Vecna inside. It promised ruin to come, and named itself (S33). The party knows this; it's the reason the hunt bears his name.
 
-The campaign is set in the world of **[[Eldoria]]**. Barovia's mists are behind them — the current arc centers on **[[Bruokdon]]**, where the party researches Vecna at the Umbral Athenaeum and closes in on the **Silent Ascendency**, his mortal network, while Vecna works to force his ascension into the **God of Truth** and rewrite reality itself.
+The campaign is set in the world of **[[Eldoria]]**. Barovia's mists are behind them — the current arc centers on **[[Bruokdon]]**, where the party researches Vecna at the Umbral Athenaeum and closes in on the **Silent Ascendency**, his mortal network, while Vecna works to force his ascension into the **God of Truth** and rewrite reality itself. The Barovia chapter (S0–S34) is the [[Curse of Strahd]] campaign; this one runs from S35.
 
 > [!note] See **The Hunt — Campaign Arc** below for the full stage-by-stage roadmap, and **Character Tie-Ins** for how each PC's thread intersects it.
 
@@ -52,7 +54,7 @@ Register: gothic and ominous in Barovia; grander and more mythic as the Vecna ar
 
 # Power Level
 
-- **Party:** 5 active PCs at **level 10** (tier 3). Roster: [[Faerah Duskrane]] (Drow), [[Redgrave]] (Warforged Envoy), [[Roark Battleborn]] (Human), [[Wisp]] (Awakened Cat), [[Yevelda Ovak]] (Human). [[Marin]] and [[Seluvis Felo'melorn]] are currently inactive.
+- **Party:** 5 active PCs at **level 11** (tier 3). Roster: [[Faerah Duskrane]] (Drow), [[Redgrave]] (Warforged Envoy), [[Roark Battleborn]] (Human), [[Wisp]] (Awakened Cat), [[Yevelda Ovak]] (Human). [[Marin]] and [[Seluvis Felo'melorn]] are currently inactive.
 - **Lethality: hard but survivable.** Encounters should genuinely threaten the party, but rarely kill outright without bad luck or bad decisions. Player death is on the table as a consequence, not a baseline expectation.
 - **Encounter budgeting:** use the Lazy DM (Sly Flourish) encounter benchmark — the same method surfaced in the [[Midnight Covenant]] infobox. Verify current level and active roster from the party note before building fights.
 - **Magic / rewards:** significant artifacts are in play via the Fortunes of Ravenloft ([[Tome of Strahd]], [[Sunsword]], [[Holy Symbol of Ravenkind]]). Treat major magic items as story-weighted rewards, not routine loot.
@@ -178,14 +180,12 @@ Open questions and hooks the agents should track for continuity:
 - [[Izek Strazni (COS)|Izek Strazni]] — missing since Castle Ravenloft's fall; claimed by Vecna's power in that moment, now bound to serve him *([[Yevelda Ovak]], Act II, Arc 3)*.
 - [[Anastrasya Karelova (COS)|Anastrasya Karelova]] — fled Strahd's wedding battle and survived; a candidate for Vecna's forces to recruit as vessel or enforcer *(Act II, Arc 3)*.
 - The Great Library, reached via the Well of Many Worlds with [[Professor Gousse Windcaller]]'s help — next session; expect Silent Ascendency agents already at work there *(Act I, Arc 3)*. The actual World-Truth Working casting site is separate from the Library and gets identified later, at The Convergence (Act I, Arc 6).
-- **[[Baba Lysaga (COS)|Baba Lysaga]]'s vendetta** — unresolved from the Curse of Strahd arc. She has not forgiven Strahd's death or the theft of her hut's gem, and (barely a week removed from the loss, by her own reckoning) has struck a bargain with [[Mab]], Queen of Air and Darkness and ruler of the Gloaming Court, to intercept the party the moment they cross into fey territory. Mab now holds a debt over the party from however that confrontation resolves — a hook, not a one-off fight.
+- **[[Baba Lysaga (COS)|Baba Lysaga]]'s vendetta** — unresolved from [[Curse of Strahd]]. She has not forgiven Strahd's death or the theft of her hut's gem, and (barely a week removed from the loss, by her own reckoning) has struck a bargain with [[Mab]], Queen of Air and Darkness and ruler of the Gloaming Court, to intercept the party the moment they cross into fey territory. Mab now holds a debt over the party from however that confrontation resolves — a hook, not a one-off fight.
 - The gods' non-interference compact and Roark's father, the Trickster God — background force shaping [[Roark Battleborn]]'s arc; [[Martin Thricefold]] acts as the god's indirect agent.
-- The Fortunes of Ravenloft — where each was found is below; the item notes track who holds them.
+- The Fortunes of Ravenloft — where each was found is in [[Curse of Strahd]]; the item notes track who holds them.
 
 ## Fortunes of Ravenloft
-- [[Tome of Strahd]] — found in Van Richten's Tower (S12)
-- [[Sunsword]] — found with one of the Wizard of Wines gems in Baba Lysaga's Creeping Hut
-- [[Holy Symbol of Ravenkind]] — found in a treasure hoard in the Amber Temple
+Listed in [[Curse of Strahd]]; the item notes track who holds them.
 
 # Locked Canon
 
@@ -217,6 +217,8 @@ COS
 - 2026-11-17: Locked Canon reopened by the DM (E8): the Izek bullet no longer says he serves Vecna (freed in S49); the Marrow bullet records its death in S44 and what the party knows.
 - 2026-11-28 (open): Act II Arc 3 "Claim a Vessel" needs rework. Izek is no longer a candidate (freed in S49, no veining left) and Vecna has the Hand back. Options: A, the Hand seeks a new bearer (Anastrasya) with Izek as informant; C, Redgrave as counter-vessel, with the Order noticing his Limbo remaking. B is ruled out. Touches Act II Arc 3, the Yevelda and Redgrave tie-ins, and the Act II quest step. Not decided.
 - 2026-11-28 (open): The Well of Many Worlds' Limbo leg needs rethinking now that the party has been to Limbo (S49); see that quest's Plan Changelog. Not decided.
+- 2026-11-28: S0–S34 split out into the Curse of Strahd campaign; this campaign runs from S35 (DM).
+- 2026-11-28: Power Level: the party is level 11, not 10 (DM; matches S49's `party_level`).
 
 ```meta-bind-button
 label: Edit all
