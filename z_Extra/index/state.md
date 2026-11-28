@@ -1,6 +1,7 @@
-built: 2026-11-28T19:32:42.247Z
+built: 2026-11-28T20:22:06.378Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
+campaigns (party): The Hunt for Vecna S0–S49
 latest session: S49 Willed Into Being (played 2026-11-14; in-world 973-2-31 to 973-2-31; wrapped: true)
 latest session locations: Greyfen Hollow, Limbo
 latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md
