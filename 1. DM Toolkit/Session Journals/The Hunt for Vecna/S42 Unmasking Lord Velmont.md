@@ -32,7 +32,7 @@ quests: []
 items: []
 factions:
   - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]

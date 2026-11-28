@@ -11,7 +11,8 @@ facts:
   - text: Reyes falsifies or omits manifest entries for 'special cargo' shipments in exchange for payment.
     learned: {}
   - text: Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
   - text: Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"

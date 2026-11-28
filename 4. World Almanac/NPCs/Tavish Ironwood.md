@@ -12,8 +12,9 @@ aliases:
   - Tavish Ironwood
 pronounced: ""
 gist: "Leader of the Bruokdon smugglers the party took in the warehouse raid (S41); a Feeblemind brand shattered his mind when he talked (S42)."
-summary: ""
-revealed: {}
+summary: "The leader of the smugglers moving stolen enchanted items out of Bruokdon. Faerah captured him in the warehouse raid; under questioning he named Lord Velmont as his backer before a hidden Feeblemind brand shattered his mind."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 race: ""

@@ -9,9 +9,11 @@ revealed:
 reveal: {}
 facts:
   - text: Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
   - text: The larger Unbroken Circle congregation lives in the Greenfall wilds.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
 images:
   - z_Assets/PlaceholderImage.png
 relationships:

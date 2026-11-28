@@ -8,7 +8,7 @@ reveal: {}
 facts:
   - text: In the caves beneath Greyfen Hollow, the cult melts stolen magic items down in machines and pipes the result to a glowing green pool crackling with arcane energy.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 New Session Journal.md|S48 New Session Journal]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 An Old Face in the Dark.md|S48 An Old Face in the Dark]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: GRAY-fen

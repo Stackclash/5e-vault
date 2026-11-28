@@ -1,9 +1,9 @@
-built: 2026-11-28T05:36:13.362Z
+built: 2026-11-28T05:44:58.821Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
-latest session: S48 New Session Journal (played 2026-10-17; in-world 973-2-31 to 973-2-31; wrapped: true)
+latest session: S48 An Old Face in the Dark (played 2026-10-17; in-world 973-2-31 to 973-2-31; wrapped: true)
 latest session locations: Greyfen Hollow
-latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 New Session Journal.md
+latest session path: 1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 An Old Face in the Dark.md
 party location (from active PCs): Bruokdon
 recent spotlight: S48: —; S47: —; S46: —
 active quests: Act I - The World-Truth Working; The Hunt; The Second Ledger

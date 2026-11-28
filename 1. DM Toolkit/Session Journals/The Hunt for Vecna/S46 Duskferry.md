@@ -9,7 +9,7 @@ summary: |-
 
   In the morning, still without a proper manifest, the party was sent to the Guildhall Roost. They tried Hesper Crane's code phrase on clerk after clerk, earning only strange looks, until at last they found the Tallyman. They talked him into giving them a manifest, and he pointed them to where the Silent Ascendency's goods are taken.
 
-  With the fog thinning, the party took to the water again, poling downriver through marsh and dead trees toward Greyfen Hollow. A second night passed on the boat before the trees finally closed in — grey trunks rising out of black water, and no sound of anything living. The session ends with the party on the threshold of Greyfen Hollow itself.
+  With the fog thinning, the party took to the water again, poling upriver through marsh and dead trees toward Greyfen Hollow. A second night passed on the boat before the trees finally closed in — grey trunks rising out of black water, and no sound of anything living. The session ends with the party on the threshold of Greyfen Hollow itself.
 fc-date: 973-2-31
 fc-end: 973-2-31
 timelines:
@@ -39,7 +39,7 @@ tags:
 factions:
   - "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]"
   - "[[4. World Almanac/Factions/Ferrymen's Guild.md|Ferrymen's Guild]]"
-wrapped: false
+wrapped: true
 publish: false
 ---
 > [!infobox]
