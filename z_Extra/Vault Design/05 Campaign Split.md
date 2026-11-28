@@ -1,6 +1,6 @@
 # Phase 5: Campaign split (Curse of Strahd / The Hunt for Vecna)
 
-Status: **approved, in progress** (2026-11-28). D1–D7 approved as the defaults below (DM, 2026-11-28). S0 started.
+Status: **done on branches, not merged** (2026-11-28). D1–D7 approved as the defaults below (DM, 2026-11-28). S0–S9 complete on vault `campaign-split` and site `campaign-parts`; merging both to `main` (vault first) and resuming Obsidian Git remain.
 
 Splits the single campaign "The Hunt for Vecna" into two campaigns that share one party and one world:
 
@@ -236,6 +236,12 @@ Rollback: revert the change's commits in the site repo. The vault export stays c
 2. Delete `z_Extra/migration/split-move.js` (and the folder if it is empty).
 3. The DM resumes Obsidian Git. One commit per batch, messages in the existing style, e.g. `split(S3): Curse of Strahd journals and preps moved; learned paths rewritten (DM 2026-11-28)`.
 4. Record the outcome in §1 and mark this plan **done**.
+
+**Done 2026-11-28.** Deleted `split-move.js` and `split-timelines.js` (the folder is gone). Lint 0 errors, 57 warnings, the S0 baseline. `facts.tsv` and `canon.tsv` byte-identical to the S0 baseline: no fact text or learned value changed anywhere in the split. Roundtrip 0 differ. Export dry run against the site branch's `data/`: nothing new. A fresh export is byte-identical to the site branch's `entities.json`, `sessions.json` and `images/`, and to its `meta.json` apart from `exportedAt`.
+
+**Commits.** Vault `campaign-split`: `832b88988f` (S1–S2), `6a6cc87a5d` and `28b136095e` (S3 and the template follow-up), `8e248d3406` (S4), `ad75ab637f` (S5), `daa1729b34` (S6), `6db209755e` (S7), and the S9 commit. Site `campaign-parts`: `6d6dabf` (data), `3561319` (feature).
+
+**Remaining, outward-facing (DM):** merge vault `campaign-split` into `main` and push; then merge site `campaign-parts` into `main` and push (Vercel deploys); switch Obsidian back to `main` and resume Obsidian Git. The site title still names The Hunt for Vecna (DM's call).
 
 ---
 
