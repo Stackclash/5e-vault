@@ -4,7 +4,7 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
 gist: "Athenaeum Councilor of Enchantment who built the smuggling ring Marrow stole while impersonating him; freed by the party, wants revenge."
-summary: "The Bruokdon noble the party freed from the doppelganger who had taken his place."
+summary: "A council member of the Umbral Athenaeum whom the Silent Ascendency held chained beneath his own home while a doppelganger wore his face. The party freed him, and he has worked with them against the Ascendency since."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -16,7 +16,19 @@ facts:
     learned: {}
 images:
   - z_Assets/NPCs/Caldris Velmont.png
-relationships: [ { target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]", type: member }, { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: enemy }, { target: "[[4. World Almanac/NPCs/Marrow.md|Marrow]]", type: enemy } ]
+relationships:
+  - target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
+    type: member
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S42 Unmasking Lord Velmont.md|S42 Unmasking Lord Velmont]]"
+  - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+    type: enemy
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S43 The Two Lord Velmonts.md|S43 The Two Lord Velmonts]]"
+  - target: "[[4. World Almanac/NPCs/Marrow.md|Marrow]]"
+    type: enemy
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
 tags:
   - npc
   - monster/cr/12

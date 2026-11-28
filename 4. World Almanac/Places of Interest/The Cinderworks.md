@@ -2,13 +2,14 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 gist: "Condemned Bruokdon charm-foundry the Silent Ascendency uses to move stolen magic items out of the city; raided in S45."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/PlaceholderImage.png
 pronounced:
-summary: A condemned charm-foundry on Bruokdon's outskirts, officially unsafe and avoided by locals — unofficially a Silent Ascendency consolidation point for stolen magic items moving out of the city.
+summary: A disused foundry outside Bruokdon, the first waypoint for the Silent Ascendency's smuggled magic items leaving the city. The party took it and captured its workers.
 resources: []
 population:
 terrain: outskirts, industrial ruin

@@ -24,6 +24,9 @@ facts:
   - text: The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S40 Secrets of the Silent Ascendency.md|S40 Secrets of the Silent Ascendency]]"
+  - text: Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S43 The Two Lord Velmonts.md|S43 The Two Lord Velmonts]]"
 goals: ""
 resources: ""
 symbol: ""

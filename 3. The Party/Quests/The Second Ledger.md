@@ -54,8 +54,9 @@ tags:
 kind: quest
 parent: "[[3. The Party/Quests/Act I - The World-Truth Working.md|Act I - The World-Truth Working]]"
 gist: "Velmont resumes his identity to trace the Ascendency pipeline: the Cinderworks, the Tallyman in Duskferry, then Greyfen Hollow."
-summary: ""
-revealed: {}
+summary: "Following the Silent Ascendency's smuggled magic items out of Bruokdon: from the Cinderworks, to the Tallyman at Duskferry, and on."
+revealed:
+  Midnight Covenant: true
 facts: []
 giver: "[[4. World Almanac/NPCs/Lord Caldris Velmont.md|Lord Caldris Velmont]]"
 locations:

@@ -19,13 +19,19 @@ locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 session_number: 42
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Lord Caldris Velmont.md|Lord Caldris Velmont]]"
+  - "[[4. World Almanac/NPCs/Professor Gousse Windcaller.md|Professor Gousse Windcaller]]"
+  - "[[4. World Almanac/NPCs/Tavish Ironwood.md|Tavish Ironwood]]"
 quests: []
 items: []
-factions: []
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
 wrapped: false
 publish: false
 ---
@@ -62,11 +68,12 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- [[Tavish Ironwood|Tavish]] named his backer: [[Lord Caldris Velmont]], a council member of [[The Umbral Athenaeum]]
+- The stolen enchanted items are not fenced for coin but drained, their magic siphoned away for power
+- A hidden [[Feeblemind]] brand on Tavish's back triggered as he talked and shattered his mind
 
 ## Items Of Importance
-Description
+N/A
 
 ## What Happened
 - Human Centipede conversation tangent

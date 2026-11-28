@@ -4,8 +4,9 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
 gist: "The Umbral Athenaeum's gnome Councilor of Transmutation, an excitable inventor of magical alloys; met S45."
-summary: ""
-revealed: {}
+summary: "A professor at the Umbral Athenaeum who supplied the party with healing potions, Salamander Fire, and Dust of Disappearance before the Cinderworks job."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:

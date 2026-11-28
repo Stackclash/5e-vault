@@ -4,13 +4,20 @@ statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
 gist: "The Umbral Athenaeum's tiefling Councilor of Illusion; Ascendency agents held her captive after Corwin Vantor's handoff was ambushed (S44)."
-summary: ""
-revealed: {}
+summary: "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (S44)."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/NPCs/Lyssandra Veil.png
-relationships: [ { target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]", type: member }, { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: enemy, note: held captive (S44) } ]
+relationships:
+  - { target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]", type: member }
+  - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+    type: enemy
+    note: held captive (S44)
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
 tags:
   - npc
 aliases:

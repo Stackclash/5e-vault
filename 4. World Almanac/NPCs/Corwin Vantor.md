@@ -4,12 +4,19 @@ statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: dead
 gist: "Dead monster-hunter who built a doppelganger-detecting heartbeat device for Lyssandra Veil; killed by Ascendency agents at the handoff (S44)."
-revealed: {}
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[4. World Almanac/NPCs/Mistress Lyssandra Veil.md|Mistress Lyssandra Veil]]", type: client, note: arranged to acquire the heartbeat prototype }, { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: enemy, note: killed by its agents } ]
+relationships:
+  - target: "[[4. World Almanac/NPCs/Mistress Lyssandra Veil.md|Mistress Lyssandra Veil]]"
+    type: client
+    note: arranged to acquire the heartbeat prototype
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+  - { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: enemy, note: killed by its agents }
 tags:
   - npc
 aliases:
@@ -38,7 +45,7 @@ dislikes: Bureaucracy, being patronized, unfinished work.
 party_relationships:
   Midnight Covenant: Ally
 summary: |-
-  A monster-hunter Lyssandra Veil brought in to build a doppelganger-detection device once the Athenaeum's crisis broke; Roark escorted her to the handoff, nothing more. The party now knows the meeting was ambushed by Silent Ascendency agents and that Corwin was killed defending the device (S44) — Wisp's familiar found his body with the real prototype crushed beneath it, which is what exposed the working device "Roark" had brought back as a fake.
+  A monster hunter who built a device to detect doppelgangers for Mistress Lyssandra Veil. He was killed at the handoff, and Wisp's familiar found his body with the real device crushed beneath it.
 secrets: ""
 ---
 > [!infobox]

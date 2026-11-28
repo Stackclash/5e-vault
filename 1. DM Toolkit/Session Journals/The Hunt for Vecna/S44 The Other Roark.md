@@ -22,9 +22,9 @@ locations:
   - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 session_number: 44
 party_present:
-  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
@@ -36,8 +36,9 @@ npcs:
 quests: []
 items:
   - "[[4. World Almanac/Items/Marrow's Amber Gem.md|Marrow's Amber Gem]]"
-factions: []
-wrapped: false
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]

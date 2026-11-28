@@ -6,8 +6,9 @@ location: "[[4. World Almanac/Settlements/Duskferry.md|Duskferry]]"
 bases: []
 images: []
 gist: "Duskferry's ruling guild under Anselm Corrow; its clerk Ostwin Reyes secretly works for the Ascendency."
-summary: ""
-revealed: {}
+summary: "The guild that works the river at Duskferry; the Silent Ascendency's contact there, the Tallyman, works within it."
+revealed:
+  Midnight Covenant: true
 reveal: {}
 facts: []
 goals: ""

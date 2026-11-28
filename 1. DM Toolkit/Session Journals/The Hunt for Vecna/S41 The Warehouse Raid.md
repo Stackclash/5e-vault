@@ -16,8 +16,13 @@ locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 session_number: 41
 party_present:
+  - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+  - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
-npcs: []
+  - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
+npcs:
+  - "[[4. World Almanac/NPCs/Tavish Ironwood.md|Tavish Ironwood]]"
 quests: []
 items: []
 factions: []
@@ -57,11 +62,10 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-Description of any important information that the party learned.
-Who Did They Meet?
+- The smugglers' leader is [[Tavish Ironwood]]; one of his own bodyguards tried to kill him rather than let him be taken alive
 
 ## Items Of Importance
-Description
+- Crates of minor magical items, the smugglers' haul; the party kept a few choice pieces
 
 ## What Happened
 The party raids the warehouse and clears out the enemies. During the battle Faerah was able to capture the leader of the thieves, Tavish Ironwood.

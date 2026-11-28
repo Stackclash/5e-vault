@@ -17,7 +17,16 @@ facts:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: agent }, { target: "[[4. World Almanac/Places of Interest/The Cinderworks.md|The Cinderworks]]", type: works-at }, { target: "[[4. World Almanac/NPCs/Marrow.md|Marrow]]", type: employer } ]
+relationships:
+  - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+    type: agent
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
+  - target: "[[4. World Almanac/Places of Interest/The Cinderworks.md|The Cinderworks]]"
+    type: works-at
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
+  - { target: "[[4. World Almanac/NPCs/Marrow.md|Marrow]]", type: employer }
 tags:
   - npc
   - monster/cr/8

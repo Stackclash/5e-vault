@@ -37,7 +37,17 @@ facts:
     learned: {}
 images:
   - z_Assets/PlaceholderImage.png
-relationships: [ { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: leader, note: Bruokdon cell }, { target: "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]", type: enemy, note: killed by her (S44) } ]
+relationships:
+  - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+    type: leader
+    note: Bruokdon cell
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+  - target: "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
+    type: enemy
+    note: killed by her (S44)
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
 tags:
   - npc
   - monster/cr/4
@@ -76,8 +86,7 @@ dislikes: Loose ends, being seen clearly, spending resources it can't recover.
 party_relationships:
   Midnight Covenant: Enemy
 summary: |-
-  The party knows the doppelganger that impersonated Lord Caldris Velmont and then Professor Gousse Windcaller (S43) never left Bruokdon. It ambushed Roark Battleborn and Lyssandra Veil at Corwin Vantor's handoff, killed Corwin, took them both captive, and came back wearing Roark's face with a fake device and a cover story that held for days.
-  Faerah Duskrane killed it in a Bruokdon street (S44). The corpse reverted to its true grey form with an amber gem lodged at the base of its neck; the party left the body in place; Redgrave later examined it and took the gem. A cultist taken at the smuggling wagon gave them its name — Marrow — and identified it as the leader of the Ascendency's Bruokdon cell.
+  A doppelganger, leader of the Silent Ascendency's cell in Bruokdon, that wore the faces of Lord Velmont, Professor Gousse, and Roark Battleborn. Faerah killed it in a Bruokdon street, and an amber gem was found lodged at the base of its neck.
 ---
 > [!infobox]
 > ```dataviewjs

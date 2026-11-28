@@ -21,19 +21,22 @@ locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 session_number: 43
 party_present:
-  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
   - "[[4. World Almanac/NPCs/Professor Gousse Windcaller.md|Professor Gousse Windcaller]]"
   - "[[4. World Almanac/NPCs/Mistress Lyssandra Veil.md|Mistress Lyssandra Veil]]"
   - "[[4. World Almanac/NPCs/Lord Caldris Velmont.md|Lord Caldris Velmont]]"
+  - "[[4. World Almanac/NPCs/Marrow.md|Marrow]]"
 quests: []
-items: []
-factions: []
-wrapped: false
+items:
+  - "[[5. Mechanics/Items/Dusk Dagger Rare (GRIFFONSSADDLEBAG2).md|Dusk Dagger Rare (GRIFFONSSADDLEBAG2)]]"
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+wrapped: true
 publish: false
 ---
 > [!infobox]
