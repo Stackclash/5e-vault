@@ -1,15 +1,12 @@
 Continue the vault migration in this repo (5e-vault, branch v2). Read CLAUDE.md and z_Extra/Vault Design/03 Migration Plan.md first; load the vault-note skill before any note write.
 
 ## Where things stand (2026-11-27)
-Done and committed: everything through G1, and G2 for S1-S48 (one-pass review z_Extra/migration/g2-review-S31-S48.md; sittings 7-10, last commit 438c18b8e5). Wrapped: S1-S40, S43-S45, S47, S48. Lint 0 errors, 60 warnings (ledger-entity-undecided 2: Tavish). Check git status first; the tree should be clean apart from .obsidian/.
+Done and committed: everything through G1, and G2 for S1-S48 (review z_Extra/migration/g2-review-S31-S48.md; last commit 3e95b86add). Wrapped: S1-S48 except S41 (the DM is adding its items, then wrap). Lint 0 errors, 57 warnings. Check git status first; the tree should be clean apart from .obsidian/.
 
 ## Next
-Finish G2 (S41, S42, S46 wraps, waiting on the DM), then G3.
-- Tavish Ironwood (new note, line 68) needs a reveal decision and summary; then wrap S42.
-- S41: the items the party kept are deferred (DM); wrap after.
-- S46: the Tallyman scene and Naerissa's story were drafted into the summary and body from the DM's account; wrap once the DM has read them.
-- S48 needs a title that covers meeting Izek again (rename with g2-rename.js "<old>" "<new>").
-- Open: The Ones Who Were Forgotten `completed`?; Skull of Argynvost `location` still Argynvostholt (found in Ravenloft's rubble); Naerissa's two facts and her Unbroken Circle edge, and Reyes's route fact: learned S46?; Greyfen Hollow is downriver of Duskferry, which is upriver of Bruokdon: confirm the geography.
+Close out G2, then G3.
+- S41: wrap once the DM has added its items.
+- Open proposals (raised 2026-11-27, unanswered): The Ones Who Were Forgotten `completed` (DM said S33; the quest is played in S35); Skull of Argynvost returned in S34 (S34 is wrapped: Errata line plus ledger, summary, fact); The Unbroken Circle reveal, so Naerissa's member edge can be learned S46; Greyfen Hollow body says "A half-day's poling below Duskferry" (DM: both upriver).
 
 ## How I work with you
 - Proposal first: numbered lines, each with the quoted source passage. I answer by number; write only accepted lines. Silence on a line is not acceptance. If I only list exceptions, the rest are accepted.
