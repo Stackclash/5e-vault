@@ -90,7 +90,7 @@ try {
       return {
         ...characterClass,
         name: await tp.user.find_file(characterClass.name, '5. Mechanics/Classes'),
-        subClass: await tp.user.find_file(characterClass.subClass, '5. Mechanics/Classes')
+        subClass: await tp.user.find_file(characterClass.subClass, '5. Mechanics/Classes', { prefix: characterClass.name })
       }
     })),
     abilityScores: character.abilityScores,
@@ -99,9 +99,10 @@ try {
     racialTraits: character.racialTraits,
     classFeatures: character.classFeatures,
     feats: character.feats,
-    raceSpells: character.spells.race,
-    classSpells: character.spells.class,
-    featSpells: character.spells.feat,
+    ...(await (async () => {
+      const spells = await tp.user.dndBeyondCharacter.linkSpells(character.spells)
+      return { raceSpells: spells.race, classSpells: spells.class, featSpells: spells.feat }
+    })()),
     currencies: character.currencies,
     inventory: await Promise.all(character.inventory.map(async function(inv) {
       return {

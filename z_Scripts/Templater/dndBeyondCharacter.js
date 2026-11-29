@@ -17,6 +17,16 @@ class DnDBeyondCharacter {
 
   static LEGACY_KEYS = ['abilityScores', 'savingThrows', 'racialTraits', 'classFeatures', 'raceSpells', 'classSpells', 'featSpells']
 
+  // Spell names become links into 5. Mechanics/Spells when the strict matcher finds one (DM, 2026-11-28).
+  static async linkSpells(spells) {
+    const link = async list => Promise.all((list || []).map(async sp => ({ ...sp, name: await findFile(sp.name, '5. Mechanics/Spells') })))
+    return {
+      race: await link(spells.race),
+      feat: await link(spells.feat),
+      class: await Promise.all((spells.class || []).map(async c => ({ ...c, spells: await link(c.spells) }))),
+    }
+  }
+
   static toFrontmatter(value) {
     if (Array.isArray(value)) return value.map(v => DnDBeyondCharacter.toFrontmatter(v))
     if (value === null || typeof value !== 'object') return value
@@ -547,7 +557,7 @@ class DnDBeyondCharacter {
     fm.classes = await Promise.all(this.classes.map(async (characterClass) => {
       return {
         name: await findFile(characterClass.name, '5. Mechanics/Classes'),
-        subClass: await findFile(characterClass.subClass, '5. Mechanics/Classes'),
+        subClass: await findFile(characterClass.subClass, '5. Mechanics/Classes', { prefix: characterClass.name }),
         level: characterClass.level
       }
     }))
@@ -557,9 +567,10 @@ class DnDBeyondCharacter {
     fm.racialTraits = this.racialTraits
     fm.classFeatures = this.classFeatures
     fm.feats = this.feats
-    fm.raceSpells = this.spells.race
-    fm.classSpells = this.spells.class
-    fm.featSpells = this.spells.feat
+    const spells = await DnDBeyondCharacter.linkSpells(this.spells)
+    fm.raceSpells = spells.race
+    fm.classSpells = spells.class
+    fm.featSpells = spells.feat
     fm.currencies = this.currencies
     fm.inventory = await Promise.all(this.inventory.map(async (inv) => {
       return {
