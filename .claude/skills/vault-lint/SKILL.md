@@ -5,11 +5,11 @@ description: Rebuild the agent index and run the vault health check for this D&D
 
 # Vault lint and index
 
-Three read-only scripts over note frontmatter. They share `scripts/vaultModel.js`. None edits a vault note.
+Three scripts over note frontmatter. They share `scripts/vaultModel.js`. None edits a vault note; they write only under `z_Extra/index/` (and the export's `--out`).
 
 ```bash
 node .claude/skills/vault-lint/scripts/buildIndex.js          # writes z_Extra/index/
-node .claude/skills/vault-lint/scripts/lint.js --summary      # counts per rule
+node .claude/skills/vault-lint/scripts/lint.js --summary --write   # counts per rule; --write saves z_Extra/index/lint.tsv
 node .claude/skills/vault-lint/scripts/lint.js --rule <id> --max 999   # every finding for one rule
 node .claude/skills/vault-lint/scripts/export.js --campaign "<name>" --out <dir> [--dry-run]   # site JSON
 ```
@@ -22,7 +22,7 @@ Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. 
 
 ## Order
 
-1. **Lint first**, then build the index. The lint compares the vault to the last index's canon snapshot; building first would hide a changed canon fact.
+1. **Lint first** (with `--write`, so the Fix Notes tab is current), then build the index. The lint compares the vault to the last index's canon snapshot; building first would hide a changed canon fact.
 2. Report errors before warnings. Group by rule; give counts, then the files.
 3. Build the index only when there is no `canon-changed` error, or after the DM has accepted the change.
 
@@ -57,6 +57,7 @@ Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. 
 | `spotlight-not-present` | warn | A journal's `spotlight` PC is missing from `party_present` |
 | `party-location-field` | warn | A party note carries `location`; party location is derived from active PCs |
 | `missing-gist`, `journal-untitled`, `journal-no-fc-end`, `journal-no-prep-link`, `mirrored-edge`, `image-path`, `step-played-no-outcome`, `key-case`, `note-fields` | warn | Housekeeping |
+| `npc-missing-fields`, `location-no-parent`, `location-no-image`, `shop-no-items`, `journal-no-locations` | info | Fields still to fill in. Not counted as warnings; listed on Configuration's Fix Notes tab, which reads `lint.tsv` |
 
 ## What to do with findings
 

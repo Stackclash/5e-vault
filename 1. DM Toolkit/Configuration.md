@@ -1172,66 +1172,436 @@ weather:
 > | **Active World** _(from campaign)_ | `$= dv.page(dv.page('Configuration').active_campaign)?.world ?? '—'` |
 > | **Active Party:** _(from campaign)_ | `$= dv.page(dv.page('Configuration').active_campaign)?.party ?? '—'` |
 
-# Current Party/World Info
-```datacorejsx
-return function View() {
-  const file = dc.useCurrentFile()
-  const campaignLink = file.value("active_campaign")
-  const campaign = dc.useFile(campaignLink?.path)
-  const partyPath = campaign?.value("party")?.path
-  const players = dc.useQuery("@page and #player")
-  const partySize = players.filter(p => p.value("party")?.path === partyPath).length
+> [!tabs]
+> ```meta-bind
+> INPUT[select(class(tabbed), option(Campaign), option(Create), option(Folders), option(Relationships), option(Shops & Pricing), option(Weather), option(Lists), option(Tools)):memory^tab]
+> ```
+>
+> > [!tab|no-t] Campaign
+> > ```dataviewjs
+> > const { today, regionOf, partyLocationPath } = await self.require.import("z_Scripts/Dataview/utils/weatherRoll.js")
+> > const { describe } = await self.require.import("z_Scripts/Dataview/utils/weatherEngine.js")
+> > const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
+> > const campaign = dv.page(getLinkPath(dv.current().active_campaign) ?? "")
+> > const partyPath = getLinkPath(campaign?.party)
+> > const size = dv.pages("#player").where(p => getLinkPath(p.party) === partyPath).length
+> > const active = dv.pages("#player").where(p => p.active && getLinkPath(p.party) === partyPath).length
+> > const date = today()
+> > let pretty = ""
+> > try {
+> >   const name = dv.page(getLinkPath(campaign?.world) ?? "")?.calendar
+> >   const cal = app.plugins.getPlugin("calendarium").api.plugin.calendars.find(c => c.name === name)?.static
+> >   const [y, m, d] = date.split("-").map(Number)
+> >   pretty = cal ? ` (${d} ${cal.months[m - 1]?.name}, ${y})` : ""
+> > } catch (e) {}
+> > const region = regionOf(partyLocationPath())
+> > const rec = region && date ? region.weather?.[date] : null
+> > dv.paragraph([
+> >   `**Party size** ${size} (${active} active)`,
+> >   `**In-world date** ${date || "—"}${pretty}`,
+> >   `**Weather** ${region ? `${region.file.link}: ${rec ? describe(rec) : "not rolled for today"}` : "—"}`,
+> > ].join("<br>"))
+> > ```
+> >
+> > #### Notes by folder (Stats)
+> > ```datacorejsx
+> > return function View() {
+> >   const pages = dc.useQuery(`@page and path("4. World Almanac")`)
+> >   const pagesByGroup = dc.useArray(pages, array => array.groupBy(page => {
+> >     const parentFolderPath = page.$path.substring(0, page.$path.lastIndexOf('/'))
+> >     const parentFolderName = parentFolderPath.substring(parentFolderPath.lastIndexOf("/") + 1)
+> >     return parentFolderName
+> >   })).map(({key: dataKey, rows: dataRows}) => ({
+> >     type: dataKey,
+> >     count: dataRows.length
+> >   }))
+> >   const columns = [
+> >     {
+> >       id: "Type",
+> >       value: (row) => row.type
+> >     },
+> >     {
+> >       id: "Count",
+> >       value: (row) => row.count
+> >     }
+> >   ]
+> >
+> >   return <dc.Table rows={pagesByGroup} columns={columns} />
+> > }
+> > ```
+>
+> > [!tab|no-t] Create
+> > | World Building | Lore | Campaign | Sessions |
+> > |---|---|---|---|
+> > | `BUTTON[create-npc]` | `BUTTON[create-faction]` | `BUTTON[create-campaign]` | `BUTTON[create-session-journal]` |
+> > | `BUTTON[create-location]` | `BUTTON[create-story-item]` | `BUTTON[create-quest]` | `BUTTON[create-session-prep]` |
+> > | `BUTTON[create-shop]` | `BUTTON[create-deity]` | `BUTTON[create-party]` |  |
+> > | `BUTTON[create-world]` | `BUTTON[create-creature]` | `BUTTON[create-player-character]` |  |
+> > | `BUTTON[create-plane]` |  |  |  |
+>
+> > [!tab|no-t] Folders
+> > > [!columns|no-t 3]
+> > >> ## DM Details
+> > >> |||
+> > >> |:---:|:---:|
+> > >> | Session Prep | `INPUT[text:locations.preps]` |
+> > >> | Session Journals | `INPUT[text:locations.journals]` |
+> > >
+> > >> ## Campaign Details
+> > >> |||
+> > >> |:---:|:---:|
+> > >> | Campaigns | `INPUT[text:locations.campaigns]` |
+> > >> | Parties | `INPUT[text:locations.parties]` |
+> > >> | Players | `INPUT[text:locations.players]` |
+> > >> | Quests | `INPUT[text:locations.quests]` |
+> > >
+> > >> ## World Details
+> > >> |||
+> > >> |:---:|:---:|
+> > >> | Worlds | `INPUT[text:locations.worlds]` |
+> > >> | Planes | `INPUT[text:locations.planes]` |
+> > >> | Regions | `INPUT[text:locations.regions]` |
+> > >> | Settlements | `INPUT[text:locations.settlements]` |
+> > >> | Places of Interest | `INPUT[text:locations.pois]` |
+> > >> | Shops | `INPUT[text:locations.shops]` |
+> > >> | NPCs | `INPUT[text:locations.npcs]` |
+> > >> | Monsters | `INPUT[text:locations.monsters]` |
+> > >> | Factions | `INPUT[text:locations.factions]` |
+> > >> | Story Items | `INPUT[text:locations.items]` |
+> > >> | Deities | `INPUT[text:locations.deities]` |
+> > >> | Creatures | `INPUT[text:locations.creatures]` |
+>
+> > [!tab|no-t] Relationships
+> > Read as: *this note* has `type` relationship to the target ("Adrian → father → Davian": Davian is Adrian's father). The **inverse** is how the other side reads it; a gendered inverse is picked by the gender of the note storing the edge. **Symmetric** types read the same both ways (cousin, friend).
+> > `BUTTON[add-relationship-type]`
+> > ```meta-bind-button
+> > label: Add Relationship Type
+> > hidden: true
+> > id: add-relationship-type
+> > style: primary
+> > actions:
+> >   - type: js
+> >     file: z_Scripts/Meta Bind/arrayActions.js
+> >     args:
+> >       action: add
+> >       field: relationship_types
+> >       template: {"type": "", "category": "personal", "inverse": ""}
+> > ```
+> > ```datacorejsx
+> > return function View() {
+> >   const file = dc.useCurrentFile()
+> >   const types = file.value('relationship_types') || []
+> >   const rows = types.map((t, i) => ({ i, t }))
+> >   const md = (content) => <dc.Markdown content={content} sourcePath={file.$path} />
+> >   const CATEGORIES = ['family', 'personal', 'work', 'faction', 'faith', 'place']
+> >   const toggleGendered = async (i) => {
+> >     const tfile = app.vault.getAbstractFileByPath(file.$path)
+> >     await app.fileManager.processFrontMatter(tfile, fm => {
+> >       const inv = fm.relationship_types?.[i]?.inverse
+> >       if (inv && typeof inv === 'object') fm.relationship_types[i].inverse = inv.male || inv.female || ''
+> >       else fm.relationship_types[i].inverse = { male: inv || '', female: inv || '' }
+> >     })
+> >   }
+> >   const columns = [
+> >     { id: 'Type', value: ({ i }) => md(`\`INPUT[text:relationship_types[${i}].type]\``) },
+> >     { id: 'Category', value: ({ i }) => md(`\`INPUT[inlineSelect(${CATEGORIES.map(c => 'option(' + c + ')').join(', ')}):relationship_types[${i}].category]\``) },
+> >     { id: 'Inverse', value: ({ i, t }) => (
+> >       <span style={{ display: 'inline-flex', gap: '0.4em', alignItems: 'center' }}>
+> >         {t.inverse && typeof t.inverse === 'object'
+> >           ? <>{md(`male \`INPUT[text:relationship_types[${i}].inverse.male]\``)}{md(`female \`INPUT[text:relationship_types[${i}].inverse.female]\``)}</>
+> >           : md(`\`INPUT[text:relationship_types[${i}].inverse]\``)}
+> >         <button className="entity-chip-clear" aria-label="Switch between one inverse and male/female" onClick={() => toggleGendered(i)}>{t.inverse && typeof t.inverse === 'object' ? 'one' : 'm/f'}</button>
+> >       </span>
+> >     ) },
+> >     { id: 'Symmetric', value: ({ i }) => md(`\`INPUT[toggle:relationship_types[${i}].symmetric]\``) },
+> >     { id: '', value: ({ i }) => md('```meta-bind-button\nicon: x\ntooltip: Delete type\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: relationship_types\n      index: ' + i + '\n```') }
+> >   ]
+> >   return <dc.Table rows={rows} columns={columns} paging={false} />
+> > }
+> > ```
+>
+> > [!tab|no-t] Shops & Pricing
+> > ##### Shop Types
+> > A shop stocks items that match **any** of its rules. Within a rule, every field you fill in must hold (AND); leave a field blank to ignore it. List fields accept comma-separated values.
+> > - **Type** — `weapon`, `armor`, `gear`, `wondrous`, `vehicle`
+> > - **Subtype (any)** — item must have one of these, e.g. `melee`, `ranged`, `ammunition`, `potion`, `oil`, `herb`, `ring`, `wand`, `rod`, `scroll`, `instrument`, `mount`
+> > - **Subtype (excl)** — item must have none of these (carve-outs, e.g. `potion` to leave it out of a magic shop)
+> > - **Tags (any)** — hierarchical compendium tags, e.g. `item/shield`, `item/weapon/martial` (needed for shields, which have no type/subtype)
+> > - **Name incl / excl** — name must contain one of the "incl" words and none of the "excl" words, e.g. incl `bow, sling` for a Fletcher
+> > `tags (excl)` is also supported in frontmatter but omitted from this editor for width.
+> > `BUTTON[add-shop-type]`
+> > ```meta-bind-button
+> > label: Add Shop Type
+> > hidden: true
+> > id: add-shop-type
+> > style: primary
+> > actions:
+> >   - type: inlineJS
+> >     code: |-
+> >       app.fileManager.processFrontMatter(app.workspace.getActiveFile(), (fm) => {
+> >         if (!Array.isArray(fm.shop_types)) {
+> >           fm.shop_types = [{name: '', filters: []}]
+> >         } else {
+> >           fm.shop_types = [...fm.shop_types, {name: '', filters: []}]
+> >         }
+> >       })
+> > ```
+> > ```datacorejsx
+> > return function View() {
+> >   const file = dc.useCurrentFile()
+> >   const shopTypes = file.value('shop_types') || []
+> >   const md = (content) => <dc.Markdown content={content} />
+> >   const btn = (body) => '```meta-bind-button\n' + body + '\n```'
+> >   const pageSize = 2
+> >   const pageCount = Math.max(1, Math.ceil(shopTypes.length / pageSize))
+> >   const [page, setPage] = dc.useState(0)
+> >   const clamped = Math.min(Math.max(page, 0), pageCount - 1)
+> >   const start = clamped * pageSize
+> >   const visible = shopTypes.slice(start, start + pageSize)
+> >   const nav = <div style={{ display: 'flex', alignItems: 'center', gap: '0.5em', margin: '0.5em 0' }}>
+> >     <button disabled={clamped <= 0} onClick={() => setPage(clamped - 1)}>‹ Prev</button>
+> >     <span>Page {clamped + 1} of {pageCount} · {shopTypes.length} shop types</span>
+> >     <button disabled={clamped >= pageCount - 1} onClick={() => setPage(clamped + 1)}>Next ›</button>
+> >   </div>
+> >   return <div>
+> >     {nav}
+> >     {visible.map((st, vi) => {
+> >       const i = start + vi
+> >       const filters = st.filters || []
+> >       const rows = Array.from({ length: filters.length }, (_, j) => j)
+> >       const columns = [
+> >         { id: 'Type', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].type]\``) },
+> >         { id: 'Subtype (any)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].subtype_any]\``) },
+> >         { id: 'Subtype (excl)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].subtype_none]\``) },
+> >         { id: 'Tags (any)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].tags_any]\``) },
+> >         { id: 'Name incl', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].name_any]\``) },
+> >         { id: 'Name excl', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].name_none]\``) },
+> >         { id: 'Delete', title: '', value: (j) => j, render: (j) => md(btn(`icon: x\ntooltip: Delete rule?\nid: rm-filter-${i}-${j}\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_types[${i}].filters\n      index: ${j}`)) }
+> >       ]
+> >       return <div key={i}>
+> >         {md(`**Shop Type:** \`INPUT[text:shop_types[${i}].name]\``)}
+> >         <dc.Table rows={rows} columns={columns} paging={false} />
+> >         {md(btn(`label: Add Rule\nicon: plus\nid: add-filter-${i}\nstyle: default\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: add\n      field: shop_types[${i}].filters`))}
+> >         {md(btn(`label: Delete Shop Type\nicon: trash\ntooltip: Delete shop type?\nid: del-shop-${i}\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_types\n      index: ${i}`))}
+> >       </div>
+> >     })}
+> >     {nav}
+> >   </div>
+> > }
+> > ```
+> > ##### Shop Sizes (count per size and rarity)
+> > Each cell is how many items of that rarity a shop of that size stocks: dice notation (`1d4`, `2d6+1`) or a number. A blank cell means the size stocks none of that rarity; add it in **All entries** below.
+> > ```datacorejsx
+> > return function View() {
+> >   const file = dc.useCurrentFile()
+> >   const sizes = file.value("shop_sizes") || []
+> >   const md = (content) => <dc.Markdown content={content} sourcePath={file.$path} />
+> >   const ORDER = ["none", "common", "uncommon", "rare", "very rare", "very-rare", "legendary", "artifact"]
+> >   const names = [...new Set(sizes.map(s => s?.name).filter(Boolean))]
+> >   const rarities = [...new Set(sizes.map(s => s?.rarity).filter(Boolean))].sort((a, b) => ORDER.indexOf(String(a).toLowerCase()) - ORDER.indexOf(String(b).toLowerCase()))
+> >   const columns = [{ id: "Size", value: (n) => n }, ...rarities.map(r => ({ id: r, value: (n) => {
+> >     const i = sizes.findIndex(s => s?.name === n && s?.rarity === r)
+> >     return i < 0 ? "" : md(`\`INPUT[text:shop_sizes[${i}].count]\``)
+> >   } }))]
+> >   return <dc.Table rows={names} columns={columns} paging={false} />
+> > }
+> > ```
+> >
+> > > [!example]- All entries (add, rename, delete)
+> > > Each row defines how many items of a given rarity a shop size stocks. Add multiple rows with the same size name for different rarities. Count supports dice notation (e.g. `1d4`, `2d6+1`) or a static number.
+> > > `BUTTON[add-shop-size]`
+> > > ```meta-bind-button
+> > > label: Add Shop Size Entry
+> > > hidden: true
+> > > id: add-shop-size
+> > > style: primary
+> > > actions:
+> > >   - type: inlineJS
+> > >     code: |-
+> > >       app.fileManager.processFrontMatter(app.workspace.getActiveFile(), (fm) => {
+> > >         if (!Array.isArray(fm.shop_sizes)) {
+> > >           fm.shop_sizes = [{name: '', rarity: '', count: ''}]
+> > >         } else {
+> > >           fm.shop_sizes = [...fm.shop_sizes, {name: '', rarity: '', count: ''}]
+> > >         }
+> > >       })
+> > > ```
+> > > ```datacorejsx
+> > > return function View() {
+> > >   const file = dc.useCurrentFile()
+> > >   const count = (file.value('shop_sizes') || []).length
+> > >   const rows = Array.from({ length: count }, (_, i) => i)
+> > >   const md = (content) => <dc.Markdown content={content} />
+> > >   const columns = [
+> > >     { id: 'Size Name', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].name]\``) },
+> > >     { id: 'Rarity', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].rarity]\``) },
+> > >     { id: 'Count', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].count]\``) },
+> > >     { id: 'Delete', value: (i) => i, render: (i) => md('```meta-bind-button\nicon: x\ntooltip: Delete?\nid: remove-shop-size-' + i + '\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_sizes\n      index: ' + i + '\n```') }
+> > >   ]
+> > >   return <dc.Table rows={rows} columns={columns} paging={false} />
+> > > }
+> > > ```
+> >
+> > ##### Item pricing
+> > > [!columns|no-t 2]
+> > >> ## Base Prices (cp)
+> > >> |||
+> > >> |:---:|:---:|
+> > >> | Common | `INPUT[number:item_pricing.base_prices.common]` |
+> > >> | Uncommon | `INPUT[number:item_pricing.base_prices.uncommon]` |
+> > >> | Rare | `INPUT[number:item_pricing.base_prices.rare]` |
+> > >> | Very Rare | `INPUT[number:item_pricing.base_prices["very-rare"]]` |
+> > >> | Legendary | `INPUT[number:item_pricing.base_prices.legendary]` |
+> > >
+> > >> ## Modifiers
+> > >> |||
+> > >> |:---:|:---:|
+> > >> | Minor Tier | `INPUT[number:item_pricing.tier_modifiers.minor]` |
+> > >> | Major Tier | `INPUT[number:item_pricing.tier_modifiers.major]` |
+> > >> | Consumable | `INPUT[number:item_pricing.consumable_modifier]` |
+> > >> | Attunement | `INPUT[number:item_pricing.attunement_modifier]` |
+> > >> | Recharge: Dawn | `INPUT[number:item_pricing.recharge_modifiers.dawn]` |
+> > >> | Recharge: Short Rest | `INPUT[number:item_pricing.recharge_modifiers["short-rest"]]` |
+> > >> | Recharge: Long Rest | `INPUT[number:item_pricing.recharge_modifiers["long-rest"]]` |
+> >
+> > ##### Settlement wealth
+> > Multiplies shop prices in settlements of that wealth (with the world's `economic_scale` and the shop's `cost_modifier`).
+> > ```dataviewjs
+> > const list = dv.current().settlement_wealth ?? []
+> > dv.table(["Wealth", "Price ×"], list.map((w, i) => [`\`INPUT[text:settlement_wealth[${i}].name]\``, `\`INPUT[number:settlement_wealth[${i}].price]\``]))
+> > ```
+> >
+> > **Default buy rate** (what a shop pays for items the party sells, when the shop sets none) `INPUT[number:shop_defaults.buy_rate]`
+>
+> > [!tab|no-t] Weather
+> > Weather is rolled per region from its `climate` (Session Dashboard: Advance Time, or [[Weather Generation]]) and stored in the region's `weather` map.
+> >
+> > **Use Calendarium** `INPUT[toggle:weather.use_calendarium]` · **Daily temp flux (°F)** `INPUT[number:weather.temp_flux]`
+> >
+> > > [!info]- How the weather tables work
+> > > - **Use Calendarium**: Months are copied from the active world's Calendarium calendar (written only when they differ) and are read-only here.
+> > > - **Daily temp flux**: the most a day's high or low can swing from the seasonal baseline.
+> > > - **Seasons**: `precip_mod` multiplies a climate's daily precipitation chance; `wind_mod` scales its wind range; `temp_mod` (0–1) places the season's baseline between the climate's `temp_low` and `temp_high`. Beginning and Ending are `M-D` (month number, day); together the seasons must cover every day.
+> > > - **Climates**: `precip_prob` is the daily precipitation chance (0–1); wind in mph; temperatures in °F.
+> > > - **State conditions**: a state applies when every condition holds. Conditions use the variables `tempLow`, `tempHigh`, `windSpeed`, `precipitation`, `random` (0–100), and `season`.
+> >
+> > #### Months
+> > `BUTTON[add-weather-month]`
+> > ```dataviewjs
+> > const cfg = dv.current()
+> > const w = cfg.weather ?? {}
+> > const months = Array.isArray(w.months) ? w.months : []
+> > if (w.use_calendarium) {
+> >   const calendarName = dv.page(dv.page(cfg.active_campaign).world)?.calendar
+> >   const cal = app.plugins.getPlugin("calendarium")?.api?.plugin?.calendars?.find(c => c.name === calendarName)?.static
+> >   const synced = (cal?.months ?? []).map(m => ({ name: m.name, length: m.length }))
+> >   const differs = synced.length && JSON.stringify(synced) !== JSON.stringify(months.map(m => ({ name: m.name, length: m.length })))
+> >   if (differs) {
+> >     app.fileManager.processFrontMatter(app.vault.getAbstractFileByPath(cfg.file.path), fm => {
+> >       fm.weather = { ...(fm.weather ?? {}), months: synced }
+> >     })
+> >   }
+> > }
+> > const errors = months.flatMap((m, i) => [
+> >   ...(m.length > 0 ? [] : [`Month ${m.name || i + 1} needs a positive length`]),
+> >   ...(m.name ? [] : [`Month ${i + 1} needs a name`]),
+> > ])
+> > if (errors.length) dv.paragraph(`> [!fail] Month errors\n${errors.map(e => `> - ${e}`).join("\n")}`)
+> > const del = (field, i) => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: ${field}\n      index: ${i}\n\`\`\``
+> > dv.table(["#", "Month", "Length", ""], months.map((m, i) => [
+> >   String(i + 1),
+> >   w.use_calendarium ? m.name : `\`INPUT[text:weather.months[${i}].name]\``,
+> >   w.use_calendarium ? m.length : `\`INPUT[number:weather.months[${i}].length]\``,
+> >   w.use_calendarium ? "" : del("weather.months", i),
+> > ]))
+> > ```
+> >
+> > #### Seasons
+> > `BUTTON[add-weather-season]`
+> > ```dataviewjs
+> > const w = dv.current().weather ?? {}
+> > const months = Array.isArray(w.months) ? w.months : []
+> > const dayInYear = d => { const [m, day] = String(d).split("-").map(Number); return months.slice(0, m - 1).reduce((a, x) => a + x.length, 0) + day }
+> > const total = months.reduce((a, x) => a + x.length, 0)
+> > const duration = (s, e) => { const a = dayInYear(s), b = dayInYear(e); return b < a ? b + total - a + 1 : b - a + 1 }
+> > const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.seasons\n      index: ${i}\n\`\`\``
+> > dv.table(["Season", "precip_mod", "wind_mod", "temp_mod", "Beginning", "Ending", "Days", ""], (w.seasons ?? []).map((s, i) => [
+> >   `\`INPUT[text:weather.seasons[${i}].name]\``,
+> >   `\`INPUT[number:weather.seasons[${i}].precip_mod]\``,
+> >   `\`INPUT[number:weather.seasons[${i}].wind_mod]\``,
+> >   `\`INPUT[number:weather.seasons[${i}].temp_mod]\``,
+> >   `\`INPUT[text:weather.seasons[${i}].start]\``,
+> >   `\`INPUT[text:weather.seasons[${i}].end]\``,
+> >   s.start && s.end ? duration(s.start, s.end) : "set both",
+> >   del(i),
+> > ]))
+> > ```
+> >
+> > #### Climates
+> > `BUTTON[add-weather-climate]`
+> > ```dataviewjs
+> > const w = dv.current().weather ?? {}
+> > const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.climates\n      index: ${i}\n\`\`\``
+> > dv.table(["Climate", "precip_prob", "wind_high", "wind_low", "temp_high", "temp_low", ""], (w.climates ?? []).map((c, i) => [
+> >   `\`INPUT[text:weather.climates[${i}].name]\``,
+> >   `\`INPUT[number:weather.climates[${i}].precip_prob]\``,
+> >   `\`INPUT[number:weather.climates[${i}].wind_high]\``,
+> >   `\`INPUT[number:weather.climates[${i}].wind_low]\``,
+> >   `\`INPUT[number:weather.climates[${i}].temp_high]\``,
+> >   `\`INPUT[number:weather.climates[${i}].temp_low]\``,
+> >   del(i),
+> > ]))
+> > ```
+> >
+> > #### State conditions
+> > `BUTTON[add-weather-state]`
+> > ```dataviewjs
+> > const w = dv.current().weather ?? {}
+> > const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.states\n      index: ${i}\n\`\`\``
+> > dv.table(["State", "Category", "Conditions", "Rules", ""], (w.states ?? []).map((s, i) => [
+> >   `\`INPUT[text:weather.states[${i}].name]\``,
+> >   `\`INPUT[inlineSelect(defaultValue(general),option(general,General),option(precipitation,Precipitation),option(wind,Wind),option(temperature,Temperature)):weather.states[${i}].category]\``,
+> >   `\`INPUT[inlineList:weather.states[${i}].conditions]\``,
+> >   `\`INPUT[inlineList:weather.states[${i}].rules]\``,
+> >   del(i),
+> > ]))
+> > ```
+>
+> > [!tab|no-t] Lists
+> > Option lists for note fields (`Configuration.enums`). Add or remove values here; the lint flags notes holding a value that is not listed. Weather climates are on the Weather tab, shop types and sizes on Shops & Pricing.
+> > ```dataviewjs
+> > const enums = dv.current().enums ?? {}
+> > dv.table(["List", "Values"], Object.keys(enums).map(k => [`**${k.replace(/_/g, " ")}**`, `\`INPUT[inlineList:enums.${k}]\``]))
+> > ```
+>
+> > [!tab|no-t] Tools
+> > #### DM tools
+> > ```datacorejsx
+> > return function View() {
+> >   const root = "1. DM Toolkit/Tools/"
+> >   const tools = dc.useQuery(`@page and path("1. DM Toolkit/Tools")`)
+> >   const groups = {}
+> >   for (const tool of tools) {
+> >     const parts = tool.$path.slice(root.length).split("/")
+> >     const group = parts.length === 1 ? "Other" : parts[0] === "Worlds" ? parts.slice(0, -1).join(" / ") : parts[0]
+> >     ;(groups[group] ??= []).push(tool)
+> >   }
+> >
+> >   return <>{Object.keys(groups).sort().map(group => (
+> >     <div key={group}>
+> >       <h4>{group}</h4>
+> >       <dc.List rows={groups[group]} renderer={tool => dc.fileLink(tool.$path)} />
+> >     </div>
+> >   ))}</>
+> > }
+> > ```
+> >
+> > #### Fix Notes
+> > From the vault lint (`lint.js --write`): fields still to fill in, then every other finding.
+> > ```dataviewjs
+> > await dv.view("views/fixNotes")
+> > ```
 
-  const [currentDate, setCurrentDate] = dc.useState(null)
-  dc.useEffect(() => {
-    let active = true
-    self.require.import("z_Scripts/JS/calendarDate.js").then(({ getDate }) => {
-      if (active) setCurrentDate(getDate(dc.app))
-    })
-    return () => { active = false }
-  }, [])
-
-  const dateStr = currentDate
-    ? `${currentDate.prettyPrint.month} ${currentDate.original.day}, ${currentDate.original.year} (${currentDate.prettyPrint.day})`
-    : "…"
-
-  return (
-    <div>
-      <p>Current Party Size: {partySize}</p>
-      <p>Current Date: {dateStr}</p>
-    </div>
-  )
-}
-```
-
-# DM Tools
-```datacorejsx
-return function View() {
-  const root = "1. DM Toolkit/Tools/"
-  const tools = dc.useQuery(`@page and path("1. DM Toolkit/Tools")`)
-  const groups = {}
-  for (const tool of tools) {
-    const parts = tool.$path.slice(root.length).split("/")
-    const group = parts.length === 1 ? "Other" : parts[0] === "Worlds" ? parts.slice(0, -1).join(" / ") : parts[0]
-    ;(groups[group] ??= []).push(tool)
-  }
-
-  return <>{Object.keys(groups).sort().map(group => (
-    <div key={group}>
-      <h4>{group}</h4>
-      <dc.List rows={groups[group]} renderer={tool => dc.fileLink(tool.$path)} />
-    </div>
-  ))}</>
-}
-```
-
-# Templates
-
-| World Building            | Party                             |
-| ------------------------- | --------------------------------- |
-| `BUTTON[create-npc]`      | `BUTTON[create-player-character]` |
-| `BUTTON[create-location]` | `BUTTON[create-session-journal]`  |
-| `BUTTON[create-shop]`     | `BUTTON[create-session-prep]`     |
 ```meta-bind-button
 style: primary
 label: Create NPC
@@ -1286,310 +1656,87 @@ actions:
   - type: templaterCreateNote
     templateFile: "z_Templates/Templater/DM Prep/Session Prep.md"
 ```
-
-# Configuration
-> [!tabs]
-> ```meta-bind
-> INPUT[select(option(1, 'File Location Configuration'), option(2, 'Relationship Types'), option(3, 'Shop Configuration'), option(4, 'Item Pricing'), class(tabbed))]
-> ```
->
->>[!div-m] File Location Configuration
->> > [!columns|no-t 3]
->> >> ## DM Details
->> >> |||
->> >> |:---:|:---:|
->> >> | Session Prep | `INPUT[text:locations.preps]` |
->> >> | Session Journals | `INPUT[text:locations.journals]` |
->> >
->> >> ## Campaign Details
->> >> |||
->> >> |:---:|:---:|
->> >> | Campaigns | `INPUT[text:locations.campaigns]` |
->> >> | Parties | `INPUT[text:locations.parties]` |
->> >> | Players | `INPUT[text:locations.players]` |
->> >> | Quests | `INPUT[text:locations.quests]` |
->> >
->> >> ## World Details
->> >> |||
->> >> |:---:|:---:|
->> >> | Worlds | `INPUT[text:locations.worlds]` |
->> >> | Planes | `INPUT[text:locations.planes]` |
->> >> | Regions | `INPUT[text:locations.regions]` |
->> >> | Settlements | `INPUT[text:locations.settlements]` |
->> >> | Places of Interest | `INPUT[text:locations.pois]` |
->> >> | Shops | `INPUT[text:locations.shops]` |
->> >> | NPCs | `INPUT[text:locations.npcs]` |
->> >> | Monsters | `INPUT[text:locations.monsters]` |
->
->> [!div-m] Relationship Types
->> Read as: *this note* has `type` relationship to the target ("Adrian → father → Davian": Davian is Adrian's father). The **inverse** is how the other side reads it; a gendered inverse is picked by the gender of the note storing the edge. **Symmetric** types read the same both ways (cousin, friend).
->> `BUTTON[add-relationship-type]`
->> ```meta-bind-button
->> label: Add Relationship Type
->> hidden: true
->> id: add-relationship-type
->> style: primary
->> actions:
->>   - type: js
->>     file: z_Scripts/Meta Bind/arrayActions.js
->>     args:
->>       action: add
->>       field: relationship_types
->>       template: {"type": "", "category": "personal", "inverse": ""}
->> ```
->> ```datacorejsx
->> return function View() {
->>   const file = dc.useCurrentFile()
->>   const types = file.value('relationship_types') || []
->>   const rows = types.map((t, i) => ({ i, t }))
->>   const md = (content) => <dc.Markdown content={content} sourcePath={file.$path} />
->>   const CATEGORIES = ['family', 'personal', 'work', 'faction', 'faith', 'place']
->>   const toggleGendered = async (i) => {
->>     const tfile = app.vault.getAbstractFileByPath(file.$path)
->>     await app.fileManager.processFrontMatter(tfile, fm => {
->>       const inv = fm.relationship_types?.[i]?.inverse
->>       if (inv && typeof inv === 'object') fm.relationship_types[i].inverse = inv.male || inv.female || ''
->>       else fm.relationship_types[i].inverse = { male: inv || '', female: inv || '' }
->>     })
->>   }
->>   const columns = [
->>     { id: 'Type', value: ({ i }) => md(`\`INPUT[text:relationship_types[${i}].type]\``) },
->>     { id: 'Category', value: ({ i }) => md(`\`INPUT[inlineSelect(${CATEGORIES.map(c => 'option(' + c + ')').join(', ')}):relationship_types[${i}].category]\``) },
->>     { id: 'Inverse', value: ({ i, t }) => (
->>       <span style={{ display: 'inline-flex', gap: '0.4em', alignItems: 'center' }}>
->>         {t.inverse && typeof t.inverse === 'object'
->>           ? <>{md(`male \`INPUT[text:relationship_types[${i}].inverse.male]\``)}{md(`female \`INPUT[text:relationship_types[${i}].inverse.female]\``)}</>
->>           : md(`\`INPUT[text:relationship_types[${i}].inverse]\``)}
->>         <button className="entity-chip-clear" aria-label="Switch between one inverse and male/female" onClick={() => toggleGendered(i)}>{t.inverse && typeof t.inverse === 'object' ? 'one' : 'm/f'}</button>
->>       </span>
->>     ) },
->>     { id: 'Symmetric', value: ({ i }) => md(`\`INPUT[toggle:relationship_types[${i}].symmetric]\``) },
->>     { id: '', value: ({ i }) => md('```meta-bind-button\nicon: x\ntooltip: Delete type\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: relationship_types\n      index: ' + i + '\n```') }
->>   ]
->>   return <dc.Table rows={rows} columns={columns} paging={false} />
->> }
->> ```
->
->> [!div-m] Shop Configuration
->> ##### Shop Types
->> A shop stocks items that match **any** of its rules. Within a rule, every field you fill in must hold (AND); leave a field blank to ignore it. List fields accept comma-separated values.
->> - **Type** — `weapon`, `armor`, `gear`, `wondrous`, `vehicle`
->> - **Subtype (any)** — item must have one of these, e.g. `melee`, `ranged`, `ammunition`, `potion`, `oil`, `herb`, `ring`, `wand`, `rod`, `scroll`, `instrument`, `mount`
->> - **Subtype (excl)** — item must have none of these (carve-outs, e.g. `potion` to leave it out of a magic shop)
->> - **Tags (any)** — hierarchical compendium tags, e.g. `item/shield`, `item/weapon/martial` (needed for shields, which have no type/subtype)
->> - **Name incl / excl** — name must contain one of the "incl" words and none of the "excl" words, e.g. incl `bow, sling` for a Fletcher
->> `tags (excl)` is also supported in frontmatter but omitted from this editor for width.
->> `BUTTON[add-shop-type]`
->> ```meta-bind-button
->> label: Add Shop Type
->> hidden: true
->> id: add-shop-type
->> style: primary
->> actions:
->>   - type: inlineJS
->>     code: |-
->>       app.fileManager.processFrontMatter(app.workspace.getActiveFile(), (fm) => {
->>         if (!Array.isArray(fm.shop_types)) {
->>           fm.shop_types = [{name: '', filters: []}]
->>         } else {
->>           fm.shop_types = [...fm.shop_types, {name: '', filters: []}]
->>         }
->>       })
->> ```
->> ```datacorejsx
->> return function View() {
->>   const file = dc.useCurrentFile()
->>   const shopTypes = file.value('shop_types') || []
->>   const md = (content) => <dc.Markdown content={content} />
->>   const btn = (body) => '```meta-bind-button\n' + body + '\n```'
->>   const pageSize = 2
->>   const pageCount = Math.max(1, Math.ceil(shopTypes.length / pageSize))
->>   const [page, setPage] = dc.useState(0)
->>   const clamped = Math.min(Math.max(page, 0), pageCount - 1)
->>   const start = clamped * pageSize
->>   const visible = shopTypes.slice(start, start + pageSize)
->>   const nav = <div style={{ display: 'flex', alignItems: 'center', gap: '0.5em', margin: '0.5em 0' }}>
->>     <button disabled={clamped <= 0} onClick={() => setPage(clamped - 1)}>‹ Prev</button>
->>     <span>Page {clamped + 1} of {pageCount} · {shopTypes.length} shop types</span>
->>     <button disabled={clamped >= pageCount - 1} onClick={() => setPage(clamped + 1)}>Next ›</button>
->>   </div>
->>   return <div>
->>     {nav}
->>     {visible.map((st, vi) => {
->>       const i = start + vi
->>       const filters = st.filters || []
->>       const rows = Array.from({ length: filters.length }, (_, j) => j)
->>       const columns = [
->>         { id: 'Type', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].type]\``) },
->>         { id: 'Subtype (any)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].subtype_any]\``) },
->>         { id: 'Subtype (excl)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].subtype_none]\``) },
->>         { id: 'Tags (any)', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].tags_any]\``) },
->>         { id: 'Name incl', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].name_any]\``) },
->>         { id: 'Name excl', value: (j) => j, render: (j) => md(`\`INPUT[text:shop_types[${i}].filters[${j}].name_none]\``) },
->>         { id: 'Delete', title: '', value: (j) => j, render: (j) => md(btn(`icon: x\ntooltip: Delete rule?\nid: rm-filter-${i}-${j}\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_types[${i}].filters\n      index: ${j}`)) }
->>       ]
->>       return <div key={i}>
->>         {md(`**Shop Type:** \`INPUT[text:shop_types[${i}].name]\``)}
->>         <dc.Table rows={rows} columns={columns} paging={false} />
->>         {md(btn(`label: Add Rule\nicon: plus\nid: add-filter-${i}\nstyle: default\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: add\n      field: shop_types[${i}].filters`))}
->>         {md(btn(`label: Delete Shop Type\nicon: trash\ntooltip: Delete shop type?\nid: del-shop-${i}\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_types\n      index: ${i}`))}
->>       </div>
->>     })}
->>     {nav}
->>   </div>
->> }
->> ```
->> ##### Shop Sizes
->> Each row defines how many items of a given rarity a shop size stocks. Add multiple rows with the same size name for different rarities. Count supports dice notation (e.g. `1d4`, `2d6+1`) or a static number.
->> `BUTTON[add-shop-size]`
->> ```meta-bind-button
->> label: Add Shop Size Entry
->> hidden: true
->> id: add-shop-size
->> style: primary
->> actions:
->>   - type: inlineJS
->>     code: |-
->>       app.fileManager.processFrontMatter(app.workspace.getActiveFile(), (fm) => {
->>         if (!Array.isArray(fm.shop_sizes)) {
->>           fm.shop_sizes = [{name: '', rarity: '', count: ''}]
->>         } else {
->>           fm.shop_sizes = [...fm.shop_sizes, {name: '', rarity: '', count: ''}]
->>         }
->>       })
->> ```
->> ```datacorejsx
->> return function View() {
->>   const file = dc.useCurrentFile()
->>   const count = (file.value('shop_sizes') || []).length
->>   const rows = Array.from({ length: count }, (_, i) => i)
->>   const md = (content) => <dc.Markdown content={content} />
->>   const columns = [
->>     { id: 'Size Name', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].name]\``) },
->>     { id: 'Rarity', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].rarity]\``) },
->>     { id: 'Count', value: (i) => i, render: (i) => md(`\`INPUT[text:shop_sizes[${i}].count]\``) },
->>     { id: 'Delete', value: (i) => i, render: (i) => md('```meta-bind-button\nicon: x\ntooltip: Delete?\nid: remove-shop-size-' + i + '\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: shop_sizes\n      index: ' + i + '\n```') }
->>   ]
->>   return <dc.Table rows={rows} columns={columns} paging={false} />
->> }
->> ```
->
->> [!div-m] Item Pricing
->> > [!columns|no-t 2]
->> >> ## Base Prices (cp)
->> >> |||
->> >> |:---:|:---:|
->> >> | Common | `INPUT[number:item_pricing.base_prices.common]` |
->> >> | Uncommon | `INPUT[number:item_pricing.base_prices.uncommon]` |
->> >> | Rare | `INPUT[number:item_pricing.base_prices.rare]` |
->> >> | Very Rare | `INPUT[number:item_pricing.base_prices["very-rare"]]` |
->> >> | Legendary | `INPUT[number:item_pricing.base_prices.legendary]` |
->> >
->> >> ## Modifiers
->> >> |||
->> >> |:---:|:---:|
->> >> | Minor Tier | `INPUT[number:item_pricing.tier_modifiers.minor]` |
->> >> | Major Tier | `INPUT[number:item_pricing.tier_modifiers.major]` |
->> >> | Consumable | `INPUT[number:item_pricing.consumable_modifier]` |
->> >> | Attunement | `INPUT[number:item_pricing.attunement_modifier]` |
->> >> | Recharge: Dawn | `INPUT[number:item_pricing.recharge_modifiers.dawn]` |
->> >> | Recharge: Short Rest | `INPUT[number:item_pricing.recharge_modifiers["short-rest"]]` |
->> >> | Recharge: Long Rest | `INPUT[number:item_pricing.recharge_modifiers["long-rest"]]` |
-
-# Weather
-Weather is rolled per region from its `climate` (Session Dashboard: Advance Time, or [[Weather Generation]]) and stored in the region's `weather` map.
-
-**Use Calendarium** `INPUT[toggle:weather.use_calendarium]` · **Daily temp flux (°F)** `INPUT[number:weather.temp_flux]`
-
-> [!info]- How the weather tables work
-> - **Use Calendarium**: Months are copied from the active world's Calendarium calendar (written only when they differ) and are read-only here.
-> - **Daily temp flux**: the most a day's high or low can swing from the seasonal baseline.
-> - **Seasons**: `precip_mod` multiplies a climate's daily precipitation chance; `wind_mod` scales its wind range; `temp_mod` (0–1) places the season's baseline between the climate's `temp_low` and `temp_high`. Beginning and Ending are `M-D` (month number, day); together the seasons must cover every day.
-> - **Climates**: `precip_prob` is the daily precipitation chance (0–1); wind in mph; temperatures in °F.
-> - **State conditions**: a state applies when every condition holds. Conditions use the variables `tempLow`, `tempHigh`, `windSpeed`, `precipitation`, `random` (0–100), and `season`.
-
-## Months
-`BUTTON[add-weather-month]`
-```dataviewjs
-const cfg = dv.current()
-const w = cfg.weather ?? {}
-const months = Array.isArray(w.months) ? w.months : []
-if (w.use_calendarium) {
-  const calendarName = dv.page(dv.page(cfg.active_campaign).world)?.calendar
-  const cal = app.plugins.getPlugin("calendarium")?.api?.plugin?.calendars?.find(c => c.name === calendarName)?.static
-  const synced = (cal?.months ?? []).map(m => ({ name: m.name, length: m.length }))
-  const differs = synced.length && JSON.stringify(synced) !== JSON.stringify(months.map(m => ({ name: m.name, length: m.length })))
-  if (differs) {
-    app.fileManager.processFrontMatter(app.vault.getAbstractFileByPath(cfg.file.path), fm => {
-      fm.weather = { ...(fm.weather ?? {}), months: synced }
-    })
-  }
-}
-const errors = months.flatMap((m, i) => [
-  ...(m.length > 0 ? [] : [`Month ${m.name || i + 1} needs a positive length`]),
-  ...(m.name ? [] : [`Month ${i + 1} needs a name`]),
-])
-if (errors.length) dv.paragraph(`> [!fail] Month errors\n${errors.map(e => `> - ${e}`).join("\n")}`)
-const del = (field, i) => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: ${field}\n      index: ${i}\n\`\`\``
-dv.table(["#", "Month", "Length", ""], months.map((m, i) => [
-  String(i + 1),
-  w.use_calendarium ? m.name : `\`INPUT[text:weather.months[${i}].name]\``,
-  w.use_calendarium ? m.length : `\`INPUT[number:weather.months[${i}].length]\``,
-  w.use_calendarium ? "" : del("weather.months", i),
-]))
+```meta-bind-button
+style: primary
+label: Create World
+id: create-world
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/World.md"
 ```
-
-## Seasons
-`BUTTON[add-weather-season]`
-```dataviewjs
-const w = dv.current().weather ?? {}
-const months = Array.isArray(w.months) ? w.months : []
-const dayInYear = d => { const [m, day] = String(d).split("-").map(Number); return months.slice(0, m - 1).reduce((a, x) => a + x.length, 0) + day }
-const total = months.reduce((a, x) => a + x.length, 0)
-const duration = (s, e) => { const a = dayInYear(s), b = dayInYear(e); return b < a ? b + total - a + 1 : b - a + 1 }
-const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.seasons\n      index: ${i}\n\`\`\``
-dv.table(["Season", "precip_mod", "wind_mod", "temp_mod", "Beginning", "Ending", "Days", ""], (w.seasons ?? []).map((s, i) => [
-  `\`INPUT[text:weather.seasons[${i}].name]\``,
-  `\`INPUT[number:weather.seasons[${i}].precip_mod]\``,
-  `\`INPUT[number:weather.seasons[${i}].wind_mod]\``,
-  `\`INPUT[number:weather.seasons[${i}].temp_mod]\``,
-  `\`INPUT[text:weather.seasons[${i}].start]\``,
-  `\`INPUT[text:weather.seasons[${i}].end]\``,
-  s.start && s.end ? duration(s.start, s.end) : "set both",
-  del(i),
-]))
+```meta-bind-button
+style: primary
+label: Create Plane
+id: create-plane
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/Plane.md"
 ```
-
-## Climates
-`BUTTON[add-weather-climate]`
-```dataviewjs
-const w = dv.current().weather ?? {}
-const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.climates\n      index: ${i}\n\`\`\``
-dv.table(["Climate", "precip_prob", "wind_high", "wind_low", "temp_high", "temp_low", ""], (w.climates ?? []).map((c, i) => [
-  `\`INPUT[text:weather.climates[${i}].name]\``,
-  `\`INPUT[number:weather.climates[${i}].precip_prob]\``,
-  `\`INPUT[number:weather.climates[${i}].wind_high]\``,
-  `\`INPUT[number:weather.climates[${i}].wind_low]\``,
-  `\`INPUT[number:weather.climates[${i}].temp_high]\``,
-  `\`INPUT[number:weather.climates[${i}].temp_low]\``,
-  del(i),
-]))
+```meta-bind-button
+style: primary
+label: Create Faction
+id: create-faction
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/Faction.md"
 ```
-
-## State conditions
-`BUTTON[add-weather-state]`
-```dataviewjs
-const w = dv.current().weather ?? {}
-const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.states\n      index: ${i}\n\`\`\``
-dv.table(["State", "Category", "Conditions", "Rules", ""], (w.states ?? []).map((s, i) => [
-  `\`INPUT[text:weather.states[${i}].name]\``,
-  `\`INPUT[inlineSelect(defaultValue(general),option(general,General),option(precipitation,Precipitation),option(wind,Wind),option(temperature,Temperature)):weather.states[${i}].category]\``,
-  `\`INPUT[inlineList:weather.states[${i}].conditions]\``,
-  `\`INPUT[inlineList:weather.states[${i}].rules]\``,
-  del(i),
-]))
+```meta-bind-button
+style: primary
+label: Create Story Item
+id: create-story-item
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/Item.md"
 ```
-
+```meta-bind-button
+style: primary
+label: Create Deity
+id: create-deity
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/Deity.md"
+```
+```meta-bind-button
+style: primary
+label: Create Creature
+id: create-creature
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/Creature.md"
+```
+```meta-bind-button
+style: primary
+label: Create Campaign
+id: create-campaign
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/Campaign/Campaign.md"
+```
+```meta-bind-button
+style: primary
+label: Create Quest
+id: create-quest
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/Campaign/Quest.md"
+```
+```meta-bind-button
+style: primary
+label: Create Party
+id: create-party
+hidden: true
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/Party/Party Dashboard.md"
+```
 ```meta-bind-button
 label: Add Month
 hidden: true
@@ -1642,159 +1789,3 @@ actions:
       field: weather.states
       template: {name: "", category: general, conditions: [], rules: []}
 ```
-
-# Stats
-```datacorejsx
-return function View() {
-  const pages = dc.useQuery(`@page and path("4. World Almanac")`)
-  const pagesByGroup = dc.useArray(pages, array => array.groupBy(page => {
-    const parentFolderPath = page.$path.substring(0, page.$path.lastIndexOf('/'))
-    const parentFolderName = parentFolderPath.substring(parentFolderPath.lastIndexOf("/") + 1)
-    return parentFolderName
-  })).map(({key: dataKey, rows: dataRows}) => ({
-    type: dataKey,
-    count: dataRows.length
-  }))
-  const columns = [
-    {
-      id: "Type",
-      value: (row) => row.type
-    },
-    {
-      id: "Count",
-      value: (row) => row.count
-    }
-  ]
-
-  return <dc.Table rows={pagesByGroup} columns={columns} />
-}
-```
-
-# Fix Notes
-> [!column| clean no-th]
->> ## NPCs
->> ```datacorejsx
->> return function View() {
->>   const npcs = dc.useQuery(`
->>     #npc and
->>     $name != "Npc" and
->>     (!gender or !alignment or !location or !age)
->>   `)
->>   const columns = [
->>     {
->>       id: 'NPC',
->>       value: (row) => row.$path,
->>       render: (value, row) => dc.fileLink(value)
->>     },
->>     {
->>       id: 'Race',
->>       value: (row) => row.value("race"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     },
->>     {
->>       id: 'Gender',
->>       value: (row) => row.value("gender"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     },
->>     {
->>       id: 'Age',
->>       value: (row) => row.value("age"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     },
->>     {
->>       id: 'Alignment',
->>       value: (row) => row.value("alignment"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     },
->>     {
->>       id: 'Location',
->>       value: (row) => row.value("location"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     }
->>   ]
->> 
->>   return <dc.Table paging={30} rows={npcs} columns={columns} />
->> }
->> ```
->
->> ## Locations
->> ```datacorejsx
->> return function View() {
->>   const locations = dc.useQuery(`
->>     #location and
->>     (
->>       !location or
->>       (#shop and length(items) = 0) or
->>       (!image or image = "z_Assets/PlaceholderImage.png") or
->>       (!["Places of Interest", "Regions", "Settlements", "Shops"].contains($name))
->>     )
->>   `)
->>   const columns = [
->>     {
->>       id: 'Location',
->>       value: (row) => row.$path,
->>       render: (value, row) => dc.fileLink(value)
->>     },
->>     {
->>       id: 'Type',
->>       value: (row) => row.$tags.find(t => ['#shop', '#region', '#settlement', '#place-of-interest', '#world'].includes(t)).slice(1) || '',
->>     },
->>     {
->>       id: 'Parent Location',
->>       value: (row) => row.$tags.find(t => t.includes('world')) ? true : row.value("location"),
->>       render: (value, row) => !!value ? "✅" : "✘"
->>     },
->>     {
->>       id: 'Items',
->>       value: (row) => row.value("items") === undefined ? false : row.value("items"),
->>       render: (value, row) => {
->>          if (value === false) return "✅"
->>          if (value !== null && Array.isArray(value) && value.length > 0) return "✅"
->>          return "✘"
->>       }
->>     },
->>     {
->>       id: 'Image',
->>       value: (row) => !!row.value("image") || !(row.value("image") !== "z_Assets/PlaceholderImage.png"),
->>       render: (value, row) => value ? "✅" : "✘"
->>     }
->>   ]
->> 
->>   return <dc.Table paging={20} rows={locations} columns={columns} />
->> }
->> ```
->
->>```datacorejsx
->>return function View() {
->>  const journals = dc.useQuery(`@page and #session-journal and !$name.contains("S0")`).sort((a,b) => new Date(a.value('date')) - new Date(b.value('date')))
->>  const journalsNeedFixing = journals.filter(j => j.$name.includes('Session Journal') || (!j.value('summary') || !j.value('summary').length) || !j.value('fc-end') || (!j.value('locations') || j.value('locations').length === 0))
->>  const columns = [
->>    {
->>      id: 'Session',
->>      value: (row) => row.$path,
->>      render: (value) => dc.fileLink(value)
->>    },
->>    {
->>      id: 'Has Unique Title',
->>      value: (row) => row.$name,
->>      render: (value) => !value.includes('Session Journal') ? "✅" : "✘"
->>    },
->>    {
->>      id: 'Has Summary',
->>      value: (row) => row.value('summary'),
->>      render: (value) => (value && value.length) ? "✅" : "✘"
->>    },
->>    {
->>      id: 'Has End Date',
->>      value: (row) => row.value('fc-end'),
->>      render: (value) => value ? "✅" : "✘"
->>    },
->>    {
->>      id: 'Has Locations Set',
->>      value: (row) => row.value('locations'),
->>      render: (value) => (value && value.length) ? "✅" : "✘"
->>    }
->>  ]
->>  return <dc.Table paging={20} rows={journalsNeedFixing} columns={columns} />
->>}
->>```

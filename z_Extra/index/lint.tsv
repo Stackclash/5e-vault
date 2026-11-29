@@ -1,0 +1,92 @@
+level	rule	path	message
+WARN	image-path	4. World Almanac/Places of Interest/The Amber Temple.md	backslash or wrong-case image path
+WARN	mirrored-edge	4. World Almanac/NPCs/Mab.md	ally stored on both ends with 4. World Almanac/NPCs/Baba Lysaga (COS).md
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/Curse of Strahd/S1 Welcome to Barovia.md	
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/Curse of Strahd/S2 Secrets in the Dark.md	
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/Curse of Strahd/S3 The Look of Desperation.md	
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/Curse of Strahd/S4 Knowing the Road.md	
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md	
+WARN	journal-no-prep-link	1. DM Toolkit/Session Journals/The Hunt for Vecna/S47 Beneath Greyfen Hollow.md	
+INFO	npc-missing-fields	4. World Almanac/NPCs/Anastrasya Karelova (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Baba Lysagas Creeping Hut (COS).md	gender, location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Beucephalus (COS).md	location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Cyrus Belview (COS).md	alignment
+INFO	npc-missing-fields	4. World Almanac/NPCs/Doru (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Elvir Martikov.md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Emil Toranescu (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Escher (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Exethanter (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Gertruda (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Helga Ruvak (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Henrik Van Der Voort (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Ireena Kolyana (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Karl Wachter (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Kasimir Velikov (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Kiril Stoyanovich (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Lief Lipsiege (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Ludmilla Vilisevic (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Mab.md	location, age; race also empty
+INFO	npc-missing-fields	4. World Almanac/NPCs/Mad Mary (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Majesto (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Marrow.md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Marzena Belview (COS).md	alignment
+INFO	npc-missing-fields	4. World Almanac/NPCs/Milivoj (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Morgantha (COS).md	location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Nimrie.md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Otto Belview (COS).md	alignment
+INFO	npc-missing-fields	4. World Almanac/NPCs/Parriwimple (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Patrina Velikovna (COS).md	location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Piccolo (COS).md	location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Pidlwick Ii (COS).md	gender, location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Rahadin (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Rosavalda Rose Durst (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Sangzor (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Savid (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Stefania Martikov.md	gender, alignment, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Strahd Von Zarovich (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Strahds Animated Armor (COS).md	gender, location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Tavish Ironwood.md	alignment, age; race also empty
+INFO	npc-missing-fields	4. World Almanac/NPCs/The Abbot (COS).md	location, age
+INFO	npc-missing-fields	4. World Almanac/NPCs/The Mad Mage Of Mount Baratok (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Thornboldt Thorn Durst (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Vasilka (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Vecna.md	gender, alignment, location, age; race also empty
+INFO	npc-missing-fields	4. World Almanac/NPCs/Vladimir Horngaard (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Volenta Popofsky (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Yevgeni Krushkin (COS).md	age
+INFO	npc-missing-fields	4. World Almanac/NPCs/Zuleika Toranescu (COS).md	location
+INFO	npc-missing-fields	4. World Almanac/NPCs/Zygfrek Belview (COS).md	alignment
+INFO	location-no-image	4. World Almanac/Places of Interest/Abbey of Saint Markovia.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Argynvostholt.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Castle Ravenloft.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Coffin Maker's Shop.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Death House.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Greyfen Hollow.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Lake Zarovich.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Old Bonegrinder.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Ruins of Berez.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/St. Andral's Church.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/The Cinderworks.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/The Umbral Athenaeum.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/The Wizard of Wines.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Tser Pool.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Tsolenka Pass.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Van Richten's Tower.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Wachterhaus.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Werewolf Den.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Places of Interest/Yester Hill.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Planes/Limbo.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Regions/Greenfall.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Settlements/Duskferry.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Settlements/Krezk.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Settlements/Vallaki.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Settlements/Village of Barovia.md	no image, or only the placeholder
+INFO	shop-no-items	4. World Almanac/Shops/Bildrath's Mercantile.md	no items or pinned items
+INFO	location-no-image	4. World Almanac/Shops/Bildrath's Mercantile.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Shops/Blinsky Toys.md	no image, or only the placeholder
+INFO	shop-no-items	4. World Almanac/Shops/Blood of the Vine Tavern.md	no items or pinned items
+INFO	location-no-image	4. World Almanac/Shops/Blood of the Vine Tavern.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Shops/Blue Water Inn.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Shops/Golden Hammer.md	no image, or only the placeholder
+INFO	location-no-image	4. World Almanac/Worlds/Eldoria.md	no image, or only the placeholder

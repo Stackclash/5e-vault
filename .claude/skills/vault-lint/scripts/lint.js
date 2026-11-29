@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Read-only vault lint. Prints findings grouped by rule. Exit code 1 if any ERROR.
-// Usage: node lint.js [--root <vault>] [--index <dir>] [--rule <id>] [--max <n per rule>] [--summary]
+// Vault lint. Prints findings grouped by rule. Exit code 1 if any ERROR. Levels: ERROR, WARN, and INFO
+// (fields still to fill in; the Configuration Fix Notes tab lists them). Reads the vault only; --write also
+// saves every finding to <index>/lint.tsv (level, rule, path, message) for the Fix Notes tab.
+// Usage: node lint.js [--root <vault>] [--index <dir>] [--rule <id>] [--max <n per rule>] [--summary] [--write]
 const fs = require('fs')
 const path = require('path')
 const { load, arr, linkTargets } = require('./vaultModel')
@@ -14,8 +16,9 @@ const only = arg('--rule')
 const party = model.party
 
 const findings = {}
-const add = (level, rule, file, msg) => { (findings[rule] ??= { level, items: [] }).items.push(`${file}${msg ? ' — ' + msg : ''}`) }
-const E = (r, f, m) => add('ERROR', r, f, m), W = (r, f, m) => add('WARN', r, f, m)
+const rows = []
+const add = (level, rule, file, msg) => { (findings[rule] ??= { level, items: [] }).items.push(`${file}${msg ? ' — ' + msg : ''}`); rows.push([level, rule, file, msg || '']) }
+const E = (r, f, m) => add('ERROR', r, f, m), W = (r, f, m) => add('WARN', r, f, m), I = (r, f, m) => add('INFO', r, f, m)
 const ent = new Map(model.entities.map(e => [e.path, e]))
 const isRevealed = p => { const e = ent.get(p); return !e || e.type === 'player' || e.type === 'party' || e.type === 'campaign' || e.type === 'world' || e.revealed.includes(party) }
 const isJournal = p => { const n = model.noteByPath.get(p); return n && n.type === 'session-journal' }
@@ -164,7 +167,7 @@ for (const e of model.edges) {
 
 for (const s of model.sessions) {
   const n = model.noteByPath.get(s.path)
-  if (/New Session Journal/.test(s.title)) W('journal-untitled', s.path, '')
+  if (/Session Journal/.test(s.title) || /Session Journal/.test(path.basename(s.path))) W('journal-untitled', s.path, '')
   if (!s.party && s.number !== 0) E('journal-no-party', s.path, 'no party: link')
   if (!s.summary) W('journal-no-summary', s.path, '')
   if (!s.fcEnd && s.number !== 0) W('journal-no-fc-end', s.path, '')
@@ -211,8 +214,29 @@ if (fs.existsSync(canonFile)) {
   if (newest > stamp) W('index-stale', 'z_Extra/index', 'a journal changed after the last index build; run buildIndex.js')
 } else W('index-missing', 'z_Extra/index', 'no index yet; run buildIndex.js')
 
+// Fill-in checks (INFO), carried over from the Configuration Fix Notes tab (DM, 2026-11-28).
+const PLACEHOLDER = 'z_Assets/PlaceholderImage.png'
+for (const n of model.notes) {
+  if (n.type === 'npc' && n.name !== 'Npc') {
+    const missing = ['gender', 'alignment', 'location', 'age'].filter(f => !n.fm[f])
+    if (missing.length) I('npc-missing-fields', n.path, missing.join(', ') + (n.fm.race ? '' : '; race also empty'))
+  }
+  if (n.type && LOCATION_TYPES.includes(n.type)) {
+    if (!['world', 'plane'].includes(n.type) && !n.fm.location) I('location-no-parent', n.path, `${n.type} has no location (parent)`)
+    if (n.type === 'shop' && !arr(n.fm.items).filter(Boolean).length && !arr(n.fm.pinned_items).filter(Boolean).length) I('shop-no-items', n.path, 'no items or pinned items')
+    const imgs = arr(n.fm.images).filter(i => typeof i === 'string' && i && i !== PLACEHOLDER)
+    if (!imgs.length) I('location-no-image', n.path, 'no image, or only the placeholder')
+  }
+}
+for (const s of model.sessions) {
+  if (s.number === 0) continue
+  const n = model.noteByPath.get(s.path)
+  if (!arr(n.fm.locations).filter(Boolean).length) I('journal-no-locations', s.path, '')
+}
+
 // ---- report
-const rules = Object.entries(findings).filter(([r]) => !only || r === only || r.startsWith(only)).sort((a, b) => a[1].level.localeCompare(b[1].level) || b[1].items.length - a[1].items.length)
+const LEVEL_ORDER = { ERROR: 0, WARN: 1, INFO: 2 }
+const rules = Object.entries(findings).filter(([r]) => !only || r === only || r.startsWith(only)).sort((a, b) => LEVEL_ORDER[a[1].level] - LEVEL_ORDER[b[1].level] || b[1].items.length - a[1].items.length)
 let errors = 0
 console.log(`Vault lint — party: ${party}; ${model.notes.length} notes, ${model.entities.length} entities, ${model.edges.length} edges, ${model.facts.length} facts`)
 for (const [rule, { level, items }] of rules) {
@@ -220,5 +244,11 @@ for (const [rule, { level, items }] of rules) {
   console.log(`\n${level} ${rule} (${items.length})`)
   if (!has('--summary')) { for (const i of items.slice(0, max)) console.log('  ' + i); if (items.length > max) console.log(`  … ${items.length - max} more (--rule "${rule}" --max 999)`) }
 }
-console.log(`\n${errors} errors, ${rules.filter(r => r[1].level === 'WARN').reduce((a, r) => a + r[1].items.length, 0)} warnings.`)
+const count = lvl => rules.filter(r => r[1].level === lvl).reduce((a, r) => a + r[1].items.length, 0)
+console.log(`\n${errors} errors, ${count('WARN')} warnings, ${count('INFO')} to fill in.`)
+if (has('--write') && !only) {
+  const clean = v => String(v).replace(/[\t\n]/g, ' ')
+  fs.mkdirSync(indexDir, { recursive: true })
+  fs.writeFileSync(path.join(indexDir, 'lint.tsv'), ['level\trule\tpath\tmessage', ...rows.map(r => r.map(clean).join('\t'))].join('\n') + '\n')
+}
 process.exit(errors ? 1 : 0)

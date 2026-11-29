@@ -26,7 +26,7 @@ Entity templates (NPC, Location, Shop, World, Faction, Item, Deity, Creature, Qu
 
 **Colour:** `[!player]` (green) holds player-facing content; `[!dm]` (red) holds DM-only content. Nothing else uses those colours.
 
-**One field list per type.** `Configuration.note_fields` lists every editable flat field per type: `{field, input, enum, source, tab, chip, bulk, per_party, label}`. The infobox rows, header chips, Edit all, and the Bases edit views (C10) all read it. Option lists come from `Configuration.enums` (or a top-level list of `{name}` such as `settlement_wealth`), never from hard-coded `option(...)` lists. The lint rule `note-fields` checks each entry. Adding a field: add it to the schema reference, to `note_fields`, and to the template frontmatter.
+**One field list per type.** `Configuration.note_fields` lists every editable flat field per type: `{field, input, enum, source, tab, chip, bulk, per_party, label}`. The infobox rows, header chips, Edit all, and the Bases edit views (C10) all read it. Option lists come from `Configuration.enums` (or a Configuration list of `{name}` such as `settlement_wealth` or `weather.climates`; dotted paths allowed), never from hard-coded `option(...)` lists. The lint rule `note-fields` checks each entry. Adding a field: add it to the schema reference, to `note_fields`, and to the template frontmatter.
 
 **Editing rules (Q1–Q7):** anything shown is editable where it is shown (Q1); every header has Edit all (Q2); long text fields get a pop-out button (`popOutEditor.js`), because Meta Bind text areas can't auto-grow here (Q4, T10); lists use an Add button above the table, with reorder and delete per row (Q6); a per-party value can be cleared with its × button.
 
