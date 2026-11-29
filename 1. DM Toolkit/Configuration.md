@@ -982,10 +982,10 @@ note_fields:
       tab: Travel
     - field: site_slug
       input: text
-      tab: Player-Facing
+      tab: infobox
     - field: summary
       input: textArea
-      tab: Player-Facing
+      tab: infobox
   campaign:
     - field: status
       input: inlineSelect

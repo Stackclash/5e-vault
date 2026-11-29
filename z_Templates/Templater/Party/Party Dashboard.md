@@ -74,8 +74,16 @@ ship_cost_per_mile: 5
 tags:
   - party
 funds: {cp: 0, sp: 0, ep: 0, gp: 0, pp: 0}
+site_slug: ""
+summary: ""
 ---
 > [!infobox]
+> ###### Summary (player-safe)
+> `INPUT[textArea:summary]`
+> ###### Site
+>  |
+>  ---|---|
+> **Site slug** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'site_slug'})` |
 > ###### Travel
 >  |
 >  ---|---|
