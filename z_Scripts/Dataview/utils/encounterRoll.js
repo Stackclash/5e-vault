@@ -1,26 +1,12 @@
 // Random encounter tables: roll a region's `encounter_tables` (links to a table note, optionally
 // to a block: "[[note#^block|Label]]"). Reads 5. Mechanics/ and 6. Resources/, never writes.
 // XGE "<Env> Encounters Levels N (XGE)" links follow the party's level band (DM, 2026-11-28).
-// Rolls the table's header formula (d100, d12 + d8, …) and every inline `dice:` count in the row,
-// without the Dice Roller plugin.
+// Table reading and dice rolling live in tableRoll.js (shared with lootRoll.js).
 const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
+const { rollFormula, rollOn, rollInline } = await self.require.import("z_Scripts/Dataview/utils/tableRoll.js")
+export { rollFormula }
 
 const BANDS = [[1, 4, "14"], [5, 10, "510"], [11, 16, "1116"], [17, 20, "1720"]]
-
-/** Roll "d100", "d12 + d8", "2d4+1", "3" → {total, text}. */
-export function rollFormula(formula) {
-  const terms = String(formula).replace(/\s+/g, "").replace(/-/g, "+-").split("+").filter(Boolean)
-  let total = 0
-  for (const t of terms) {
-    const m = t.match(/^(-?)(\d*)d(\d+)$/i)
-    if (m) {
-      const sign = m[1] ? -1 : 1
-      for (let i = 0; i < (Number(m[2]) || 1); i++) total += sign * (Math.floor(Math.random() * Number(m[3])) + 1)
-    } else if (/^-?\d+$/.test(t)) total += Number(t)
-    else throw new Error(`Can't roll "${formula}"`)
-  }
-  return total
-}
 
 /** {path, subpath, label} from a frontmatter link string or a Dataview Link. */
 export function parseTableLink(value) {
@@ -55,59 +41,20 @@ function bandFor(link, level) {
   return { ...link, path, subpath, band: true }
 }
 
-function splitRow(line) {
-  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split(/(?<!\\)\|/).map(c => c.trim())
-}
-
-/** Find the table: the one directly above `^block`, else the note's first table. */
-function findTable(text, subpath) {
-  const lines = text.split("\n")
-  let end = -1
-  if (subpath.startsWith("^")) {
-    const i = lines.findIndex(l => l.trim() === subpath)
-    if (i < 0) throw new Error(`No block ${subpath}`)
-    end = i - 1
-    while (end >= 0 && !lines[end].trim().startsWith("|")) end--
-  } else if (subpath) {
-    throw new Error(`Link to "${subpath}" is not a block (^id); link the table's block`)
-  } else {
-    end = lines.findIndex(l => l.trim().startsWith("|"))
-    while (end + 1 < lines.length && lines[end + 1].trim().startsWith("|")) end++
-  }
-  let start = end
-  while (start - 1 >= 0 && lines[start - 1].trim().startsWith("|")) start--
-  if (end < 0 || end - start < 2) throw new Error("No table found")
-  return lines.slice(start, end + 1)
-}
-
-/** Resolve a row key ("07", "11-13", "00", "96–00") to [lo, hi]. */
-function keyRange(key, max) {
-  const n = s => (s === "00" && max >= 100 ? 100 : Number(s))
-  const m = key.replace(/[–—]/g, "-").match(/^(\d+)(?:\s*-\s*(\d+))?$/)
-  if (!m) return null
-  return [n(m[1]), m[2] != null ? n(m[2]) : n(m[1])]
-}
-
 /** Roll one table link. Returns {label, roll, formula, result (markdown), source, file}. */
 export async function rollTable(value, level = partyLevel()) {
   const parsed = parseTableLink(value)
   if (!parsed) throw new Error(`Not a table link: ${value}`)
   const link = bandFor(parsed, level)
-  const file = app.metadataCache.getFirstLinkpathDest(link.path.replace(/\.md$/, ""), "")
-  if (!file) throw new Error(`Table note not found: ${link.path}`)
-  const rows = findTable(await app.vault.cachedRead(file), link.subpath)
-  const header = splitRow(rows[0])
-  const formula = header[0].replace(/^dice:\s*/i, "")
-  const max = Number((formula.match(/^d(\d+)$/i) ?? [])[1]) || 0
-  const roll = rollFormula(formula)
-  const body = rows.slice(2).map(splitRow)
-  const hit = body.find(r => { const k = keyRange(r[0], max); return k && roll >= k[0] && roll <= k[1] })
-  if (!hit) throw new Error(`No row for ${roll} on ${formula}`)
-  const result = hit.slice(1).join(" · ")
-    .replace(/`dice:([^`]+?)(?:\\\|[^`]*)?`\s*\(`[^`]*`\)/g, (_, expr) => String(Math.max(1, rollFormula(expr.replace(/\\$/, "")))))
-    .replace(/`dice:([^`]+?)(?:\\\|[^`]*)?`/g, (_, expr) => String(Math.max(1, rollFormula(expr.replace(/\\$/, "")))))
-    .replace(/\\\|/g, "|")
-  const label = parsed.label || file.basename
-  const source = `[[${file.path.replace(/\.md$/, "")}${link.subpath ? "#" + link.subpath : ""}|${file.basename}]]`
+  const { file, formula, roll, row } = await rollOn(link.path, link.subpath)
+  const result = rollInline(row.slice(1).join(" · "))
+  // Compendium file names drop punctuation ("Levels 1116"); the note's first alias keeps it ("Levels 11—16").
+  const aliases = app.metadataCache.getFileCache(file)?.frontmatter?.aliases
+  let alias = Array.isArray(aliases) ? aliases[0] : aliases
+  // An unquoted "Chapter 2: The Lands of Barovia" alias parses as {"Chapter 2": "The Lands of Barovia"}.
+  if (alias && typeof alias === "object") alias = Object.entries(alias).map(([k, v]) => `${k}: ${v}`).join(", ")
+  const title = typeof alias === "string" && alias.trim() ? alias : file.basename
+  const label = parsed.label || title
+  const source = `[[${file.path.replace(/\.md$/, "")}${link.subpath ? "#" + link.subpath : ""}|${title}]]`
   return { label, roll, formula, result, source, file }
 }

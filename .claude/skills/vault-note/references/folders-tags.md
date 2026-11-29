@@ -21,7 +21,7 @@ Folder paths are configured in `1. DM Toolkit/Configuration.md` under `locations
 | Campaign (the bible) | `1. DM Toolkit/Campaigns/` | `campaign` |
 | Session journal | `1. DM Toolkit/Session Journals/<Campaign>/S<N> <Title>.md` | `session-journal` |
 | Session prep | `1. DM Toolkit/Session Prep/<Campaign>/<YYYY-MM-DD>.md` | `session-prep` |
-| Tools used during play (DM Screen, Rules & Spells, Session Dashboard, Sound Board, Critical Tables, NPC Generator) | `1. DM Toolkit/Tools/At the Table/` | — |
+| Tools used during play (DM Screen, Rules & Spells, Session Dashboard, Loot, Sound Board, Critical Tables, NPC Generator) | `1. DM Toolkit/Tools/At the Table/` | — |
 | Generators (Weather, Story Engine, Herbs) | `1. DM Toolkit/Tools/Generators/` | — |
 | Calculators | `1. DM Toolkit/Tools/Calculators/` | — |
 | World- or region-specific tools and tables | `1. DM Toolkit/Tools/Worlds/<World>/<Region>/` | — |

@@ -60,7 +60,10 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 - **treasury.js** — Party treasury on `Calculators/Currency.md`: the active party's `funds`, editable, converted to every coin, split per active member, with Add and Spend (Spend makes change).
 - **factionClock.js** — Faction Clock tab: segment bar, next step, and the editable `clock` step list (add, move, delete via arrayActions.js).
 - **clock.js** (utils) — Shared clock helpers: normalized steps, done/total/next, and the segment bar used by the Clock tab and the Session Dashboard.
-- **encounterRoll.js** (utils) — Rolls a region's `encounter_tables` (table note or `#^block`): the header formula (d100, d12 + d8, …), the matching row, and its inline dice counts, without the Dice Roller plugin. XGE environment tables follow the party's level band.
+- **tableRoll.js** (utils) — Shared compendium table roller: reads a table (note or `^block`), rolls its header formula and row, inline `dice:` counts, and amounts like `4d6 × 100`. No Dice Roller plugin needed.
+- **encounterRoll.js** (utils) — Rolls a region's `encounter_tables` (table note or `#^block`) through tableRoll.js. XGE environment tables follow the party's level band.
+- **lootRoll.js** (utils) — DMG Individual Treasure (× creatures) and Treasure Hoards by CR: coins, gems and art objects, magic items (nested sub-tables followed), and value.
+- **loot.js** — The Loot tool (Tools/At the Table/Loot): roll, add coins to the party treasury, copy as a list.
 - **locationEncounters.js** — Encounters on a location's At the Table tab: roll buttons for the region's tables; regions edit `encounter_tables` there.
 - **sectionBar.js** — One line of links to the note's level-2 headings.
 - **sessionNav.js** — Previous / next session links for a journal.
