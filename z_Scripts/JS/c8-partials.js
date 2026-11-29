@@ -75,6 +75,8 @@ const dm = (extra = []) => ({ name: 'DM', type: 'dm', lines: [...extra, ...block
 const stats = () => ({ name: 'Stats', lines: block(['```statblock', '', '```']) })
 const player = { name: 'Player-Facing', include: INCLUDE_PLAYER }
 
+const locationWeather = () => [derived('Weather'), ...block(['```dataviewjs', "await dv.view('views/locationWeather', {current: dv.current()})", '```']), '']
+const rumorRoll = () => [derived('Rumor'), ...block(['```dataviewjs', "await dv.view('views/rumorRoll', {current: dv.current()})", '```']), '']
 const locationRoutes = () => [derived('Routes'), ...block(['```dataviewjs', "await dv.view('views/travelTimes', {current: dv.current()})", '```']),
   defButton('addtravel', ['```meta-bind-button', 'style: primary', 'label: Add Route', 'id: addtravel', 'hidden: true', 'actions:',
     '  - type: runTemplaterFile', '    templateFile: "z_Templates/Templater/Functional/Add Travel Distance.md"', '```']) + ' ' +
@@ -95,7 +97,7 @@ const PARTIALS = {
     dm(),
   ],
   'Tabs - Location': () => [
-    { name: 'At the Table', lines: [...textArea('atmosphere', 'Atmosphere'), ...textArea('hazards', 'Hazards'), ...text('climate', 'Climate'), ...locationRoutes()] },
+    { name: 'At the Table', lines: [...textArea('atmosphere', 'Atmosphere'), ...textArea('hazards', 'Hazards'), ...locationWeather(), ...rumorRoll(), ...locationRoutes()] },
     { name: "What’s Here", lines: [...block(['```dataviewjs', 'await dv.view("views/locations", {current: dv.current()})', '```']), '',
       ...block(['```dataviewjs', 'await dv.view("views/npcsInLocation", {current: dv.current()})', '```']), '',
       derived('Factions based here'), ...block(['```dataview', 'LIST FROM #faction WHERE location = this.file.link OR contains(bases, this.file.link)', '```']), '',

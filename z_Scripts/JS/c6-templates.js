@@ -99,6 +99,7 @@ const TEMPLATES = {
       "<%* if (data.type === 'settlements') { -%>", 'wealth: ""', '<%* } -%>',
       'aliases: []', 'tags:', '  - location', '  - <% data.tag %>'],
     infobox: [...group('Overview', [row('Parent', 'location'), row('Population', 'population'), row('Terrain', 'terrain'),
+        rawRow('Climate', "$=await dv.view('views/climateField', {current: dv.current()})"),
         rawRow('Resources', 'INPUT[inlineListSuggester(optionQuery("5. Mechanics/Items")):resources]')]),
       ...group('Politics', [row('Ruler(s)', 'rulers'), row('Government', 'government'), row('Army', 'army')]),
       "<%* if (data.type === 'settlements') { -%>",

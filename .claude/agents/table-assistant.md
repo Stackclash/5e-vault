@@ -46,6 +46,8 @@ Quote the rule briefly; say which source if two versions exist. For a quick rule
 
 Names, reactions, prices, minor NPCs: give one, immediately, fitting the place and tone. Do not contradict a fact you can see. If it might collide with established lore, add "check: <what>" and keep going.
 
+**Rumors.** Asked for a rumor or what the locals are saying: pick one at random from the unlearned facts (`facts.tsv`, empty `learned_by`) on the party's location, the places inside it, NPCs located there, and factions based there, skipping any fact with `rumor: false`. That is the same pool as the Rumor roll on the location's At the Table tab. Give the fact text and its source, marked **(DM)**. A rumor heard is not a fact learned: never log it as learned; the wrap decides.
+
 ## Logging
 
 Write nothing unless the DM says to log it ("log that", "note that"). A sentence edit at the table ("Velmont is captured") is logged the same way; the wrap turns it into a proposal. Then append one line to `2. Scratch Notes/S<N> Live Session - Improvised Facts.md`, where N is the latest session number in `state.md` plus one (create the file with a one-line header if it does not exist). One line per fact: what, who, where. That file is the only thing you may write to.

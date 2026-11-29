@@ -26,6 +26,8 @@ Vault queries that return plain objects and never render.
 #### `Dataview/utils/`
 Shared utility functions used across Dataview and Datacore scripts.
 - **helpers.js** — Link path and text helpers, grouping, currency formatting, item price calculation.
+- **weatherEngine.js** — Pure weather engine over `Configuration.weather` (seasons, climates, states); shared by the vault and the Node CLI.
+- **weatherRoll.js** — Calendarium date math, the party's region, Advance Time, and rolling into a region's `weather` map (never overwrites a rolled date).
 - **generateMetaBindInput.js** — Builds Meta Bind input markdown for a field path.
 - **metaBindInput.js** — Renders a Meta Bind input for a nested frontmatter field.
 - **noteFields.js** — Reads `Configuration.note_fields` (each note type's editable fields).
@@ -50,6 +52,10 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 - **npcsInLocation.js** — Lists NPCs present at a location.
 - **partyLocation.js** — Shows current party location.
 - **prepPanel.js** — Session prep side panel: where we left off, plan in play, spotlight, live logs.
+- **sessionDashboard.js** — Session Dashboard: party location, in-world date, climate, NPCs and shops there, active quests, the next prep's strong start and secrets, unfiled live-session logs.
+- **rumorRoll.js** — Rumor roll on a location's At the Table tab: a random unlearned fact (`rumor` not false) from the place, places inside it, NPCs there, and factions based there. Writes nothing.
+- **locationWeather.js** — Weather on a location's At the Table tab: today's weather from its region, and a Roll button when today is missing.
+- **climateField.js** — Climate row in a location's infobox Overview: a dropdown on regions (`Configuration.weather.climates`); settlements and places show their region's climate, read-only.
 - **sectionBar.js** — One line of links to the note's level-2 headings.
 - **sessionNav.js** — Previous / next session links for a journal.
 - **travelTimes.js** — Routes touching a location, with travel time at the active party's pace.
@@ -66,7 +72,7 @@ Standalone Node.js scripts run outside of Obsidian (from the command line).
 - **link-check.js** — Read-only check of body wikilinks in the vault's note folders.
 - **roundtrip.js** — No-op gate for `fm.js`: parses and re-serializes every note and reports any that would change (`[--diff]`).
 - **process_5etools_files.js** — Processes 5etools compendium data from ttrpg-convert-cli output, applying rename/move/link-update rules.
-- **weatherGenerator.js** — Procedural weather generation engine. Reads season/climate/state configuration from `1. DM Toolkit/Tools/Generators/Weather Generation.md` frontmatter and writes `weather.json`.
+- **weatherGenerator.js** — Node CLI over the weather engine: `node z_Scripts/JS/weatherGenerator.js <climate> [year] [--out file]` rolls a test year from `Configuration.weather`. In the vault, weather is rolled from the Session Dashboard (Advance Time) and Weather Generation.
 
 ### `Meta Bind/`
 JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) plugin buttons.

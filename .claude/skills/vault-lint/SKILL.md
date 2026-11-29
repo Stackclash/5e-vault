@@ -51,7 +51,7 @@ Node is managed by mise; if `node` is not on PATH, use `mise exec -- node …`. 
 | `ledger-entity-undecided` | warn | In any journal's ledger, neither revealed nor held back. Cleared by a DM decision either way (reveal with a `summary`, or `revealed: false`), never automatically; `reveal-review` backfill works through it |
 | `legacy: …` | warn | A pre-migration shape; see `z_Extra/Vault Design/03 Migration Plan.md` |
 | `enum-value` | warn | A `note_fields` field holds a value missing from its enum. Propose an enum addition or a corrected value; never change the enum silently |
-| `climate-unknown` | warn | `climate` is not a weather climate (Weather Generation's frontmatter) |
+| `climate-unknown` | warn | `climate` is not in `Configuration.weather.climates` |
 | `wealth-not-settlement` | warn | `wealth` on a note that is not a settlement |
 | `pinned-unresolved` | warn | A shop's `pinned_items` entry points at nothing |
 | `spotlight-not-present` | warn | A journal's `spotlight` PC is missing from `party_present` |

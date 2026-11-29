@@ -532,8 +532,9 @@ note_fields:
       input: textArea
       tab: At the Table
     - field: climate
-      input: text
+      input: inlineSelect
       tab: At the Table
+      enum: weather.climates
       bulk: true
     - field: summary
       input: textArea
@@ -991,6 +992,178 @@ note_fields:
     - field: summary
       input: textArea
       tab: infobox
+weather:
+  use_calendarium: true
+  temp_flux: 10
+  seasons:
+    - name: Spring
+      temp_mod: 0.5
+      wind_mod: 1
+      start: 1-36
+      end: 4-5
+      precip_mod: 0.4
+    - name: Summer
+      temp_mod: 0.75
+      wind_mod: 0.8
+      start: 4-6
+      end: 6-15
+      precip_mod: 0.2
+    - name: Fall
+      temp_mod: 0.3
+      wind_mod: 1.1
+      start: 6-16
+      end: 8-25
+      precip_mod: 0.1
+    - name: Winter
+      temp_mod: 0.1
+      wind_mod: 1.3
+      start: 8-26
+      end: 1-35
+      precip_mod: 0.3
+  months:
+    - name: Winterwane
+      length: 40
+    - name: Rainmoot
+      length: 40
+    - name: Palesun
+      length: 40
+    - name: Highsun
+      length: 40
+    - name: Firewane
+      length: 40
+    - name: Lowsun
+      length: 40
+    - name: Redfall
+      length: 40
+    - name: Snowmoot
+      length: 40
+    - name: Fellnight
+      length: 40
+  climates:
+    - name: Coast
+      precip_prob: 0.7
+      wind_high: 35
+      wind_low: 5
+      temp_high: 95
+      temp_low: 45
+    - name: Desert
+      precip_prob: 0.08
+      wind_high: 25
+      wind_low: 0
+      temp_high: 115
+      temp_low: 30
+    - name: Forest
+      precip_prob: 0.55
+      wind_high: 20
+      wind_low: 0
+      temp_high: 85
+      temp_low: 20
+    - name: Grassland
+      precip_prob: 0.3
+      wind_high: 30
+      wind_low: 5
+      temp_high: 95
+      temp_low: 15
+    - name: Hill
+      precip_prob: 0.35
+      wind_high: 35
+      wind_low: 5
+      temp_high: 80
+      temp_low: 10
+    - name: Mountain
+      precip_prob: 0.4
+      wind_high: 50
+      wind_low: 10
+      temp_high: 60
+      temp_low: -15
+    - name: Open Water
+      precip_prob: 0.5
+      wind_high: 40
+      wind_low: 10
+      temp_high: 80
+      temp_low: 40
+  states:
+    - name: Light Rain
+      category: precipitation
+      conditions:
+        - precipitation
+        - random < 70
+        - tempLow >= 32
+      rules:
+        - Disadvantage on ability checks to climb or scale objects and ability checks to maintain balance or keep one’s footing.
+    - name: Heavy Rain
+      category: precipitation
+      conditions:
+        - precipitation
+        - random >= 70
+        - tempLow >= 32
+      rules:
+        - Disadvantage on ability checks to climb or scale objects and ability checks to maintain balance or keep one’s footing.
+        - The area becomes lightly obscured.
+        - Open flames are extinguished.
+        - Disadvantage on Wisdom (Perception) checks relying on hearing or scent.
+        - Disadvantage on Wisdom (Survival) checks to track creatures.
+        - Advantage on Wisdom (Survival) checks to forage for water.
+    - name: Light Snow
+      category: precipitation
+      conditions:
+        - precipitation
+        - 32 > tempLow
+        - random < 60
+      rules:
+        - The area becomes lightly obscured.
+        - Advantage on Wisdom (Survival) checks to track creatures.
+    - name: Heavy Snow
+      category: precipitation
+      conditions:
+        - precipitation
+        - 32 > tempLow
+        - random >= 60
+      rules:
+        - The area becomes lightly obscured.
+        - Advantage on Wisdom (Survival) checks to track creatures.
+        - The area becomes difficult terrain.
+        - Wisdom (Survival) checks to forage for water automatically succeed.
+    - name: Light Wind
+      category: wind
+      conditions:
+        - windSpeed < 25
+      rules:
+        - Clears light fog, smoke, or fumes.
+    - name: High Wind
+      category: wind
+      conditions:
+        - windSpeed > 25
+      rules:
+        - Disadvantage on ranged weapon attacks.
+        - Clears all fog, smoke, or fumes.
+        - Extinguishes open flames.
+        - Disadvantage on Wisdom (Perception) checks relying on hearing.
+        - Medium and smaller creatures with a fly speed must return to the ground at the end of their turn, or fall. Creatures with a hover speed have their speed halved.
+    - name: Storm
+      category: general
+      conditions:
+        - precipitation
+        - windSpeed > 25
+      rules:
+        - The area becomes heavily obscured.
+        - "The area becomes difficult terrain. "
+    - name: Extreme Heat
+      conditions:
+        - tempHigh > 100
+      states: []
+      rules:
+        - Constitution save every hour, failure brings exhaustion. DC starts at 5 and increases by 1 every hour, or 2 if wearing medium or heavy armor.
+        - Insufficient water provokes disadvantage on this save.
+        - Resistance or immunity to fire damage, or being naturally adapted to hot-weather climates means automatic success.
+      category: temperature
+    - name: Extreme Cold
+      conditions:
+        - tempLow < 0
+      rules:
+        - DC 10 Constitution save every hour, failure brings exhaustion.
+        - Resistance or immunity to cold, is natural adaption to cold-weather climates, or cold-weather gear means automatic success.
+      category: temperature
 ---
   > [!infobox|n-th]
 > | | |
@@ -1322,6 +1495,153 @@ actions:
 >> >> | Recharge: Dawn | `INPUT[number:item_pricing.recharge_modifiers.dawn]` |
 >> >> | Recharge: Short Rest | `INPUT[number:item_pricing.recharge_modifiers["short-rest"]]` |
 >> >> | Recharge: Long Rest | `INPUT[number:item_pricing.recharge_modifiers["long-rest"]]` |
+
+# Weather
+Weather is rolled per region from its `climate` (Session Dashboard: Advance Time, or [[Weather Generation]]) and stored in the region's `weather` map.
+
+**Use Calendarium** `INPUT[toggle:weather.use_calendarium]` · **Daily temp flux (°F)** `INPUT[number:weather.temp_flux]`
+
+> [!info]- How the weather tables work
+> - **Use Calendarium**: Months are copied from the active world's Calendarium calendar (written only when they differ) and are read-only here.
+> - **Daily temp flux**: the most a day's high or low can swing from the seasonal baseline.
+> - **Seasons**: `precip_mod` multiplies a climate's daily precipitation chance; `wind_mod` scales its wind range; `temp_mod` (0–1) places the season's baseline between the climate's `temp_low` and `temp_high`. Beginning and Ending are `M-D` (month number, day); together the seasons must cover every day.
+> - **Climates**: `precip_prob` is the daily precipitation chance (0–1); wind in mph; temperatures in °F.
+> - **State conditions**: a state applies when every condition holds. Conditions use the variables `tempLow`, `tempHigh`, `windSpeed`, `precipitation`, `random` (0–100), and `season`.
+
+## Months
+`BUTTON[add-weather-month]`
+```dataviewjs
+const cfg = dv.current()
+const w = cfg.weather ?? {}
+const months = Array.isArray(w.months) ? w.months : []
+if (w.use_calendarium) {
+  const calendarName = dv.page(dv.page(cfg.active_campaign).world)?.calendar
+  const cal = app.plugins.getPlugin("calendarium")?.api?.plugin?.calendars?.find(c => c.name === calendarName)?.static
+  const synced = (cal?.months ?? []).map(m => ({ name: m.name, length: m.length }))
+  const differs = synced.length && JSON.stringify(synced) !== JSON.stringify(months.map(m => ({ name: m.name, length: m.length })))
+  if (differs) {
+    app.fileManager.processFrontMatter(app.vault.getAbstractFileByPath(cfg.file.path), fm => {
+      fm.weather = { ...(fm.weather ?? {}), months: synced }
+    })
+  }
+}
+const errors = months.flatMap((m, i) => [
+  ...(m.length > 0 ? [] : [`Month ${m.name || i + 1} needs a positive length`]),
+  ...(m.name ? [] : [`Month ${i + 1} needs a name`]),
+])
+if (errors.length) dv.paragraph(`> [!fail] Month errors\n${errors.map(e => `> - ${e}`).join("\n")}`)
+const del = (field, i) => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: ${field}\n      index: ${i}\n\`\`\``
+dv.table(["#", "Month", "Length", ""], months.map((m, i) => [
+  String(i + 1),
+  w.use_calendarium ? m.name : `\`INPUT[text:weather.months[${i}].name]\``,
+  w.use_calendarium ? m.length : `\`INPUT[number:weather.months[${i}].length]\``,
+  w.use_calendarium ? "" : del("weather.months", i),
+]))
+```
+
+## Seasons
+`BUTTON[add-weather-season]`
+```dataviewjs
+const w = dv.current().weather ?? {}
+const months = Array.isArray(w.months) ? w.months : []
+const dayInYear = d => { const [m, day] = String(d).split("-").map(Number); return months.slice(0, m - 1).reduce((a, x) => a + x.length, 0) + day }
+const total = months.reduce((a, x) => a + x.length, 0)
+const duration = (s, e) => { const a = dayInYear(s), b = dayInYear(e); return b < a ? b + total - a + 1 : b - a + 1 }
+const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.seasons\n      index: ${i}\n\`\`\``
+dv.table(["Season", "precip_mod", "wind_mod", "temp_mod", "Beginning", "Ending", "Days", ""], (w.seasons ?? []).map((s, i) => [
+  `\`INPUT[text:weather.seasons[${i}].name]\``,
+  `\`INPUT[number:weather.seasons[${i}].precip_mod]\``,
+  `\`INPUT[number:weather.seasons[${i}].wind_mod]\``,
+  `\`INPUT[number:weather.seasons[${i}].temp_mod]\``,
+  `\`INPUT[text:weather.seasons[${i}].start]\``,
+  `\`INPUT[text:weather.seasons[${i}].end]\``,
+  s.start && s.end ? duration(s.start, s.end) : "set both",
+  del(i),
+]))
+```
+
+## Climates
+`BUTTON[add-weather-climate]`
+```dataviewjs
+const w = dv.current().weather ?? {}
+const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.climates\n      index: ${i}\n\`\`\``
+dv.table(["Climate", "precip_prob", "wind_high", "wind_low", "temp_high", "temp_low", ""], (w.climates ?? []).map((c, i) => [
+  `\`INPUT[text:weather.climates[${i}].name]\``,
+  `\`INPUT[number:weather.climates[${i}].precip_prob]\``,
+  `\`INPUT[number:weather.climates[${i}].wind_high]\``,
+  `\`INPUT[number:weather.climates[${i}].wind_low]\``,
+  `\`INPUT[number:weather.climates[${i}].temp_high]\``,
+  `\`INPUT[number:weather.climates[${i}].temp_low]\``,
+  del(i),
+]))
+```
+
+## State conditions
+`BUTTON[add-weather-state]`
+```dataviewjs
+const w = dv.current().weather ?? {}
+const del = i => `\`\`\`meta-bind-button\nicon: x\ntooltip: Delete?\nlabel: ""\nstyle: destructive\nactions:\n  - type: js\n    file: z_Scripts/Meta Bind/arrayActions.js\n    args:\n      action: remove\n      field: weather.states\n      index: ${i}\n\`\`\``
+dv.table(["State", "Category", "Conditions", "Rules", ""], (w.states ?? []).map((s, i) => [
+  `\`INPUT[text:weather.states[${i}].name]\``,
+  `\`INPUT[inlineSelect(defaultValue(general),option(general,General),option(precipitation,Precipitation),option(wind,Wind),option(temperature,Temperature)):weather.states[${i}].category]\``,
+  `\`INPUT[inlineList:weather.states[${i}].conditions]\``,
+  `\`INPUT[inlineList:weather.states[${i}].rules]\``,
+  del(i),
+]))
+```
+
+```meta-bind-button
+label: Add Month
+hidden: true
+id: add-weather-month
+style: primary
+actions:
+  - type: js
+    file: z_Scripts/Meta Bind/arrayActions.js
+    args:
+      action: add
+      field: weather.months
+      template: {name: "", length: 0}
+```
+```meta-bind-button
+label: Add Season
+hidden: true
+id: add-weather-season
+style: primary
+actions:
+  - type: js
+    file: z_Scripts/Meta Bind/arrayActions.js
+    args:
+      action: add
+      field: weather.seasons
+      template: {name: "", precip_mod: 1, wind_mod: 1, temp_mod: 0.5, start: "", end: ""}
+```
+```meta-bind-button
+label: Add Climate
+hidden: true
+id: add-weather-climate
+style: primary
+actions:
+  - type: js
+    file: z_Scripts/Meta Bind/arrayActions.js
+    args:
+      action: add
+      field: weather.climates
+      template: {name: "", precip_prob: 0, wind_high: 0, wind_low: 0, temp_high: 0, temp_low: 0}
+```
+```meta-bind-button
+label: Add State Condition
+hidden: true
+id: add-weather-state
+style: primary
+actions:
+  - type: js
+    file: z_Scripts/Meta Bind/arrayActions.js
+    args:
+      action: add
+      field: weather.states
+      template: {name: "", category: general, conditions: [], rules: []}
+```
 
 # Stats
 ```datacorejsx

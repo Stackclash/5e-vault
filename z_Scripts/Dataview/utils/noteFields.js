@@ -15,12 +15,12 @@ export function fieldsFor(config, type) {
     return config?.note_fields?.[type] ?? []
 }
 
-/** Option values for an entry's enum: Configuration.enums[key], or the `name`s of a top-level list. */
+/** Option values for an entry's enum: Configuration.enums[key], or the `name`s of a Configuration list (dotted path allowed, e.g. weather.climates). */
 export function enumOptions(config, key) {
     if (!key) return []
     const fromEnums = config?.enums?.[key]
     if (Array.isArray(fromEnums)) return fromEnums.map(String)
-    const list = config?.[key]
+    const list = String(key).split(".").reduce((o, k) => o?.[k], config)
     if (Array.isArray(list)) return [...new Set(list.map(o => (o && typeof o === "object" ? o.name : o)).filter(Boolean).map(String))]
     return []
 }

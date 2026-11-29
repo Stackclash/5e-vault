@@ -58,7 +58,9 @@ resources: []                 # links into 6. Resources
 status: ""                    # Configuration.enums.location_statuses
 atmosphere: ""                # sights, sounds, smells: the read-aloud line
 hazards: ""                   # environmental danger, checkpoints, closures
-climate: ""                   # a weather climate name; empty inherits from the parent
+climate: ""                   # a Configuration.weather.climates name; set on regions (a dropdown there); weather is rolled from the region's climate only
+weather: {}                   # regions only, written by Advance Time / Roll weather (DM, 2026-11-28):
+                              # {"<fc-date>": {low, high, precipitation, wind, states}}; never overwrite a rolled date
 wealth: ""                    # settlements only: a Configuration.settlement_wealth name
 routes: []                    # [{to: "[[…]]", miles: 12, note: ""}]; stored on one end only; no mode (travel method is on the party)
 ```

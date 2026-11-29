@@ -22,7 +22,7 @@ Prep is plan, not canon. Build it so it survives the players ignoring it.
 - **Strong start** — what is happening in the first five minutes.
 - **Scenes** — situations, order-free, each with what the opposition wants.
 - **Secrets and clues** — eight to ten, drawn from unlearned facts. Each is a `fact` on the entity it concerns: reuse an existing unlearned fact, or propose a new one. Each can surface in more than one scene.
-- **Table rumors** — unlearned facts on the party's location and its neighbors, skipping any with `rumor: false`.
+- **Table rumors** — unlearned facts on the party's location and its neighbors, skipping any with `rumor: false`. At the table the DM can also roll one with the Rumor roll on the location's At the Table tab (same pool, but only the place, its children, its NPCs, and factions based there).
 - **If they go sideways** — the two most likely detours and what the world does.
 
 ## 3. Fill gaps after approval
@@ -45,6 +45,7 @@ Created from the Session Prep template (`1. DM Toolkit/Session Prep/<Campaign>/<
 - **Secrets and Clues**: one line per fact, linking the entity, quoting the fact text.
 - **Important NPCs**: link plus one line of voice or mannerism. No biographies.
 - Encounters as Initiative Tracker blocks.
+- Keep the `## Strong Start…` and `## Secrets and Clues` heading prefixes: the Session Dashboard embeds those two sections from the prep whose `session_number` is past the latest journal.
 - A closing **Improvisation kit**: five unused names, two NPC wants, one complication, one piece of treasure. The table-assistant reads this first when asked to improvise.
 
 ## Rules
@@ -53,3 +54,4 @@ Created from the Session Prep template (`1. DM Toolkit/Session Prep/<Campaign>/<
 - Any field value the prep proposes (an NPC `condition`, a location `status`) comes from `Configuration.enums`.
 - Do not mark anything `learned`, `revealed`, or `played` in prep. That happens in the wrap.
 - Keep the note to what will be used at the table; link out for the rest.
+- At the start of play, tell the DM to open `1. DM Toolkit/Tools/At the Table/Session Dashboard.md`: party location, date, who and what is there, active quests, this prep's strong start and secrets, and any unfiled live-session log.

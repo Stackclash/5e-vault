@@ -37,7 +37,7 @@ const KEY_CASE = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/
 const PLUGIN_KEYS = new Set(['tags', 'aliases', 'cssclasses', 'obsidianUIMode', 'obsidianEditingMode', 'aat-render-enabled'])
 const VALUE_KEYED_MAPS = new Set(['revealed', 'reveal', 'standing', 'renown', 'party_relationships',
   'item_pricing.base_prices', 'item_pricing.recharge_modifiers', 'shop_types', 'active', 'completed', 'steps.completed',
-  'facts.learned', 'relationships.learned', 'public_name', 'note_fields'])
+  'facts.learned', 'relationships.learned', 'public_name', 'note_fields', 'weather'])
 const KEY_CASE_SKIP = /^(5\. Mechanics|6\. Resources|z_Templates|z_Extra|node_modules|\.)/
 function checkKeys(value, at, file) {
   if (Array.isArray(value)) return value.forEach(v => checkKeys(v, at, file))
@@ -63,7 +63,7 @@ if (!only || only.startsWith('key-case')) {
 }
 
 // note-fields: every Configuration.note_fields entry names a snake_case field the vault-note schema documents,
-// and an enum that exists (Configuration.enums, or a top-level list of {name}).
+// and an enum that exists (Configuration.enums, or a Configuration list of {name}; dotted paths allowed).
 if (!only || only.startsWith('note-fields')) {
   const YAML = require('yaml')
   const cfgRaw = fs.readFileSync(path.join(model.root, '1. DM Toolkit/Configuration.md'), 'utf8')
@@ -75,7 +75,7 @@ if (!only || only.startsWith('note-fields')) {
       const where = `note_fields.${type}.${e?.field}`
       if (!e?.field || !KEY_CASE.test(e.field)) W('note-fields', 'Configuration', `${where}: field name is not snake_case`)
       else if (!new RegExp('(^|[\\s`({,])' + e.field + '(:|`)', 'm').test(schemaText)) W('note-fields', 'Configuration', `${where}: not in the vault-note schema references`)
-      if (e?.enum && !Array.isArray(cfg.enums?.[e.enum]) && !Array.isArray(cfg[e.enum])) W('note-fields', 'Configuration', `${where}: enum ${e.enum} does not exist`)
+      if (e?.enum && !Array.isArray(cfg.enums?.[e.enum]) && !Array.isArray(String(e.enum).split('.').reduce((o, k) => o?.[k], cfg))) W('note-fields', 'Configuration', `${where}: enum ${e.enum} does not exist`)
     }
   }
 }
@@ -86,7 +86,8 @@ if (!only || only.startsWith('note-fields')) {
   const cfg = model.config
   const optionsFor = key => {
     if (Array.isArray(cfg.enums?.[key])) return cfg.enums[key].map(String)
-    return Array.isArray(cfg[key]) ? cfg[key].map(o => (o && typeof o === 'object' ? o.name : o)).filter(Boolean).map(String) : null
+    const list = String(key).split('.').reduce((o, k) => o?.[k], cfg)
+    return Array.isArray(list) ? list.map(o => (o && typeof o === 'object' ? o.name : o)).filter(Boolean).map(String) : null
   }
   for (const n of model.notes) for (const f of arr(n.type && cfg.note_fields?.[n.type])) {
     if (!f?.enum || !(f.field in n.fm)) continue
@@ -98,18 +99,13 @@ if (!only || only.startsWith('note-fields')) {
   }
 }
 
-// climate-unknown: climate names a climate the weather generator knows
-// (Configuration.weather.climates once J7 moves them; until then Weather Generation's frontmatter).
+// climate-unknown: climate names a climate in Configuration.weather.climates.
 {
-  let climates = arr(model.config.weather?.climates)
-  const wg = path.join(model.root, '1. DM Toolkit/Tools/Generators/Weather Generation.md')
-  if (!climates.length && fs.existsSync(wg)) {
-    try { climates = arr(require(path.join(model.root, 'node_modules', 'gray-matter'))(fs.readFileSync(wg, 'utf8')).data?.climates) } catch { /* reported nowhere: no climates, no check */ }
-  }
+  const climates = arr(model.config.weather?.climates)
   const names = new Set(climates.map(c => (c && typeof c === 'object' ? c.name : c)).filter(Boolean).map(String))
   if (names.size) for (const n of model.notes) {
     const c = n.fm.climate
-    if (c !== undefined && c !== null && c !== '' && !names.has(String(c))) W('climate-unknown', n.path, `climate "${c}" is not a Weather Generation climate`)
+    if (c !== undefined && c !== null && c !== '' && !names.has(String(c))) W('climate-unknown', n.path, `climate "${c}" is not in Configuration.weather.climates`)
   }
 }
 

@@ -10,7 +10,15 @@
 > > **Hazards** `BUTTON[pop-hazards]`
 > > `INPUT[textArea:hazards]`
 > >
-> > **Climate** `INPUT[text:climate]`
+> > **Weather**
+> > ```dataviewjs
+> > await dv.view('views/locationWeather', {current: dv.current()})
+> > ```
+> >
+> > **Rumor**
+> > ```dataviewjs
+> > await dv.view('views/rumorRoll', {current: dv.current()})
+> > ```
 > >
 > > **Routes**
 > > ```dataviewjs

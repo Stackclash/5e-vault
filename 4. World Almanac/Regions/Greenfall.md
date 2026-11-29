@@ -2,7 +2,7 @@
 obsidianUIMode: preview
 location: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 gist: "Eldoria region holding Bruokdon, Duskferry, Thornmere, and Greyfen Hollow: the Silent Ascendency's smuggling ground."
-summary: "The land beyond Barovia's forests, where the party arrived after Strahd's fall."
+summary: The land beyond Barovia's forests, where the party arrived after Strahd's fall.
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -22,6 +22,14 @@ aliases: []
 tags:
   - location
   - region
+climate: Forest
+weather:
+  973-2-31:
+    low: 41.3
+    high: 58.1
+    precipitation: false
+    wind: 12
+    states: Light Wind
 ---
 > [!infobox]
 > ```dataviewjs
@@ -36,6 +44,7 @@ tags:
 > **Parent** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'location'})` |
 > **Population** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'population'})` |
 > **Terrain** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'terrain'})` |
+> **Climate** | `$=await dv.view('views/climateField', {current: dv.current()})` |
 > **Resources** | `INPUT[inlineListSuggester(optionQuery("5. Mechanics/Items")):resources]` |
 > ###### Politics
 >  |
@@ -65,7 +74,15 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > **Hazards** `BUTTON[pop-hazards]`
 > > `INPUT[textArea:hazards]`
 > >
-> > **Climate** `INPUT[text:climate]`
+> > **Weather**
+> > ```dataviewjs
+> > await dv.view('views/locationWeather', {current: dv.current()})
+> > ```
+> >
+> > **Rumor**
+> > ```dataviewjs
+> > await dv.view('views/rumorRoll', {current: dv.current()})
+> > ```
 > >
 > > **Routes**
 > > ```dataviewjs

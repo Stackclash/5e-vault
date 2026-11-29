@@ -70,6 +70,7 @@ tags:
 > **Parent** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'location'})` |
 > **Population** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'population'})` |
 > **Terrain** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'terrain'})` |
+> **Climate** | `$=await dv.view('views/climateField', {current: dv.current()})` |
 > **Resources** | `INPUT[inlineListSuggester(optionQuery("5. Mechanics/Items")):resources]` |
 > ###### Politics
 >  |
