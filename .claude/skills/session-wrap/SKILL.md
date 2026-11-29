@@ -25,7 +25,7 @@ Deliver everything below in a single reply, every line numbered, so it can be an
    - Prepped facts that landed: match the prep note's secrets and clues against the notes; list each as learned or not.
    - New facts, worded for players.
    - Relationship edges the party learned.
-5. **State changes**, values from `Configuration.enums`: NPC `condition` (including captured, missing, unknown), `location`, `party_relationships`; location `status`; quest `active`/`completed`; story-item `holder` and `charges`; faction `standing`, `renown`, `status`, and `clock` (propose which steps to tick `done`; the DM ticks them on the faction's Clock tab); party `funds` when loot is banked (propose the coin amounts; the DM enters them with Add on `1. DM Toolkit/Tools/Calculators/Currency.md`, or accepts a `funds` edit). The party's whereabouts are proposed as PC `location` changes, never as a party field.
+5. **State changes**, values from `Configuration.enums`: NPC `condition` (including captured, missing, unknown), `location`, `party_relationships`; location `status`; quest `active`/`completed`; story-item `holder` and `charges`; faction `standing`, `renown`, `status`, and `clock` (propose which steps to tick `done`; the DM ticks them on the faction's Clock tab); party `funds` when loot is banked (propose the coin amounts; the DM enters them with Add on the party note's Treasury tab (or `1. DM Toolkit/Tools/Calculators/Currency.md`), or accepts a `funds` edit). The party's whereabouts are proposed as PC `location` changes, never as a party field.
 6. **Improvised canon.** Each line of the live-session log: where it will be filed, or why not.
 7. **Contradictions.** Anything in the notes that conflicts with canon, with both sources. Never resolved here.
 
@@ -35,7 +35,7 @@ Accept, strike, or reword. Silence on a line is not acceptance.
 
 ## Step 3 — write accepted lines only
 
-Use the `vault-note` skill. In order: new entity notes, entity updates, the journal (set `wrapped: true` last), then mark the scratch log filed by adding `filed: true` to its frontmatter. Propose the journal rename; it is a move.
+Use the `vault-note` skill. Accepted facts can be added in one pass with `z_Scripts/JS/addFacts.js <file.json> [--dry-run]` (`{ "<note path>": [{ "text", "learned": "<journal file name>" | null, "locked"?, "rumor"? }] }`; dry-run first). It sets `learned` for the active party and skips a fact whose text is already on the note. In order: new entity notes, entity updates, the journal (set `wrapped: true` last), then mark the scratch log filed by adding `filed: true` to its frontmatter. Propose the journal rename; it is a move.
 
 ## Step 4 — reconcile and check
 

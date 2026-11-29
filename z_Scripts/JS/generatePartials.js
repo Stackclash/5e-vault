@@ -1,5 +1,6 @@
-// C8: generate z_Templates/Partials/ (tab boxes per note type and the Player-Facing panel).
-// Templates include them with tp.file.include (T5b passed). Usage: [--dry-run]
+// Generate z_Templates/Partials/ (tab boxes per note type and the Player-Facing panel).
+// Templates include them with tp.file.include.
+// Usage: node z_Scripts/JS/generatePartials.js [--dry-run]
 const fs = require('fs')
 const path = require('path')
 const { VAULT } = require('./fm')

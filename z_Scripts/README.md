@@ -52,12 +52,12 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 - **npcsInLocation.js** — Lists NPCs present at a location.
 - **partyLocation.js** — Shows current party location.
 - **prepPanel.js** — Session prep side panel: where we left off, plan in play, spotlight, live logs.
-- **sessionDashboard.js** — Session Dashboard: party location, in-world date, climate, NPCs and shops there, active quests, the next prep's strong start and secrets, unfiled live-session logs.
-- **rumorRoll.js** — Rumor roll on a location's At the Table tab: a random unlearned fact (`rumor` not false) from the place, places inside it, NPCs there, and factions based there. Writes nothing.
-- **locationWeather.js** — Weather on a location's At the Table tab: today's weather from its region, and a Roll button when today is missing.
+- **sessionDashboard.js** — Session Dashboard: party location, in-world date, climate, NPCs and shops there, a rumor roll for that place, active quests, the next prep's strong start and secrets, unfiled live-session logs.
+- **rumorRoll.js** — Rumor roll on a location's At the Table tab and the Session Dashboard's Here section: a random unlearned fact (`rumor` not false) from the place, places inside it, NPCs there, and factions based there. Writes nothing.
+- **locationWeather.js** — Weather on a location's At the Table tab: today's weather from its region, a Roll button when today is missing, and the region's last 7 rolled days.
 - **climateField.js** — Climate row in a location's infobox Overview: a dropdown on regions (`Configuration.weather.climates`); settlements and places show their region's climate, read-only.
 - **fixNotes.js** — Configuration's Fix Notes (Tools tab): the lint's findings from `z_Extra/index/lint.tsv` (NPC, location, and journal fill-in tables, then every other finding by rule), with a Rerun lint button (`mise exec -- node lint.js --summary --write`).
-- **treasury.js** — Party treasury on `Calculators/Currency.md`: the active party's `funds`, editable, converted to every coin, split per active member, with Add and Spend (Spend makes change).
+- **treasury.js** — Party treasury on the party note's Treasury tab (that party) and `Calculators/Currency.md` (the active party): `funds`, editable, converted to every coin, split per active member, with Add and Spend (Spend makes change).
 - **factionClock.js** — Faction Clock tab: segment bar, next step, and the editable `clock` step list (add, move, delete via arrayActions.js).
 - **clock.js** (utils) — Shared clock helpers: normalized steps, done/total/next, and the segment bar used by the Clock tab and the Session Dashboard.
 - **tableRoll.js** (utils) — Shared compendium table roller: reads a table (note or `^block`), rolls its header formula and row, inline `dice:` counts, and amounts like `4d6 × 100`. No Dice Roller plugin needed.
@@ -72,16 +72,16 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 
 ### `JS/`
 Standalone Node.js scripts run outside of Obsidian (from the command line).
-- **c6-templates.js** — Generates the entity templates in `z_Templates/Templater/World Building/`. `[--dry-run]`.
-- **c8-partials.js** — Generates `z_Templates/Partials/` (tab boxes and the Player-Facing panel). `[--dry-run]`.
+- **generateTemplates.js** — Generates the entity templates in `z_Templates/Templater/World Building/`. `[--dry-run]`.
+- **generatePartials.js** — Generates `z_Templates/Partials/` (tab boxes and the Player-Facing panel). `[--dry-run]`.
 - **calendarDate.js** — Custom fantasy calendar date utilities.
-- **e8-facts.js** — Appends facts to notes from a sitting JSON (`<sitting.json> [--dry-run]`); `"locked": false` omits `locked`.
+- **addFacts.js** — Appends facts to notes from a sitting JSON (`<sitting.json> [--dry-run]`); `"locked": false` omits `locked`.
 - **editFrontmatter.js** — Broken one-off bulk frontmatter editor. Do not run: it duplicates frontmatter.
 - **fm.js** — Shared frontmatter helper (yaml v2 Document API); unchanged keys keep their source text and bodies stay byte-identical. Use it for every scripted frontmatter edit.
 - **link-check.js** — Read-only check of body wikilinks in the vault's note folders.
 - **roundtrip.js** — No-op gate for `fm.js`: parses and re-serializes every note and reports any that would change (`[--diff]`).
 - **process_5etools_files.js** — Processes 5etools compendium data from ttrpg-convert-cli output, applying rename/move/link-update rules.
-- **weatherGenerator.js** — Node CLI over the weather engine: `node z_Scripts/JS/weatherGenerator.js <climate> [year] [--out file]` rolls a test year from `Configuration.weather`. In the vault, weather is rolled from the Session Dashboard (Advance Time) and Weather Generation.
+- **weatherGenerator.js** — Node CLI over the weather engine: `node z_Scripts/JS/weatherGenerator.js <climate> [year] [--out file]` rolls a test year from `Configuration.weather`. In the vault, weather is rolled from the Session Dashboard (Advance Time) and a location's At the Table tab.
 
 ### `Meta Bind/`
 JavaScript actions for the [Meta Bind](https://github.com/mProjectsCode/obsidian-meta-bind-plugin) plugin buttons.

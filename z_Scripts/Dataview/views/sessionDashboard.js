@@ -1,4 +1,4 @@
-// Session Dashboard: where the party is, who and what is there, active quests,
+// Session Dashboard: where the party is, who and what is there (with a rumor roll), active quests,
 // tonight's prep (strong start, secrets), and live-session logs. The only writes are
 // Advance Time and Roll today (Calendarium's date; the region's `weather` map).
 const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
@@ -117,6 +117,8 @@ if (here) {
   if (shops.length) {
     dv.table(["Shop", "Type", "Where", "Last stocked"], shops.map(s => [s.file.link, s.type ?? "", s.location ?? "", s.last_stocked || "—"]))
   }
+  dv.paragraph("**Rumor**")
+  await dv.view("views/rumorRoll", { current: here })
 }
 
 dv.header(2, "Active quests")

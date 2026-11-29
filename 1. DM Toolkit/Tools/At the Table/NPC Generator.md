@@ -1,3 +1,15 @@
+---
+obsidianUIMode: preview
+---
+Quick rolls for an NPC at the table. To keep one, use Create NPC: its form's "Roll personality, voice and appearance" toggle rolls the same Looks, Mannerisms, Talents, Abilities, and Bond tables into the new note.
+
+```meta-bind-button
+style: default
+label: Create NPC
+actions:
+  - type: templaterCreateNote
+    templateFile: "z_Templates/Templater/World Building/NPC.md"
+```
 ```meta-bind-button
 style: primary
 label: Reroll Dice

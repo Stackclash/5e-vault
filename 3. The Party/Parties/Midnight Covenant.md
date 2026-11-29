@@ -61,7 +61,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false, e
 
 > [!tabs]
 > ```meta-bind
-> INPUT[select(class(tabbed), option(Overview), option(Travel), option(Quests), option(Standing), option(Session Log), option(Timelines)):memory^tab]
+> INPUT[select(class(tabbed), option(Overview), option(Travel), option(Treasury), option(Quests), option(Standing), option(Session Log), option(Timelines)):memory^tab]
 > ```
 >
 > > [!tab|no-t] Overview
@@ -107,6 +107,11 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false, e
 > > > | Ship's passage | `INPUT[number:ship_cost_per_mile]` | `VIEW[round({travel_distance} * ({ship_cost_per_mile} * ({danger_level} + ({familiar_route} ? -0.5 : 0)) * {party_members}), 0) / 100 + (({include_meals} ? 1 : 0) * (({lifestyle_cost_sp} / 10) * {party_members}) * round({travel_distance} * {travel_calc} / 60 / {travel_hours_per_day}))]` |
 > > >
 > > > **Travelling more than 8 hours a day** requires a [[08 Using Ability Scores#Constitution Checks|Constitution check]] each hour after 8: DC 11 at hour 9, DC 12 at hour 10, and so on. Each failure adds a level of [[Conditions#Exhaustion|Exhaustion]].
+>
+> > [!tab|no-t] Treasury
+> > ```dataviewjs
+> > await dv.view('views/treasury', { current: dv.current() })
+> > ```
 >
 > > [!tab|no-t] Quests
 > > ```datacorejsx

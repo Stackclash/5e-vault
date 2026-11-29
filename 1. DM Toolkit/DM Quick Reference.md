@@ -14,23 +14,14 @@ A consolidated reference of useful tools, techniques, and information for runnin
 - [ ] Confirm party location and active quests
 - [ ] Have NPC voice/personality notes ready
 - [ ] Prepare ambient music on [[1. DM Toolkit/Tools/At the Table/Sound Board]]
-- [ ] Set weather via [[Weather Generation]]
+- [ ] Advance time and roll weather on the [[1. DM Toolkit/Tools/At the Table/Session Dashboard.md|Session Dashboard]]
 - [ ] Note party passive Perceptions
 - [ ] Review active conditions/effects on PCs
 
 ## Improvisation Toolkit
 
-### Quick NPC Generator
-When you need an NPC on the fly, roll or choose:
-
-| d6 | Demeanor | Quirk | Want |
-|---|---|---|---|
-| 1 | Friendly | Speaks in whispers | Coin or payment |
-| 2 | Suspicious | Constantly fidgeting | Information |
-| 3 | Nervous | Avoids eye contact | Protection |
-| 4 | Boisterous | Laughs at everything | Recognition |
-| 5 | Stoic | Cracks knuckles | Revenge |
-| 6 | Sly | Overly formal speech | An escape |
+### Quick NPC
+Roll one on the [[1. DM Toolkit/Tools/At the Table/NPC Generator.md|NPC Generator]]; Create NPC there keeps it.
 
 ### Random Encounter Complications
 Add these to any encounter to make it memorable:
@@ -114,6 +105,6 @@ Make rewards more interesting:
 ## Resources
 - [[DM Screen]] — Rules quick-reference
 - [[1. DM Toolkit/Tools/At the Table/Sound Board]] — Session music management
-- [[Weather Generation]] — Procedural weather for immersion
-- [[Encounter Generator]] — Combat encounter building
+- [[1. DM Toolkit/Tools/At the Table/Session Dashboard.md|Session Dashboard]] — Party location, weather, random encounters, rumors
+- [[1. DM Toolkit/Tools/At the Table/NPC Generator.md|NPC Generator]] — Quick NPC rolls
 - [[Critical Tables]] — Critical hit/fumble tables

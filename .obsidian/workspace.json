@@ -4,24 +4,39 @@
     "type": "split",
     "children": [
       {
-        "id": "27b21437fd897a19",
+        "id": "7acb444ddd1d29eb",
         "type": "tabs",
         "children": [
           {
-            "id": "978aa2df6c2889ea",
+            "id": "b26d10f3aae31a13",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "3. The Party/Players/Redgrave.md",
+                "file": "1. DM Toolkit/Tools/At the Table/Session Dashboard.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Redgrave"
+              "title": "Session Dashboard"
+            }
+          },
+          {
+            "id": "16178aa5eed67027",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "1. DM Toolkit/Tools/Generators/Herbs.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Herbs"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -293,7 +308,6 @@
       "command-palette:Open command palette": true,
       "obsidian42-brat:BRAT": true,
       "obsidian-excalidraw-plugin:New drawing": false,
-      "fantasy-content-generator:Fantasy Generators": false,
       "obsidian-5e-statblocks:Open Creature pane": false,
       "initiative-tracker:Initiative Tracker Encounter Builder": false,
       "obsidian-kanban:Create new board": false,
@@ -303,12 +317,29 @@
       "solo-rpg-toolkit:Solo RPG Toolkit": false,
       "templater-obsidian:Templater": false,
       "terminal:Open terminal": false,
-      "calendarium:Open Calendarium": false,
-      "fantasy-content-generator:Open TTRPG Content Generator": false
+      "fantasy-content-generator:Open TTRPG Content Generator": false,
+      "calendarium:Open Calendarium": false
     }
   },
-  "active": "978aa2df6c2889ea",
+  "active": "16178aa5eed67027",
   "lastOpenFiles": [
+    "1. DM Toolkit/Tools/At the Table/Rules & Spells.md",
+    "3. The Party/Parties/Midnight Covenant.md",
+    "z_Scripts/JS/addFacts.js",
+    "z_Scripts/JS/generatePartials.js",
+    "z_Scripts/JS/generateTemplates.js",
+    "1. DM Toolkit/Tools/Generators/Weather Generation.md",
+    "1. DM Toolkit/Tools/Calculators/Currency.md",
+    "1. DM Toolkit/Tools/At the Table/NPC Generator.md",
+    "4. World Almanac/Regions/Greenfall.md",
+    "1. DM Toolkit/Tools/At the Table/Session Dashboard.md",
+    "1. DM Toolkit/Tools/At the Table/Sound Board.md",
+    "1. DM Toolkit/Configuration.md",
+    "1. DM Toolkit/Tools/At the Table/Loot.md",
+    "1. DM Toolkit/Tools/At the Table/DM Screen.md",
+    "1. DM Toolkit/Tools/At the Table/Critical Tables.md",
+    "1. DM Toolkit/Tools/Calculators/Leaflet Bounds Calculator.md",
+    "3. The Party/Players/Redgrave.md",
     "3. The Party/Players/Roark Battleborn.md",
     "4. World Almanac/NPCs/Tavish Ironwood.md",
     "4. World Almanac/NPCs/The Abbot (COS).md",
@@ -320,31 +351,13 @@
     "2. Scratch Notes/1775963827719 - Final Encounter.md",
     "2. Scratch Notes/ZZ T4 NPCs.base",
     "2. Scratch Notes/continue.md",
-    "1. DM Toolkit/Tools/At the Table/Session Dashboard.md",
-    "4. World Almanac/Regions/Greenfall.md",
     "5. Mechanics/Tables/Forest Encounters Levels 1116 (XGE).md",
-    "1. DM Toolkit/Tools/At the Table/Loot.md",
     "z_Scripts/Dataview/views/loot.js",
     "z_Scripts/Dataview/utils/lootRoll.js",
     "z_Scripts/Dataview/utils/tableRoll.js",
-    "4. World Almanac/Factions/Children of Mother Night.md",
-    "4. World Almanac/NPCs/Izek Strazni (COS).md",
     "z_Scripts/Dataview/views/locationEncounters.js",
     "z_Scripts/Dataview/utils/encounterRoll.js",
-    "1. DM Toolkit/Tools/At the Table/Rules & Spells.md",
-    "1. DM Toolkit/Configuration.md",
     "z_Scripts/Dataview/views/factionClock.js",
-    "z_Scripts/Dataview/utils/clock.js",
-    "z_Scripts/Dataview/views/treasury.js",
-    "1. DM Toolkit/Tools/Generators/Weather Generation.md",
-    "4. World Almanac/Regions/Barovia.md",
-    "z_Scripts/Dataview/views/fixNotes.js",
-    "4. World Almanac/Settlements/Bruokdon.md",
-    "1. DM Toolkit/Tools/At the Table/Sound Board.md",
-    "4. World Almanac/NPCs/Marrow.md",
-    "1. DM Toolkit/Tools/At the Table/NPC Generator.md",
-    "1. DM Toolkit/Tools/At the Table/DM Screen.md",
-    "1. DM Toolkit/Tools/At the Table/Critical Tables.md",
     "test/hunt-for-vecna/images/yevgeni-krushkin-1.webp",
     "test/hunt-for-vecna/images/vladimir-horngaard-1.webp",
     "test/hunt-for-vecna/images/victor-vallakovich-1.webp",

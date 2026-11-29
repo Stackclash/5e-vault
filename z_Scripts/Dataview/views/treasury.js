@@ -1,4 +1,5 @@
-// Party treasury (Calculators/Currency): the active party's `funds` {cp, sp, ep, gp, pp}.
+// Party treasury: `funds` {cp, sp, ep, gp, pp} of the party note it is on (the party's
+// Treasury tab), else of the active party (Calculators/Currency).
 // Holdings are edited in place; Add and Spend change them, and Spend breaks larger coins
 // (or gathers smaller ones) to make change. No log (DM, 2026-11-28).
 const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
@@ -7,8 +8,9 @@ const COINS = ["cp", "sp", "ep", "gp", "pp"]
 const VALUE = { cp: 1, sp: 10, ep: 50, gp: 100, pp: 1000 }
 const NAMES = { cp: "Copper", sp: "Silver", ep: "Electrum", gp: "Gold", pp: "Platinum" }
 
+const onParty = (input?.current?.file.tags ?? []).includes("#party")
 const campaign = dv.page(getLinkPath(dv.page("Configuration")?.active_campaign) ?? "")
-const partyPath = getLinkPath(campaign?.party)
+const partyPath = onParty ? input.current.file.path : getLinkPath(campaign?.party)
 const party = dv.page(partyPath ?? "")
 if (!party) {
   dv.paragraph("No active party: set Configuration's active campaign and its party.")

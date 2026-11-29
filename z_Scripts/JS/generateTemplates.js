@@ -1,5 +1,6 @@
-// C6: generate the entity templates on the 04 Expansion §2 skeleton. Creation forms ask only name, gist, and
-// location/parent (plus level for locations); everything else is edited in the note. Usage: [--dry-run]
+// Generate the entity templates in z_Templates/Templater/World Building/. Creation forms ask only name, gist, and
+// location/parent (plus level for locations); everything else is edited in the note.
+// Usage: node z_Scripts/JS/generateTemplates.js [--dry-run]
 const fs = require('fs')
 const path = require('path')
 const { VAULT } = require('./fm')

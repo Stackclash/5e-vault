@@ -1,6 +1,6 @@
 // Node CLI for the weather engine (z_Scripts/Dataview/utils/weatherEngine.js), reading
 // Configuration.weather. In the vault, weather is rolled from the Session Dashboard's
-// Advance Time and the Weather Generation note; this CLI is for testing the tables.
+// Advance Time and the location At the Table tab; this CLI is for testing the tables.
 // Usage: node z_Scripts/JS/weatherGenerator.js <climate> [year] [--out weather.json]
 const matter = require('gray-matter')
 const fs = require('fs')

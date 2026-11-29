@@ -1,5 +1,6 @@
 // Location At the Table: today's weather from the location's region (weather is rolled per
-// region only). The climate itself is set in the infobox (views/climateField.js).
+// region only), and the region's last 7 rolled days. The climate itself is set in the
+// infobox (views/climateField.js).
 const { regionOf, today, rollRegion } = await self.require.import("z_Scripts/Dataview/utils/weatherRoll.js")
 const { describe } = await self.require.import("z_Scripts/Dataview/utils/weatherEngine.js")
 
@@ -31,4 +32,13 @@ if (region?.climate && date && !rec) {
     }
   })
   dv.el("div", "").append(button, status)
+}
+
+const recent = Object.entries(region?.weather ?? {})
+  .sort(([a], [b]) => b.localeCompare(a, undefined, { numeric: true })).slice(0, 7)
+if (recent.length) {
+  const box = dv.el("details", "")
+  box.createEl("summary", { text: `Last ${recent.length} rolled day${recent.length === 1 ? "" : "s"}` })
+  const list = box.createEl("div")
+  await dv.api.renderValue(recent.map(([d, w]) => `**${d}** ${describe(w)}`).join("<br>"), list, dv.component, dv.currentFilePath, false)
 }

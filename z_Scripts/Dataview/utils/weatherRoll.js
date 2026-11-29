@@ -1,7 +1,7 @@
 // Weather in the vault: Calendarium date math, the party's region, and rolling into a
 // region note's `weather` map ({"<fc-date>": {low, high, precipitation, wind, states}}).
 // Rolls use the region's own `climate` (regions only; DM 2026-11-28) and never overwrite
-// a date that already has weather. Used by the Session Dashboard and Weather Generation.
+// a date that already has weather. Used by the Session Dashboard and views/locationWeather.js.
 const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
 const { createWeatherEngine, toRecord } = await self.require.import("z_Scripts/Dataview/utils/weatherEngine.js")
 
