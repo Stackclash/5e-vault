@@ -13,14 +13,19 @@ const model = load(arg('--root') || process.cwd())
 const indexDir = arg('--index') || path.join(model.root, 'z_Extra', 'index')
 const max = +(arg('--max') || 15)
 const only = arg('--rule')
-const party = model.party
+const party = model.party // the active campaign's party; reported in the header only
+// Reveal checks run for every party (DM 2026-11-29: the site exports each party, not only the active one).
+const parties = model.notes.filter(n => n.type === 'party').map(n => n.name)
+const isParty = who => parties.includes(who)
+const ofParty = who => parties.length > 1 ? ` [${who}]` : ''
 
 const findings = {}
 const rows = []
 const add = (level, rule, file, msg) => { (findings[rule] ??= { level, items: [] }).items.push(`${file}${msg ? ' — ' + msg : ''}`); rows.push([level, rule, file, msg || '']) }
 const E = (r, f, m) => add('ERROR', r, f, m), W = (r, f, m) => add('WARN', r, f, m), I = (r, f, m) => add('INFO', r, f, m)
 const ent = new Map(model.entities.map(e => [e.path, e]))
-const isRevealed = p => { const e = ent.get(p); return !e || e.type === 'player' || e.type === 'party' || e.type === 'campaign' || e.type === 'world' || e.revealed.includes(party) }
+// A PC is shown to its own party only.
+const isRevealed = (p, who) => { const e = ent.get(p); return !e || e.type === 'party' || e.type === 'campaign' || e.type === 'world' || (e.type === 'player' ? e.party === who : e.revealed.includes(who)) }
 const isJournal = p => { const n = model.noteByPath.get(p); return n && n.type === 'session-journal' }
 const ENTITY_TYPES = ['npc', 'region', 'settlement', 'place-of-interest', 'shop', 'plane', 'faction', 'story-item', 'story-deity', 'story-creature', 'quest']
 const LOCATION_TYPES = ['region', 'settlement', 'place-of-interest', 'shop', 'world', 'plane']
@@ -134,8 +139,11 @@ for (const [what, set] of Object.entries(legacyByWhat)) for (const p of set) W('
 
 for (const e of model.entities) {
   if (ENTITY_TYPES.includes(e.type) && !e.gist) W('missing-gist', e.path, '')
-  if (e.revealed.includes(party) && !e.summary && e.type !== 'player') E('revealed-no-summary', e.path, 'revealed to the party but summary is empty')
-  if (e.revealed.includes(party)) for (const t of linkTargets(e.summary)) { const p = model.resolve(t); if (p && !isRevealed(p)) E('public-text-links-unrevealed', e.path, `summary links ${t}`) }
+  if (e.revealed.length && !e.summary && e.type !== 'player') E('revealed-no-summary', e.path, 'revealed to the party but summary is empty')
+  // A PC's summary goes to its own party's site; anything else's to every party it is revealed to.
+  for (const who of e.type === 'player' ? [e.party].filter(Boolean) : e.revealed)
+    for (const t of linkTargets(e.summary)) { const p = model.resolve(t); if (p && !isRevealed(p, who)) E('public-text-links-unrevealed', e.path, `summary links ${t}${ofParty(who)}`) }
+  for (const who of e.revealed) if (!isParty(who)) W('unknown-party', e.path, `revealed names "${who}", which is no party note`)
 }
 
 for (const f of model.facts) {
@@ -143,8 +151,9 @@ for (const f of model.facts) {
     if (!v) continue
     const p = model.resolve(linkTargets(v)[0] || '')
     if (!p || !isJournal(p)) E('learned-not-a-journal', f.path, `fact "${f.text.slice(0, 50)}" learned[${who}] = ${v}`)
-    if (who === party && !isRevealed(f.path)) E('learned-on-unrevealed', f.path, `fact learned but the entity is not revealed`)
-    if (who === party) for (const t of linkTargets(f.text)) { const tp = model.resolve(t); if (tp && !isRevealed(tp)) E('public-text-links-unrevealed', f.path, `learned fact links ${t}`) }
+    if (!isParty(who)) { W('unknown-party', f.path, `fact learned[${who}] names no party note`); continue }
+    if (!isRevealed(f.path, who)) E('learned-on-unrevealed', f.path, `fact learned but the entity is not revealed${ofParty(who)}`)
+    for (const t of linkTargets(f.text)) { const tp = model.resolve(t); if (tp && !isRevealed(tp, who)) E('public-text-links-unrevealed', f.path, `learned fact links ${t}${ofParty(who)}`) }
   }
 }
 
@@ -156,7 +165,8 @@ for (const e of model.edges) {
       if (!v) continue
       const p = model.resolve(linkTargets(v)[0] || '')
       if (!p || !isJournal(p)) E('learned-not-a-journal', e.source, `edge ${e.type} → ${e.target}`)
-      if (who === party && e.resolved && !isRevealed(e.target)) E('learned-edge-to-unrevealed', e.source, `${e.type} → ${e.target}`)
+      if (!isParty(who)) { W('unknown-party', e.source, `edge ${e.type} → ${e.target} learned[${who}] names no party note`); continue }
+      if (e.resolved && !isRevealed(e.target, who)) E('learned-edge-to-unrevealed', e.source, `${e.type} → ${e.target}${ofParty(who)}`)
     }
     const k = [e.source, e.target].sort().join('|') + '|' + e.type
     if (seenEdge.has(k) && seenEdge.get(k) !== e.source) W('mirrored-edge', e.source, `${e.type} stored on both ends with ${e.target}`)
@@ -176,7 +186,7 @@ for (const s of model.sessions) {
   // Every journal, wrapped or not (DM, 2026-11-17): each ledger entity needs a reveal decision, revealed or held back.
   for (const e of model.edges.filter(x => x.source === s.path && x.type.startsWith('session-') && x.resolved)) {
     const t = ent.get(e.target)
-    if (t && ENTITY_TYPES.includes(t.type) && !t.revealed.includes(party) && !t.heldBack.includes(party)) W('ledger-entity-undecided', s.path, `${t.name} is in the ledger but neither revealed nor held back (revealed: false)`)
+    if (s.party && t && ENTITY_TYPES.includes(t.type) && !t.revealed.includes(s.party) && !t.heldBack.includes(s.party)) W('ledger-entity-undecided', s.path, `${t.name} is in the ledger but neither revealed nor held back (revealed: false)`)
   }
 }
 
@@ -191,6 +201,20 @@ for (const p of model.preps) {
   if (!p.campaign || !campaignByName.has(p.campaign)) { E('prep-folder-campaign', p.path, p.campaign ? `folder "${p.campaign}" names no campaign note` : 'not in a campaign folder'); continue }
   const j = p.journal && model.sessions.find(s => s.path === p.journal)
   if (j && j.campaign !== p.campaign) E('prep-folder-campaign', p.path, `links a journal in folder "${j.campaign}" but sits in folder "${p.campaign}"`)
+}
+// The site keys each party's section by the party's site_slug and each campaign by its own (DM 2026-11-29).
+// Two parties running one module need two campaign notes, so no campaign is shared across parties.
+{
+  const seen = new Map()
+  const slugs = [...model.campaigns.map(c => ['campaign', c.path, c.siteSlug]),
+    ...model.notes.filter(n => n.type === 'party').map(n => ['party', n.path, String(n.fm.site_slug ?? '').trim()])]
+  for (const [kind, p, slug] of slugs) {
+    if (!slug) continue
+    const k = kind + '|' + slug
+    if (seen.has(k)) E('site-slug-duplicate', p, `${kind} site_slug "${slug}" is also ${seen.get(k)}`)
+    else seen.set(k, p)
+  }
+  for (const c of model.campaigns) if (!c.party) E('campaign-no-party', c.path, 'no party: link')
 }
 // Session numbers restart per campaign: unique within a campaign folder, and the filename's S<n> matches.
 const numbered = new Map()
@@ -241,7 +265,7 @@ for (const s of model.sessions) {
 const LEVEL_ORDER = { ERROR: 0, WARN: 1, INFO: 2 }
 const rules = Object.entries(findings).filter(([r]) => !only || r === only || r.startsWith(only)).sort((a, b) => LEVEL_ORDER[a[1].level] - LEVEL_ORDER[b[1].level] || b[1].items.length - a[1].items.length)
 let errors = 0
-console.log(`Vault lint — party: ${party}; ${model.notes.length} notes, ${model.entities.length} entities, ${model.edges.length} edges, ${model.facts.length} facts`)
+console.log(`Vault lint — party: ${party}${parties.length > 1 ? ` (reveal checks: ${parties.join(', ')})` : ''}; ${model.notes.length} notes, ${model.entities.length} entities, ${model.edges.length} edges, ${model.facts.length} facts`)
 for (const [rule, { level, items }] of rules) {
   if (level === 'ERROR') errors += items.length
   console.log(`\n${level} ${rule} (${items.length})`)

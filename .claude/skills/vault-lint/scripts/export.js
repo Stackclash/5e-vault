@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 // Site exporter (03 Migration Plan, batch I). Writes only player-facing content as JSON for the site:
 // <out>/<site_slug>/entities.json, sessions.json, meta.json, images/. Reads the vault; never writes to it.
-// Usage: node export.js --campaign "<name>" --out <dir> [--dry-run] [--root <vault>]
+// Usage: node export.js (--party "<name>" | --campaign "<name>") --out <dir> [--dry-run] [--root <vault>]
+// --party writes to the party's site_slug; --campaign to that campaign's. Either way the export is the
+// whole party: every campaign of the party, and its player characters.
 //
 // Allowlist only: name (public_name or note name), pronounced, summary, the ## Public section, learned
-// facts, learned relationships to revealed entities, fields named in reveal[party], and published
-// journals. DM-voice fields (description, history, goals, ## DM Notes, relationship notes) are never read.
+// facts, learned relationships to revealed entities, fields named in reveal[party], the party's PCs with
+// PLAYER_FIELDS, and published journals. DM-voice fields (description, history, goals, ## DM Notes,
+// relationship notes) are never read.
 const fs = require('fs')
 const path = require('path')
 const { spawnSync } = require('child_process')
@@ -13,9 +16,9 @@ const { load, arr, linkTargets, LEDGER } = require('./vaultModel')
 
 const arg = k => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null }
 const dryRun = process.argv.includes('--dry-run')
-const campaignName = arg('--campaign'), outArg = arg('--out')
+const campaignName = arg('--campaign'), partyName = arg('--party'), outArg = arg('--out')
 const fail = msg => { console.error('export: ' + msg); process.exit(1) }
-if (!campaignName || !outArg) fail('usage: node export.js --campaign "<name>" --out <dir> [--dry-run]')
+if (!!campaignName === !!partyName || !outArg) fail('usage: node export.js (--party "<name>" | --campaign "<name>") --out <dir> [--dry-run]')
 
 const model = load(arg('--root') || process.cwd())
 
@@ -23,20 +26,39 @@ const model = load(arg('--root') || process.cwd())
 const lint = spawnSync(process.execPath, [path.join(__dirname, 'lint.js'), '--summary'], { cwd: model.root, encoding: 'utf8' })
 if (lint.status !== 0) fail('lint has errors; fix them before exporting.\n' + (lint.stdout || '') + (lint.stderr || ''))
 
-const campaign = model.notes.find(n => n.type === 'campaign' && n.name === campaignName)
-if (!campaign) fail(`campaign not found: ${campaignName}`)
-const slugDir = String(campaign.fm.site_slug ?? '').trim()
-if (!slugDir) fail(`campaign "${campaignName}" has no site_slug`)
-const partyPath = model.resolve(linkTargets(campaign.fm.party)[0] || '')
-if (!partyPath) fail(`campaign "${campaignName}" has no resolvable party`)
-const party = path.posix.basename(partyPath, '.md')
+let campaign, partyNote
+if (partyName) {
+  partyNote = model.notes.find(n => n.type === 'party' && n.name === partyName)
+  if (!partyNote) fail(`party not found: ${partyName}`)
+  // The home campaign (top-level meta campaign fields): the party's active campaign, else its latest played.
+  const own = model.campaigns.filter(c => c.party === partyName)
+  const home = own.find(c => c.status === 'active') || own[own.length - 1]
+  if (!home) fail(`party "${partyName}" has no campaign`)
+  campaign = model.noteByPath.get(home.path)
+} else {
+  campaign = model.notes.find(n => n.type === 'campaign' && n.name === campaignName)
+  if (!campaign) fail(`campaign not found: ${campaignName}`)
+  const partyPath = model.resolve(linkTargets(campaign.fm.party)[0] || '')
+  if (!partyPath) fail(`campaign "${campaignName}" has no resolvable party`)
+  partyNote = model.noteByPath.get(partyPath)
+}
+const party = partyNote.name
+const partySlug = String(partyNote.fm.site_slug ?? '').trim()
+const slugDir = partyName ? partySlug : String(campaign.fm.site_slug ?? '').trim()
+if (!slugDir) fail(`${partyName ? `party "${partyName}"` : `campaign "${campaignName}"`} has no site_slug`)
 
 const LOCATION_TYPES = ['world', 'region', 'settlement', 'place-of-interest', 'shop', 'plane']
 const PLACEHOLDER = /PlaceholderImage\.png$/i
 const truthy = (map) => !!(map && typeof map === 'object' && map[party])
 
+// The party's own PCs are always exported, with these sheet fields (DM 2026-11-29: identity, D&D Beyond
+// link, appearance, stats). Not exported: background, features, spells, inventory, currencies, location.
+const PLAYER_FIELDS = ['active', 'race', 'classes', 'level', 'alignment', 'image', 'url', 'description',
+  'ac', 'hp', 'speed', 'passives', 'proficiencies']
+const ownPC = e => e.type === 'player' && e.party === party
+
 // ---- revealed entities and their public names and slugs
-const revealed = model.entities.filter(e => e.revealed.includes(party))
+const revealed = model.entities.filter(e => e.revealed.includes(party) || ownPC(e))
 const revealedPath = new Set(revealed.map(e => e.path))
 const publicName = e => {
   const pn = model.noteByPath.get(e.path).fm.public_name
@@ -110,6 +132,7 @@ const entities = revealed.map(e => {
   }
   const fields = {}
   for (const f of revealFields) if (f in fm) fields[f] = convertValue(fm[f]) // each field revealed by an approved line
+  if (ownPC(e)) for (const f of PLAYER_FIELDS) if (f in fm && fm[f] !== null && fm[f] !== '') fields[f] = convertValue(fm[f])
   return {
     slug: slugOf.get(e.path), name: nameOf.get(e.path), type: e.type,
     // pronounced spells the note name, so it is withheld when a public_name hides that name (Rose: "…DURST").
@@ -149,6 +172,8 @@ const sessions = published.map(s => {
 const meta = {
   campaign: campaign.name, slug: slugDir, party,
   summary: convertText(campaign.fm.summary),
+  // The party's site_slug (null until set) and player-safe summary (DM 2026-11-29; for the site's party sections).
+  partySlug: partySlug || null, partySummary: convertText(partyNote.fm.summary),
   latestSession: sessions.length ? sessions[sessions.length - 1].slug : null,
   // Ordered by first session played (model.campaigns). Numbers restart per campaign, so ranges may overlap. A campaign with no published session is listed with null session bounds.
   campaigns: [...campaignByName.values()].map(c => {
