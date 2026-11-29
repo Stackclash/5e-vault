@@ -980,6 +980,12 @@ note_fields:
     - field: exhaustion_level
       input: number
       tab: Travel
+    - field: site_slug
+      input: text
+      tab: Player-Facing
+    - field: summary
+      input: textArea
+      tab: Player-Facing
   campaign:
     - field: status
       input: inlineSelect

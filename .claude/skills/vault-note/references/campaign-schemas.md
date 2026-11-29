@@ -76,12 +76,14 @@ Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importanc
 
 `party`, `world`, `summary` (player-safe premise), `site_slug`, `status` (Configuration.enums.campaign_statuses), `level_range` (e.g. "3–12"). The body is the campaign bible and is DM-only in whole. Exception: agents may draft or edit the campaign `summary` without a proposal line when the work calls for it (DM, 2026-11-16); it stays player-safe. It carries `## Plan Changelog`.
 
-One note per campaign; several may share a party. A finished campaign has `status: finished`; its journals and preps stay in its own folders. Lint `journal-folder-campaign` and `prep-folder-campaign` check that each folder names a campaign note with the journal's party.
+One note per campaign; several may share a party. A finished campaign has `status: finished`; its journals and preps stay in its own folders. Lint `journal-folder-campaign` and `prep-folder-campaign` check that each folder names a campaign note with the journal's party. A campaign belongs to one party: two parties running the same module get two campaign notes (and folders, and `site_slug`s), e.g. `Curse of Strahd (<Party>)` (DM, 2026-11-29; lint `site-slug-duplicate`).
 
 ## Party — `party`
 
 Travel fields (`travel_speed`, `travel_multiplier`, `travel_bonus`, `travel_hours_per_day`, `exhaustion_level`, `encumbered`, `horseshoes_of_speed`, `var_mins`, `travel_calc`, `hours_per_day`, `movement`, `speed`) and transport-cost inputs (`travel_distance`, `danger_level`, `familiar_route`, `party_members`, `lifestyle_cost_sp`, `include_meals`, `coach_cost`, `coach_cost_per_mile`, `messenger_cost_per_mile`, `ship_cost_per_mile`; moved from the retired Travel calculator in J4). Roster comes from player notes. `funds: {cp, sp, ep, gp, pp}` is the shared treasury (loot not yet split), edited on the party note's Treasury tab or with the Currency tool (`Calculators/Currency.md`); both add, spend with automatic change, and split per member.
 
+`site_slug` names the party's section of the player site and its export folder (`export.js --party`); `summary` is the party's player-safe blurb for that section, written only from a DM-accepted proposal line (DM, 2026-11-29).
+
 ## Player character — `player`
 
-Generated from D&D Beyond; never hand-author the sheet fields. "Update From DnD Beyond" overwrites the sheet keys and leaves others alone, so `tagline`, `gist`, `summary`, `facts`, and `revealed` are safe to add. `party` and `location` are links. Inventory lags play: confirm with the DM before relying on it.
+Generated from D&D Beyond; never hand-author the sheet fields. "Update From DnD Beyond" overwrites the sheet keys and leaves others alone, so `tagline`, `gist`, `summary`, `facts`, and `revealed` are safe to add. `party` and `location` are links. Inventory lags play: confirm with the DM before relying on it. The player site shows each PC to its own party: `summary`, learned facts, and the sheet fields `active, race, classes, level, alignment, image, url, description, ac, hp, speed, passives, proficiencies` (DM, 2026-11-29). Everything else on the sheet stays off the site.

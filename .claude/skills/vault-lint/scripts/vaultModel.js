@@ -147,7 +147,8 @@ function load(rootArg) {
     const status = n.type === 'npc' ? (fm.condition ?? '') : n.type === 'quest'
       ? (fm.completed && Object.values(fm.completed).some(Boolean) ? 'completed' : fm.active && Object.values(fm.active).some(Boolean) ? 'active' : 'inactive')
       : n.type === 'player' ? (fm.active ? 'active' : 'inactive') : (fm.status ?? '')
-    model.entities.push({ path: n.path, name: n.name, type: n.type, aliases: arr(fm.aliases).filter(a => typeof a === 'string' && a !== n.name),
+    const partyOf = resolve(linkTargets(fm.party)[0] || '')
+    model.entities.push({ path: n.path, name: n.name, type: n.type, party: n.type === 'player' && partyOf ? path.posix.basename(partyOf, '.md') : '', aliases: arr(fm.aliases).filter(a => typeof a === 'string' && a !== n.name),
       parent: resolve(linkTargets(fm.location)[0] || '') || '', status: String(status), revealed, heldBack: learnedParties(Object.fromEntries(Object.entries(fm.revealed || {}).map(([k, v]) => [k, v === false]))),
       gist: String(fm.gist ?? '').replace(/\s+/g, ' ').trim(), summary: String(summary ?? '').replace(/\s+/g, ' ').trim(), reveal: fm.reveal || {}, kind: fm.kind ?? '' })
 
