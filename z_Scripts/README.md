@@ -57,6 +57,7 @@ Display-focused Dataview scripts, called via `dv.view("views/...")`.
 - **locationWeather.js** — Weather on a location's At the Table tab: today's weather from its region, and a Roll button when today is missing.
 - **climateField.js** — Climate row in a location's infobox Overview: a dropdown on regions (`Configuration.weather.climates`); settlements and places show their region's climate, read-only.
 - **fixNotes.js** — Configuration's Fix Notes (Tools tab): the lint's findings from `z_Extra/index/lint.tsv` (NPC, location, and journal fill-in tables, then every other finding by rule), with a Rerun lint button (`mise exec -- node lint.js --summary --write`).
+- **treasury.js** — Party treasury on `Calculators/Currency.md`: the active party's `funds`, editable, converted to every coin, split per active member, with Add and Spend (Spend makes change).
 - **sectionBar.js** — One line of links to the note's level-2 headings.
 - **sessionNav.js** — Previous / next session links for a journal.
 - **travelTimes.js** — Routes touching a location, with travel time at the active party's pace.

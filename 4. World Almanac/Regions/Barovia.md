@@ -1,8 +1,8 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
-gist: "Strahd's domain on Eldoria and the setting of the Curse of Strahd arc."
-summary: "Strahd's mist-bound domain, where the party found themselves trapped."
+gist: Strahd's domain on Eldoria and the setting of the Curse of Strahd arc.
+summary: Strahd's mist-bound domain, where the party found themselves trapped.
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -30,6 +30,14 @@ aliases:
 tags:
   - region
   - location
+climate: Forest
+weather:
+  973-2-31:
+    low: 47.7
+    high: 51.7
+    precipitation: false
+    wind: 3
+    states: Light Wind
 ---
 > [!infobox]
 > ```dataviewjs

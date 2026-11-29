@@ -40,7 +40,7 @@ Combat encounters in a vault note get an Initiative Tracker `encounter` block; s
 
 - **Published items:** search `5. Mechanics/Items/` by `rarity`, `tier`, `attunement`. Rough fit: uncommon in tiers 1–2, rare from 5th, very rare from 11th, legendary from 17th.
 - **Check what the party holds:** story-item notes with a `holder` (and their `charges`), then player `inventory`. Inventory lags play, so confirm picks with the DM before finalizing.
-- **Where treasure goes:** a story item, a PC's inventory, or the party's `funds` for coin.
+- **Where treasure goes:** a story item, a PC's inventory, or the party's `funds` for coin (the Currency tool adds, spends, and splits it).
 - **Custom or story-significant items** get a story-item note (via `world-builder` and `vault-note`): state rarity and attunement, benchmark against the closest published item, keep bonuses inside bounded accuracy, one memorable property, abuse cases under `## DM Notes`.
 - Tie items to the world: who made it, who wants it back.
 

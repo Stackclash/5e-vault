@@ -96,6 +96,7 @@ funds: {cp: 0, sp: 0, ep: 0, gp: 0, pp: 0}
 > **ep** | `INPUT[number:funds.ep]` |
 > **gp** | `INPUT[number:funds.gp]` |
 > **pp** | `INPUT[number:funds.pp]` |
+> **Total (gp)** | `VIEW[({funds.cp} + {funds.sp} * 10 + {funds.ep} * 50 + {funds.gp} * 100 + {funds.pp} * 1000) / 100]` |
 
 ```dataviewjs
 await dv.view('views/entityHeader', {current: dv.current(), pronounced: false, editAll: false})

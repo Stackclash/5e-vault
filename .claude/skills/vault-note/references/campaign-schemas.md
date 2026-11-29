@@ -80,7 +80,7 @@ One note per campaign; several may share a party. A finished campaign has `statu
 
 ## Party — `party`
 
-Travel fields (`travel_speed`, `travel_multiplier`, `travel_bonus`, `travel_hours_per_day`, `exhaustion_level`, `encumbered`, `horseshoes_of_speed`, `var_mins`, `travel_calc`, `hours_per_day`, `movement`, `speed`) and transport-cost inputs (`travel_distance`, `danger_level`, `familiar_route`, `party_members`, `lifestyle_cost_sp`, `include_meals`, `coach_cost`, `coach_cost_per_mile`, `messenger_cost_per_mile`, `ship_cost_per_mile`; moved from the retired Travel calculator in J4). Roster comes from player notes. `funds: {cp, sp, ep, gp, pp}` is the shared treasury (loot not yet split).
+Travel fields (`travel_speed`, `travel_multiplier`, `travel_bonus`, `travel_hours_per_day`, `exhaustion_level`, `encumbered`, `horseshoes_of_speed`, `var_mins`, `travel_calc`, `hours_per_day`, `movement`, `speed`) and transport-cost inputs (`travel_distance`, `danger_level`, `familiar_route`, `party_members`, `lifestyle_cost_sp`, `include_meals`, `coach_cost`, `coach_cost_per_mile`, `messenger_cost_per_mile`, `ship_cost_per_mile`; moved from the retired Travel calculator in J4). Roster comes from player notes. `funds: {cp, sp, ep, gp, pp}` is the shared treasury (loot not yet split), edited on the party note or with the Currency tool (`Calculators/Currency.md`: add, spend with automatic change, per-member split).
 
 ## Player character — `player`
 
