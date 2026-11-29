@@ -51,5 +51,6 @@ Objective, obstacles, NPC motives from the vault, DCs with distinct success, par
 ## Working style
 
 - Quick or random encounter: one compact finished pass. A 4–6 entry table is often better than a single fight.
+- Start random encounters from the party region's `encounter_tables` (a region field; the DM rolls them on the Session Dashboard or a location's At the Table tab). A custom table you write can become a note the region links, with a `^block` id under it.
 - Setpieces: pitch the concept and math first.
 - When theme and difficulty conflict, say so and offer two or three fixes (elite variants, environment, waves, a leader, a different objective).

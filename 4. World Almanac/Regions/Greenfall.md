@@ -30,6 +30,8 @@ weather:
     precipitation: false
     wind: 12
     states: Light Wind
+encounter_tables:
+  - "[[5. Mechanics/Tables/Forest Encounters Levels 1116 (XGE).md#^forest-encounters-levels-1116|Forest]]"
 ---
 > [!infobox]
 > ```dataviewjs
@@ -77,6 +79,11 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > **Weather**
 > > ```dataviewjs
 > > await dv.view('views/locationWeather', {current: dv.current()})
+> > ```
+> >
+> > **Encounters**
+> > ```dataviewjs
+> > await dv.view('views/locationEncounters', {current: dv.current()})
 > > ```
 > >
 > > **Rumor**

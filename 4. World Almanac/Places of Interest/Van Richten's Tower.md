@@ -81,6 +81,11 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > await dv.view('views/locationWeather', {current: dv.current()})
 > > ```
 > >
+> > **Encounters**
+> > ```dataviewjs
+> > await dv.view('views/locationEncounters', {current: dv.current()})
+> > ```
+> >
 > > **Rumor**
 > > ```dataviewjs
 > > await dv.view('views/rumorRoll', {current: dv.current()})

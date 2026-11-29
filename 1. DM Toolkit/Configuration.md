@@ -536,6 +536,9 @@ note_fields:
       tab: At the Table
       enum: weather.climates
       bulk: true
+    - field: encounter_tables
+      input: inlineList
+      tab: At the Table
     - field: summary
       input: textArea
       tab: Player-Facing

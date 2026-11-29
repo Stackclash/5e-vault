@@ -61,6 +61,8 @@ hazards: ""                   # environmental danger, checkpoints, closures
 climate: ""                   # a Configuration.weather.climates name; set on regions (a dropdown there); weather is rolled from the region's climate only
 weather: {}                   # regions only, written by Advance Time / Roll weather (DM, 2026-11-28):
                               # {"<fc-date>": {low, high, precipitation, wind, states}}; never overwrite a rolled date
+encounter_tables: []          # regions only (DM, 2026-11-28): links to random encounter tables, optionally a block,
+                              # "[[note#^block|Label]]"; XGE "<Env> Encounters Levels N (XGE)" follow the party's level band
 wealth: ""                    # settlements only: a Configuration.settlement_wealth name
 routes: []                    # [{to: "[[…]]", miles: 12, note: ""}]; stored on one end only; no mode (travel method is on the party)
 ```

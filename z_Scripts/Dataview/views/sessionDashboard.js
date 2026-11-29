@@ -54,6 +54,25 @@ lines.push(`**Region** ${region ? `${region.file.link} · climate ${region.clima
 lines.push(`**Weather** ${todayWeather ? describe(todayWeather) : region ? "not rolled for today" : "—"}`)
 dv.el("div", lines.join("<br>"))
 
+// Random encounter: one button per region table.
+if (region && Array.isArray(region.encounter_tables) && region.encounter_tables.length) {
+  const { rollTable, parseTableLink, partyLevel } = await self.require.import("z_Scripts/Dataview/utils/encounterRoll.js")
+  const bar = dv.el("div", "**Random encounter** ")
+  const out = dv.el("div", "")
+  const level = partyLevel()
+  for (const t of region.encounter_tables) {
+    const b = bar.createEl("button", { text: parseTableLink(t)?.label || "Roll" })
+    b.addEventListener("click", async () => {
+      out.empty()
+      try {
+        const r = await rollTable(t, level)
+        await dv.api.renderValue(`**${r.label}** (${r.formula} = ${r.roll}): ${r.result} <small>· ${r.source}</small>`, out, dv.component, dv.currentFilePath, false)
+      } catch (e) { out.setText(e.message) }
+    })
+    bar.appendText(" ")
+  }
+}
+
 // Advance Time: move Calendarium forward N days and roll each new day's weather
 // for the party's region; Roll today fills today if it is missing.
 {

@@ -38,6 +38,9 @@ weather:
     precipitation: false
     wind: 3
     states: Light Wind
+encounter_tables:
+  - "[[6. Resources/5e Modules/Curse Of Strahd/04 Chapter 2 The Lands Of Barovia.md#^daytime-random-encounters-in-barovia|Day]]"
+  - "[[6. Resources/5e Modules/Curse Of Strahd/04 Chapter 2 The Lands Of Barovia.md#^nighttime-random-encounters-in-barovia|Night]]"
 ---
 > [!infobox]
 > ```dataviewjs
@@ -85,6 +88,11 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > **Weather**
 > > ```dataviewjs
 > > await dv.view('views/locationWeather', {current: dv.current()})
+> > ```
+> >
+> > **Encounters**
+> > ```dataviewjs
+> > await dv.view('views/locationEncounters', {current: dv.current()})
 > > ```
 > >
 > > **Rumor**
