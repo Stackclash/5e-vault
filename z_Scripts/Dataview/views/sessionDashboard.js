@@ -104,6 +104,23 @@ dv.header(2, "Active quests")
 const quests = dv.pages("#quest").where(q => party && q.active?.[party] && !q.completed?.[party]).sort(q => q.file.name).array()
 dv.el("div", quests.length ? quests.map(q => `${q.file.link}${q.gist ? ` — ${q.gist}` : ""}`).join("<br>") : "—")
 
+// Faction clocks: every faction with steps, not destroyed, closest to full first.
+{
+  const { clockState, renderClockBar } = await self.require.import("z_Scripts/Dataview/utils/clock.js")
+  const clocks = dv.pages("#faction").where(f => f.status !== "destroyed").array()
+    .map(f => ({ f, st: clockState(f.clock) })).filter(x => x.st.total > 0)
+    .sort((a, b) => b.st.done / b.st.total - a.st.done / a.st.total || a.f.file.name.localeCompare(b.f.file.name))
+  dv.header(2, "Faction clocks")
+  if (!clocks.length) dv.paragraph("No faction has clock steps yet.")
+  for (const { f, st } of clocks) {
+    const row = dv.el("div", "")
+    await dv.api.renderValue(f.file.link, row.createEl("span"), dv.component, dv.currentFilePath, true)
+    row.appendText(" ")
+    renderClockBar(row, f.clock)
+    row.createEl("span", { text: st.next ? ` · next: ${st.next}` : " · full" })
+  }
+}
+
 // Tonight's prep: the first prep past the latest journal, else the newest prep.
 const prepFolder = `${String(config?.locations?.preps ?? "1. DM Toolkit/Session Prep").replace(/\/+$/, "")}/${campaign?.file.name ?? ""}/`
 const preps = dv.pages("#session-prep").where(p => p.file.path.startsWith(prepFolder)).array()

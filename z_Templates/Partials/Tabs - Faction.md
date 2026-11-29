@@ -27,7 +27,9 @@
 > > ```
 >
 > > [!tab|no-t] Clock
-> > Faction clocks arrive with J8. Until then, `clock` steps live in frontmatter.
+> > ```dataviewjs
+> > await dv.view('views/factionClock', {current: dv.current()})
+> > ```
 >
 <% tp.file.include("[[z_Templates/Partials/Player-Facing]]") %>
 >

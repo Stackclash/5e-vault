@@ -142,7 +142,7 @@ const PARTIALS = {
   'Tabs - Faction': () => [
     { name: 'At the Table', lines: [...textArea('goals', 'Goals'), ...textArea('resources', 'Resources'), ...text('symbol', 'Symbol'), ...text('motto', 'Motto')] },
     { name: 'Members', lines: inbound(['leader', 'founder', 'member', 'agent', 'former-member'], 'Members') },
-    { name: 'Clock', lines: ['Faction clocks arrive with J8. Until then, `clock` steps live in frontmatter.'] },
+    { name: 'Clock', lines: block(['```dataviewjs', "await dv.view('views/factionClock', {current: dv.current()})", '```']) },
     player,
     dm(),
   ],

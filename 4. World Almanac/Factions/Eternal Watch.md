@@ -74,7 +74,9 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ```
 >
 > > [!tab|no-t] Clock
-> > Faction clocks arrive with J8. Until then, `clock` steps live in frontmatter.
+> > ```dataviewjs
+> > await dv.view('views/factionClock', {current: dv.current()})
+> > ```
 >
 > > [!player] Player-Facing
 > > **Revealed to the party** `$=await dv.view('utils/metaBindInput', {type: 'toggle', field: ['revealed', dv.page(dv.page(dv.page('Configuration').active_campaign).party).file.name]})`

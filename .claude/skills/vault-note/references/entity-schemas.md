@@ -114,7 +114,7 @@ location: "[[base|…]]"       # optional: headquarters
 bases: []                     # other bases: location links (DM, 2026-11-17). The faction belongs to every world its HQ or a base sits in.
 goals: ""
 resources: ""
-clock: []                     # optional: [{step: "", done: false}] for a faction's own timeline
+clock: []                     # optional: [{step: "", done: false}] for a faction's own timeline, in order; edited on the Clock tab
 standing: {}                  # {Party: Configuration.enums.party_standings}
 renown: {}                    # {Party: number}, optional
 symbol: ""

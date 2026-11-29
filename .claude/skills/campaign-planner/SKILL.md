@@ -14,7 +14,7 @@ The plan is a living forecast. Play overrules it. This skill keeps the plan writ
 | Campaign | the active campaign note (the bible) | premise, tone, lines and veils, villain, roadmap, `## Plan Changelog` |
 | Act, arc | quest note, `kind: arc`, linked upward by `parent` | `description`, `steps`, `## Plan Changelog` |
 | Quest, thread | quest note, `kind: quest` or `thread`, `parent` = its arc | `steps`, `npcs`, `locations`, `factions`, `pcs` |
-| Villain and faction timelines | faction note | `clock: [{step, done}]`, `goals` |
+| Villain and faction timelines | faction note | `clock: [{step, done}]` (in order; shown on the faction's Clock tab and the Session Dashboard), `goals` |
 | PC threads | quest note with `pcs` set, or the bible's Character Tie-Ins | — |
 | Truths not yet revealed | `facts` on the entity they concern | `locked: true` once the DM finalizes them |
 

@@ -25,7 +25,7 @@ Deliver everything below in a single reply, every line numbered, so it can be an
    - Prepped facts that landed: match the prep note's secrets and clues against the notes; list each as learned or not.
    - New facts, worded for players.
    - Relationship edges the party learned.
-5. **State changes**, values from `Configuration.enums`: NPC `condition` (including captured, missing, unknown), `location`, `party_relationships`; location `status`; quest `active`/`completed`; story-item `holder` and `charges`; faction `standing`, `renown`, `status`, and `clock`; party `funds` when loot is banked (propose the coin amounts; the DM enters them with Add on `1. DM Toolkit/Tools/Calculators/Currency.md`, or accepts a `funds` edit). The party's whereabouts are proposed as PC `location` changes, never as a party field.
+5. **State changes**, values from `Configuration.enums`: NPC `condition` (including captured, missing, unknown), `location`, `party_relationships`; location `status`; quest `active`/`completed`; story-item `holder` and `charges`; faction `standing`, `renown`, `status`, and `clock` (propose which steps to tick `done`; the DM ticks them on the faction's Clock tab); party `funds` when loot is banked (propose the coin amounts; the DM enters them with Add on `1. DM Toolkit/Tools/Calculators/Currency.md`, or accepts a `funds` edit). The party's whereabouts are proposed as PC `location` changes, never as a party field.
 6. **Improvised canon.** Each line of the live-session log: where it will be filed, or why not.
 7. **Contradictions.** Anything in the notes that conflicts with canon, with both sources. Never resolved here.
 

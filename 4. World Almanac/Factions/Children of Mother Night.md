@@ -5,7 +5,7 @@ status: active
 location: ""
 bases: []
 images: []
-gist: "Barovia's werewolf pack, worshippers of Mother Night; Kiril led it, and Emil Toranescu now does."
+gist: Barovia's werewolf pack, worshippers of Mother Night; Kiril led it, and Emil Toranescu now does.
 summary: ""
 revealed:
   Midnight Covenant: false
@@ -71,7 +71,9 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ```
 >
 > > [!tab|no-t] Clock
-> > Faction clocks arrive with J8. Until then, `clock` steps live in frontmatter.
+> > ```dataviewjs
+> > await dv.view('views/factionClock', {current: dv.current()})
+> > ```
 >
 > > [!player] Player-Facing
 > > **Revealed to the party** `$=await dv.view('utils/metaBindInput', {type: 'toggle', field: ['revealed', dv.page(dv.page(dv.page('Configuration').active_campaign).party).file.name]})`
