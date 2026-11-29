@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "5e-vault-site (built)",
+      "runtimeExecutable": "mise",
+      "runtimeArgs": ["-C", "../5e-vault-site", "exec", "--", "yarn", "serve"],
+      "port": 9000
+    }
+  ]
+}

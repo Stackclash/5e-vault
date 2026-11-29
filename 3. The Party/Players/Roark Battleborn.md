@@ -1,6 +1,6 @@
 ---
 obsidianUIMode: preview
-statblock: true
+statblock: inline
 active: true
 name: Roark Battleborn
 level: 10
@@ -53,7 +53,7 @@ background:
   notes:
 classes:
   - name: "[[5. Mechanics/Classes/Barbarian.md|Barbarian]]"
-    subclass: "[[5. Mechanics/Classes/Barbarian Path Of The Berserker.md|Barbarian Path Of The Berserker]]"
+    subclass: "[[5. Mechanics/Classes/Barbarian Path Of The Berserker.md|Path of the Berserker]]"
     level: 10
 ability_scores:
   strength:

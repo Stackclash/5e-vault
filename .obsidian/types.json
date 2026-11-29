@@ -27,6 +27,8 @@
     "excalidraw-embed-md": "checkbox",
     "excalidraw-export-internal-links": "checkbox",
     "level": "number",
-    "cr": "number"
+    "cr": "number",
+    "excalidraw-anchors": "multitext",
+    "excalidraw-thumbnail": "text"
   }
 }

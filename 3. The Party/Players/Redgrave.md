@@ -121,7 +121,7 @@ background:
 
 classes:
   - name: "[[5. Mechanics/Classes/Cleric.md|Cleric]]"
-    subclass: "[[5. Mechanics/Classes/Cleric Forge Domain (XGE).md|Cleric Forge Domain (XGE)]]"
+    subclass: "[[5. Mechanics/Classes/Cleric Forge Domain (XGE).md|Forge Domain]]"
     level: 11
 ability_scores:
   strength:
@@ -359,67 +359,67 @@ class_spells:
         - 0
         - 0
     spells:
-      - name: Guidance
+      - name: "[[5. Mechanics/Spells/Guidance.md|Guidance]]"
         level: 0
         is_prepared: true
-      - name: Mending
+      - name: "[[5. Mechanics/Spells/Mending.md|Mending]]"
         level: 0
         is_prepared: true
-      - name: Thaumaturgy
+      - name: "[[5. Mechanics/Spells/Thaumaturgy.md|Thaumaturgy]]"
         level: 0
         is_prepared: true
-      - name: Toll the Dead
+      - name: "[[5. Mechanics/Spells/Toll The Dead (XGE).md|Toll the Dead]]"
         level: 0
         is_prepared: true
-      - name: Word of Radiance
+      - name: "[[5. Mechanics/Spells/Word Of Radiance (XGE).md|Word of Radiance]]"
         level: 0
         is_prepared: true
-      - name: Cure Wounds
+      - name: "[[5. Mechanics/Spells/Cure Wounds.md|Cure Wounds]]"
         level: 1
         is_prepared: true
-      - name: Healing Word
+      - name: "[[5. Mechanics/Spells/Healing Word.md|Healing Word]]"
         level: 1
         is_prepared: true
-      - name: Silence
+      - name: "[[5. Mechanics/Spells/Silence.md|Silence]]"
         level: 2
         is_prepared: true
-      - name: Spiritual Weapon
+      - name: "[[5. Mechanics/Spells/Spiritual Weapon.md|Spiritual Weapon]]"
         level: 2
         is_prepared: true
-      - name: Zone of Truth
+      - name: "[[5. Mechanics/Spells/Zone Of Truth.md|Zone of Truth]]"
         level: 2
         is_prepared: true
-      - name: Mass Healing Word
+      - name: "[[5. Mechanics/Spells/Mass Healing Word.md|Mass Healing Word]]"
         level: 3
         is_prepared: true
-      - name: Revivify
+      - name: "[[5. Mechanics/Spells/Revivify.md|Revivify]]"
         level: 3
         is_prepared: true
-      - name: Spirit Guardians
+      - name: "[[5. Mechanics/Spells/Spirit Guardians.md|Spirit Guardians]]"
         level: 3
         is_prepared: true
-      - name: Control Water
+      - name: "[[5. Mechanics/Spells/Control Water.md|Control Water]]"
         level: 4
         is_prepared: true
-      - name: Guardian of Faith
+      - name: "[[5. Mechanics/Spells/Guardian Of Faith.md|Guardian of Faith]]"
         level: 4
         is_prepared: true
-      - name: Stone Shape
+      - name: "[[5. Mechanics/Spells/Stone Shape.md|Stone Shape]]"
         level: 4
         is_prepared: true
-      - name: Geas
+      - name: "[[5. Mechanics/Spells/Geas.md|Geas]]"
         level: 5
         is_prepared: true
-      - name: Greater Restoration
+      - name: "[[5. Mechanics/Spells/Greater Restoration.md|Greater Restoration]]"
         level: 5
         is_prepared: true
-      - name: Mass Cure Wounds
+      - name: "[[5. Mechanics/Spells/Mass Cure Wounds.md|Mass Cure Wounds]]"
         level: 5
         is_prepared: true
-      - name: Heal
+      - name: "[[5. Mechanics/Spells/Heal.md|Heal]]"
         level: 6
         is_prepared: true
-      - name: Sunbeam
+      - name: "[[5. Mechanics/Spells/Sunbeam.md|Sunbeam]]"
         level: 6
         is_prepared: true
 currencies:
@@ -429,7 +429,7 @@ currencies:
   ep: 0
   pp: 0
 inventory:
-  - name: "[[5. Mechanics/Items/Cloak Of Protection.md|Cloak Of Protection]]"
+  - name: "[[5. Mechanics/Items/Cloak Of Protection.md|Cloak of Protection]]"
     type: Wondrous item
     rarity: Uncommon
     quantity: 1
@@ -440,7 +440,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: ""
-  - name: "[[5. Mechanics/Items/1 Shield.md|1 Shield]]"
+  - name: "[[5. Mechanics/Items/1 Shield.md|+1 Shield]]"
     type: Armor
     rarity: Uncommon
     quantity: 1
@@ -462,7 +462,7 @@ inventory:
     damage: 1d8
     damage_type: Slashing
     armor_class: ""
-  - name: "[[5. Mechanics/Items/Heavy Crossbow.md|Heavy Crossbow]]"
+  - name: Heavy Plating
     type: Armor
     rarity: Common
     quantity: 1
@@ -473,7 +473,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: 16
-  - name: "[[5. Mechanics/Items/Holy Symbol Of Ravenkind (COS).md|Holy Symbol Of Ravenkind (COS)]]"
+  - name: "[[5. Mechanics/Items/Holy Symbol Of Ravenkind (COS).md|Holy Symbol of Ravenkind]]"
     type: Wondrous item
     rarity: Legendary
     quantity: 1
@@ -539,7 +539,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: ""
-  - name: "[[5. Mechanics/Items/Potion Of Healing.md|Potion Of Healing]]"
+  - name: "[[5. Mechanics/Items/Potion Of Healing.md|Potion of Healing]]"
     type: Other Gear
     rarity: Common
     quantity: 0
@@ -561,7 +561,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: ""
-  - name: "[[5. Mechanics/Items/Smiths Tools.md|Smiths Tools]]"
+  - name: "[[5. Mechanics/Items/Smiths Tools.md|Smith's Tools]]"
     type: Other Gear
     rarity: Common
     quantity: 1
@@ -660,7 +660,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: ""
-  - name: "[[5. Mechanics/Items/Masons Tools.md|Masons Tools]]"
+  - name: "[[5. Mechanics/Items/Masons Tools.md|Mason's Tools]]"
     type: Other Gear
     rarity: Common
     quantity: 1
@@ -671,7 +671,7 @@ inventory:
     damage: ""
     damage_type: ""
     armor_class: ""
-  - name: "[[5. Mechanics/Items/Tinkers Tools.md|Tinkers Tools]]"
+  - name: "[[5. Mechanics/Items/Tinkers Tools.md|Tinker's Tools]]"
     type: Other Gear
     rarity: Common
     quantity: 1

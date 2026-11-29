@@ -2317,6 +2317,20 @@ button.nrlcmp-chat-input-model-select {
   opacity: 0.7;
 }
 
+/* Clickable source filename — opens the vault file in a new tab. */
+.nrlcmp-source-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  word-break: break-word;
+  flex: 1;
+  min-width: 0;
+}
+.nrlcmp-source-link:hover {
+  text-decoration: underline;
+  color: var(--text-accent-hover, var(--text-accent));
+}
+
 .nrlcmp-no-source {
   color: var(--text-faint);
   font-style: italic;
@@ -2805,19 +2819,32 @@ button.nrlcmp-chat-input-model-select {
 
 /* ===========================================================================
    V3 Settings Dashboard  (nc-* namespace)
-   Layout-critical properties live as inline styles on the React components
-   so they always apply regardless of Obsidian theme CSS specificity.
-   Only interactive / pseudo-class styles live here.
+   Component layout is inline; scoped host rules release Obsidian's
+   default pane and row constraints.
    =========================================================================== */
 
-/* Strip Obsidian's default containerEl padding so the layout fills the pane.
-   position:relative is required so nc-root (position:absolute) is anchored here.
-   Using .vertical-tab-content.nc-settings-host for higher specificity — avoids !important. */
+/* Only the mounted dashboard owns this host class; unmount restores the pane. */
 .vertical-tab-content.nc-settings-host {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
   padding: 0;
   overflow: hidden;
   position: relative;
   height: 100%;
+}
+
+/* A declarative Setting row must not become the absolute root's containing
+   block. Both APIs anchor the dashboard to the full settings pane above. */
+.setting-item.nc-full-settings-row {
+  position: static;
+  margin: 0;
+  padding: 0;
+  border: none;
+  display: block;
 }
 
 /* Quick-slot pill buttons — hover state requires a CSS pseudo-class */
@@ -2847,8 +2874,9 @@ button.nrlcmp-chat-input-model-select {
 
 /* Tab content padding — extra left breathing room between rail and text */
 .nc-tab-content {
-  padding: 20px 28px 32px 40px;
-  max-width: 780px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 20px clamp(12px, 4%, 28px) 32px clamp(12px, 6%, 40px);
 }
 
 /* ── LightRAG server version badge ──────────────────────────────────────

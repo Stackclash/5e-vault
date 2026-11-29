@@ -1,4 +1,4 @@
-built: 2026-11-28T21:37:36.202Z
+built: 2026-11-28T21:40:08.816Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
 campaigns (party): Curse of Strahd S0–S34 finished; The Hunt for Vecna S35–S49 active
