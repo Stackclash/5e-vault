@@ -78,6 +78,17 @@ function text(fieldName, label, description, required = false) {
     }
 }
 
+/** Toggle (checkbox) input; the form returns true or false */
+function toggle(fieldName, label, description) {
+    return {
+        name: fieldName,
+        label,
+        description: description || label,
+        isRequired: false,
+        input: { type: "toggle" }
+    }
+}
+
 /** Textarea input */
 function textArea(fieldName, label, description, required = false) {
     return {
@@ -187,7 +198,7 @@ function pageSelect(fieldName, label, pages, description, required = true) {
 
 module.exports = function() {
     return {
-        name, alignment, gender, age, text, textArea, date,
+        name, alignment, gender, age, text, textArea, toggle, date,
         tagSelect, tagMultiSelect, folderSelect, pageSelect
     }
 }

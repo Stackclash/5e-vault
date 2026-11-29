@@ -31,7 +31,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: muh-JES-toh
-race: Imp (devil)
+race: "[[5. Mechanics/Bestiary/Fiend/Imp.md|Imp]]"
 gender: male
 age: null
 occupation:

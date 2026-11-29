@@ -27,7 +27,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: DOR-oo
-race: Vampire Spawn
+race: "[[5. Mechanics/Bestiary/Undead/Vampire Spawn.md|Vampire Spawn]]"
 gender: male
 age: null
 occupation: []

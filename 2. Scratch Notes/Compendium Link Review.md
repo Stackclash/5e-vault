@@ -86,7 +86,9 @@ Plain text (no compendium note): Awakened Cat, Little Bag of Sand, Small Knife.
 
 Spells: 3 of 3 will link (none are linked today).
 
-## NPC races (proposals, not applied)
+## NPC races
+
+> [!done] Applied 2026-11-28 (DM): lines 1–7 and 13 linked to the Bestiary (13 → Animated Armor); lines 8–12 keep their text.
 
 The 13 NPCs whose `race` is plain text, matched against `5. Mechanics/Races` first and then the Bestiary (DM, 2026-11-28: Bestiary links allowed). Accept, change, or reject each line; nothing is written until you do.
 

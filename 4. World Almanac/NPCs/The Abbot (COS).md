@@ -28,7 +28,7 @@ facts:
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S31 Preparing for the End.md|S31 Preparing for the End]]"
 pronounced: null
-race: Deva (celestial)
+race: "[[5. Mechanics/Bestiary/Celestial/Deva.md|Deva]]"
 gender: male
 age: null
 occupation:

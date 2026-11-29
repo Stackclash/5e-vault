@@ -30,7 +30,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: SANG-zor
-race: Giant Goat
+race: "[[5. Mechanics/Bestiary/Beast/Giant Goat.md|Giant Goat]]"
 gender: male
 age: null
 occupation: []

@@ -130,4 +130,38 @@ function campaignChoices(dataview, config) {
     return { pages, active: dataview.page(config.active_campaign?.path ?? '')?.file.path ?? '' }
 }
 
-module.exports = function() { return { getPlugins, openForm, moveFile, sessionContext, confirmIfFinished, campaignChoices } }
+/**
+ * Rolls an NPC's appearance, voice, personality, and bond from the NPC Generator tables
+ * (5. Mechanics/Tables/Npc *) with the Dice Roller API (T7 passed 2026-11-28). Returns the fields to
+ * merge into the form data, or {} with a notice when Dice Roller is unavailable.
+ * @param {string} sourcePath - Path of the note being created (Dice Roller's source)
+ */
+async function rollNpcTraits(sourcePath) {
+    const api = window.DiceRoller
+    if (!api) {
+        const { Notice } = require("obsidian")
+        new Notice("Dice Roller is not available; NPC traits were not rolled.", 5000)
+        return {}
+    }
+    const roll = async table => {
+        const roller = await api.getRoller(table, sourcePath)
+        await roller.roll()
+        return String(roller.result ?? "").trim()
+    }
+    const [appearance, voice, talent, high, low, bond] = await Promise.all([
+        "[[Npc Appearance#^npc-appearance]]", "[[Npc Mannerisms#^npc-mannerisms]]", "[[Npc Talents#^npc-talents]]",
+        "[[Npc Abilities#^npc-abilities]]", "[[Npc Low Abilities#^npc-low-abilities]]", "[[Npc Bonds#^npc-bonds]]"
+    ].map(roll))
+    // The Bonds table's "Roll twice, ignoring result of 10" row: roll two bonds that aren't that row.
+    let bonds = [bond]
+    if (/^roll twice/i.test(bond)) {
+        bonds = []
+        while (bonds.length < 2) {
+            const b = await roll("[[Npc Bonds#^npc-bonds]]")
+            if (!/^roll twice/i.test(b) && !bonds.includes(b)) bonds.push(b)
+        }
+    }
+    return { appearance, voice, personality: `${talent}. Strong: ${high}. Weak: ${low}.`, bond: bonds.join("; ") }
+}
+
+module.exports = function() { return { getPlugins, openForm, moveFile, sessionContext, confirmIfFinished, campaignChoices, rollNpcTraits } }

@@ -74,11 +74,13 @@ function template({ create, fm, infobox, tabs, stats = false }) {
 const TEMPLATES = {
   'World Building/NPC.md': template({
     create: creation({ title: 'NPC Setup', locationKey: 'npcs', fields: ['fields.name("NPC Name", "Name of NPC")', GIST_FIELD,
-      'fields.tagSelect(dataview, "location", "Location", \'#location\', "Where this NPC is now", false)'] }),
+      'fields.tagSelect(dataview, "location", "Location", \'#location\', "Where this NPC is now", false)',
+      'fields.toggle("roll_traits", "Roll personality, voice and appearance", "Fill appearance, voice, personality, and bond from the NPC Generator tables")'],
+      after: '  if (data.roll_traits) Object.assign(data, await init.rollNpcTraits(tp.file.path(true)))\n  await init.moveFile(tp, config.locations.npcs, data.name)' }),
     fm: ['statblock: inline', 'location: ' + q('data.location ?? ""'), 'condition: healthy', 'images:', '  - z_Assets/PlaceholderImage.png',
       'relationships: []', 'tags:', '  - npc', 'aliases:', '  - ' + q('data.name'), 'pronounced: ""', ...COMMON_FM,
-      'race: ""', 'gender: ""', 'age: ""', 'alignment: ""', 'occupation: []', 'appearance: ""', 'voice: ""', 'description: ""', 'history: ""',
-      'personality: ""', 'ideal: ""', 'bond: ""', 'flaw: ""', 'goals: ""', 'likes: ""', 'dislikes: ""', 'party_relationships: {}'],
+      'race: ""', 'gender: ""', 'age: ""', 'alignment: ""', 'occupation: []', 'appearance: ' + q('data.appearance ?? ""'), 'voice: ' + q('data.voice ?? ""'), 'description: ""', 'history: ""',
+      'personality: ' + q('data.personality ?? ""'), 'ideal: ""', 'bond: ' + q('data.bond ?? ""'), 'flaw: ""', 'goals: ""', 'likes: ""', 'dislikes: ""', 'party_relationships: {}'],
     infobox: [...group('Bio', [row('Race', 'race'), row('Gender', 'gender'), row('Age', 'age'), row('Alignment', 'alignment')]),
       ...group('Info', [rawRow('Alias(es)', 'INPUT[inlineList:aliases]'), row('Occupation(s)', 'occupation'), row('Current Location', 'location'),
         rawRow('Faction(s)', '$= (dv.current().relationships ?? []).filter(r => r && ["member","leader","founder","agent","former-member"].includes(r.type)).map(r => r.target).join(", ")'),

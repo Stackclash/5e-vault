@@ -39,7 +39,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: mor-GAN-thuh
-race: Night Hag
+race: "[[5. Mechanics/Bestiary/Fiend/Night Hag.md|Night Hag]]"
 gender: female
 age: null
 occupation:

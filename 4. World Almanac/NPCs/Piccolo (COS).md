@@ -29,7 +29,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: null
-race: Baboon
+race: "[[5. Mechanics/Bestiary/Beast/Baboon.md|Baboon]]"
 gender: male
 age: null
 occupation:

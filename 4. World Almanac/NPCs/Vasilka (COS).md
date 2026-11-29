@@ -35,7 +35,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: vah-SIL-kah
-race: Flesh Golem (Construct)
+race: "[[5. Mechanics/Bestiary/Construct/Flesh Golem.md|Flesh Golem]]"
 gender: female
 age: null
 occupation:

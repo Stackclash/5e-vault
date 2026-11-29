@@ -30,7 +30,7 @@ Entity templates (NPC, Location, Shop, World, Faction, Item, Deity, Creature, Qu
 
 **Editing rules (Q1–Q7):** anything shown is editable where it is shown (Q1); every header has Edit all (Q2); long text fields get a pop-out button (`popOutEditor.js`), because Meta Bind text areas can't auto-grow here (Q4, T10); lists use an Add button above the table, with reorder and delete per row (Q6); a per-party value can be cleared with its × button.
 
-**Creation forms** ask only name, gist, and location/parent (and level for locations). Everything else is filled in the note. `templateInit.moveFile` creates the target folder if it does not exist yet.
+**Creation forms** ask only name, gist, and location/parent (and level for locations). Everything else is filled in the note. The NPC form also has a "Roll personality, voice and appearance" toggle: `templateInit.rollNpcTraits` rolls the NPC Generator tables through the Dice Roller API into `appearance`, `voice`, `personality` (talent, strong and weak ability), and `bond`. Edit `z_Scripts/JS/c6-templates.js`, not the generated template. `templateInit.moveFile` creates the target folder if it does not exist yet.
 
 ## The NPC mirror
 

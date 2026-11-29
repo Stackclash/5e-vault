@@ -11,10 +11,12 @@ try {
     fields: [
       fields.name("NPC Name", "Name of NPC"),
       fields.text("gist", "Gist", "One line: who or what this is and why it matters"),
-      fields.tagSelect(dataview, "location", "Location", '#location', "Where this NPC is now", false)
+      fields.tagSelect(dataview, "location", "Location", '#location', "Where this NPC is now", false),
+      fields.toggle("roll_traits", "Roll personality, voice and appearance", "Fill appearance, voice, personality, and bond from the NPC Generator tables")
     ],
     version: "2"
   })
+  if (data.roll_traits) Object.assign(data, await init.rollNpcTraits(tp.file.path(true)))
   await init.moveFile(tp, config.locations.npcs, data.name)
 } catch (e) {
   templateError = e.message
@@ -46,13 +48,13 @@ gender: ""
 age: ""
 alignment: ""
 occupation: []
-appearance: ""
-voice: ""
+appearance: <% JSON.stringify(data.appearance ?? "") %>
+voice: <% JSON.stringify(data.voice ?? "") %>
 description: ""
 history: ""
-personality: ""
+personality: <% JSON.stringify(data.personality ?? "") %>
 ideal: ""
-bond: ""
+bond: <% JSON.stringify(data.bond ?? "") %>
 flaw: ""
 goals: ""
 likes: ""

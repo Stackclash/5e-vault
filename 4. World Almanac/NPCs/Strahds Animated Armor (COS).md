@@ -22,7 +22,7 @@ revealed: {}
 reveal: {}
 facts: []
 pronounced: null
-race: Animated Construct
+race: "[[5. Mechanics/Bestiary/Construct/Animated Armor.md|Animated Armor]]"
 gender: null
 age: null
 occupation: []
