@@ -1,23 +1,21 @@
 ---
-obsidianUIMode: preview
-date: 2026-06-28
-summary: |-
-  Back in Bruokdon, the party interrogated their captive, Tavish Ironwood, the thief leader taken in the warehouse raid. Tavish gave up the name of his backer — Lord Caldris Velmont, a council member of the Umbral Aethenaeum — and a darker truth about the thefts: the stolen enchanted items weren't simply being fenced for coin, but drained, their magic siphoned away for power. Who was behind that siphoning, he never got to say. The moment the secret was out, a hidden Feeblemind brand seared onto Tavish's back triggered, shattering his mind before he could say more.
-
-  Determined to expose Velmont, the party laid a plan: Professor Gousse and Redgrave would meet with the councilman to keep him occupied while the others searched his home. Wisp, Roark, Yevelda, and Faerah broke into Velmont's house, overcoming a gauntlet of magical traps and alarms to uncover a hidden room in the basement — where Velmont himself sat waiting for them.
-fc-date: 973-2-27
-fc-end: 973-2-28
+obsidianUIMode: edit
+date: 2026-03-22
+summary: Professor Gousse had sensed a great pulse of energy released from Barovia — to him, a strange new land — and pressed the party with questions. They answered every one, telling him of Vecna, and in return Gousse granted them access to the Umbral Athenaeum. Led to the section that might hold what they sought, they found only a blank wall where the shelves should be. Wisp dispelled the illusion, revealing a cloaked old man poring over the books — the same old man Roark had heard might know the whereabouts of his father. Before they could speak with him, guards arrived and hauled the man away. Moments later a second group of guards appeared, and the party realized the first had been imposters. Giving chase, they followed the kidnappers into a teleportation circle within the Academy — but the corrupted circle flung them instead into the kidnappers' own headquarters.
+fc-date: 973-2-25
+fc-end: 973-2-25
 timelines:
   - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-06-28.md|2026-06-28]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-03-22.md|2026-03-22]]"
 tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
-session_number: 42
+  - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
+session_number: 3
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -25,13 +23,11 @@ party_present:
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Lord Caldris Velmont.md|Lord Caldris Velmont]]"
   - "[[4. World Almanac/NPCs/Professor Gousse Windcaller.md|Professor Gousse Windcaller]]"
-  - "[[4. World Almanac/NPCs/Tavish Ironwood.md|Tavish Ironwood]]"
+  - "[[4. World Almanac/NPCs/Martin Thricefold.md|Martin Thricefold]]"
 quests: []
 items: []
-factions:
-  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+factions: []
 wrapped: true
 publish: true
 ---
@@ -68,18 +64,20 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- [[Tavish Ironwood|Tavish]] named his backer: [[Lord Caldris Velmont]], a council member of [[The Umbral Athenaeum]]
-- The stolen enchanted items are not fenced for coin but drained, their magic siphoned away for power
-- A hidden [[Feeblemind]] brand on Tavish's back triggered as he talked and shattered his mind
+- [[Professor Gousse Windcaller|Professor Gousse]] sensed a great pulse of energy released from [[Barovia]]; the party told him of Vecna
+- The teleportation circle inside [[The Umbral Athenaeum]] was corrupted, and sent the party into the kidnappers' headquarters
 
 ## Items Of Importance
 N/A
 
 ## What Happened
-- Human Centipede conversation tangent
-- Tavish Ironwood was questioned by party
-- Tavish gave up [[Lord Caldris Velmont]]
-- Tavish was hit by a [[Feeblemind]] enchantment brand on his back
+- [[Professor Gousse Windcaller|Professor Gousse]] questions the party and grants them access to [[The Umbral Athenaeum]]
+- Where the shelves should be, they find a blank wall; Wisp dispels the illusion and reveals a cloaked old man poring over the books, the man Roark had heard might know where his father is
+- Guards arrive and haul the old man away; a second group of guards follows, and the party realizes the first were imposters
+- The party chases the kidnappers into a teleportation circle in the Academy, and the corrupted circle throws them into the kidnappers' headquarters
+
+## Errata
+- 2026-11-29: Renumbered from S37 to S3: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

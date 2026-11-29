@@ -3,15 +3,15 @@ obsidianUIMode: preview
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: ""
-gist: "Plane of raw, unformed matter where reality holds only by will; the severed Hand dropped Redgrave, Yevelda, and Izek there (S49)."
-summary: "A plane of raw, unformed matter where reality holds only by force of will. Redgrave, Yevelda, and Izek were carried there by Izek's severed arm (S49)."
+gist: "Plane of raw, unformed matter where reality holds only by will; the severed Hand dropped Redgrave, Yevelda, and Izek there (HfV S15)."
+summary: "A plane of raw, unformed matter where reality holds only by force of will. Redgrave, Yevelda, and Izek were carried there by Izek's severed arm (HfV S15)."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
   - text: In Limbo, reality exists only through force of will.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]"
 relationships: []
 status: ""
 atmosphere: ""
@@ -56,7 +56,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!player] Player-Facing

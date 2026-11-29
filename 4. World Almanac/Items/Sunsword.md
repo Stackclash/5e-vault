@@ -8,7 +8,7 @@ attunement: true
 curse: ""
 images: []
 gist: "The radiant blade of the Fortunes of Ravenloft; Redgrave carries it."
-summary: "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (S49)."
+summary: "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (HfV S15)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -65,7 +65,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -79,7 +79,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
 > > - Found with one of the Wizard of Wines gems in Baba Lysaga's Creeping Hut (DM, 2026-11-17).
-> > - Held by Redgrave per the S36 inventory.
+> > - Held by Redgrave per the HfV S2 inventory.
 
 ```meta-bind-button
 label: ""

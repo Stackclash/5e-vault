@@ -7,8 +7,8 @@ rarity: ""
 attunement: false
 curse: ""
 images: []
-gist: "Wooden token from the S41 warehouse haul that summons an 80 lb emperor penguin for a minute."
-summary: "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (S41)."
+gist: "Wooden token from the HfV S7 warehouse haul that summons an 80 lb emperor penguin for a minute."
+summary: "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -65,7 +65,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM

@@ -1,11 +1,11 @@
 // Session prep side panel: where we left off, plan in play, spotlight lately, live logs.
-const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
+const { getLinkPath, byPlayedDesc } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
 const config = dv.page("Configuration")
 const campaign = dv.page(getLinkPath(config?.active_campaign) ?? "")
 const partyPath = getLinkPath(campaign?.party)
 const party = dv.page(partyPath ?? "")?.file.name ?? ""
 const journals = dv.pages("#session-journal").where(j => getLinkPath(j.party) === partyPath && j.session_number != null)
-  .sort(j => j.session_number, "desc").array()
+  .array().sort(byPlayedDesc)
 const last = journals[0]
 const quests = dv.pages("#quest").where(q => party && q.active?.[party] && !q.completed?.[party]).sort(q => q.file.name).array()
 const spotlight = journals.slice(0, 3).flatMap(j => (j.spotlight ?? []).map(s => dv.page(getLinkPath(s) ?? "")?.file.link ?? s))

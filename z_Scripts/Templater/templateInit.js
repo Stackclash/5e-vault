@@ -91,8 +91,9 @@ async function moveFile(tp, basePath, fileName) {
 
 /**
  * Session context for the journal and prep templates. A party can run through several campaigns;
- * a journal's campaign is its folder under locations.journals, and session numbers continue across
- * all of the party's campaigns.
+ * a journal's campaign is its folder under locations.journals, and session numbers restart per campaign.
+ * partyLatest is the party's newest journal by play date in any campaign (in-world date and level carry
+ * over from it); campaignLatest is the campaign's highest-numbered journal, and the next number follows it.
  * @param {object} dataview - Dataview API
  * @param {object} config - Configuration page
  * @param {string} campaignPath - Path of the chosen campaign note
@@ -106,10 +107,12 @@ function sessionContext(dataview, config, campaignPath) {
     const folder = `${String(config.locations.journals).replace(/\/+$/, '')}/${campaign.file.name}/`
     const journals = dataview.pages('#session-journal')
         .where(j => j.party?.path === party.file.path && j.session_number != null)
-        .sort(j => Number(j.session_number), 'desc').array()
-    const partyLatest = journals[0] ?? null
-    const campaignLatest = journals.find(j => j.file.path.startsWith(folder)) ?? null
-    return { campaign, party, partyLatest, campaignLatest, nextNumber: partyLatest ? Number(partyLatest.session_number) + 1 : 0 }
+        .array()
+    const playedAt = j => j.date?.toMillis?.() ?? (Date.parse(String(j.date ?? '')) || 0)
+    const partyLatest = [...journals].sort((a, b) => playedAt(b) - playedAt(a) || Number(b.session_number) - Number(a.session_number))[0] ?? null
+    const campaignLatest = journals.filter(j => j.file.path.startsWith(folder))
+        .sort((a, b) => Number(b.session_number) - Number(a.session_number))[0] ?? null
+    return { campaign, party, partyLatest, campaignLatest, nextNumber: campaignLatest ? Number(campaignLatest.session_number) + 1 : 0 }
 }
 
 /**

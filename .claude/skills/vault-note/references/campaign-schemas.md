@@ -44,7 +44,7 @@ Arcs and acts are quest notes with `kind: arc`. An arc's body carries `## Plan C
 ```yaml
 obsidianUIMode: preview
 date: 2026-10-17              # real-world play date; never guess
-session_number: 48
+session_number: 14
 summary: ""                   # player-facing recap, read aloud
 party: "[[3. The Party/Parties/….md|…]]"
 prep_notes: "[[1. DM Toolkit/Session Prep/<Campaign>/<date>.md|<date>]]"
@@ -66,7 +66,7 @@ publish: false                # true = the recap may go to the site
 tags: [session-journal]
 ```
 
-Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importance`, `## What Happened`, optional `## Public`, `## Errata`. DM-only asides use `> [!dm]`. The field is `party`, not `campaign`: the campaign is the journal's folder, so never add a `campaign` field. Session numbers continue across a party's campaigns (Curse of Strahd ends at S34; The Hunt for Vecna starts at S35), and no two journals of a party share a number (lint `session-number-duplicate`).
+Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importance`, `## What Happened`, optional `## Public`, `## Errata`. DM-only asides use `> [!dm]`. The field is `party`, not `campaign`: the campaign is the journal's folder, so never add a `campaign` field. Session numbers restart in each campaign (Curse of Strahd S0–S34; The Hunt for Vecna from S1). No two journals in a campaign folder share a number (lint `session-number-duplicate`), and the filename's `S<N>` matches `session_number` (lint `session-number-filename`). Across campaigns, order by `date`. In prose outside a journal, write the campaign with the number: `HfV S12`, `CoS S12`.
 
 ## Session prep — `session-prep`
 

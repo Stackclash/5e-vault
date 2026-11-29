@@ -20,7 +20,7 @@ tags:
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
   - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
-session_number: 44
+session_number: 10
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -76,7 +76,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 ## Key Learnings
 - The device "Roark" brought back from the [[Corwin Vantor]] handoff was a fake — Corwin's real prototype was destroyed at the ambush site #remember
 - [[Corwin Vantor]] is dead, killed defending the device #remember
-- The [[Doppelganger]] that impersonated [[Lord Caldris Velmont]] and then [[Professor Gousse Windcaller]] in S43 had been wearing [[3. The Party/Players/Roark Battleborn|Roark Battleborn]] since the ambush, and is now dead #remember
+- The [[Doppelganger]] that impersonated [[Lord Caldris Velmont]] and then [[Professor Gousse Windcaller]] in HfV S9 had been wearing [[3. The Party/Players/Roark Battleborn|Roark Battleborn]] since the ambush, and is now dead #remember
 - The doppelganger's name was [[Marrow]] — given up by a cultist taken at the wagon #remember
 - [[Marrow]] carried an amber gem lodged at the base of its neck. [[3. The Party/Players/Redgrave|Redgrave]] examined the body and took the gem #remember
 - The Silent Ascendency was still running shipments out of [[Bruokdon]] along [[Lord Caldris Velmont|Velmont's]] old smuggling routes after his exposure — captives moved alongside smuggled magic items #remember
@@ -101,6 +101,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - [[3. The Party/Players/Wisp|Wisp]] searched the dwarf's room and found documents referencing a shipment leaving [[Bruokdon]] that day. The dwarf was taken into custody.
 - Using an elaborate set of illusions from [[3. The Party/Players/Wisp|Wisp]], the party redirected the wagon carrying the shipment and freed [[Mistress Lyssandra Veil]] and the real [[3. The Party/Players/Roark Battleborn|Roark Battleborn]], along with a load of smuggled magic items.
 - A cultist taken at the wagon named the doppelganger: [[Marrow]], the Bruokdon cell's leader.
+
+## Errata
+- 2026-11-29: Renumbered from S44 to S10: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

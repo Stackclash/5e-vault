@@ -10,26 +10,26 @@ reveal: {}
 facts:
   - text: Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
   - text: The larger Unbroken Circle congregation lives in the Greenfall wilds.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
 images:
   - z_Assets/PlaceholderImage.png
 relationships:
   - target: "[[4. World Almanac/Factions/The Unbroken Circle.md|The Unbroken Circle]]"
     type: member
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
   - target: "[[4. World Almanac/Factions/Dusk Elves of Duskferry.md|Dusk Elves of Duskferry]]"
     type: leader
     note: elder
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
   - target: "[[5. Mechanics/Deities/Drow Eilistraee (MTF).md|Eilistraee]]"
     type: cleric-of
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
 tags:
   - npc
 aliases:
@@ -156,7 +156,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats
@@ -177,7 +177,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > The larger Unbroken Circle congregation lives in the Greenfall wilds. Naerissa deliberately avoids the subject and won't be drawn on why if pressed — this is the seed for the campaign bible's Act I/II Eilistraee-congregation side quest (a hidden surface congregation with a corrupted-convert infiltrator), not yet built or scheduled.
 > >
 > > ### General Notes
-> > Created 2026-09-05 (S46), alongside [[Nimrie]], when Faerah Duskrane's moonlit pendant led her to the Eilistraee shrine at Duskferry. Seeds the campaign bible's Act I/II Eilistraee-congregation side quest (Active Threads / Character Tie-Ins → Faerah) without launching it.
+> > Created 2026-09-05 (HfV S12), alongside [[Nimrie]], when Faerah Duskrane's moonlit pendant led her to the Eilistraee shrine at Duskferry. Seeds the campaign bible's Act I/II Eilistraee-congregation side quest (Active Threads / Character Tie-Ins → Faerah) without launching it.
 
 ```meta-bind-button
 label: ""

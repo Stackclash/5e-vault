@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: dead
-gist: "Dead doppelganger leader of the Ascendency's Bruokdon cell who impersonated Velmont, Gousse, and Roark; Faerah killed it (S44)."
+gist: "Dead doppelganger leader of the Ascendency's Bruokdon cell who impersonated Velmont, Gousse, and Roark; Faerah killed it (HfV S10)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -16,19 +16,19 @@ facts:
     locked: true
   - text: Marrow was the Silent Ascendency's cell leader in Bruokdon.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
     locked: true
   - text: Marrow captured and impersonated Lord Caldris Velmont, then Professor Gousse Windcaller, and escaped into a crowd when Faerah saw through it.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S43 The Two Lord Velmonts.md|S43 The Two Lord Velmonts]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Two Lord Velmonts.md|S9 The Two Lord Velmonts]]"
     locked: true
   - text: Marrow took Roark Battleborn's identity; Faerah saw through it and killed Marrow in single combat.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
     locked: true
   - text: The dwarf's confession to leading the Bruokdon cell was a lie.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
   - text: The dwarf was Marrow's frame, a cultist primed to take the fall.
     learned: {}
   - text: Marrow took Lyssandra for her illusion mastery, earmarked for future ward-work.
@@ -42,12 +42,12 @@ relationships:
     type: leader
     note: Bruokdon cell
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
   - target: "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
     type: enemy
-    note: killed by her (S44)
+    note: killed by her (HfV S10)
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
 tags:
   - npc
   - monster/cr/4
@@ -70,12 +70,12 @@ description: |-
 
   Age: unknown.
 history: |-
-  Marrow captured Lord Caldris Velmont on the Silent Ascendency's orders, chained him in his own basement behind a stone golem and an anti-magic field, and stepped into his life. As "Velmont," it ran the Athenaeum council seat, cultivated the smuggling ring that funneled stolen magic items toward Vecna's ascension, and personally oversaw its sharp escalation after Vecna's escape (S40–S42).
-  Redgrave's Geas unraveled it in Gousse's office (S43) — Marrow felt the compulsion fail to take and knew the game was up before anyone else in the room did. It stormed out rather than let anyone watch a Geas visibly slide off "Lord Velmont." Cornered again minutes later wearing Gousse's face when Faerah came looking for the professor, it slipped away into a crowd the instant Nyxia's detect magic made it.
+  Marrow captured Lord Caldris Velmont on the Silent Ascendency's orders, chained him in his own basement behind a stone golem and an anti-magic field, and stepped into his life. As "Velmont," it ran the Athenaeum council seat, cultivated the smuggling ring that funneled stolen magic items toward Vecna's ascension, and personally oversaw its sharp escalation after Vecna's escape (HfV S6–S8).
+  Redgrave's Geas unraveled it in Gousse's office (HfV S9) — Marrow felt the compulsion fail to take and knew the game was up before anyone else in the room did. It stormed out rather than let anyone watch a Geas visibly slide off "Lord Velmont." Cornered again minutes later wearing Gousse's face when Faerah came looking for the professor, it slipped away into a crowd the instant Nyxia's detect magic made it.
   It didn't leave Bruokdon. Two identities burned in one afternoon and the entire operation exposed, it needed a third — one with reach, not just cover. Roark Battleborn, heading out from the Athenaeum with Lyssandra Veil on an errand of their own, was both a hostage worth taking and a door back into the one group actively hunting the cell. Marrow's team took them both; Marrow put on Roark's face and walked back in.
-  The cover held for days, on the strength of a fake device and a rehearsed story, and collapsed the moment Corwin Vantor's body was found mid-sweep at the Athenaeum (S44). Stopped in a Bruokdon street by city guards with Faerah Duskrane at its back, it turned on her rather than be taken, and she killed it in single combat. The corpse reverted to its true grey form where it fell, the amber graft plainly visible at the nape of the neck; the party left the body in place, meaning to come back and examine it. Its death decapitated the Silent Ascendency's Bruokdon cell.
+  The cover held for days, on the strength of a fake device and a rehearsed story, and collapsed the moment Corwin Vantor's body was found mid-sweep at the Athenaeum (HfV S10). Stopped in a Bruokdon street by city guards with Faerah Duskrane at its back, it turned on her rather than be taken, and she killed it in single combat. The corpse reverted to its true grey form where it fell, the amber graft plainly visible at the nape of the neck; the party left the body in place, meaning to come back and examine it. Its death decapitated the Silent Ascendency's Bruokdon cell.
 
-  **Continuity note (2026-08-22):** the Watch collected the corpse from the street in the days after S44; it's since been held as evidence in a custody room near the Athenaeum gate, awaiting anyone with cause to examine it. See the [[2026-08-22]] session prep, "Before the Choice" beat 1, for the scene built around this.
+  **Continuity note (2026-08-22):** the Watch collected the corpse from the street in the days after HfV S10; it's since been held as evidence in a custody room near the Athenaeum gate, awaiting anyone with cause to examine it. See the [[2026-08-22]] session prep, "Before the Choice" beat 1, for the scene built around this.
 personality: Patient, adaptive, and genuinely gifted at reading a room — it survives by recalibrating faster than anyone can catch up to. Under pressure it doesn't panic so much as redirect, instantly producing the next lie, the next scapegoat, the next exit.
 ideal: Survival is the only proof of competence. Everything else — loyalty, ideology, even the Great Unveiling it serves — is a tool.
 bond: Reports personally to whoever runs the Silent Ascendency's interests above Bruokdon, and has staked everything on staying useful to them rather than becoming a liability.
@@ -184,7 +184,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats
@@ -248,7 +248,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ### Hidden Details
 > > See Secrets above for the full picture: cell leadership, the Velmont/Gousse burn, the Roark ambush and its two real motives, the framing plan, and the Marrow-rite mechanism.
 > >
-> > Mostly resolved in play (S43-S44). What the party now knows is in summary; what remains DM-only is flagged below.
+> > Mostly resolved in play (HfV S9-S10). What the party now knows is in summary; what remains DM-only is flagged below.
 > >
 > > Revealed: Marrow was the Silent Ascendency's cell leader in Bruokdon, not a rank-and-file infiltrator — it ran the local operation from inside Velmont's stolen identity from the day it took him captive. A cultist taken at the wagon gave the party both its name and its rank.
 > >

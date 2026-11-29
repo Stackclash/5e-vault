@@ -5,7 +5,7 @@ status: active
 location: ""
 bases: []
 images: []
-gist: "Vecna's mortal cult, draining stolen magic into soul-vessels for his ascension; its Bruokdon cell fell in S44."
+gist: "Vecna's mortal cult, draining stolen magic into soul-vessels for his ascension; its Bruokdon cell fell in HfV S10."
 summary: "The cult behind the stolen-magic smuggling in Bruokdon, draining the items' magic to fuel a ritual."
 revealed:
   Midnight Covenant: true
@@ -19,14 +19,14 @@ facts:
     locked: true
   - text: The Silent Ascendency has been draining stolen magic items to fuel a ritual.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S42 Unmasking Lord Velmont.md|S42 Unmasking Lord Velmont]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S8 Unmasking Lord Velmont.md|S8 Unmasking Lord Velmont]]"
     locked: true
   - text: The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S40 Secrets of the Silent Ascendency.md|S40 Secrets of the Silent Ascendency]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S6 Secrets of the Silent Ascendency.md|S6 Secrets of the Silent Ascendency]]"
   - text: Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S43 The Two Lord Velmonts.md|S43 The Two Lord Velmonts]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Two Lord Velmonts.md|S9 The Two Lord Velmonts]]"
 goals: ""
 resources: ""
 symbol: ""

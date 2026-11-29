@@ -88,7 +88,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Description
@@ -130,7 +130,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > - Baba Lysaga's unresolved vendetta from the Curse of Strahd arc.
 > >
 > > ## Plan Changelog
-> > - 2026-11-28: The party has already been to Limbo (S49), and Redgrave reshaped it by will after Gond answered him. The Limbo leg of the route needs rethinking; the route itself is unchanged until the DM decides.
+> > - 2026-11-28: The party has already been to Limbo (HfV S15), and Redgrave reshaped it by will after Gond answered him. The Limbo leg of the route needs rethinking; the route itself is unchanged until the DM decides.
 
 ```meta-bind-button
 label: ""

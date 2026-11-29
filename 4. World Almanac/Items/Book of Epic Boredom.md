@@ -7,8 +7,8 @@ rarity: ""
 attunement: false
 curse: ""
 images: []
-gist: "Book from the S41 warehouse haul so dull that reading it forces a save against sleep."
-summary: "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (S41)."
+gist: "Book from the HfV S7 warehouse haul so dull that reading it forces a save against sleep."
+summary: "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -65,7 +65,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM

@@ -7,7 +7,7 @@ rarity: "rare"
 attunement: false
 curse: ""
 images: []
-gist: "A dusk dagger found with the Feeblemind papers under Velmont's house (S43); Roark has it, unidentified."
+gist: "A dusk dagger found with the Feeblemind papers under Velmont's house (HfV S9); Roark has it, unidentified."
 summary: ""
 revealed: {}
 reveal: {}
@@ -64,7 +64,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -77,7 +77,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
-> > - S43: found with the papers and reagents to reverse the Feeblemind on Lord Caldris Velmont; not yet identified.
+> > - HfV S9: found with the papers and reagents to reverse the Feeblemind on Lord Caldris Velmont; not yet identified.
 > > - Held by Roark (DM, 2026-11-17).
 
 ```meta-bind-button

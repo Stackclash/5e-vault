@@ -30,8 +30,8 @@ try {
   selectedCampaign = ctx.campaign
   selectedParty = ctx.party
 
-  // Numbers continue across all of the party's campaigns. The in-world date and level carry over from the
-  // party's latest journal; the timeline from this campaign's latest journal.
+  // Numbers restart per campaign: one after this campaign's latest journal. The in-world date and level carry
+  // over from the party's latest journal by play date (any campaign); the timeline from this campaign's latest.
   latestJournal = ctx.partyLatest
   campaignJournal = ctx.campaignLatest
   newSessionNumber = ctx.nextNumber

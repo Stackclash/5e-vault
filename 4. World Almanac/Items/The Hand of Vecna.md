@@ -7,7 +7,7 @@ rarity: "artifact"
 attunement: true
 curse: ""
 images: []
-gist: "Vecna's severed hand, grafted to Izek Strazni as his fiend arm until Redgrave cut it off (S49); it has escaped back to Vecna."
+gist: "Vecna's severed hand, grafted to Izek Strazni as his fiend arm until Redgrave cut it off (HfV S15); it has escaped back to Vecna."
 summary: ""
 revealed:
   Midnight Covenant: false
@@ -65,7 +65,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -79,7 +79,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
 > > - Was Izek Strazni's arm (DM decision, 2026-11-13).
-> > - S49 (Greyfen Hollow): Redgrave cut it off as the recall pulled Izek away. It levitated, grabbed Izek, and teleported; Redgrave and Yevelda grabbed on and were dumped in Limbo with Izek.
+> > - HfV S15 (Greyfen Hollow): Redgrave cut it off as the recall pulled Izek away. It levitated, grabbed Izek, and teleported; Redgrave and Yevelda grabbed on and were dumped in Limbo with Izek.
 > > - The Hand escaped back to Vecna (DM, 2026-11-17).
 
 ```meta-bind-button

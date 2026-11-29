@@ -696,7 +696,7 @@ facts:
     locked: true
   - text: In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]"
 tagline: ""
 feat_spells: []
 ---

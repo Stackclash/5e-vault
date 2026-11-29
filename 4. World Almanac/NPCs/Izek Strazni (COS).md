@@ -16,7 +16,7 @@ relationships:
     note: Baron Vallakovich's household
   - target: "[[4. World Almanac/NPCs/Vecna.md|Vecna]]"
     type: serves
-    note: former; freed from Vecna's control (S49)
+    note: former; freed from Vecna's control (HfV S15)
   - target: "[[4. World Almanac/NPCs/Ireena Kolyana (COS).md|Ireena Kolyana]]"
     type: sister
     note: both know
@@ -31,15 +31,15 @@ relationships:
 party_relationships:
   Midnight Covenant: Friendly
 location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
-gist: "Ireena's brother, his arm the Hand of Vecna; ran Vecna's works at Greyfen Hollow until the party freed him (S49)."
+gist: "Ireena's brother, his arm the Hand of Vecna; ran Vecna's works at Greyfen Hollow until the party freed him (HfV S15)."
 summary: "A man from Vallaki whom Yevelda flirted with during the mob; he fought beside the party in the werewolf siege at the tower. Long after Barovia they found him guarding a glowing green pool beneath Greyfen Hollow, with a fiendish arm, and fought him. Redgrave cut the arm away, and in Limbo he remade Izek fully human."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
-  - text: Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (S49).
+  - text: Izek survived the fall of Castle Ravenloft and was claimed by Vecna's power in that moment; the party freed him from Vecna's control (HfV S15).
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]"
     locked: true
   - text: Izek's fiendish arm was a gift from Vecna, granted from inside the Amber Temple.
     learned: {}
@@ -53,10 +53,10 @@ facts:
     learned: {}
   - text: Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]"
   - text: In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S49 Willed Into Being.md|S49 Willed Into Being]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]"
 pronounced: EYE-zek STRAHZ-nee
 race: '[[5. Mechanics/Races/Human.md|Human]]'
 gender: male
@@ -74,13 +74,13 @@ bond: >-
   no one else would. I owe him my life. He isn't family either.
 flaw: 'I would do anything, kill anything, to find my sister.'
 goals: >-
-  Undecided after S49. With the Hand gone, the debt to Vecna is broken; what he wants now, and what he owes the party, is still open.
+  Undecided after HfV S15. With the Hand gone, the debt to Vecna is broken; what he wants now, and what he owes the party, is still open.
 likes: 'Wine, fire, the fear he inspires, carving badly'
 dislikes: >-
   Being pitied, being thanked, being asked why — and above all, being made to
   explain himself to people who used to like him
 description: >-
-  Human again. In Limbo (S49) Redgrave rebuilt his body and stripped out everything demonic: the fiendish arm, the plated growth over the ribs, the lengthened jaw, the amber veining. He has a whole human left arm and stands at an ordinary man's height.
+  Human again. In Limbo (HfV S15) Redgrave rebuilt his body and stripped out everything demonic: the fiendish arm, the plated growth over the ribs, the lengthened jaw, the amber veining. He has a whole human left arm and stands at an ordinary man's height.
 history: >-
   Izek lost his arm and his baby sister to a dire wolf attack as a boy, and grew
   up an orphaned sociopath in Vallaki until Baron Vallakovich pardoned his
@@ -198,7 +198,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats
@@ -222,7 +222,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > ### Hidden Details
 > >
-> > S49 (2026-11-14): defeated; Redgrave severed the Hand with the Sunsword and remade him fully human in Limbo. The Hand returned to Vecna. He still carries the courier case.
+> > HfV S15 (2026-11-14): defeated; Redgrave severed the Hand with the Sunsword and remade him fully human in Limbo. The Hand returned to Vecna. He still carries the courier case.
 > >
 > > **Campaign-bible dependency.** The bible currently slots Izek into Act II, Arc 3 ("Claim a Vessel") as a rescue-or-mercy dilemma. This early reappearance changes that; the DM has said the bible will be revised but is not making that change yet, so the Act II text stands as written for now.
 > >

@@ -8,14 +8,14 @@ attunement: false
 curse: ""
 images: []
 gist: "The amber graft from the nape of Marrow's neck: a sliver of Eludrax's soul-craft, the same craft behind the Amber Wardens."
-summary: "An amber gem that was lodged at the base of Marrow's neck. Redgrave took it from the body after Faerah killed Marrow in Bruokdon (S44)."
+summary: "An amber gem that was lodged at the base of Marrow's neck. Redgrave took it from the body after Faerah killed Marrow in Bruokdon (HfV S10)."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
   - text: The gem can hold a creature's essence, and it held Roark Battleborn's.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
 relationships: []
 aliases: []
 tags:
@@ -68,7 +68,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -81,7 +81,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
-> > - Redgrave investigated the body and took the gem in S44 (DM, 2026-11-17).
+> > - Redgrave investigated the body and took the gem in HfV S10 (DM, 2026-11-17).
 > > - DM-only: it is the Marrow-rite graft, tying Marrow to the Amber Wardens and Eludrax's soul-vessel craft (campaign note, Active Threads).
 
 ```meta-bind-button

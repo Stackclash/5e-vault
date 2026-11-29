@@ -18,6 +18,20 @@ export function getLinkText(value) {
     return null
 }
 
+/** A journal's play date in ms (Dataview DateTime or text); 0 when missing. */
+export function playedAt(page) {
+    const d = page?.date
+    if (d == null) return 0
+    if (typeof d.toMillis === "function") return d.toMillis()
+    const t = Date.parse(String(d))
+    return isNaN(t) ? 0 : t
+}
+
+/** Newest first across a party's campaigns: by play date, then number (numbers restart per campaign). */
+export function byPlayedDesc(a, b) {
+    return playedAt(b) - playedAt(a) || (Number(b.session_number) || 0) - (Number(a.session_number) || 0)
+}
+
 /** Safely access a nested property chain, returning undefined if any step is null/undefined. */
 export function safeGet(obj, ...keys) {
     return keys.reduce((current, key) => (current != null ? current[key] : undefined), obj)

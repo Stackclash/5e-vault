@@ -65,7 +65,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -79,7 +79,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
 > > - S29: recovered at the base of the Gulthias Tree with the second gem and the Gulthias Staff.
-> > - Held by Yevelda per the S36 inventory.
+> > - Held by Yevelda per the HfV S2 inventory.
 
 ```meta-bind-button
 label: ""

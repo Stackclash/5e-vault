@@ -10,7 +10,7 @@ relationships:
     type: employer
     note: "Reports to him at the Guildhall."      # optional, DM-only
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
 ```
 
 - Read as: *this note* has `type` relationship **to** `target`. "Ostwin → employer → Anselm" means Anselm is Ostwin's employer.

@@ -38,7 +38,7 @@ facts:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S33 The Fall of Strahd.md|S33 The Fall of Strahd]]"
   - text: References to Vecna vanish from the page as soon as a reader draws near them.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S5 The Freeing of Martin Thricefold.md|S5 The Freeing of Martin Thricefold]]"
   - text: After dropping Izek, Redgrave, and Yevelda in Limbo, the severed Hand teleported back to Vecna.
     learned: {}
     locked: true
@@ -156,7 +156,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

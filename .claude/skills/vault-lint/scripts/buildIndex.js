@@ -13,7 +13,10 @@ fs.mkdirSync(out, { recursive: true })
 const clean = v => String(v ?? '').replace(/[\t\r\n]+/g, ' ').trim()
 const tsv = (file, header, rows) => fs.writeFileSync(path.join(out, file), [header, ...rows].map(r => r.map(clean).join('\t')).join('\n') + '\n')
 const parties = l => Object.entries(l || {}).filter(([, v]) => v).map(([k]) => k).join(',')
-const sessionOf = v => { const m = String(v ?? '').match(/S(\d+)/); return m ? 'S' + m[1] : '' }
+// A learned value names its journal as <campaign>/S<n>: numbers restart per campaign.
+const sessionOf = v => { const p = model.resolve(linkTargets(v)[0] || ''); const s = p && model.sessions.find(x => x.path === p)
+  if (s) return `${s.campaign}/S${s.number}`
+  const m = String(v ?? '').match(/S(\d+)/); return m ? 'S' + m[1] : '' }
 const learnedIn = l => Object.entries(l || {}).filter(([, v]) => v).map(([k, v]) => `${k}:${sessionOf(v) || 'yes'}`).join(',')
 
 tsv('entities.tsv', ['type', 'name', 'aliases', 'path', 'parent', 'status', 'revealed_to', 'gist'],
@@ -33,7 +36,7 @@ tsv('facts.tsv', ['entity', 'learned_by', 'locked', 'text'], model.facts.map(f =
 tsv('canon.tsv', ['entity', 'hash', 'text'], model.facts.filter(f => f.locked || parties(f.learned)).map(f => [f.path, f.hash, f.text]))
 
 // state.md
-const last = model.sessions[model.sessions.length - 1]
+const last = model.sessions.filter(s => s.party === model.party).pop()
 const lastNote = last && model.noteByPath.get(last.path)
 const quests = model.entities.filter(e => e.type === 'quest' && e.status === 'active')
 const scratch = fs.existsSync(path.join(model.root, '2. Scratch Notes'))
@@ -48,13 +51,13 @@ for (const pc of pcs) { const at = linkName(arr(pc.fm.location)[0]) || 'unknown'
 const partyWhere = !pcs.length ? 'unknown (no active PCs)' : pcPlaces.size === 1 ? [...pcPlaces.keys()][0]
   : 'split: ' + [...pcPlaces].map(([at, who]) => `${at} (${who.join(', ')})`).join('; ')
 const recent = model.sessions.filter(s => s.party === model.party).slice(-3).reverse()
-const spotlight = recent.map(s => `S${s.number}: ${arr(model.noteByPath.get(s.path)?.fm.spotlight).map(linkName).join(', ') || '—'}`).join('; ')
+const spotlight = recent.map(s => `${s.campaign} S${s.number}: ${arr(model.noteByPath.get(s.path)?.fm.spotlight).map(linkName).join(', ') || '—'}`).join('; ')
 const where = lastNote ?[].concat(lastNote.fm.locations || []).map(l => String(l).replace(/^\[\[|\]\]$/g, '').split('|').pop().replace(/\.md$/, '')).join(', ') : ''
 fs.writeFileSync(path.join(out, 'state.md'), [
   `built: ${new Date().toISOString()}`,
   `campaign: ${model.campaign}`, `party: ${model.party}`,
   `campaigns (party): ${model.campaigns.filter(c => c.party === model.party).map(c => `${c.name} ${c.sessions.length ? `S${Math.min(...c.sessions)}–S${Math.max(...c.sessions)}` : 'no sessions'}${c.status ? ' ' + c.status : ''}`).join('; ') || 'none'}`,
-  last ? `latest session: S${last.number} ${last.title} (played ${last.date}; in-world ${last.fcDate}${last.fcEnd ? ' to ' + last.fcEnd : ''}; wrapped: ${last.wrapped})` : 'latest session: none',
+  last ? `latest session: ${last.campaign} S${last.number} ${last.title} (played ${last.date}; in-world ${last.fcDate}${last.fcEnd ? ' to ' + last.fcEnd : ''}; wrapped: ${last.wrapped})` : 'latest session: none',
   `latest session locations: ${where}`,
   `latest session path: ${last ? last.path : ''}`,
   `party location (from active PCs): ${partyWhere}`,

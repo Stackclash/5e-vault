@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-08-22
-session_number: 45
+session_number: 11
 summary: |-
   Two paths opened at once — Gousse's planar route to the Great Library, and Velmont's window to walk back into the smuggling network run in his name before anyone noticed his face hadn't changed. The party chose Velmont's play: find out where the rest of the smuggled shipment was actually going.
 
@@ -114,6 +114,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - The party takes [[Lord Caldris Velmont]] with them to pose as [[Marrow]]. They form a plan for [[Lord Caldris Velmont|Velmont]] to enter into [[The Cinderworks]] with [[Roark Battleborn]] and [[Yevelda Ovak]] as hired muscle, [[Faerah Duskrane]] and [[Wisp]] would be on the roof to ambush from above and [[Redgrave]] would hide in the wagon with the supposed smuggled magic items.
 - Inside they meet [[Hesper Crane]] and after a short distraction from [[Lord Caldris Velmont|Velmont]] the party ambushes the group of workers inside [[The Cinderworks]]. The party interrogates [[Hesper Crane]] and get the name of their contact up river at [[Duskferry]] called "[[Ostwin Reyes|the Tallyman]]"
 - The party searches [[Hesper Crane]]'s loft office and finds a locked crate: [[Cloak Of The Manta Ray]], a pair of [[Sending Stones]], a [[Ring Of Protection]], a second dose of [[Dust Of Disappearance]], and an inert, half-formed soul-vessel core nobody present can identify.
+
+## Errata
+- 2026-11-29: Renumbered from S45 to S11: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-09-05
-session_number: 46
+session_number: 12
 summary: |-
   The party pushed upriver from Bruokdon to Duskferry, carrying Hesper Crane's ledger as their cover story. Getting into town wasn't as quiet as planned — a checkpoint flagged their manifest, and Wisp's illusion made it look like it had blown away in the wind, buying the dock workers time to draw up a fresh one instead. With the Guildhall Roost already closed for the night, getting it notarized had to wait until morning, so the party settled in at The Dapper Helm to wait out the fog.
 
@@ -94,6 +94,9 @@ In the morning at the Guildhall Roost, the party tries the code phrase on severa
 They get in the boat and travel for The [[Greyfen Hollow]]
 - sleeps for another night on the boat on their way there
 - The session ends with the party about to enter [[Greyfen Hollow]]
+
+## Errata
+- 2026-11-29: Renumbered from S46 to S12: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

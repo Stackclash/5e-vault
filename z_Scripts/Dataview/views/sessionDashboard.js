@@ -1,7 +1,7 @@
 // Session Dashboard: where the party is, who and what is there (with a rumor roll), active quests,
 // tonight's prep (strong start, secrets), and live-session logs. The only writes are
 // Advance Time and Roll today (Calendarium's date; the region's `weather` map).
-const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
+const { getLinkPath, byPlayedDesc } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
 const { getPlayers } = await self.require.import("z_Scripts/Dataview/data/players.js")
 const { getChildLocationPaths, getLocationBreadcrumbs } = await self.require.import("z_Scripts/Dataview/data/locations.js")
 const { getNPCsInLocation } = await self.require.import("z_Scripts/Dataview/data/npcs.js")
@@ -19,9 +19,13 @@ const players = getPlayers({ partyPath, activeOnly: true })
 const pcPaths = [...new Set(players.map(p => getLinkPath(p.location)).filter(Boolean))]
 const here = pcPaths.length === 1 ? dv.page(pcPaths[0]) : null
 
+// The party's latest journal by play date (any campaign) gives the in-world date; numbers restart per campaign,
+// so the prep lookup below uses this campaign's latest journal.
 const journals = dv.pages("#session-journal").where(j => getLinkPath(j.party) === partyPath && j.session_number != null)
-  .sort(j => j.session_number, "desc").array()
+  .array().sort(byPlayedDesc)
 const last = journals[0]
+const journalFolder = `${String(config?.locations?.journals ?? "1. DM Toolkit/Session Journals").replace(/\/+$/, "")}/${campaign?.file.name ?? ""}/`
+const campaignLast = journals.filter(j => j.file.path.startsWith(journalFolder)).sort((a, b) => b.session_number - a.session_number)[0]
 const journalDate = last ? (last["fc-end"] || last["fc-date"] || "") : ""
 
 // Calendarium's current date as fc-date text; its API months are 0-based.
@@ -145,7 +149,7 @@ dv.el("div", quests.length ? quests.map(q => `${q.file.link}${q.gist ? ` — ${q
 // Tonight's prep: the first prep past the latest journal, else the newest prep.
 const prepFolder = `${String(config?.locations?.preps ?? "1. DM Toolkit/Session Prep").replace(/\/+$/, "")}/${campaign?.file.name ?? ""}/`
 const preps = dv.pages("#session-prep").where(p => p.file.path.startsWith(prepFolder)).array()
-const lastNumber = last?.session_number ?? -1
+const lastNumber = campaignLast?.session_number ?? -1
 const prep = preps.filter(p => (p.session_number ?? -1) > lastNumber).sort((a, b) => a.session_number - b.session_number)[0]
   ?? preps.sort((a, b) => String(b.date ?? b.file.name).localeCompare(String(a.date ?? a.file.name)))[0]
 

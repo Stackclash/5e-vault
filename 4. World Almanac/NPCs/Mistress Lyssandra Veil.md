@@ -3,8 +3,8 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
-gist: "The Umbral Athenaeum's tiefling Councilor of Illusion; Ascendency agents held her captive after Corwin Vantor's handoff was ambushed (S44)."
-summary: "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (S44)."
+gist: "The Umbral Athenaeum's tiefling Councilor of Illusion; Ascendency agents held her captive after Corwin Vantor's handoff was ambushed (HfV S10)."
+summary: "A mistress of the Umbral Athenaeum who planned with the party and Professor Gousse to flush out the doppelganger hiding among its members. Ascendency agents later held her captive until the party freed her from a smuggling wagon (HfV S10)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -15,9 +15,9 @@ relationships:
   - { target: "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]", type: member }
   - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
     type: enemy
-    note: held captive (S44)
+    note: held captive (HfV S10)
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
 tags:
   - npc
 aliases:
@@ -35,7 +35,7 @@ description: |-
   Illusory butterflies or drifting motes of light often follow her when she walks through the Institute.
 history: |-
   Lyssandra once replaced an entire noble banquet with illusions purely to prove that perception shapes reality.
-  When the Umbral Athenaeum's doppelganger crisis broke, she tracked down the independent monster-hunter Corwin Vantor and arranged to buy his heartbeat-detection prototype outright, taking Roark Battleborn along as an escort. Silent Ascendency agents ambushed the handoff, killed Corwin, and took them both — Lyssandra specifically for her illusion mastery, which the cell wanted for ward-work of its own. She spent several days a captive and was being moved out of Bruokdon on a smuggling wagon alongside stolen magic items when the Midnight Covenant turned the wagon off its route and freed her and Roark (S44).
+  When the Umbral Athenaeum's doppelganger crisis broke, she tracked down the independent monster-hunter Corwin Vantor and arranged to buy his heartbeat-detection prototype outright, taking Roark Battleborn along as an escort. Silent Ascendency agents ambushed the handoff, killed Corwin, and took them both — Lyssandra specifically for her illusion mastery, which the cell wanted for ward-work of its own. She spent several days a captive and was being moved out of Bruokdon on a smuggling wagon alongside stolen magic items when the Midnight Covenant turned the wagon off its route and freed her and Roark (HfV S10).
 personality: Playful and mysterious.
 ideal: Reality is subjective.
 bond: Protects illusion magic from those who see it as frivolous.
@@ -142,7 +142,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

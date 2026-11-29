@@ -19,7 +19,7 @@ tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
-session_number: 43
+session_number: 9
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -94,6 +94,9 @@ Who Did They Meet?
 - [[3. The Party/Players/Faerah Duskrane|Faerah Duskrane]] went back to the institute to get [[Professor Gousse Windcaller]], but met the [[Doppelganger]] instead disguised as [[Professor Gousse Windcaller]]. [[3. The Party/Players/Redgrave|Redgrave's]] pet Nyxia had gone with [[3. The Party/Players/Faerah Duskrane|Faerah]] and was able to cast detect magic telling her it was the imposter.
 - The [[Doppelganger]] figured out she was onto him, made an excuse to leave and quickly transformed into a different person in a crowd.
 - The party met at the Boar's Head tavern along with the real [[Professor Gousse Windcaller]], [[Mistress Lyssandra Veil]], and several guards. They came up with a plan to test each member of [[The Umbral Athenaeum]] by requiring them to cast magic in order to find the [[Doppelganger]]
+
+## Errata
+- 2026-11-29: Renumbered from S43 to S9: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

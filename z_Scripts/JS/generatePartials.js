@@ -51,7 +51,7 @@ function file(name, panels) {
 }
 
 // Derived lists shared by several types.
-const sessionsWith = field => block(['```dataview', `LIST FROM #session-journal WHERE contains(${field}, this.file.link) SORT session_number ASC`, '```'])
+const sessionsWith = field => block(['```dataview', `LIST FROM #session-journal WHERE contains(${field}, this.file.link) SORT date ASC, session_number ASC`, '```'])
 const relationshipButtons = () => [
   defButton('add-relationship', ['```meta-bind-button', 'style: primary', 'label: Add Relationship', 'id: add-relationship',
     'hidden: true', 'actions:', '  - type: runTemplaterFile', '    templateFile: "z_Templates/Templater/Functional/Add Relationship.md"', '```']) + ' ' +

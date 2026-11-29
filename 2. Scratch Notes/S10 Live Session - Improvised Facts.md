@@ -2,7 +2,7 @@
 obsidianUIMode: preview
 filed: true
 ---
-# S44 Live Session — Improvised Facts (2026-08-01)
+# HfV S10 Live Session — Improvised Facts (2026-08-01)
 
 Running log of on-the-fly rulings/names during tonight's session (post-"Reveal" encounter, cart chase for Roark & Lyssandra). Canonize into proper notes after the session.
 

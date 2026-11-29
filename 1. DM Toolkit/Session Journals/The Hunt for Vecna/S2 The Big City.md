@@ -16,7 +16,7 @@ tags:
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
   - "[[4. World Almanac/Shops/Golden Hammer.md|Golden Hammer]]"
-session_number: 36
+session_number: 2
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -136,6 +136,9 @@ Elder Goos meets with the party
 - Redgrave reconnects with the Artisan Guild and the Watchers over the Fallen and settles back into his house
 - The party outfits at the [[Golden Hammer]], run by Redgrave's old friend Arnoth
 - [[Professor Gousse Windcaller|Professor Gousse]] meets with the party
+
+## Errata
+- 2026-11-29: Renumbered from S36 to S2: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

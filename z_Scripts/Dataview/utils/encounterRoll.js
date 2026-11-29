@@ -2,7 +2,7 @@
 // to a block: "[[note#^block|Label]]"). Reads 5. Mechanics/ and 6. Resources/, never writes.
 // XGE "<Env> Encounters Levels N (XGE)" links follow the party's level band (DM, 2026-11-28).
 // Table reading and dice rolling live in tableRoll.js (shared with lootRoll.js).
-const { getLinkPath } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
+const { getLinkPath, byPlayedDesc } = await self.require.import("z_Scripts/Dataview/utils/helpers.js")
 const { rollFormula, rollOn, rollInline } = await self.require.import("z_Scripts/Dataview/utils/tableRoll.js")
 export { rollFormula }
 
@@ -26,7 +26,7 @@ export function partyLevel() {
   const campaign = dv.page(getLinkPath(dv.page("Configuration")?.active_campaign) ?? "")
   const partyPath = getLinkPath(campaign?.party)
   const last = dv.pages("#session-journal").where(j => getLinkPath(j.party) === partyPath && j.party_level != null)
-    .sort(j => j.session_number, "desc").array()[0]
+    .array().sort(byPlayedDesc)[0]
   return last ? Number(last.party_level) : null
 }
 

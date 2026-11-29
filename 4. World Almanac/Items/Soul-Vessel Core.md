@@ -7,7 +7,7 @@ rarity: ""
 attunement: false
 curse: ""
 images: []
-gist: "An inert, half-formed soul-vessel core from a locked crate at the Cinderworks (S45); the party has not identified it."
+gist: "An inert, half-formed soul-vessel core from a locked crate at the Cinderworks (HfV S11); the party has not identified it."
 summary: ""
 revealed: {}
 reveal: {}
@@ -64,7 +64,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM
@@ -77,8 +77,8 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
-> > - S45: found in the loft office of the Cinderworks.
-> > - DM-only: the same Eludrax soul-craft behind the Amber Wardens and Marrow's graft (S45 Key Learnings).
+> > - HfV S11: found in the loft office of the Cinderworks.
+> > - DM-only: the same Eludrax soul-craft behind the Amber Wardens and Marrow's graft (HfV S11 Key Learnings).
 
 ```meta-bind-button
 label: ""

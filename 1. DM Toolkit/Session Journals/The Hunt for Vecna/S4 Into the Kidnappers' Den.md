@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
-date: 2026-05-02
-summary: In the kidnappers' headquarters the party finished off their foes, taking several prisoner and freeing the captive old man at last — Martin Thricefold, who revealed himself a follower of the god who is Roark's father. Within the hideout they also came upon an alchemist's lab, abandoned by its owner. They brought Martin back to the safety of Redgrave's house and delivered the prisoners to the Umbral Athenaeum. Returning to their research, the party scoured the library for any reference to Vecna — but each time they drew near, the words would vanish from the page before their eyes.
+date: 2026-04-11
+summary: "Hurled through the corrupted teleport circle, the Midnight Covenant found themselves inside the kidnappers' own hideout. They fought their way through the main body of the enemy — a mix of assassins, thieves, and spellcasters — and pressed deeper into the complex, searching room after room and disarming the traps strung throughout. The trail led at last to an underground river port, where the captured old man was being held aboard a waiting boat. As battle broke out against his captors, one of the enemy conjured a wall of ice, cutting the party off from Redgrave and their quarry. Undaunted, Redgrave worked his magic upon the very boat, raising it into a towering giant of timber and hull — and set the old man safe inside it to weather the fight. Among the hideout they uncovered notes revealing the group's purpose: they were smuggling enchanted objects stolen from the Umbral Athenaeum and moving them across the city."
 fc-date: 973-2-25
 fc-end: 973-2-25
 timelines:
@@ -9,13 +9,12 @@ timelines:
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-05-02.md|2026-05-02]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-04-11.md|2026-04-11]]"
 tags:
   - session-journal
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
-  - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
-session_number: 39
+session_number: 4
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -63,17 +62,18 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- The old man is [[Martin Thricefold]], a follower of the god who is Roark's father
-- References to Vecna vanish from the page whenever the party draws near them
+- The kidnappers were smuggling enchanted objects stolen from [[The Umbral Athenaeum]] across the city
 
 ## Items Of Importance
-N/A
+- Notes from the hideout describing the smuggling
 
 ## What Happened
-- The party finishes off the kidnappers, takes several prisoner, and frees [[Martin Thricefold]]
-- They find an alchemist's lab in the hideout, abandoned by its owner
-- They bring Martin to Redgrave's house and deliver the prisoners to [[The Umbral Athenaeum]]
-- Back in the library, every reference to Vecna vanishes from the page as they read
+- The party fights through the main body of the kidnappers (assassins, thieves, and spellcasters) and disarms the traps through the complex
+- The trail leads to an underground river port, where the old man is held aboard a waiting boat
+- A wall of ice cuts the party off from Redgrave and the old man; Redgrave raises the boat into a towering giant of timber and hull and sets the old man safe inside it
+
+## Errata
+- 2026-11-29: Renumbered from S38 to S4: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

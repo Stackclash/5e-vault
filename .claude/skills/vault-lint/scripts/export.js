@@ -75,7 +75,10 @@ const publicSection = body => {
 // ---- published sessions
 const published = model.sessions.filter(s => s.publish && s.party === party)
 const sessionByPath = new Map(published.map(s => [s.path, s]))
-const sessionRef = v => { const p = model.resolve(linkTargets(v)[0] || ''); const s = p && sessionByPath.get(p); return s ? s.number : null }
+// Session numbers restart per campaign, so sessions are referenced by slug: <campaign site_slug>-s<n>-<title>.
+const campaignSlugOf = s => model.campaigns.find(c => c.name === s.campaign && c.party === party)?.siteSlug || slugify(s.campaign || '')
+const sessionSlug = s => `${campaignSlugOf(s)}-s${s.number}-${slugify(s.title)}`
+const sessionRef = v => { const p = model.resolve(linkTargets(v)[0] || ''); const s = p && sessionByPath.get(p); return s ? sessionSlug(s) : null }
 
 // ---- images: copied under slug-based names (source filenames can carry private names)
 const images = [] // { from, to }
@@ -116,7 +119,7 @@ const entities = revealed.map(e => {
     facts: model.facts.filter(f => f.path === e.path && truthy(f.learned))
       .map(f => ({ text: convertText(f.text), session: sessionRef(f.learned[party]) })),
     relationships: relationships.sort((a, b) => a.type.localeCompare(b.type) || a.target.localeCompare(b.target)),
-    sessions: published.filter(s => model.edges.some(ed => ed.source === s.path && ed.target === e.path && ledgerTypes.has(ed.type))).map(s => s.number),
+    sessions: published.filter(s => model.edges.some(ed => ed.source === s.path && ed.target === e.path && ledgerTypes.has(ed.type))).map(sessionSlug),
     images: exportImages(e),
     fields,
   }
@@ -137,7 +140,7 @@ const sessions = published.map(s => {
   for (const ed of model.edges) if (ed.source === s.path && ledgerTypes.has(ed.type) && revealedPath.has(ed.target))
     entityRefs.push({ role: ed.type.replace(/^session-/, ''), target: slugOf.get(ed.target) })
   return {
-    number: s.number, slug: `s${s.number}-${slugify(s.title)}`, campaign: campaignByName.get(s.campaign).siteSlug, title: s.title, date: s.date,
+    number: s.number, slug: sessionSlug(s), campaign: campaignByName.get(s.campaign).siteSlug, title: s.title, date: s.date,
     fcDate: String(s.fcDate ?? ''), fcEnd: String(s.fcEnd ?? ''),
     summary: convertText(s.summary), publicBody: publicSection(note.body), entities: entityRefs,
   }
@@ -146,8 +149,8 @@ const sessions = published.map(s => {
 const meta = {
   campaign: campaign.name, slug: slugDir, party,
   summary: convertText(campaign.fm.summary),
-  latestSession: sessions.length ? sessions[sessions.length - 1].number : null,
-  // Ordered by first session. A campaign with no published session is listed with null session bounds.
+  latestSession: sessions.length ? sessions[sessions.length - 1].slug : null,
+  // Ordered by first session played (model.campaigns). Numbers restart per campaign, so ranges may overlap. A campaign with no published session is listed with null session bounds.
   campaigns: [...campaignByName.values()].map(c => {
     const nums = sessions.filter(s => s.campaign === c.siteSlug).map(s => s.number)
     return { name: c.name, slug: c.siteSlug, summary: convertText(model.noteByPath.get(c.path).fm.summary), status: c.status,
@@ -165,14 +168,14 @@ if (dryRun) {
   const has = (list, key) => new Set(list.flatMap(key))
   const oldEnt = has(pe, e => [e.slug]), oldFact = has(pe, e => e.facts.map(f => e.slug + '|' + f.text))
   const oldEdge = has(pe, e => e.relationships.map(r => `${e.slug}|${r.type}|${r.target}`)), oldImg = has(pe, e => e.images)
-  const oldSes = has(ps, s => [s.number])
+  const oldSes = has(ps, s => [s.slug])
   const section = (title, items) => { console.log(`\n${title} (${items.length})`); items.forEach(i => console.log('  ' + i)) }
   console.log(`Dry run: ${campaign.name} → ${dest}${pe.length ? '' : ' (no previous export: everything is new)'}`)
   section('New entities', entities.filter(e => !oldEnt.has(e.slug)).map(e => `${e.type}: ${e.name}`))
   section('New facts', entities.flatMap(e => e.facts.filter(f => !oldFact.has(e.slug + '|' + f.text)).map(f => `${e.name}: ${f.text}`)))
   section('New relationships', entities.flatMap(e => e.relationships.filter(r => !oldEdge.has(`${e.slug}|${r.type}|${r.target}`)).map(r => `${e.slug} ${r.type} ${r.target}`)))
   section('New images', entities.flatMap(e => e.images.filter(i => !oldImg.has(i))))
-  section('New sessions', sessions.filter(s => !oldSes.has(s.number)).map(s => `S${s.number} ${s.title}`))
+  section('New sessions', sessions.filter(s => !oldSes.has(s.slug)).map(s => `${s.campaign} S${s.number} ${s.title}`))
   section('Campaigns', meta.campaigns.map(c => `${c.name} (${c.slug}): ${c.firstSession === null ? 'no published sessions' : `S${c.firstSession}–S${c.lastSession}`}${c.status ? ', ' + c.status : ''}`))
   process.exit(0)
 }

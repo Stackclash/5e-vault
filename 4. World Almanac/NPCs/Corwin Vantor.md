@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: dead
-gist: "Dead monster-hunter who built a doppelganger-detecting heartbeat device for Lyssandra Veil; killed by Ascendency agents at the handoff (S44)."
+gist: "Dead monster-hunter who built a doppelganger-detecting heartbeat device for Lyssandra Veil; killed by Ascendency agents at the handoff (HfV S10)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -15,7 +15,7 @@ relationships:
     type: client
     note: arranged to acquire the heartbeat prototype
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
   - { target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]", type: enemy, note: killed by its agents }
 tags:
   - npc
@@ -144,7 +144,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

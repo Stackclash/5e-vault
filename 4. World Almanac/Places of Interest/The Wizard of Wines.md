@@ -107,7 +107,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!player] Player-Facing

@@ -1,34 +1,32 @@
 ---
 obsidianUIMode: preview
-date: 2026-10-17
-session_number: 48
-summary: |-
-  The party fought their way deeper into the caves beneath Greyfen Hollow. They found the devices the cult uses to melt down stolen magic items and followed the pipes leading away from them to a glowing green pool crackling with arcane energy. Standing in front of the pool was Izek Strazni. The session ended there.
-fc-date: 973-2-31
-fc-end: 973-2-31
+date: 2026-05-02
+summary: In the kidnappers' headquarters the party finished off their foes, taking several prisoner and freeing the captive old man at last — Martin Thricefold, who revealed himself a follower of the god who is Roark's father. Within the hideout they also came upon an alchemist's lab, abandoned by its owner. They brought Martin back to the safety of Redgrave's house and delivered the prisoners to the Umbral Athenaeum. Returning to their research, the party scoured the library for any reference to Vecna — but each time they drew near, the words would vanish from the page before their eyes.
+fc-date: 973-2-25
+fc-end: 973-2-25
 timelines:
   - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-10-17.md|2026-10-17]]"
+prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-05-02.md|2026-05-02]]"
+tags:
+  - session-journal
+locations:
+  - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
+  - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
+session_number: 5
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-locations:
-  - "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Izek Strazni (COS).md|Izek Strazni (COS)]]"
-quests:
-  - "[[3. The Party/Quests/The Second Ledger.md|The Second Ledger]]"
+  - "[[4. World Almanac/NPCs/Martin Thricefold.md|Martin Thricefold]]"
+quests: []
 items: []
-tags:
-  - session-journal
-factions:
-  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
+factions: []
 wrapped: true
 publish: true
 ---
@@ -65,22 +63,20 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- The cult isn't reselling the stolen magic items. It's melting them down in machines and piping the result away.
-- The pipes end at a glowing green pool crackling with arcane energy.
-- [[Izek Strazni (COS)|Izek Strazni]] is alive and here, standing in front of the pool.
-
-Who Did They Meet?
-- [[Izek Strazni (COS)|Izek Strazni]], seen in person at the pool. No exchange yet; the session ended on the reveal.
-- Cultists fought along the way (details not recorded).
+- The old man is [[Martin Thricefold]], a follower of the god who is Roark's father
+- References to Vecna vanish from the page whenever the party draws near them
 
 ## Items Of Importance
-None. The party hasn't taken any treasure in this dungeon yet.
+N/A
 
 ## What Happened
-- The party fought their way through the cave system.
-- They found the devices that melt down magic items.
-- They followed the pipes to a glowing green pool crackling with arcane energy.
-- Izek was standing in front of the pool. The session ended there.
+- The party finishes off the kidnappers, takes several prisoner, and frees [[Martin Thricefold]]
+- They find an alchemist's lab in the hideout, abandoned by its owner
+- They bring Martin to Redgrave's house and deliver the prisoners to [[The Umbral Athenaeum]]
+- Back in the library, every reference to Vecna vanishes from the page as they read
+
+## Errata
+- 2026-11-29: Renumbered from S39 to S5: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

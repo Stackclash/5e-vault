@@ -23,11 +23,11 @@ items: []
 factions: []
 pcs: []
 steps:
-  - text: "**Harvest Power — [[Bruokdon]]** *(complete, S40–44)* — unmasking [[Lord Caldris Velmont]] and the Umbral Athenaeum smuggling ring exposed the Silent Ascendency's item-energy pipeline. Closed out in S44 with [[Marrow]] dead, its frame-man in custody, and the last Bruokdon shipment intercepted. Villain step 2."
+  - text: "**Harvest Power — [[Bruokdon]]** *(complete, HfV S6–S10)* — unmasking [[Lord Caldris Velmont]] and the Umbral Athenaeum smuggling ring exposed the Silent Ascendency's item-energy pipeline. Closed out in HfV S10 with [[Marrow]] dead, its frame-man in custody, and the last Bruokdon shipment intercepted. Villain step 2."
     completed:
       Midnight Covenant: true
     status: played
-    outcome: Closed out in S44 with Marrow dead, its frame-man in custody, and the last Bruokdon shipment intercepted ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]).
+    outcome: Closed out in HfV S10 with Marrow dead, its frame-man in custody, and the last Bruokdon shipment intercepted ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]).
   - text: "**Breather: Bruokdon aftermath** *(low stakes)* — fallout of unmasking Velmont, Council/city reaction, downtime. Candidate slot for a future Eilistraee-shrine side quest (see Active Threads) if the DM wants it here rather than saved for later."
     completed:
       Midnight Covenant: false
@@ -104,7 +104,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Description

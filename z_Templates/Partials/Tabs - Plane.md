@@ -21,7 +21,7 @@
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 <% tp.file.include("[[z_Templates/Partials/Player-Facing]]") %>

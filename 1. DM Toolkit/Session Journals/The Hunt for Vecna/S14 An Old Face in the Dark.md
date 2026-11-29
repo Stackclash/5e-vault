@@ -1,34 +1,34 @@
 ---
 obsidianUIMode: preview
-date: 2026-05-30
-summary: "Acting on the note recovered from the smugglers' hideout, Faerah had slipped away to scout the warehouse from the air, and the Covenant laid their plans. When the raid came, they struck from two directions at once: Wisp and Faerah flew to the warehouse's upper level to hunt down the leader, while the rest of the party broke through the front doors. Inside waited a hardened crew — blackguards, master thieves, an assassin, and a lumbering flesh golem — and the fight was fierce. The leader, Tavish Ironwood, tried to flee the closing net, but Faerah ran him down and took him hostage. Seeing their master cornered and certain to talk, one of his own bodyguards turned on him, trying to cut Tavish down before he could be taken alive. The party cut through the last of the resistance and hauled Tavish away in chains. Among the crates they found the smugglers' haul — boxes upon boxes of minor magical items — and kept a few choice pieces for themselves."
-fc-date: 973-2-27
-fc-end: 973-2-27
+date: 2026-10-17
+session_number: 14
+summary: |-
+  The party fought their way deeper into the caves beneath Greyfen Hollow. They found the devices the cult uses to melt down stolen magic items and followed the pipes leading away from them to a glowing green pool crackling with arcane energy. Standing in front of the pool was Izek Strazni. The session ended there.
+fc-date: 973-2-31
+fc-end: 973-2-31
 timelines:
   - HFV
 aat-render-enabled: true
 fc-category: Session
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-05-30.md|2026-05-30]]"
-tags:
-  - session-journal
-locations:
-  - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
-session_number: 41
+prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-10-17.md|2026-10-17]]"
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
   - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
   - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
+locations:
+  - "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
 npcs:
-  - "[[4. World Almanac/NPCs/Tavish Ironwood.md|Tavish Ironwood]]"
-quests: []
-items:
-  - "[[4. World Almanac/Items/Penguin Token.md|Penguin Token]]"
-  - "[[4. World Almanac/Items/Trollwax.md|Trollwax]]"
-  - "[[4. World Almanac/Items/Book of Epic Boredom.md|Book of Epic Boredom]]"
-factions: []
+  - "[[4. World Almanac/NPCs/Izek Strazni (COS).md|Izek Strazni (COS)]]"
+quests:
+  - "[[3. The Party/Quests/The Second Ledger.md|The Second Ledger]]"
+items: []
+tags:
+  - session-journal
+factions:
+  - "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
 wrapped: true
 publish: true
 ---
@@ -65,24 +65,25 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- The smugglers' leader is [[Tavish Ironwood]]; one of his own bodyguards tried to kill him rather than let him be taken alive
+- The cult isn't reselling the stolen magic items. It's melting them down in machines and piping the result away.
+- The pipes end at a glowing green pool crackling with arcane energy.
+- [[Izek Strazni (COS)|Izek Strazni]] is alive and here, standing in front of the pool.
+
+Who Did They Meet?
+- [[Izek Strazni (COS)|Izek Strazni]], seen in person at the pool. No exchange yet; the session ended on the reveal.
+- Cultists fought along the way (details not recorded).
 
 ## Items Of Importance
-- Crates of minor magical items, the smugglers' haul; the party kept a few choice pieces
+None. The party hasn't taken any treasure in this dungeon yet.
 
 ## What Happened
-The party raids the warehouse and clears out the enemies. During the battle Faerah was able to capture the leader of the thieves, Tavish Ironwood.
+- The party fought their way through the cave system.
+- They found the devices that melt down magic items.
+- They followed the pipes to a glowing green pool crackling with arcane energy.
+- Izek was standing in front of the pool. The session ended there.
 
-```encounter-table
-name: Warehouse
-creatures:
-- 4: [[Blackguard (MPMM)]]
-- 3: [[Master Thief (MPMM)]]
-- 1: [[Assassin]]
----
-creatures:
-- 1: [[Flesh Golem]]
-```
+## Errata
+- 2026-11-29: Renumbered from S48 to S14: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

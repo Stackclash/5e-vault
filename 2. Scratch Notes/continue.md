@@ -11,7 +11,7 @@ Working session with the DM assistant to plan the **entire remaining [[The Hunt 
 ## Orientation (resolved, still valid)
 - Active campaign: [[The Hunt for Vecna]] · World: [[Eldoria]] · Party: [[Midnight Covenant]]
 - Active roster (level 10 / tier 3): [[Faerah Duskrane]], [[Redgrave]], [[Roark Battleborn]], [[Wisp]], [[Yevelda Ovak]]. Inactive: [[Marin]], [[Seluvis Felo'melorn]].
-- Latest play: S43 (doppelganger exposed at the Umbral Athenaeum, real [[Lord Caldris Velmont]] rescued and questioned, Silent Ascendency named as his captor). Party is about to head to the Great Library next (via the Well of Many Worlds) — **they are not yet ready for the Act I climax.**
+- Latest play: HfV S9 (doppelganger exposed at the Umbral Athenaeum, real [[Lord Caldris Velmont]] rescued and questioned, Silent Ascendency named as his captor). Party is about to head to the Great Library next (via the Well of Many Worlds) — **they are not yet ready for the Act I climax.**
 
 ## Skills used so far
 `superpowers:brainstorming` (adapted — narrative design, not software; deliverables land in vault notes via the skills below, not a `docs/superpowers/specs` file), `story-creator`, `world-builder`, `vault-note`. Still to invoke later: `statblock-creator` (Vecna stat blocks, Amber Warden construct), `encounter-builder` (final fight balancing, other encounters), `lore-researcher` (as needed).
@@ -44,7 +44,7 @@ Working session with the DM assistant to plan the **entire remaining [[The Hunt 
 
 ## Ritual 1 — Act I arc list (DM-approved baseline; full per-arc detail not written yet)
 
-1. **Harvest Power** *(wrapping up, S40-43)* — high intensity. Umbral Athenaeum, Velmont, doppelganger, the smuggling pipeline into soul-vessels. Villain step: power gathering, ongoing.
+1. **Harvest Power** *(wrapping up, HfV S6-S9)* — high intensity. Umbral Athenaeum, Velmont, doppelganger, the smuggling pipeline into soul-vessels. Villain step: power gathering, ongoing.
 2. **Breather: Bruokdon aftermath** *(low stakes)* — fallout of unmasking Velmont, Council/city reaction, downtime. Candidate slot for the Eilistraee shrine side quest if the DM wants it early instead of saved for later.
 3. **The Great Library** *(next — already queued as [[The Well of Many Worlds]] quest)* — rising intensity. Well of Many Worlds route (Plane of Water → Feywild [Baba Lysaga/Mab ambush already seeded] → Limbo → Library), then catching the Ascendency mid-operation at the Library (going after the still-undefined "something" — open thread). Hinge point: party gets the real shape of Vecna's plan.
 4. **Breather: processing the reveal** *(low stakes)* — a beat for a smaller personal thread (Roark/Merrin-Martin, or a taste of Redgrave's still-undefined Watchers over the Fallen) — not the "big" personal arcs, those are Act II's job.
@@ -55,8 +55,8 @@ Working session with the DM assistant to plan the **entire remaining [[The Hunt 
 ## Magic-item power pipeline (agreed, unchanged)
 
 - Smuggled magic items (Velmont's ring, Umbral Athenaeum) are drained into constructed **soul-vessels** built from stolen fragments of **Eludrax's** forbidden soul-craft — the same craft that (unknown to Strahd) fed the original seal binding Vecna at the Amber Temple, and the same craft that produced [[Redgrave]]'s bound soul. Closed-loop irony, and it's why the Order of the Silver Dragon would take notice (they can detect the signature) — reuses [[Redgrave]]'s existing Character Tie-In rather than inventing a new thread.
-- **Doppelgangers are NOT thematically tied to "stolen truth"** — retracted early idea, unsupported leap. They're just practical Silent Ascendency infiltration tradecraft (per S43).
-- **Recurring monster motif (DM's idea, strong, keep):** some soul-vessels are grown into large mechanical guardian constructs — amber conduits threaded through the frame, carrying bound souls of cult victims as a power source. Working name floated: **Amber Wardens** (not DM-confirmed yet). Recurs across Act I (and likely beyond) guarding anchors/vessel caches — echoes the Stone Golem fight from S43, pulls Amber Temple imagery through the whole hunt. **No stat block work done** — `statblock-creator`/`encounter-builder` job when a concrete encounter needs one.
+- **Doppelgangers are NOT thematically tied to "stolen truth"** — retracted early idea, unsupported leap. They're just practical Silent Ascendency infiltration tradecraft (per HfV S9).
+- **Recurring monster motif (DM's idea, strong, keep):** some soul-vessels are grown into large mechanical guardian constructs — amber conduits threaded through the frame, carrying bound souls of cult victims as a power source. Working name floated: **Amber Wardens** (not DM-confirmed yet). Recurs across Act I (and likely beyond) guarding anchors/vessel caches — echoes the Stone Golem fight from HfV S9, pulls Amber Temple imagery through the whole hunt. **No stat block work done** — `statblock-creator`/`encounter-builder` job when a concrete encounter needs one.
 
 ## Ritual 2 — Act II arc list (DM-approved baseline)
 

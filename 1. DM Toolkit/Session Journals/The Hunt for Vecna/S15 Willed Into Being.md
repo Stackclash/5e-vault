@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 date: 2026-11-14
-session_number: 49
+session_number: 15
 party_level: 11
 summary: |-
   Izek fought the party across the glowing green pool, and they fought back hard. Redgrave smashed the feed pipes that ran into the pool while the battle raged. When Izek finally fell, the fiendish hand on his arm began a spell to carry him away, and Redgrave brought the Sunsword down and sheared the arm off. The severed arm rose into the air and seized Izek; Redgrave and Yevelda grabbed hold, and all four vanished.
@@ -104,7 +104,7 @@ await dv.view('views/learnedThisSession', {current: dv.current()})
 > - Izek still carries the courier case from the prep; the party has not taken it.
 
 ## Errata
-
+- 2026-11-29: Renumbered from S49 to S15: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

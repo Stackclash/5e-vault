@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: healthy
-gist: "Disgraced half-elf historian and the Trickster God's agent, protecting Roark and tracking how knowledge of Vecna changes; met S39."
+gist: "Disgraced half-elf historian and the Trickster God's agent, protecting Roark and tracking how knowledge of Vecna changes; met HfV S5."
 summary: "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion. Kidnappers disguised as guards took him; the party freed him from their hideout. Roark had heard he might know where his father is."
 revealed:
   Midnight Covenant: true
@@ -11,7 +11,7 @@ reveal: {}
 facts:
   - text: Martin Thricefold is a follower of the god who is Roark's father.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S5 The Freeing of Martin Thricefold.md|S5 The Freeing of Martin Thricefold]]"
 images:
   - z_Assets/PlaceholderImage.png
 relationships:
@@ -20,7 +20,7 @@ relationships:
     type: worships
     note: acts as the god's indirect agent
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S39 The Freeing of Martin Thricefold.md|S39 The Freeing of Martin Thricefold]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S5 The Freeing of Martin Thricefold.md|S5 The Freeing of Martin Thricefold]]"
 tags:
   - npc
 aliases: []
@@ -158,7 +158,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

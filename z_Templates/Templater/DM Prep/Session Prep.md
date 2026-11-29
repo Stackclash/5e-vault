@@ -27,7 +27,7 @@ try {
   selectedCampaign = ctx.campaign
   selectedParty = ctx.party
 
-  // The session this prep targets: one after the party's latest journal, in any of its campaigns.
+  // The session this prep targets: one after this campaign's latest journal (numbers restart per campaign).
   sessionNumber = ctx.nextNumber
 
   await init.moveFile(tp, path.posix.join(config.locations.preps, selectedCampaign.file.name), formattedDate)

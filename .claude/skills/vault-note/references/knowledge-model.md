@@ -31,7 +31,7 @@ public_name:
 facts:
   - text: "Runs the manifest desk at the Ferrymen's Guild."
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S46 Duskferry.md|S46 Duskferry]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]]"
   - text: "He is the Tallyman."
     learned: {}
     locked: true                 # DM-finalized truth, not yet learned

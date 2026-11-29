@@ -1,14 +1,14 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
-gist: "Drowned deadwood in the Greenfall marsh over the Silent Ascendency's caves, where stolen magic is unmade; Izek waits there (S48)."
+gist: "Drowned deadwood in the Greenfall marsh over the Silent Ascendency's caves, where stolen magic is unmade; Izek waits there (HfV S14)."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
   - text: In the caves beneath Greyfen Hollow, the cult melts stolen magic items down in machines and pipes the result to a glowing green pool crackling with arcane energy.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S48 An Old Face in the Dark.md|S48 An Old Face in the Dark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 An Old Face in the Dark.md|S14 An Old Face in the Dark]]"
 images:
   - z_Assets/PlaceholderImage.png
 pronounced: GRAY-fen
@@ -107,7 +107,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!player] Player-Facing
@@ -196,7 +196,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > *Light below the cap is patchy — cultist lanterns at work-stations, and the slow amber glow of the conduit lines. **Anyone relying on lanterns is at a disadvantage against a party with darkvision**, and the cult knows it, which is why the lanterns are never turned off. Snuffing a work-station's lamps is a legitimate and effective tactic.*
 > >
 > > #### A1 — The Drowned Threshold
-> > The tree-maze approach and the dry rise. Unchanged from the surface approach already prepped: difficult terrain for anything without a swim speed or careful poling (**DC 12 Survival** for the cleanest line), deceptive sinkhole silt off the obvious path (**DC 13 Dexterity** save or sink to the waist, restrained until freed with a **DC 12 Strength** check or an ally's help). **No Warden stands guard outside** (DM's call, S47). The Foundry's finished [[Amber Warden]] (C3) is deliberately the first the party ever sees, held back as a reveal near the end of the dungeon. The surface tells you nothing about what this place makes.
+> > The tree-maze approach and the dry rise. Unchanged from the surface approach already prepped: difficult terrain for anything without a swim speed or careful poling (**DC 12 Survival** for the cleanest line), deceptive sinkhole silt off the obvious path (**DC 13 Dexterity** save or sink to the waist, restrained until freed with a **DC 12 Strength** check or an ally's help). **No Warden stands guard outside** (DM's call, HfV S13). The Foundry's finished [[Amber Warden]] (C3) is deliberately the first the party ever sees, held back as a reveal near the end of the dungeon. The surface tells you nothing about what this place makes.
 > >
 > > #### A2 — The Cap
 > > The stone house. Inside, old fitted stonework gives way to a bolted workroom: alchemical apparatus, fine tools laid out with a tally-clerk's fussiness, a rack of inert amber cores, and a courier's logbook tracking deliveries by date and weight.
@@ -207,7 +207,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > > A2 is where the currently prepped session stops. The hatch is visible, obviously used, and obviously not something to open at the end of a long day — a clean soft cliffhanger. Everything below is a return trip.
 > >
 > > #### B1 — The Gullet
-> > A water-carved shaft, forty feet down. The cult has fitted it with a **gate elevator**: a brass-and-iron cage on runners, raised and lowered by chain and stacked counterweights, ticking as it moves, with a folding lattice gate at the top and the bottom. A lever at each end calls it, and it rides on a supply schedule, bringing crated stolen goods down from the cap to the Sorting Floor. It is slow and it is loud enough to hear from the Gallery. *(Established S47. It replaces the timber stair from the original design.)*
+> > A water-carved shaft, forty feet down. The cult has fitted it with a **gate elevator**: a brass-and-iron cage on runners, raised and lowered by chain and stacked counterweights, ticking as it moves, with a folding lattice gate at the top and the bottom. A lever at each end calls it, and it rides on a supply schedule, bringing crated stolen goods down from the cap to the Sorting Floor. It is slow and it is loud enough to hear from the Gallery. *(Established HfV S13. It replaces the timber stair from the original design.)*
 > >
 > > **Sound travels straight up this shaft.** A party that stops and listens at the top gets the working rhythm of the whole complex for free — the arrhythmic clatter of the Distillery, voices, the scrape of something heavy being dragged. Reward that; it's the cheapest possible scouting and it makes the stealth run winnable.
 > >
@@ -253,13 +253,13 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > This is where the big fight happens. See *Encounters* below.
 > >
 > > #### D1 — The Reservoir
-> > A domed chamber, largely natural, with a shallow basin cut into the floor and filled with distillate. The distillate runs amber in the pipes, but here, pooled and concentrated, it burns a sick green and crackles with arcane discharge, throwing moving shadows up the walls (as described at the table in S48). Six **containment glyph-stones** stand around it at even intervals, cool to the touch and audibly humming.
+> > A domed chamber, largely natural, with a shallow basin cut into the floor and filled with distillate. The distillate runs amber in the pipes, but here, pooled and concentrated, it burns a sick green and crackles with arcane discharge, throwing moving shadows up the walls (as described at the table in HfV S14). Six **containment glyph-stones** stand around it at even intervals, cool to the touch and audibly humming.
 > >
 > > Feed lines run out of the basin toward the Foundry. **Casks** — sealed, waxed, stacked on pallets and marked with a courier's sigil rather than a Foundry mark — are stacked along the far wall awaiting collection.
 > >
 > > **Tier 2 clue lives here (see Secrets):** the draw tallies. Volume distilled, volume consumed by the Foundry, volume casked. The numbers don't reconcile, and they don't reconcile *consistently*.
 > >
-> > **State after S49 (2026-11-14):** Redgrave destroyed the feed lines into the pool, and Roark destroyed the dormant Wardens. The pool is still active; Professor Gousse has agreed to investigate it.
+> > **State after HfV S15 (2026-11-14):** Redgrave destroyed the feed lines into the pool, and Roark destroyed the dormant Wardens. The pool is still active; Professor Gousse has agreed to investigate it.
 > >
 > > #### D2 — Izek's Watch
 > > A side chamber above the Reservoir with a clear view down over the basin. Sparse to the point of bleakness: a cot that hasn't been slept in, a whetstone, an unstoppered bottle of Vallakian wine gone to vinegar, and a battleaxe leaning where a person could reach it without getting up.

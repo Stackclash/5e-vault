@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Settlements/Thornmere.md|Thornmere]]"
 condition: healthy
-gist: "Elderly Thornmere villager whom a buried rune made the village forget; the party broke it (S35)."
+gist: "Elderly Thornmere villager whom a buried rune made the village forget; the party broke it (HfV S1)."
 summary: "A man who had lived in Thornmere all his life, yet was shunned as a stranger because the villagers had been made to forget him."
 revealed:
   Midnight Covenant: true
@@ -128,7 +128,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

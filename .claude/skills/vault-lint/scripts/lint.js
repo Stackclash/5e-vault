@@ -192,11 +192,14 @@ for (const p of model.preps) {
   const j = p.journal && model.sessions.find(s => s.path === p.journal)
   if (j && j.campaign !== p.campaign) E('prep-folder-campaign', p.path, `links a journal in folder "${j.campaign}" but sits in folder "${p.campaign}"`)
 }
+// Session numbers restart per campaign: unique within a campaign folder, and the filename's S<n> matches.
 const numbered = new Map()
-for (const s of model.sessions) if (s.party && s.number !== null && s.number !== undefined) {
-  const k = s.party + '|' + s.number
+for (const s of model.sessions) if (s.number !== null && s.number !== undefined) {
+  const k = s.campaign + '|' + s.number
   if (numbered.has(k)) E('session-number-duplicate', s.path, `S${s.number} is also ${numbered.get(k)}`)
   else numbered.set(k, s.path)
+  const m = path.posix.basename(s.path).match(/^S(\d+)\b/)
+  if (m && +m[1] !== Number(s.number)) E('session-number-filename', s.path, `filename says S${m[1]}, session_number is ${s.number}`)
 }
 
 for (const n of model.notes.filter(x => x.type === 'quest')) for (const st of arr(n.fm.steps)) if (st && st.status === 'played' && !st.outcome) W('step-played-no-outcome', n.path, String(st.text || '').slice(0, 50))

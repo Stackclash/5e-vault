@@ -15,7 +15,7 @@ tags:
 locations:
   - "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
   - "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
-session_number: 40
+session_number: 6
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
@@ -99,6 +99,9 @@ The Jaded Necklace:** a necklace made of precious green stone. Upon wearing thi
 
 [[Amulet Of Dragonkin (HHHVII)]]
 [[Necklace Of Adaptation]]
+
+## Errata
+- 2026-11-29: Renumbered from S40 to S6: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

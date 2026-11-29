@@ -11,5 +11,7 @@ views:
       - party_level
       - wrapped
     sort:
+      - property: date
+        direction: DESC
       - property: session_number
         direction: DESC

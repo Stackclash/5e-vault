@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Cinderworks.md|The Cinderworks]]"
 condition: healthy
-gist: "Hired Ascendency handler running the Cinderworks depot for Marrow; her ledger pointed the party to Duskferry's 'Tallyman' (S45)."
+gist: "Hired Ascendency handler running the Cinderworks depot for Marrow; her ledger pointed the party to Duskferry's 'Tallyman' (HfV S11)."
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -14,18 +14,18 @@ facts:
     learned: {}
   - text: Hesper Crane's ledger named the network's next contact in Duskferry, known only as 'the Tallyman.'
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 The Cinderworks Job.md|S11 The Cinderworks Job]]"
 images:
   - z_Assets/PlaceholderImage.png
 relationships:
   - target: "[[4. World Almanac/Factions/Silent Ascendency.md|Silent Ascendency]]"
     type: agent
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 The Cinderworks Job.md|S11 The Cinderworks Job]]"
   - target: "[[4. World Almanac/Places of Interest/The Cinderworks.md|The Cinderworks]]"
     type: works-at
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S45 The Cinderworks Job.md|S45 The Cinderworks Job]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 The Cinderworks Job.md|S11 The Cinderworks Job]]"
   - { target: "[[4. World Almanac/NPCs/Marrow.md|Marrow]]", type: employer }
 tags:
   - npc
@@ -46,7 +46,7 @@ description: |-
   Grey-haired and wiry, dressed like a foreman rather than a cultist — soot-stained coat, ledger always under one arm. A milky scar closes her left eye, a souvenir from a smuggling run that went wrong decades before the Ascendency ever found her useful. She counts everything twice, out loud, under her breath, whether or not anyone's listening.
 history: |-
   Crane ran contraband through half of Greenfall before the Ascendency ever made contact — hired on as a professional, not a convert, when Marrow's operation needed someone who actually knew how to move goods without the crown noticing. She doesn't know who Vecna is, doesn't much care, and refers to her employers only by the money they pay on time. The Cinderworks depot has been hers to run for over a year: she never met "Lord Velmont" in person before now, only ever corresponded through couriers and a standing set of passwords Marrow set up when the arrangement began — which is exactly what makes the real Velmont's return so easy to sell and so dangerous to get wrong.
-  The overdue shipment (intercepted by the party in S44) has her rattled. She has already sent one inquiry up the chain and is waiting on a reply she's increasingly sure isn't coming.
+  The overdue shipment (intercepted by the party in HfV S10) has her rattled. She has already sent one inquiry up the chain and is waiting on a reply she's increasingly sure isn't coming.
 personality: Blunt, transactional, allergic to surprises. Trusts ledgers over people.
 ideal: Everything has a price, including loyalty.
 bond: Answers to whoever pays on time — currently the Silent Ascendency, but not out of any belief in their cause.
@@ -154,7 +154,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

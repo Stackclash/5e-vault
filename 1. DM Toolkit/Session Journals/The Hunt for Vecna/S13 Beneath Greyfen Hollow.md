@@ -1,30 +1,31 @@
 ---
 obsidianUIMode: preview
-date: 2026-01-11
-summary: "Emerging from the forests of Barovia, the party stepped into a new land: Greenfall. They came upon the small town of Thornmere and soon realized something was deeply wrong — the town's children knew of the party's exploits in Barovia and intimate details about each of them they had no way of knowing. They also found Eamon Morcant, a man who had lived in Thornmere his whole life yet was shunned as a stranger, the villagers somehow made to forget him entirely. Investigating Eamon's home, the party uncovered a magical rune buried beneath it. Breaking the rune restored the villagers' memories, and Redgrave cured the children of the strange magic clinging to them."
-fc-date: 973-2-24
-fc-end: 973-2-24
+date: 2026-09-26
+session_number: 13
+summary: |-
+  The party found an elevator that carried them down into a cave system. They tried to explore the entrance area quietly, but were discovered and had to fight a group of guards. The party defeated them, closing out the session.
+fc-date: 973-2-31
+fc-end: 973-2-31
 timelines:
   - HFV
 aat-render-enabled: true
 fc-category: Session
-calendar: Eldoria Calendar
 party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
-prep_notes: "[[1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-01-11.md|2026-01-11]]"
-tags:
-  - session-journal
-locations:
-  - "[[4. World Almanac/Settlements/Thornmere.md|Thornmere]]"
-session_number: 35
+prep_notes: ""
 party_present:
   - "[[3. The Party/Players/Faerah Duskrane.md|Faerah Duskrane]]"
   - "[[3. The Party/Players/Redgrave.md|Redgrave]]"
+  - "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+  - "[[3. The Party/Players/Wisp.md|Wisp]]"
   - "[[3. The Party/Players/Yevelda Ovak.md|Yevelda Ovak]]"
-npcs:
-  - "[[4. World Almanac/NPCs/Eamon Morcant.md|Eamon Morcant]]"
+locations:
+  - "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
+npcs: []
 quests:
-  - "[[3. The Party/Quests/The Ones Who Were Forgotten.md|The Ones Who Were Forgotten]]"
+  - "[[3. The Party/Quests/The Second Ledger.md|The Second Ledger]]"
 items: []
+tags:
+  - session-journal
 factions: []
 wrapped: true
 publish: true
@@ -62,19 +63,23 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 > `INPUT[textArea:summary]`
 
 ## Key Learnings
-- [[Bruokdon]] is a couple days travel NE of [[Thornmere]]
-- Phillip (an enchanted child) reveals that he knows about a lot about the party
-	- Mom is Sarah
-- [[Eamon Morcant]]
+- The party descended by elevator into a cave system beneath [[Greyfen Hollow]].
+- The entrance area is guarded.
+
+Who Did They Meet?
+- Guards only, as far as recorded. Their numbers and details aren't written down yet.
 
 ## Items Of Importance
-Description
+None recorded.
 
 ## What Happened
-- The party leaves Barovia's forests and reaches [[Thornmere]] in Greenfall
-- The town's children know the party's exploits and intimate details about each of them
-- The party finds [[Eamon Morcant]], a lifelong villager the town has been made to forget
-- A rune buried beneath Eamon's home is broken, restoring the villagers' memories; Redgrave cures the children
+- The party found an elevator that carried them down into a cave system.
+- They tried to explore the entrance area stealthily.
+- They were discovered and had to fight a group of guards.
+- The party defeated the guards. The session ended there.
+
+## Errata
+- 2026-11-29: Renumbered from S47 to S13: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
 
 ```meta-bind-button
 label: Edit all

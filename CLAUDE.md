@@ -23,7 +23,7 @@ An Obsidian vault for planning and running D&D 5e campaigns. There is no build, 
 
 `1. DM Toolkit/Configuration.md` frontmatter key `active_campaign` is the single source of truth. The active world and party are the `world` and `party` fields on that campaign note. Never hardcode them. Per-party state is always a map keyed by the party note's name.
 
-A party can run through more than one campaign (the Midnight Covenant: Curse of Strahd S0–S34, then The Hunt for Vecna from S35). A journal's or prep's campaign is its folder under `Session Journals/` or `Session Prep/`; session numbers continue across a party's campaigns; `active_campaign` names the one being played.
+A party can run through more than one campaign (the Midnight Covenant: Curse of Strahd S0–S34, then The Hunt for Vecna S1 onward). A journal's or prep's campaign is its folder under `Session Journals/` or `Session Prep/`; session numbers restart in each campaign, so across campaigns order sessions by play `date`; in prose outside a journal, qualify a session with its campaign (`HfV S12`, `CoS S12`); `active_campaign` names the one being played.
 
 The campaign note is the campaign bible and is DM-only in whole.
 

@@ -8,14 +8,14 @@ attunement: false
 curse: ""
 images: []
 gist: "A pendant from Lyssandra Veil that works like a sending stone, linking Roark to the Umbral Athenaeum."
-summary: "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (S49)."
+summary: "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (HfV S15)."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
   - text: Mistress Lyssandra Veil gave Roark the pendant while the two of them went to collect Corwin Vantor's device.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S44 The Other Roark.md|S44 The Other Roark]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]"
 relationships: []
 aliases: []
 tags:
@@ -68,7 +68,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > [!tab|no-t] Connections
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(items, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!dm] DM

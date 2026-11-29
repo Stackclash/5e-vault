@@ -19,7 +19,7 @@ Answer from the vault only. Cite the note (and session) for every claim. Report 
 | Who or what is in a place? | `edges.tsv` rows `type = location` with that target; repeat one level down |
 | When did the party meet X? | `edges.tsv` rows `session-*` with target X; session numbers from `sessions.tsv` |
 | What does the party know about X? | `facts.tsv` rows for X with `learned_by` set, plus the note's `summary` |
-| What happened in S31? | `sessions.tsv` row; open the journal only for detail |
+| What happened in S31? | `sessions.tsv` row matching number and `campaign` (numbers restart per campaign; ask which if unclear); open the journal only for detail |
 | What is planned vs played? | quest notes: `steps[].status` and `outcome` |
 
 Open a note only when the row is not enough. For NPCs, quests, and factions the content is in frontmatter; the body is mostly view scaffolding.

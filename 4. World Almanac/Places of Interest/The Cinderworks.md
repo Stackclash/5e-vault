@@ -1,12 +1,12 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
-gist: "Condemned Bruokdon charm-foundry the Silent Ascendency uses to move stolen magic items out of the city; raided in S45."
+gist: "Condemned Bruokdon charm-foundry the Silent Ascendency uses to move stolen magic items out of the city; raided in HfV S11."
 revealed:
   Midnight Covenant: true
 reveal: {}
 facts:
-  - text: The wagon the party turned off its route in S44 was bound for The Cinderworks.
+  - text: The wagon the party turned off its route in HfV S10 was bound for The Cinderworks.
     learned: {}
 images:
   - z_Assets/PlaceholderImage.png
@@ -106,7 +106,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!player] Player-Facing
@@ -169,13 +169,13 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > Built during Bruokdon's early growth as a Charms manufactory, condemned after the kiln fire that killed three foundry workers. Marrow's Ascendency cell repurposed it roughly a year ago, installing [[Hesper Crane]] as the site's quartermaster — a professional smuggler, not a cultist, hired for competence rather than belief.
 > >
 > > ### Plot Hooks
-> > - The overdue shipment the party intercepted in S44 has [[Hesper Crane]] rattled — she's sent one unanswered inquiry up the chain and is close to bolting. This is the pressure the party (via [[Lord Caldris Velmont]]) can exploit or that can blow up in their faces.
+> > - The overdue shipment the party intercepted in HfV S10 has [[Hesper Crane]] rattled — she's sent one unanswered inquiry up the chain and is close to bolting. This is the pressure the party (via [[Lord Caldris Velmont]]) can exploit or that can blow up in their faces.
 > > - Crane's ledger names a contact in [[Duskferry]] — the intended next lead. See [[The Second Ledger]].
 > > - Crane doesn't know this depot was ever Velmont's own before it was the Ascendency's — if she found out, her read on "Velmont's" return would change fast (see Hidden Details below and his NPC note's Secrets).
 > >
 > > ### Hidden Details
 > > - The "condemned/warded" cover is real (the kiln fire happened, the structure genuinely is unsafe in places) but the current warding against scrying is deliberately maintained, not leftover — a detail a detect magic or arcana check (DC 15+) could surface as suspicious rather than residual.
-> > - **Found (S45):** the locked crate in the loft office held an inert, half-formed soul-vessel core — Amber Warden material, not yet activated — alongside a small magic item stockpile ([[Cloak Of The Manta Ray]], [[Sending Stones]], [[Ring Of Protection]], a second [[Dust Of Disappearance]]). The party has the core in hand but hasn't identified what it is; ties to the still-uninvestigated amber graft in [[Marrow]]'s corpse and the Order of the Silver Dragon thread ([[Redgrave]]).
+> > - **Found (HfV S11):** the locked crate in the loft office held an inert, half-formed soul-vessel core — Amber Warden material, not yet activated — alongside a small magic item stockpile ([[Cloak Of The Manta Ray]], [[Sending Stones]], [[Ring Of Protection]], a second [[Dust Of Disappearance]]). The party has the core in hand but hasn't identified what it is; ties to the still-uninvestigated amber graft in [[Marrow]]'s corpse and the Order of the Silver Dragon thread ([[Redgrave]]).
 > > - Three findable pointers to Duskferry as the next relay (three-clue rule): (1) Crane's ledger, naming the contact by code name; (2) a courier's waybill among the crated goods bearing a ferry-guild wax seal; (3) Crane herself, under pressure or interrogation, naming the town outright.
 > > - **DM-only, not yet surfaced:** this depot predates the Ascendency entirely. It was one of three quiet consolidation points [[Lord Caldris Velmont]] ran under his own smuggling operation years before Marrow ever wore his face — the only one of the three still active by the time the Ascendency inherited the ring wholesale. The anti-scrying wards are Velmont's own commissioned work; the Ascendency has only ever maintained them, not built them. Two findable traces, if anyone goes looking (neither required tonight): (1) a maker's mark worked into the warding stones that doesn't match any Ascendency sigil seen elsewhere (Arcana DC 17); (2) a half-burned requisition slip in the loft office, dated years before Marrow's cell took root in Bruokdon, bearing Velmont's own seal rather than any Ascendency mark. This is the evidence trail for if/when Velmont's own agenda (see his Secrets) needs backing up later — not a twist to force tonight.
 > >

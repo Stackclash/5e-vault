@@ -3,7 +3,7 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 condition: healthy
-gist: "The Umbral Athenaeum's gnome Councilor of Transmutation, an excitable inventor of magical alloys; met S45."
+gist: "The Umbral Athenaeum's gnome Councilor of Transmutation, an excitable inventor of magical alloys; met HfV S11."
 summary: "A professor at the Umbral Athenaeum who supplied the party with healing potions, Salamander Fire, and Dust of Disappearance before the Cinderworks job."
 revealed:
   Midnight Covenant: true
@@ -134,7 +134,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(npcs, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Stats

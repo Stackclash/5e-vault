@@ -1,7 +1,7 @@
 ---
 obsidianUIMode: preview
 location: "[[4. World Almanac/Regions/Greenfall.md|Greenfall]]"
-gist: "Greenfall farming village on the forest edge, Eamon's home; site of Vecna's truth-magic prototype (S35)."
+gist: "Greenfall farming village on the forest edge, Eamon's home; site of Vecna's truth-magic prototype (HfV S1)."
 summary: "A small Greenfall town whose villagers had been magically made to forget one of their own, Eamon Morcant, until the party broke the rune buried beneath his home."
 revealed:
   Midnight Covenant: true
@@ -12,10 +12,10 @@ facts:
     locked: true
   - text: Thornmere's children knew of the party's exploits in Barovia, and intimate details about each of them.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S35 The Forgotten Man of Thornmere.md|S35 The Forgotten Man of Thornmere]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 The Forgotten Man of Thornmere.md|S1 The Forgotten Man of Thornmere]]"
   - text: Breaking the rune beneath Eamon Morcant's home restored the villagers' memories.
     learned:
-      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S35 The Forgotten Man of Thornmere.md|S35 The Forgotten Man of Thornmere]]"
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S1 The Forgotten Man of Thornmere.md|S1 The Forgotten Man of Thornmere]]"
 images:
   - z_Assets/Locations/Maps/thornmere.png
 pronounced:
@@ -113,7 +113,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Visits**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(locations, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!player] Player-Facing

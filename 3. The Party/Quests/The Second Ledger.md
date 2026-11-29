@@ -7,7 +7,7 @@ completed:
 world: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 description: >-
   Hunt Stage 1 (extension). With Marrow dead and the Bruokdon cell broken
-  (S44), the Silent Ascendency network above the city is untouched and
+  (HfV S10), the Silent Ascendency network above the city is untouched and
   doesn't know it. Nobody up the chain ever dealt with Marrow directly —
   only with "Lord Velmont," whether worn or real. [[Lord Caldris Velmont]],
   freed and cured of the Feeblemind trap, has proposed simply resuming that
@@ -112,7 +112,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **Sessions**
 > > ```dataview
-> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT session_number ASC
+> > LIST FROM #session-journal WHERE contains(quests, this.file.link) SORT date ASC, session_number ASC
 > > ```
 >
 > > [!tab|no-t] Description

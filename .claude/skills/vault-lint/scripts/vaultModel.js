@@ -177,7 +177,7 @@ function load(rootArg) {
     // facts
     for (const f of arr(fm.facts)) if (f && f.text) model.facts.push({ path: n.path, text: String(f.text).replace(/\s+/g, ' ').trim(), learned: f.learned || {}, locked: f.locked === true, hash: hash(f.text) })
   }
-  model.sessions.sort((a, b) => (a.number ?? 0) - (b.number ?? 0))
+  model.sessions.sort(sessionOrder)
 
   // Every campaign note, ordered by its first session; a party can run through more than one.
   for (const n of notes.filter(x => x.type === 'campaign')) {
@@ -186,9 +186,13 @@ function load(rootArg) {
       siteSlug: String(n.fm.site_slug ?? '').trim(), status: String(n.fm.status ?? ''), levelRange: String(n.fm.level_range ?? ''),
       sessions: model.sessions.filter(s => s.campaign === n.name).map(s => s.number) })
   }
-  const first = c => c.sessions.length ? Math.min(...c.sessions) : Infinity
-  model.campaigns.sort((a, b) => first(a) - first(b) || a.name.localeCompare(b.name))
+  // Numbers restart per campaign, so campaigns order by the play date of their first session.
+  const first = c => model.sessions.find(s => s.campaign === c.name)?.date || '\uffff'
+  model.campaigns.sort((a, b) => first(a).localeCompare(first(b)) || a.name.localeCompare(b.name))
   return model
 }
 
-module.exports = { load, findRoot, arr, linkTargets, isLink, hash, LEDGER, TYPE_TAGS }
+// Session numbers restart per campaign: order sessions by play date, then campaign folder, then number.
+const sessionOrder = (a, b) => String(a.date || '').localeCompare(String(b.date || '')) || String(a.campaign || '').localeCompare(String(b.campaign || '')) || (a.number ?? 0) - (b.number ?? 0)
+
+module.exports = { sessionOrder, load, findRoot, arr, linkTargets, isLink, hash, LEDGER, TYPE_TAGS }
