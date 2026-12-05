@@ -6,7 +6,8 @@ location: "[[4. World Almanac/Places of Interest/Argynvostholt.md|Argynvostholt]
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Skull of Argynvost.png
 gist: "The dragon Argynvost's skull, which the party placed in Argynvostholt."
 summary: "The skull of the silver dragon Argynvost, which the party found in the rubble of Castle Ravenloft after it collapsed, and later returned to Argynvostholt."
 revealed:

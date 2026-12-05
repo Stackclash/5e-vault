@@ -28,12 +28,17 @@ steps:
       Midnight Covenant: true
     status: played
     outcome: Closed out in HfV S10 with Marrow dead, its frame-man in custody, and the last Bruokdon shipment intercepted ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]).
+  - text: "**The Second Ledger** *(unplanned extension of step 1, HfV S11–S15)* — [[The Second Ledger]]: Velmont resumes his own identity and the party follows the Ascendency pipeline upriver to its end."
+    completed:
+      Midnight Covenant: true
+    status: played
+    outcome: "The party took the Cinderworks and Hesper Crane (S11), worked the Tallyman at Duskferry (S12), broke into the caves beneath Greyfen Hollow, smashed the feed pipes to the green pool and the dormant Wardens, and freed Izek from Vecna; the severed Hand of Vecna escaped back to its master ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]])."
   - text: "**Breather: Bruokdon aftermath** *(low stakes)* — fallout of unmasking Velmont, Council/city reaction, downtime. Candidate slot for a future Eilistraee-shrine side quest (see Active Threads) if the DM wants it here rather than saved for later."
     completed:
       Midnight Covenant: false
-    status: planned
-    outcome: ""
-  - text: "**The Great Library** *(next — [[The Well of Many Worlds]])* — via the Well of Many Worlds with [[Professor Gousse Windcaller]]'s help (Plane of Water → Feywild → Limbo → Library), the party catches Silent Ascendency agents mid-operation at the Library. **What exactly they're after there is an open thread — no specific artifact/McGuffin is locked yet.** Hinge point: the party gets the real shape of Vecna's plan."
+    status: skipped
+    outcome: "Skipped: the party went straight into Velmont's plan in HfV S11. Reusable as the Greyfen Hollow aftermath beat: Council reaction, Gousse's investigation of the green pool, Izek's debrief, downtime."
+  - text: "**The Great Library** *(next — [[The Well of Many Worlds]])* — via the Well of Many Worlds, using the rule [[Professor Gousse Windcaller]] gives them to find each crossing themselves (Plane of Water → Feywild → Mechanus → Library), the party catches Silent Ascendency agents mid-operation at the Library. **What exactly they're after there is an open thread — no specific artifact/McGuffin is locked yet.** Hinge point: the party gets the real shape of Vecna's plan."
     completed:
       Midnight Covenant: false
     status: planned
@@ -53,7 +58,7 @@ steps:
       Midnight Covenant: false
     status: planned
     outcome: ""
-  - text: "**The World-Truth Working** *(climax)* — the losing battle. Villain step 3. The ritual's severity at completion is set by two levers: how well the party disrupted the Library operation, and how much of the power-harvesting/soul-vessel pipeline they'd already dismantled. This severity carries forward into Act II's opening state and into how contestable Vecna's claim is at the very end of the campaign (see Endings, below)."
+  - text: "**The World-Truth Working** *(climax)* — the losing battle. Villain step 3. The ritual's severity at completion is set by two levers: how well the party disrupted the Library operation, and how much of the power-harvesting/soul-vessel pipeline they'd already dismantled. This severity carries forward into Act II's opening state and into how contestable Vecna's claim is at the very end of the campaign (see Endings, below). Lever status as of HfV S15: the pipeline is heavily dismantled (Bruokdon cell broken, Cinderworks depot taken, Greyfen Hollow feed pipes and Wardens destroyed); the Library lever is untouched."
     completed:
       Midnight Covenant: false
     status: planned
@@ -148,6 +153,10 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > > 3. A rescuer pulls them out at a cost, creating a debt.
 > >
 > > ## Plan Changelog
+> > - 2026-12-05 (after S15): added played step "The Second Ledger" (HfV S11–S15) after step 1 — the party ran Velmont's pipeline play instead of the Library; it had no step behind it (DM review).
+> > - 2026-12-05 (after S15): step "Breather: Bruokdon aftermath" marked skipped — the party went straight into The Second Ledger; reusable as the Greyfen aftermath beat (DM review).
+> > - 2026-12-05 (after S15): step "The World-Truth Working" notes lever status — pipeline heavily dismantled, Library lever untouched (DM review).
+> > - 2026-12-05: step "The Great Library" route changed from Limbo to Mechanus; the party finds each crossing itself under Gousse's rule. The Well of Many Worlds is now an arc with four child quests (DM).
 
 ```meta-bind-button
 label: ""

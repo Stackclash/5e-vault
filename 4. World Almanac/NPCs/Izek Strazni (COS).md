@@ -6,6 +6,7 @@ tags:
   - compendium/src/5e/cos
 condition: healthy
 images:
+  - z_Assets/NPCs/Izek Strazni.png
   - 4. World Almanac/NPCs/img/izek-strazni.webp
 aliases:
   - Izek Strazni
@@ -50,6 +51,8 @@ facts:
   - text: The amber under Izek's skin is the same Eludrax soul-craft as the Amber Wardens' conduits and Marrow's graft.
     learned: {}
   - text: Izek knows what the casked distillate leaving Greyfen Hollow is for.
+    learned: {}
+  - text: Izek remembers Vecna sending Silent Ascendency agents ahead to the Great Library, to take something there before anyone else could read it.
     learned: {}
   - text: Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
     learned:

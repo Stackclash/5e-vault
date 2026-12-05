@@ -4,9 +4,13 @@ entity	learned_by	locked	text
 3. The Party/Players/Redgrave.md	Midnight Covenant:Curse of Strahd/S16	true	Redgrave carries the soul of a member of the Order of the Silver Dragon.
 3. The Party/Players/Redgrave.md	Midnight Covenant:The Hunt for Vecna/S15	false	In Limbo, Gond answered Redgrave's prayer and told him that in that realm anything is possible if he exerts his will.
 3. The Party/Players/Yevelda Ovak.md	Midnight Covenant:Curse of Strahd/S29	true	Yevelda's parents died defending Barovia.
+3. The Party/Quests/Where the Sea Comes Through.md		false	The Well of Many Worlds opens only where a site already resonates with another plane.
+3. The Party/Quests/Where the Sea Comes Through.md		false	A site's reputation for strange losses is the evidence of its resonance.
+3. The Party/Quests/Where the Sea Comes Through.md		false	From inside a plane, the Well reaches only what that plane touches.
 4. World Almanac/Deities/Dark Powers of the Shadowfell.md	Midnight Covenant:Curse of Strahd/S14	false	Marin accepted power from the Dark Powers to bring Yan's head to life permanently.
 4. World Almanac/Deities/The Trickster God.md	Midnight Covenant:The Hunt for Vecna/S6	true	The Trickster God is Roark Battleborn's father.
 4. World Almanac/Deities/The Trickster God.md		true	Bound by the gods' ancient non-interference compact, the Trickster God seeks Roark Battleborn's help as his mortal agent.
+4. World Almanac/Deities/The Trickster God.md		false	The Trickster God's name is Vargrim the Splitmask.
 4. World Almanac/Factions/Eternal Watch.md		true	Wisp's master is a member of the Eternal Watch, and fell into a coma the instant Vecna's escape broke the ward he maintained.
 4. World Almanac/Factions/Order of the Silver Dragon.md	Midnight Covenant:Curse of Strahd/S16	false	Argynvost was a silver dragon and the leader of the Order of the Silver Dragon.
 4. World Almanac/Factions/Silent Ascendency.md		true	The Silent Ascendency buys stolen magic items, and targets the party's own magical power, to drain them into soul-vessels built from stolen fragments of Eludrax's soul-craft and feed the energy to Vecna's ascension.
@@ -15,12 +19,18 @@ entity	learned_by	locked	text
 4. World Almanac/Factions/Silent Ascendency.md	Midnight Covenant:The Hunt for Vecna/S6	false	The Silent Ascendency's name surfaced again and again in the Athenaeum's records on Vecna.
 4. World Almanac/Factions/Silent Ascendency.md	Midnight Covenant:The Hunt for Vecna/S9	false	Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.
 4. World Almanac/Factions/Vistani.md	Midnight Covenant:Curse of Strahd/S17	false	The Vistani can leave Barovia, an ability Strahd gave them.
+4. World Almanac/Items/Greyfen Distillate.md		false	The distillate is magic melted out of stolen items, and the Silent Ascendency measures it in 'charge'.
+4. World Almanac/Items/Greyfen Distillate.md		false	A still vial of distillate tilts toward other distillate, and the pull grows stronger as it gets closer.
+4. World Almanac/Items/Greyfen Distillate.md		false	A shock can set off every vial of distillate carried together.
 4. World Almanac/Items/Holy Symbol of Ravenkind.md	Midnight Covenant:Curse of Strahd/S33	false	Its light froze Strahd in place.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	Midnight Covenant:Curse of Strahd/S13	false	The wand can manipulate and repair the structure of the tower.
 4. World Almanac/Items/Khazan's Wand of Secrets.md	Midnight Covenant:Curse of Strahd/S14	false	Used at growing strength, the wand revealed a hidden door in the tower.
 4. World Almanac/Items/Lyssandra's Pendant.md	Midnight Covenant:The Hunt for Vecna/S10	false	Mistress Lyssandra Veil gave Roark the pendant while the two of them went to collect Corwin Vantor's device.
 4. World Almanac/Items/Marrow's Amber Gem.md	Midnight Covenant:The Hunt for Vecna/S10	false	The gem can hold a creature's essence, and it held Roark Battleborn's.
 4. World Almanac/Items/Skull of Argynvost.md	Midnight Covenant:Curse of Strahd/S34	false	The party returned the skull to Argynvostholt.
+4. World Almanac/Items/The Splitmask Coin.md		false	Off the Material Plane, the Splitmask Coin turns on its own to point toward Lygarheim, the Trickster God's realm.
+4. World Almanac/Items/The Splitmask Coin.md		false	Whoever holds the Splitmask Coin holds a line to the Trickster God; Mab wants it for that reason.
+4. World Almanac/Items/The Splitmask Coin.md		false	Without Martin, the coin's pull is faint; with him, his madness and the coin's pull grow together.
 4. World Almanac/Items/Wizard of Wines Gems.md	Midnight Covenant:Curse of Strahd/S29	false	The second of the Wizard of Wines' stolen gems lay at the base of the Gulthias Tree on Yester Hill.
 4. World Almanac/NPCs/Anastrasya Karelova (COS).md		true	Anastrasya survived Strahd's wedding-night battle and fled, and Vecna's forces are courting her.
 4. World Almanac/NPCs/Anselm Corrow.md		false	Corrow is not part of the Silent Ascendency and does not know what the 'special cargo' is or who is behind it.
@@ -46,6 +56,9 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Hesper Crane.md		false	Hesper Crane never met the real Velmont; she dealt only with Marrow wearing his face, through couriers and a password exchange.
 4. World Almanac/NPCs/Hesper Crane.md		false	Hesper Crane knows Vecna only as 'the Undying King.'
 4. World Almanac/NPCs/Hesper Crane.md	Midnight Covenant:The Hunt for Vecna/S11	false	Hesper Crane's ledger named the network's next contact in Duskferry, known only as 'the Tallyman.'
+4. World Almanac/NPCs/Hollis Varre.md		false	Hollis Varre was first mate of the Grey Heron.
+4. World Almanac/NPCs/Hollis Varre.md		false	Hollis Varre's log describes trees blooming where the current sings.
+4. World Almanac/NPCs/Hollis Varre.md		false	Hollis Varre has lived beside the wreck of the Grey Heron for sixty years.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:Curse of Strahd/S3	false	Strahd wants Ireena and has bitten her twice.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:Curse of Strahd/S3	false	Ireena's adoptive father had just died, and she wanted him buried before she left.
 4. World Almanac/NPCs/Ireena Kolyana (COS).md	Midnight Covenant:Curse of Strahd/S22	false	Tatyana is an early reincarnation of Ireena.
@@ -56,12 +69,16 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Vecna speaks to Izek through the Hand, and Izek obeys out of debt, not compulsion.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	The amber under Izek's skin is the same Eludrax soul-craft as the Amber Wardens' conduits and Marrow's graft.
 4. World Almanac/NPCs/Izek Strazni (COS).md		false	Izek knows what the casked distillate leaving Greyfen Hollow is for.
+4. World Almanac/NPCs/Izek Strazni (COS).md		false	Izek remembers Vecna sending Silent Ascendency agents ahead to the Great Library, to take something there before anyone else could read it.
 4. World Almanac/NPCs/Izek Strazni (COS).md	Midnight Covenant:The Hunt for Vecna/S15	false	Redgrave cut Izek's fiendish arm off with the Sunsword, and the severed arm carried Izek, Redgrave, and Yevelda into Limbo.
 4. World Almanac/NPCs/Izek Strazni (COS).md	Midnight Covenant:The Hunt for Vecna/S15	false	In Limbo, Redgrave remade Izek's body and stripped away everything demonic; Izek is fully human.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	Midnight Covenant:Curse of Strahd/S11	false	Fiona Wachter openly admitted her allegiance to Strahd.
 4. World Almanac/NPCs/Lady Fiona Wachter (COS).md	Midnight Covenant:Curse of Strahd/S11	false	Fiona Wachter wanted to rule Vallaki, saying the town needed a new direction away from the Vallakovichs.
 4. World Almanac/NPCs/Lord Caldris Velmont.md	Midnight Covenant:The Hunt for Vecna/S9	false	The Silent Ascendency captured Velmont and took over his magic-item smuggling operation.
 4. World Almanac/NPCs/Lord Caldris Velmont.md		false	Velmont built the smuggling ring himself, years before the Ascendency seized it.
+4. World Almanac/NPCs/Lord Thistlewane.md		false	Lord Thistlewane struck a bargain with Wenna Ashby of Greenfall three hundred years ago.
+4. World Almanac/NPCs/Lord Thistlewane.md		false	Lord Thistlewane's bargain holds an exception for whatever he names his own.
+4. World Almanac/NPCs/Lord Thistlewane.md		false	Lord Thistlewane cannot be rid of the iron sentinel until his old bargain is settled.
 4. World Almanac/NPCs/Madam Eva (COS).md	Midnight Covenant:Curse of Strahd/S4	false	Madam Eva knows things about the party's pasts that she has no ordinary way of knowing.
 4. World Almanac/NPCs/Marrow.md		true	Marrow carries a soul-graft, the Marrow-rite, built from the same Eludrax soul-craft as the Amber Wardens, which lets it borrow a disguise target's trained reflexes and muscle memory.
 4. World Almanac/NPCs/Marrow.md		true	The ambush on Roark and Lyssandra was opportunistic: the Ascendency had no advance knowledge of Corwin Vantor's detection device.
@@ -73,14 +90,26 @@ entity	learned_by	locked	text
 4. World Almanac/NPCs/Marrow.md		false	Marrow took Lyssandra for her illusion mastery, earmarked for future ward-work.
 4. World Almanac/NPCs/Marrow.md		false	Marrow knew Vecna only by title: the Whispered One, God of Secrets, the Undying King.
 4. World Almanac/NPCs/Martin Thricefold.md	Midnight Covenant:The Hunt for Vecna/S5	false	Martin Thricefold is a follower of the god who is Roark's father.
+4. World Almanac/NPCs/Martin Thricefold.md		false	Martin's madness comes from what he learned studying the gods, especially the Trickster God.
+4. World Almanac/NPCs/Martin Thricefold.md		false	Off the Material Plane, Martin's madness deepens the longer he stays and the nearer he comes to Lygarheim.
+4. World Almanac/NPCs/Martin Thricefold.md		false	Off the Material Plane, Martin's two-faced coin turns to point toward Lygarheim, the Trickster God's realm.
+4. World Almanac/NPCs/Martin Thricefold.md		false	Only Vargrim, in Lygarheim, can heal the lasting scars on Martin's mind.
 4. World Almanac/NPCs/Milivoj (COS).md	Midnight Covenant:Curse of Strahd/S6	false	Milivoj knew that St. Andral's stolen bones had been taken to Henrik van der Voort's coffin shop.
 4. World Almanac/NPCs/Naerissa.md	Midnight Covenant:The Hunt for Vecna/S12	false	Naerissa does not know whether Faerah's sister survived; she knows only that the sister did not leave with them.
 4. World Almanac/NPCs/Naerissa.md	Midnight Covenant:The Hunt for Vecna/S12	false	The larger Unbroken Circle congregation lives in the Greenfall wilds.
+4. World Almanac/NPCs/Ondrel.md		false	Ondrel will trade guidance for anything she has never seen before.
+4. World Almanac/NPCs/Ondrel.md		false	Ondrel knows the singing current that leads to Saffir's Drowned Grove.
 4. World Almanac/NPCs/Ostwin Reyes.md		false	Reyes falsifies or omits manifest entries for 'special cargo' shipments in exchange for payment.
 4. World Almanac/NPCs/Ostwin Reyes.md	Midnight Covenant:The Hunt for Vecna/S12	false	Reyes knows the shipments' onward route toward Greyfen Hollow, but not what happens there.
 4. World Almanac/NPCs/Ostwin Reyes.md	Midnight Covenant:The Hunt for Vecna/S12	false	Ostwin Reyes is the Tallyman, the Silent Ascendency's contact in Duskferry.
 4. World Almanac/NPCs/Professor Gousse Windcaller.md	Midnight Covenant:The Hunt for Vecna/S15	false	Professor Gousse agreed to investigate the green pool beneath Greyfen Hollow.
+4. World Almanac/NPCs/Quintal.md		false	Quintal is a modron auditor at the Index.
+4. World Almanac/NPCs/Quintal.md		false	A modron cannot rule on an exception to its own law.
+4. World Almanac/NPCs/Quintal.md		false	Quintal recorded the last visitor before the freeze but cannot describe their face.
 4. World Almanac/NPCs/Rictavio (COS).md	Midnight Covenant:Curse of Strahd/S14	false	Rictavio killed Yan, a Vistani whose preserved head was kept in the tower.
+4. World Almanac/NPCs/Saffir of the Tenfold Tide.md		false	Saffir of the Tenfold Tide collects curiosities from every plane.
+4. World Almanac/NPCs/Saffir of the Tenfold Tide.md		false	Saffir keeps a living surface sailor beside a wreck as part of his collection.
+4. World Almanac/NPCs/Saffir of the Tenfold Tide.md		false	A marid will bargain for novelty and pride sooner than for gold.
 4. World Almanac/NPCs/Savid (COS).md	Midnight Covenant:Curse of Strahd/S17	false	A ghost killed Savid while he searched for a lost Vistani girl.
 4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	Midnight Covenant:Curse of Strahd/S17	false	Redgrave was once Godfrey Gwilym, a knight of the Order of the Silver Dragon.
 4. World Almanac/NPCs/Sir Godfrey Gwilym (COS).md	Midnight Covenant:Curse of Strahd/S17	false	Godfrey's close friend Emeric left to investigate a danger, Eludrax; Godfrey followed him and fought Eludrax.
@@ -131,6 +160,18 @@ entity	learned_by	locked	text
 4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:Curse of Strahd/S20	false	Strahd once visited the Amber Temple.
 4. World Almanac/Places of Interest/The Amber Temple.md	Midnight Covenant:Curse of Strahd/S20	false	The amber stones behind the temple's riddle-locked doors each hold a dark entity or force.
 4. World Almanac/Places of Interest/The Cinderworks.md		false	The wagon the party turned off its route in HfV S10 was bound for The Cinderworks.
+4. World Almanac/Places of Interest/The Coral Spire.md		false	Reaching the Coral Spire ends the pressure and vertigo of open water.
+4. World Almanac/Places of Interest/The Coral Spire.md		false	The Coralkin keep a watch-post at the Coral Spire on behalf of the marids.
+4. World Almanac/Places of Interest/The Drowned Grove.md		false	A grove of fey trees stands in full bloom on the floor of the Plane of Water.
+4. World Almanac/Places of Interest/The Drowned Grove.md		false	The current around the Drowned Grove sings.
+4. World Almanac/Places of Interest/The Drowned Grove.md		false	The marid Saffir of the Tenfold Tide counts the Drowned Grove among his collection.
+4. World Almanac/Places of Interest/The Index.md		false	The Index keeps a brass plate for every written work.
+4. World Almanac/Places of Interest/The Index.md		false	An entry in the Index has been cut out, and the hall has frozen around the gap.
+4. World Almanac/Places of Interest/The Index.md		false	The last slot in the Index points to a place outside every plane.
+4. World Almanac/Places of Interest/The Index.md		false	A robed figure whose face no modron recorded correctly was the last visitor before the Index froze.
+4. World Almanac/Places of Interest/The Sentinel's Glade.md		false	The standing stone in the Sentinel's Glade carries the full terms of an old bargain.
+4. World Almanac/Places of Interest/The Sentinel's Glade.md		false	The iron sentinel in the glade will leave only when the bargain it guards is settled.
+4. World Almanac/Places of Interest/The Sentinel's Glade.md		false	Lord Thistlewane of the Gloaming Court is one party to the bargain kept in the glade.
 4. World Almanac/Places of Interest/The Umbral Athenaeum.md	Midnight Covenant:The Hunt for Vecna/S3	false	A corrupted teleportation circle inside the Athenaeum threw the party into the kidnappers' headquarters instead of after them.
 4. World Almanac/Places of Interest/The Umbral Athenaeum.md	Midnight Covenant:The Hunt for Vecna/S4	false	Enchanted objects stolen from the Umbral Athenaeum were being smuggled across Bruokdon.
 4. World Almanac/Places of Interest/The Wizard of Wines.md	Midnight Covenant:Curse of Strahd/S27	false	Dark druids took over the winery, and blights rose from the ground around it.
@@ -138,12 +179,28 @@ entity	learned_by	locked	text
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:Curse of Strahd/S12	false	An abandoned, colourful wagon full of monster-hunting gear stood outside the tower.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:Curse of Strahd/S14	false	The tower's former owner, Khazan, was trapped and driven mad in a grim dimension behind a hidden door until the party defeated him.
 4. World Almanac/Places of Interest/Van Richten's Tower.md	Midnight Covenant:Curse of Strahd/S23	false	While the party was away, the tower was left in smoking ruin.
+4. World Almanac/Places of Interest/Wreckwater Coast.md		false	Ships lost off the Wreckwater Coast leave no wreckage, not even a spar.
+4. World Almanac/Places of Interest/Wreckwater Coast.md		false	The Grey Heron vanished off the Wreckwater Coast sixty years ago with all hands.
+4. World Almanac/Places of Interest/Wreckwater Coast.md		false	On some nights the sea off the Wreckwater Coast goes still and glows from below.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:Curse of Strahd/S19	false	More wildlings like Karina are at Yester Hill.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:Curse of Strahd/S28	false	The dark druids planned a ritual on top of Yester Hill.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:Curse of Strahd/S29	false	The Gulthias Tree stands among standing stones at the crown of Yester Hill.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:Curse of Strahd/S29	false	The dark druids called up the Gulthias Avatar, a towering horror of blighted wood, and the party cut it down.
 4. World Almanac/Places of Interest/Yester Hill.md	Midnight Covenant:Curse of Strahd/S29	false	The vines of the Gulthias Tree seize those who come near and drag them in.
+4. World Almanac/Planes/Feywild.md		false	In the Feywild a bargain binds by its exact wording and nothing else.
+4. World Almanac/Planes/Feywild.md		false	Mab, Queen of Air and Darkness, never breaks a bargain struck on her ground.
+4. World Almanac/Planes/Feywild.md		false	An iron sentinel has stood unmoving in a Feywild glade for centuries, guarding an unkept bargain.
 4. World Almanac/Planes/Limbo.md	Midnight Covenant:The Hunt for Vecna/S15	false	In Limbo, reality exists only through force of will.
+4. World Almanac/Planes/Lygarheim.md		false	Lygarheim is the realm of the Trickster God, Vargrim the Splitmask.
+4. World Almanac/Planes/Lygarheim.md		false	A door into Lygarheim opens wherever something on a plane is not what it seems, but never on the Material Plane.
+4. World Almanac/Planes/Lygarheim.md		false	Vargrim can open a door out of Lygarheim to any place, the Material Plane included.
+4. World Almanac/Planes/Lygarheim.md		false	In Lygarheim, Vargrim can speak and bargain freely, but he still cannot act against Vecna himself.
+4. World Almanac/Planes/Mechanus.md		false	On Mechanus, every blow lands with exactly its measured force.
+4. World Almanac/Planes/Mechanus.md		false	Those who rest on Mechanus risk waking with their own will bent toward its order.
+4. World Almanac/Planes/Mechanus.md		false	The modrons keep the Index, a tally of every written work, on Mechanus.
+4. World Almanac/Planes/Plane of Water.md		false	The Plane of Water has no surface and no sky; light arrives from everywhere at once.
+4. World Almanac/Planes/Plane of Water.md		false	Coralkin, aquatic folk loyal to the marids, guide travelers who offer them something new from the surface.
+4. World Almanac/Planes/Plane of Water.md		false	Ships lost off the Wreckwater Coast have been carried whole into the Plane of Water.
 4. World Almanac/Regions/Barovia.md	Midnight Covenant:Curse of Strahd/S13	false	Many Barovians have no souls; souls in Barovia are reborn into new bodies.
 4. World Almanac/Regions/Barovia.md	Midnight Covenant:Curse of Strahd/S34	false	With Strahd destroyed, the fog that had bound Barovia for centuries lifted.
 4. World Almanac/Settlements/Bruokdon.md	Midnight Covenant:The Hunt for Vecna/S1	false	Bruokdon lies a couple of days' travel northeast of Thornmere.

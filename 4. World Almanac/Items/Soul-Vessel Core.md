@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Soul-Vessel Core.png
 gist: "An inert, half-formed soul-vessel core from a locked crate at the Cinderworks (HfV S11); the party has not identified it."
 summary: ""
 revealed: {}

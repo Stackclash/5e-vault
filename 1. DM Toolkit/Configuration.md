@@ -995,6 +995,11 @@ note_fields:
     - field: level_range
       input: text
       tab: infobox
+    - field: arc
+      input: suggester
+      tab: infobox
+      source: "#quest"
+      label: Arc
     - field: site_slug
       input: text
       tab: infobox

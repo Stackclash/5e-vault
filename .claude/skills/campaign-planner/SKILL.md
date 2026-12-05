@@ -18,7 +18,7 @@ The plan is a living forecast. Play overrules it. This skill keeps the plan writ
 | PC threads | quest note with `pcs` set, or the bible's Character Tie-Ins | — |
 | Truths not yet revealed | `facts` on the entity they concern | `locked: true` once the DM finalizes them |
 
-Resolve the active campaign from `1. DM Toolkit/Configuration.md`; read its `status` and `level_range`. Schemas: `vault-note` skill, `references/campaign-schemas.md`.
+Resolve the active campaign from `1. DM Toolkit/Configuration.md`; read its `status`, `level_range`, and `arc` (the root of its arc tree). Schemas: `vault-note` skill, `references/campaign-schemas.md`.
 
 ## Planning principles
 

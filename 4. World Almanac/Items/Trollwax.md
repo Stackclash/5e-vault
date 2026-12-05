@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Trollwax.png
 gist: "Tacky, foul-tasting wax from the HfV S7 warehouse haul; whatever tastes it may never want to again."
 summary: "A pot of trollwax the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7)."
 revealed:

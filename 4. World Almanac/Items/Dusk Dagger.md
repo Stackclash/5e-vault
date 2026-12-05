@@ -6,7 +6,8 @@ location: ""
 rarity: "rare"
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Dusk Dagger.png
 gist: "A dusk dagger found with the Feeblemind papers under Velmont's house (HfV S9); Roark has it, unidentified."
 summary: ""
 revealed: {}

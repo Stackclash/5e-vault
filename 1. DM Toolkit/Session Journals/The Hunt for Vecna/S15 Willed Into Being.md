@@ -34,10 +34,7 @@ npcs:
   - "[[4. World Almanac/NPCs/Professor Gousse Windcaller.md|Professor Gousse Windcaller]]"
 quests:
   - "[[3. The Party/Quests/The Second Ledger.md|The Second Ledger]]"
-items:
-  - "[[4. World Almanac/Items/Sunsword.md|Sunsword]]"
-  - "[[4. World Almanac/Items/Lyssandra's Pendant.md|Lyssandra's Pendant]]"
-  - "[[4. World Almanac/Items/The Hand of Vecna.md|The Hand of Vecna]]"
+items: []
 factions:
   - "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
 wrapped: true
@@ -105,6 +102,8 @@ await dv.view('views/learnedThisSession', {current: dv.current()})
 
 ## Errata
 - 2026-11-29: Renumbered from S49 to S15: The Hunt for Vecna numbers its sessions from S1 (DM). Nothing about the session changed.
+- 2026-12-05: Removed the Sunsword (acquired in CoS S20), Lyssandra's Pendant (given to Roark before this session), and the Hand of Vecna (not taken by the party) from `items`: the ledger lists only items newly acquired that session (DM).
+- 2026-12-05: Two of the six containment glyph-stones around the pool were destroyed during the fight (DM).
 
 ```meta-bind-button
 label: Edit all

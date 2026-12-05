@@ -27,11 +27,21 @@ facts:
   - text: Days before Velmont's rescue, the Silent Ascendency grew excited and sharply increased the flow of smuggled magic items.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S9 The Two Lord Velmonts.md|S9 The Two Lord Velmonts]]"
-goals: ""
+goals: "Feed Vecna's ascension: harvest magical power into soul-vessels, take what it needs from the Great Library before anyone else can read it, and ready the World-Truth Working, all while keeping its leadership hidden from its own cells."
 resources: ""
 symbol: ""
 motto: ""
-clock: []
+clock:
+  - step: "Notice the silence: Greyfen Hollow stops reporting and the shipments from Bruokdon have dried up."
+    done: false
+  - step: "Burn the exposed links: silence or pull the Tallyman and abandon the Duskferry route."
+    done: false
+  - step: "Rebuild the harvest at a new site, and step up taking magic straight from the party (the HfV S8 escalation)."
+    done: false
+  - step: "Move the Great Library operation forward, so it finishes before the party can use the Well."
+    done: false
+  - step: "Bring the Library's yield and the remaining harvest to the casting site: the Working is ready."
+    done: false
 standing: {}
 renown: {}
 relationships: []

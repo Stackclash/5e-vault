@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Tome of Strahd.png
 gist: "Strahd's own history, written in his hand; the party found it in Van Richten's Tower (S12) and has been reading it chapter by chapter."
 summary: "Strahd's own history, written in his hand. Reading its chapters draws the reader into vivid memories of his life."
 revealed:

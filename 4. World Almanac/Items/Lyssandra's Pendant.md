@@ -6,7 +6,8 @@ location: ""
 rarity: "uncommon"
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Lyssandra's Pendant.png
 gist: "A pendant from Lyssandra Veil that works like a sending stone, linking Roark to the Umbral Athenaeum."
 summary: "A pendant Mistress Lyssandra Veil gave Roark. Through it he can send word to the Umbral Athenaeum, as he did from Greyfen Hollow (HfV S15)."
 revealed:

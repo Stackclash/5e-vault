@@ -39,7 +39,40 @@ description: >-
 steps:
   - text: >-
       Velmont proposes the plan: resume being "Lord Velmont" to the wider network, with the party as his escort, to find out where the Ascendency's shipments actually go.
+    completed:
+      Midnight Covenant: true
+    status: played
+    outcome: "The party chose Velmont's play over Gousse's planar route and traced the trail to the Cinderworks ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 The Cinderworks Job.md|S11 The Cinderworks Job]])."
+  - text: >-
+      Walk into the Cinderworks as Velmont's escort and get past Hesper Crane.
+    completed:
+      Midnight Covenant: true
+    status: played
+    outcome: "A fight broke out; the party captured the workers and Crane, who gave up the Tallyman and his code phrase. The loft office held the stockpile and an inert amber-cored soul-vessel core ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S11 The Cinderworks Job.md|S11 The Cinderworks Job]])."
+  - text: >-
+      Find the Tallyman at Duskferry and learn where the goods go.
+    completed:
+      Midnight Covenant: true
+    status: played
+    outcome: "At the Guildhall Roost the party found the Tallyman with Crane's code phrase, talked him into a manifest, and learned the goods go to Greyfen Hollow. Faerah met Naerissa's dusk elves at Eilistraee's shrine on the layover ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S12 Duskferry.md|S12 Duskferry]])."
+  - text: >-
+      Reach Greyfen Hollow and break the pipeline's endpoint.
+    completed:
+      Midnight Covenant: true
+    status: played
+    outcome: "The party fought down into the caves, found the melt-down works and the green pool, and defeated Izek. Redgrave smashed the feed pipes and cut off the Hand of Vecna, which escaped back to Vecna; Redgrave remade Izek human in Limbo; Roark smashed the dormant Wardens. The Council arrived and Gousse agreed to investigate the pool ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S13 Beneath Greyfen Hollow.md|S13]], [[1. DM Toolkit/Session Journals/The Hunt for Vecna/S14 An Old Face in the Dark.md|S14]], [[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]])."
+  - text: >-
+      Gousse's investigation of the green pool: what it was feeding, and where its energy went.
+    completed:
+      Midnight Covenant: false
     status: planned
+    outcome: ""
+  - text: >-
+      Velmont's endgame: with the Ascendency's grip on the ring broken, he quietly moves to reclaim it for himself.
+    completed:
+      Midnight Covenant: false
+    status: planned
+    outcome: ""
 npcs:
   - name: "[[Lord Caldris Velmont]]"
     description: Proposes and leads the ruse. Genuinely wants the Ascendency hurt; not above quietly serving himself if the chance costs him nothing.
@@ -152,6 +185,9 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > ### Quest Hooks
 > > - Velmont wants revenge on the network that captured, replaced, and discarded him.
 > > - The Ascendency's shipment network above Bruokdon is still untouched and still moving stolen magic items toward Vecna's ascension.
+> >
+> > ## Plan Changelog
+> > - 2026-12-05 (after S15): backfilled steps for HfV S11–S15 as played (Cinderworks, Duskferry, Greyfen Hollow); added planned steps for Gousse's green-pool investigation and Velmont's endgame. Quest stays active while both are live (DM review).
 
 ```meta-bind-button
 label: ""

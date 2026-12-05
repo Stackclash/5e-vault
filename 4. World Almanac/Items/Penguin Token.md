@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Penguin Token.png
 gist: "Wooden token from the HfV S7 warehouse haul that summons an 80 lb emperor penguin for a minute."
 summary: "A penguin token the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7)."
 revealed:

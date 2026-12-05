@@ -3,12 +3,12 @@ obsidianUIMode: preview
 worlds:
   - "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 mechanics: ""
-title: ""
+title: "Vargrim the Splitmask"
 symbol: ""
 alignment: ""
 domains: []
 images: []
-gist: "Roark Battleborn's father, bound by the gods' non-interference compact; he wants Roark as his mortal agent."
+gist: "Vargrim the Splitmask, Roark Battleborn's father, bound by the gods' non-interference compact; he wants Roark as his mortal agent. Realm: Lygarheim."
 summary: "The god who is Roark Battleborn's father."
 revealed:
   Midnight Covenant: true
@@ -21,7 +21,13 @@ facts:
   - text: Bound by the gods' ancient non-interference compact, the Trickster God seeks Roark Battleborn's help as his mortal agent.
     learned: {}
     locked: true
-relationships: []
+  - text: The Trickster God's name is Vargrim the Splitmask.
+    learned: {}
+    rumor: false
+relationships:
+  - target: "[[4. World Almanac/Planes/Lygarheim.md|Lygarheim]]"
+    type: home
+    note: his realm; no door into it opens on the Material Plane
 aliases: []
 tags:
   - story-deity
@@ -91,6 +97,11 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
+> > ### Vargrim and Martin
+> > [[Martin Thricefold]]'s mind is so full of Vargrim that, off the Material Plane, it resonates with [[Lygarheim]] and his coin points there. It is the loophole the compact allows: Vargrim leads no one; a mortal chose to carry him. See Martin's fray track.
+> >
+> > ## Plan Changelog
+> > - 2026-12-05: Named Vargrim the Splitmask, with his realm, Lygarheim (DM). The note's filename is unchanged.
 
 ```meta-bind-button
 label: Edit DM Notes

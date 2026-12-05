@@ -6,7 +6,8 @@ location: ""
 rarity: "rare"
 attunement: true
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Gulthias Staff.png
 gist: "The blighted staff taken from the Gulthias Tree on Yester Hill (S29)."
 summary: "A staff the party recovered from the base of the Gulthias Tree on Yester Hill."
 revealed:

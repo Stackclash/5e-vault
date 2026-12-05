@@ -28,8 +28,7 @@ party_present:
 npcs:
   - "[[4. World Almanac/NPCs/Savid (COS).md|Savid (COS)]]"
 quests: []
-items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
+items: []
 factions: []
 wrapped: true
 publish: true
@@ -81,6 +80,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - After eating the body of [[Savid]] the bird begins to cross the bridge and Redgrave creates a whirlwind of snow to trap it
 - [[Seluvis Felo'melorn]] gets trapped with the bird and begins to barge it with punches, one of which brakes it's talon
 - The giant bird decides they are not worth the trouble and flies away
+
+## Errata
+- 2026-12-05: Removed the Tome of Strahd, acquired in S12, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all

@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Yester Hill Axe.png
 gist: "The thorn-handled hand axe Yevelda bought at Grate Axpectations in Krezk (S26)."
 summary: "A hand axe with thorns along its handle, which Yevelda bought at Grate Axpectations in Krezk."
 revealed:

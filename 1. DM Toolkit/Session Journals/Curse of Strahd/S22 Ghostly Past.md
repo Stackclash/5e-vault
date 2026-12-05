@@ -29,7 +29,6 @@ npcs:
   - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
 items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
   - "[[5. Mechanics/Items/Helm Of The Minotaur (HHHVI).md|Helm Of The Minotaur (HHHVI)]]"
   - "[[5. Mechanics/Items/Amulet Of Health.md|Amulet Of Health]]"
 factions: []
@@ -82,6 +81,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 - The party makes it's way back to their horses and cart
 - They decrypt and read 2 chapters in the Tome of Strahd
 - The party makes its way back to the [[Ruins of Berez]] and watches the drama play out in the night
+
+## Errata
+- 2026-12-05: Removed the Tome of Strahd, acquired in S12, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all

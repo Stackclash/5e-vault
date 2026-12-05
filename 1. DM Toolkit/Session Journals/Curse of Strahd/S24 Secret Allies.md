@@ -25,9 +25,7 @@ party_present:
 npcs:
   - "[[4. World Almanac/NPCs/Urwin Martikov (COS).md|Urwin Martikov (COS)]]"
 quests: []
-items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
-  - "[[5. Mechanics/Items/Eyes Of Minute Seeing.md|Eyes Of Minute Seeing]]"
+items: []
 factions:
   - "[[4. World Almanac/Factions/Keepers of the Feather.md|Keepers of the Feather]]"
 wrapped: true
@@ -87,6 +85,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 [[Marin]]
 [[Faerah Duskrane]]
 [[Yevelda Ovak ]]
+
+## Errata
+- 2026-12-05: Removed the Tome of Strahd and the Eyes of Minute Seeing, both acquired in S12, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all

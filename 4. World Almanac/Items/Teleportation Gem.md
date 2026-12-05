@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Teleportation Gem.png
 gist: "A gem keyed to Strahd's teleportation network; dead since Castle Ravenloft fell."
 summary: "A gem keyed to a teleportation network; with Victor's notes, it carried the party out of the Amber Temple to the Tsolenka Pass."
 revealed:

@@ -6,7 +6,8 @@ location: ""
 rarity: ""
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Book of Epic Boredom.png
 gist: "Book from the HfV S7 warehouse haul so dull that reading it forces a save against sleep."
 summary: "A book of epic boredom the party kept from the smugglers' haul in the Bruokdon warehouse (HfV S7)."
 revealed:

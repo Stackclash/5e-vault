@@ -18,7 +18,7 @@ Turn what happened into canon, with the DM approving every line. Draft first, wr
 Deliver everything below in a single reply, every line numbered, so it can be answered in one pass.
 
 1. **Journal draft.** Title, `summary` (player-facing, read aloud, zero DM-only content), body sections in the template's layout (recap, what happened; `## Errata` only after wrap), `date`, `fc-date`, `fc-end`, `prep_notes`, `party_level`, and `spotlight` (PCs who drove the session, each with an evidence line; every one must be in `party_present`). Put what you cannot know in a short question list; never guess dates. Advancing time is a DM action (Advance Time on the Session Dashboard moves Calendarium and rolls the party region's `weather`); the wrap reads the result: propose `fc-end` from Calendarium's current date if it is past `fc-date`, and cite rolled weather from the region's `weather` map only as context, never as a fact to learn.
-2. **Ledger.** `party_present`, `locations`, `npcs`, `quests`, `items`, `factions`, each entry with the note line it came from.
+2. **Ledger.** `party_present`, `locations`, `npcs`, `quests`, `items`, `factions`, each entry with the note line it came from. `items` lists only items the party newly acquired this session (looted, bought, given, claimed); an item merely seen, or one acquired earlier and used again, stays out of the ledger.
 3. **New entities.** Names with no note: create (which type), alias to an existing note, or skip. Nameless one-off characters are skipped by default and stay in the journal.
 4. **Reveals.**
    - Entities to mark `revealed`, each with a proposed `summary` and `reveal` list. Entities in the ledger you recommend holding back (`revealed: false`), with the reason.

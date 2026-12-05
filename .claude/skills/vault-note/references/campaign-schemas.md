@@ -53,11 +53,11 @@ fc-end: 973-2-31
 fc-category: Session
 timelines: [HFV]              # the campaign's timeline (Curse of Strahd: COS, The Hunt for Vecna: HFV)
 aat-render-enabled: true
-party_present: []             # ledger arrays: links to what was actually encountered
+party_present: []             # ledger arrays: links to what was actually encountered (items: newly acquired)
 locations: []
 npcs: []
 quests: []
-items: []                     # story-item notes or 5. Mechanics items
+items: []                     # items newly acquired this session: story-item notes or 5. Mechanics items
 factions: []
 party_level: 5                # for encounter tuning and recaps
 spotlight: []                 # links to PCs whose story moved
@@ -74,7 +74,7 @@ Body headings: `## Session Overview`, `## Key Learnings`, `## Items Of Importanc
 
 ## Campaign — `campaign`
 
-`party`, `world`, `summary` (player-safe premise), `site_slug`, `status` (Configuration.enums.campaign_statuses), `level_range` (e.g. "3–12"). The body is the campaign bible and is DM-only in whole. Exception: agents may draft or edit the campaign `summary` without a proposal line when the work calls for it (DM, 2026-11-16); it stays player-safe. It carries `## Plan Changelog`.
+`party`, `world`, `summary` (player-safe premise), `site_slug`, `status` (Configuration.enums.campaign_statuses), `level_range` (e.g. "3–12"). `arc` links the campaign's root arc (a quest note, `kind: arc`, no `parent`); the roadmap on the campaign note and the Session Dashboard walk the arc tree down from it (DM, 2026-12-05). The body is the campaign bible and is DM-only in whole. Exception: agents may draft or edit the campaign `summary` without a proposal line when the work calls for it (DM, 2026-11-16); it stays player-safe. It carries `## Plan Changelog`.
 
 One note per campaign; several may share a party. A finished campaign has `status: finished`; its journals and preps stay in its own folders. Lint `journal-folder-campaign` and `prep-folder-campaign` check that each folder names a campaign note with the journal's party. A campaign belongs to one party: two parties running the same module get two campaign notes (and folders, and `site_slug`s), e.g. `Curse of Strahd (<Party>)` (DM, 2026-11-29; lint `site-slug-duplicate`).
 

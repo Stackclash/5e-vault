@@ -4,6 +4,7 @@ party: "[[3. The Party/Parties/Midnight Covenant.md|Midnight Covenant]]"
 world: "[[4. World Almanac/Worlds/Eldoria.md|Eldoria]]"
 status: finished
 level_range: "1–10"
+arc: ""
 summary: "Swallowed by a sinister fog, the Midnight Covenant found themselves trapped in Barovia, a land of endless mist ruled by the vampire lord Strahd von Zarovich. From the haunted halls of the Death House to the streets of Vallaki and the towers of Castle Ravenloft, they gathered the treasures a Vistani reading foretold, stood with the folk who still resisted, and struck Strahd down on his own wedding day. With his death the mists that had bound Barovia for centuries finally lifted, but as Ravenloft fell, a voice from distant Mount Ghakis thanked them for setting it free, and gave its name: Vecna."
 site_slug: "curse-of-strahd"
 tags:
@@ -19,6 +20,7 @@ tags:
 > **World** | `INPUT[suggester(optionQuery(#world)):world]` |
 > **Status** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'status'})` |
 > **Level range** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'level_range'})` |
+> **Arc** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'arc'})` |
 > **Site slug** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'site_slug'})` |
 > ###### Now
 > `$=await dv.view('views/campaignNow', {current: dv.current()})`

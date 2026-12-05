@@ -6,7 +6,8 @@ location: ""
 rarity: "legendary"
 attunement: true
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Holy Symbol of Ravenkind.png
 gist: "The sun-bright amulet of the Fortunes of Ravenloft; Redgrave used it to hold Strahd for the stake (S33)."
 summary: "A holy amulet whose light froze Strahd in place in his brother's tomb, so Redgrave could drive a stake through his heart."
 revealed:

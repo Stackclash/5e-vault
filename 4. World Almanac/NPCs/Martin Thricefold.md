@@ -3,8 +3,8 @@ obsidianUIMode: preview
 statblock: inline
 location: "[[4. World Almanac/Settlements/Bruokdon.md|Bruokdon]]"
 condition: healthy
-gist: "Disgraced half-elf historian and the Trickster God's agent, protecting Roark and tracking how knowledge of Vecna changes; met HfV S5."
-summary: "A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion. Kidnappers disguised as guards took him; the party freed him from their hideout. Roark had heard he might know where his father is."
+gist: Mad, drunken half-elf historian and the Trickster God's agent; unreliable but sometimes lucid. Protects Roark, tracks Vecna's erasure; met HfV S5. Off the Material he frays, and his coin dowses toward Lygarheim.
+summary: A cloaked old man the party found poring over the Umbral Athenaeum's books behind an illusion, later freed from the kidnappers who took him. Roark had heard he might know where his father is. He is a rambling, half-mad drunk, though now and then he speaks with startling clarity.
 revealed:
   Midnight Covenant: true
 reveal: {}
@@ -12,10 +12,21 @@ facts:
   - text: Martin Thricefold is a follower of the god who is Roark's father.
     learned:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S5 The Freeing of Martin Thricefold.md|S5 The Freeing of Martin Thricefold]]"
+  - text: Martin's madness comes from what he learned studying the gods, especially the Trickster God.
+    learned: {}
+  - text: Off the Material Plane, Martin's madness deepens the longer he stays and the nearer he comes to Lygarheim.
+    learned: {}
+  - text: Off the Material Plane, Martin's two-faced coin turns to point toward Lygarheim, the Trickster God's realm.
+    learned: {}
+  - text: Only Vargrim, in Lygarheim, can heal the lasting scars on Martin's mind.
+    learned: {}
+    rumor: false
 images:
-  - z_Assets/PlaceholderImage.png
+  - z_Assets/NPCs/Martin Thricefold.png
 relationships:
-  - { target: "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]", type: ally, note: protects him until his lineage matters }
+  - target: "[[3. The Party/Players/Roark Battleborn.md|Roark Battleborn]]"
+    type: ally
+    note: protects him until his lineage matters
   - target: "[[4. World Almanac/Deities/The Trickster God.md|The Trickster God]]"
     type: worships
     note: acts as the god's indirect agent
@@ -30,20 +41,21 @@ gender: male
 age: 62
 alignment: Chaotic Good
 occupation: []
-personality: Quick-witted, paranoid, and deeply curious. Martin rarely answers a question directly if a riddle would do instead.˜
+personality: Rambling, paranoid, and half-mad. He answers in riddles or nonsense, laughs at jokes no one else hears, and lurches from slurred despair to sudden, piercing clarity. When he is lucid his knowledge is sound and worth trusting, but no one, Martin included, can tell when that will be.
 ideal: Truth must never become rigid. The world needs uncertainty, trickery, and mystery to remain free.
 bond: Devoted to Roark’s father and believes protecting Roark is part of a divine task given to him years ago.
-flaw: His paranoia makes him distrustful of institutions and slow to trust allies.
+flaw: Decades spent studying the gods, the Trickster God above all, have worn his mind down. Drink is the only thing that quiets what he has learned. His paranoia makes him distrust institutions and anyone who tries to help.
 goals: Discover why knowledge about Vecna is changing, Protect Roark until the truth of his lineage matters,Preserve forbidden knowledge before it disappears
 likes: riddles and wordplay, hidden doors, forgotten libraries, clever lies
 dislikes: authoritarian institutions, rigid rules, divination magic used for surveillance
-party_relationships: {}
+party_relationships:
+  Midnight Covenant: Ally
 description: |-
-  A thin, sharp-eyed half-elf with prematurely silver hair and deep lines around his eyes from years of sleepless study. His cloak is worn and patched in many places but carefully maintained, suggesting someone who has lived on the road or in hiding for a long time. Ink stains mark his fingertips and the cuffs of his sleeves, and small scraps of parchment poke from nearly every pocket of his cloak.
+  A gaunt half-elf with wild, prematurely silver hair, a scruff of silver stubble, and deep lines around bloodshot, red-rimmed eyes. His cloak is worn and patched in many places, stained with wine as well as ink, and he smells of cheap spirits. Ink stains mark his fingertips and the cuffs of his sleeves, small scraps of parchment poke from nearly every pocket of his cloak, and a battered flask is never out of reach.
 
-  Around his neck hangs a simple bronze coin engraved with the laughing mask of Roark’s father — a face split in two: one smiling, one grimacing. Martin constantly flips the coin across his knuckles when thinking.
+  Around his neck hangs a simple bronze coin engraved with the laughing mask of Roark’s father — a face split in two: one smiling, one grimacing. Martin constantly flips the coin across his knuckles, muttering to no one in particular.
 
-  Despite his age, his eyes move quickly, always scanning shelves, shadows, and doorways as if expecting someone to arrive at any moment.
+  His eyes dart and will not settle, flicking across shelves, shadows, and doorways as if expecting someone to arrive at any moment — until, without warning, they fix on a listener with unnerving lucidity.
 
   Several small scars on his hands suggest past encounters with magical traps or wards.
 history: |-
@@ -60,6 +72,8 @@ history: |-
   After the magical surge in Barovia, he began noticing the changes he feared most: books that once described Vecna as history were now describing him as myth.
 
   Fearing the truth might vanish entirely, Martin infiltrated the Umbral Athenaeum to research before the knowledge disappeared forever.
+
+  Every god he studied left a mark, but the Trickster God left the deepest. Knowledge of a deity built on contradiction and deception does not sit quietly in a mortal mind, and his thoughts have frayed around it. He drinks to dull it. Some days he is the brilliant scholar he once was; most days he is a raving drunk.
 secrets: ""
 ---
 > [!infobox]
@@ -174,9 +188,30 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > `BUTTON[edit-dm-notes]`
 > > ## DM Notes
 > > ### Hidden Details
+> > **Martin as dowsing rod.** Off the Material Plane his mind resonates with [[Lygarheim]], the realm of [[The Trickster God]] (Vargrim the Splitmask). His coin, [[The Splitmask Coin]], is the needle. The Well of Many Worlds reads him as a weak site, so its ripples drift toward him and away from the true crossing: an honest red herring, since he points at the realm, not the route. Following the pull is the players' choice, any time they are off the Material.
 > >
+> > **Fray (0–4).** +1 on each crossing to a new plane; +1 for each long rest off the Material. −1 for each week back on the Material.
+> >
+> > | Fray | Dowsing | Madness |
+> > |---|---|---|
+> > | 1 | The coin twitches toward seams | Sleepless, laughs at nothing |
+> > | 2 | The coin points steadily; he names things he cannot know | Short-term madness effects (DMG) |
+> > | 3 | He senses seams himself; the Well ripples toward him | Long-term madness; speaks in alternating true and false sentences |
+> > | 4 | Strong enough to serve as a seam himself, at a terrible price | Vargrim's voice breaks through him |
+> >
+> > **Scars.** Each long rest he finishes at fray 3 or higher: roll a d6; on a 1–2 he gains a scar from the indefinite madness table (DMG). Lowering fray does not remove scars. Only Vargrim, in Lygarheim, removes them, at a price that falls on Roark.
+> >
+> > **On Mechanus.** If he fails the plane's Imposing Order save, the god's voice goes quiet: fray does not rise from that long rest, and the coin stops pointing until he is himself again.
+> >
+> > **If left behind.** He gives Roark the coin, which keeps a faint pull. His fray still rises with the party's crossings; [[Professor Gousse Windcaller]] reports over the sending stone that Martin raves the names of planes the party is standing in.
+> >
+> > **Mab.** In the Feywild she offers a second bargain for Martin or the coin; see [[The Unbroken Oath]].
 > >
 > > ### General Notes
+> >
+> > ## Plan Changelog
+> > - 2026-12-05: Martin becomes a dowsing rod toward Lygarheim off the Material Plane, with a fray track; recoverable, but prolonged exposure leaves permanent scars (DM).
+> > - 2026-12-05: His coin now has its own note, [[The Splitmask Coin]] (DM).
 
 ```meta-bind-button
 label: ""

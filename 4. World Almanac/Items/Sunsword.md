@@ -6,7 +6,8 @@ location: ""
 rarity: "legendary"
 attunement: true
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Sunsword.png
 gist: "The radiant blade of the Fortunes of Ravenloft; Redgrave carries it."
 summary: "The radiant blade of the Fortunes of Ravenloft, carried by Redgrave. With it he cut the fiendish arm from Izek Strazni (HfV S15)."
 revealed:

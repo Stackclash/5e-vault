@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "char-gen": {
+      "type": "http",
+      "url": "https://api.char-gen.com/mcp"
+    }
+  }
+}

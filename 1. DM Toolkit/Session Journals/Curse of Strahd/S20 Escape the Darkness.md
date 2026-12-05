@@ -36,6 +36,7 @@ npcs:
 quests: []
 items:
   - "[[4. World Almanac/Items/Teleportation Gem.md|Teleportation Gem]]"
+  - "[[4. World Almanac/Items/Sunsword.md|Sunsword]]"
 factions: []
 wrapped: true
 publish: true

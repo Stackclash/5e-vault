@@ -32,6 +32,7 @@ party: <% JSON.stringify(data.party ?? "") %>
 world: <% JSON.stringify(data.world ?? "") %>
 status: planning
 level_range: ""
+arc: ""
 summary: ""
 site_slug: ""
 tags:
@@ -47,6 +48,7 @@ tags:
 > **World** | `INPUT[suggester(optionQuery(#world)):world]` |
 > **Status** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'status'})` |
 > **Level range** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'level_range'})` |
+> **Arc** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'arc'})` |
 > **Site slug** | `$=await dv.view('utils/noteFieldInput', {current: dv.current(), field: 'site_slug'})` |
 > ###### Now
 > `$=await dv.view('views/campaignNow', {current: dv.current()})`
@@ -62,6 +64,11 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 >
 > **Veils** (happens off-screen):
 > - 
+
+# Story Path
+```dataviewjs
+await dv.view('views/campaignRoadmap', {current: dv.current(), mode: 'path'})
+```
 
 # Premise
 

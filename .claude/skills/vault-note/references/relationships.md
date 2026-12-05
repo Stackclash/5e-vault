@@ -40,7 +40,7 @@ relationships:
 | Story item → who holds it / where it rests | item | `holder`, `location` |
 | Quest → NPCs | quest | `npcs: [{name, description}]` |
 | Quest → giver, places, items, factions, PCs, parent arc | quest | `giver`, `locations`, `items`, `factions`, `pcs`, `parent` |
-| Session → everything encountered | journal | `party_present`, `locations`, `npcs`, `quests`, `items`, `factions` |
+| Session → everything encountered (items: newly acquired) | journal | `party_present`, `locations`, `npcs`, `quests`, `items`, `factions` |
 | Faction → base | faction | `location` |
 | Faction ↔ faction | source faction | `relationships` |
 | PC → NPC or faction | the NPC or faction | `relationships` targeting the PC |

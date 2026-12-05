@@ -28,7 +28,6 @@ npcs:
   - "[[4. World Almanac/NPCs/Clovin Belview (COS).md|Clovin Belview (COS)]]"
 quests: []
 items:
-  - "[[4. World Almanac/Items/Teleportation Gem.md|Teleportation Gem]]"
   - "[[5. Mechanics/Items/Potion Of Healing.md|Potion Of Healing]]"
   - "[[5. Mechanics/Items/Potion Of Greater Healing.md|Potion Of Greater Healing]]"
 factions:
@@ -116,6 +115,9 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 
 
 ! NOTE: Make Item cards for spell scrolls and books and +1 spear for [[Yevelda Ovak]]
+
+## Errata
+- 2026-12-05: Removed the Teleportation Gem, acquired in S20, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all

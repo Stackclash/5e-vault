@@ -6,7 +6,8 @@ location: ""
 rarity: "uncommon"
 attunement: false
 curse: ""
-images: []
+images:
+  - z_Assets/Items/Khazan's Wand of Secrets.png
 gist: "A wand of secrets the party has carried since S13."
 summary: "A wand that appeared in the tower; it can reveal hidden things and reshape and repair the tower itself."
 revealed:

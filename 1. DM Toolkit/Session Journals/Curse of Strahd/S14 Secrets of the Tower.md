@@ -32,8 +32,7 @@ npcs:
   - "[[4. World Almanac/NPCs/Izek Strazni (COS).md|Izek Strazni (COS)]]"
   - "[[4. World Almanac/NPCs/Ireena Kolyana (COS).md|Ireena Kolyana (COS)]]"
 quests: []
-items:
-  - "[[4. World Almanac/Items/Khazan's Wand of Secrets.md|Khazan's Wand of Secrets]]"
+items: []
 factions: []
 wrapped: true
 publish: true
@@ -89,6 +88,7 @@ N/A
 
 ## Errata
 - 2026-11-17: After the party defeated Khazan in Van Richten's Tower, he was bound to Strahd in Castle Ravenloft. The party never encountered him in the castle, and with Castle Ravenloft destroyed he is gone (DM).
+- 2026-12-05: Removed Khazan's Wand of Secrets, acquired in S13, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all

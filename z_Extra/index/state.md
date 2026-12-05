@@ -1,4 +1,4 @@
-built: 2026-11-29T14:59:01.251Z
+built: 2026-12-05T20:43:47.775Z
 campaign: The Hunt for Vecna
 party: Midnight Covenant
 campaigns (party): Curse of Strahd S0–S34 finished; The Hunt for Vecna S1–S15 active
@@ -9,5 +9,5 @@ party location (from active PCs): Greyfen Hollow
 recent spotlight: The Hunt for Vecna S15: Redgrave, Roark Battleborn; The Hunt for Vecna S14: —; The Hunt for Vecna S13: —
 active quests: Act I - The World-Truth Working; The Hunt; The Second Ledger
 unfiled live-session logs: none
-counts: 192 entities, 1049 edges, 154 facts, 50 sessions
+counts: 212 entities, 1109 edges, 211 facts, 50 sessions
 legacy shapes still present: 0 (run lint.js for detail)

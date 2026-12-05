@@ -6,7 +6,8 @@ location: ""
 rarity: "artifact"
 attunement: true
 curse: ""
-images: []
+images:
+  - z_Assets/Items/The Hand of Vecna.png
 gist: "Vecna's severed hand, grafted to Izek Strazni as his fiend arm until Redgrave cut it off (HfV S15); it has escaped back to Vecna."
 summary: ""
 revealed:

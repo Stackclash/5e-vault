@@ -38,7 +38,6 @@ npcs:
   - "[[4. World Almanac/NPCs/Strahd Von Zarovich (COS).md|Strahd Von Zarovich (COS)]]"
 quests: []
 items:
-  - "[[4. World Almanac/Items/Tome of Strahd.md|Tome of Strahd]]"
   - "[[4. World Almanac/Items/Khazan's Wand of Secrets.md|Khazan's Wand of Secrets]]"
 factions:
   - "[[4. World Almanac/Factions/Order of the Silver Dragon.md|Order of the Silver Dragon]]"
@@ -98,6 +97,7 @@ await dv.view('views/entityHeader', {current: dv.current(), pronounced: false})
 
 ## Errata
 - 2026-11-18: Marin's pact to wake Yan's head, and learning that Rictavio killed him, happened in S14, not this session (DM).
+- 2026-12-05: Removed the Tome of Strahd, acquired in S12, from `items`: the ledger lists only items newly acquired that session (DM).
 
 ```meta-bind-button
 label: Edit all
