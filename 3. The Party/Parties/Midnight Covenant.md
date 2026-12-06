@@ -29,10 +29,10 @@ funds:
   cp: 0
   sp: 0
   ep: 0
-  gp: 0
+  gp: 600
   pp: 0
-site_slug: "midnight-covenant"
-summary: "Six adventurers bound by the mists of Barovia, who destroyed Strahd von Zarovich and now hunt the lich Vecna, whom his fall set free."
+site_slug: midnight-covenant
+summary: Six adventurers bound by the mists of Barovia, who destroyed Strahd von Zarovich and now hunt the lich Vecna, whom his fall set free.
 ---
 > [!infobox]
 > ###### Summary (player-safe)

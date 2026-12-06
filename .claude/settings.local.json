@@ -17,5 +17,9 @@
       "/Users/rcox/Projects/Personal/5e-vault/.claude/skills",
       "/Users/rcox/Projects/Personal/5e-vault/.claude"
     ]
-  }
+  },
+  "enabledMcpjsonServers": [
+    "char-gen"
+  ],
+  "enableAllProjectMcpServers": true
 }

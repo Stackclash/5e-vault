@@ -23,10 +23,10 @@ __export(main_exports, {
   default: () => ZoomMapPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian29 = require("obsidian");
+var import_obsidian30 = require("obsidian");
 
 // src/map.ts
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 
 // src/markerStore.ts
 var import_obsidian = require("obsidian");
@@ -40,6 +40,9 @@ function sanitizeMarkerFileDataForSave(data) {
   const deleted = sanitizeDeletedUndoEntries(out.deleted);
   delete out.image;
   delete out.deleted;
+  if (out.secondScreen) {
+    delete out.secondScreen.markerVisibilityMode;
+  }
   const du = (_b2 = (_a2 = out.measurement) == null ? void 0 : _a2.displayUnit) != null ? _b2 : "";
   if (out.measurement && du) {
     if (du === "auto-metric") out.measurement.displayUnit = "km";
@@ -228,7 +231,7 @@ var MarkerStore = class {
     new import_obsidian.Notice(`Created marker file: ${this.markersFilePath}`, 2500);
   }
   async load() {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
     const f = this.getFileByPath(this.markersFilePath);
     if (!f) throw new Error(`Marker file missing: ${this.markersFilePath}`);
     const raw = await this.app.vault.read(f);
@@ -328,6 +331,10 @@ var MarkerStore = class {
     });
     (_o = parsed.secondScreen) != null ? _o : parsed.secondScreen = {};
     if (!Array.isArray(parsed.secondScreen.markerLayerIds)) delete parsed.secondScreen.markerLayerIds;
+    if (!Array.isArray(parsed.secondScreen.markerRevealLayerIds)) {
+      parsed.secondScreen.markerRevealLayerIds = parsed.secondScreen.markerVisibilityMode === "selected-layers" ? [...(_p = parsed.secondScreen.markerLayerIds) != null ? _p : []] : [];
+    }
+    delete parsed.secondScreen.markerVisibilityMode;
     if (!Array.isArray(parsed.secondScreen.drawLayerIds)) delete parsed.secondScreen.drawLayerIds;
     if (!Array.isArray(parsed.secondScreen.textLayerIds)) delete parsed.secondScreen.textLayerIds;
     if (typeof parsed.secondScreen.notePath !== "string" || !parsed.secondScreen.notePath.trim()) {
@@ -340,8 +347,8 @@ var MarkerStore = class {
     if (typeof parsed.secondScreen.markersPath !== "string" || !parsed.secondScreen.markersPath.trim()) {
       delete parsed.secondScreen.markersPath;
     }
-    (_p = parsed.deleted) != null ? _p : parsed.deleted = [];
-    parsed.deleted = ((_q = sanitizeDeletedUndoEntries(parsed.deleted)) != null ? _q : []).slice(0, 3);
+    (_q = parsed.deleted) != null ? _q : parsed.deleted = [];
+    parsed.deleted = ((_r = sanitizeDeletedUndoEntries(parsed.deleted)) != null ? _r : []).slice(0, 3);
     return parsed;
   }
   async save(data) {
@@ -2758,7 +2765,7 @@ function deepClone(x2) {
 }
 var CollectionEditorModal = class extends import_obsidian12.Modal {
   constructor(app, plugin, collection, onDone) {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j;
     super(app);
     this.plugin = plugin;
     this.original = collection;
@@ -2770,13 +2777,17 @@ var CollectionEditorModal = class extends import_obsidian12.Modal {
       favorites: [],
       stickers: [],
       swapPins: [],
-      pingPins: []
+      pingPins: [],
+      textPins: [],
+      numberPins: []
     };
     this.working.include.pinKeys = (_d = this.working.include.pinKeys) != null ? _d : [];
     this.working.include.favorites = (_e = this.working.include.favorites) != null ? _e : [];
     this.working.include.stickers = (_f = this.working.include.stickers) != null ? _f : [];
     this.working.include.swapPins = (_g = this.working.include.swapPins) != null ? _g : [];
     this.working.include.pingPins = (_h = this.working.include.pingPins) != null ? _h : [];
+    this.working.include.textPins = (_i = this.working.include.textPins) != null ? _i : [];
+    this.working.include.numberPins = (_j = this.working.include.numberPins) != null ? _j : [];
     this.onDone = onDone;
   }
   onOpen() {
@@ -3060,6 +3071,111 @@ var CollectionEditorModal = class extends import_obsidian12.Modal {
       };
     };
     renderSwaps();
+    contentEl.createEl("h3", { text: "Text pins" });
+    const textPinsWrap = contentEl.createDiv();
+    const renderTextPins = () => {
+      var _a2, _b2, _c, _d, _e;
+      textPinsWrap.empty();
+      const presets = (_b2 = (_a2 = this.working.include).textPins) != null ? _b2 : _a2.textPins = [];
+      if (presets.length === 0) {
+        textPinsWrap.createDiv({ text: "No text pins in this collection." }).addClass("zoommap-muted");
+      }
+      for (let index = 0; index < presets.length; index += 1) {
+        const preset = presets[index];
+        const row = textPinsWrap.createDiv({
+          cls: "zoommap-collection-text-pin-row"
+        });
+        const name = row.createEl("input", { type: "text" });
+        name.value = (_c = preset.name) != null ? _c : "";
+        name.oninput = () => {
+          preset.name = name.value.trim();
+        };
+        row.createSpan({
+          text: `${(_e = (_d = preset.states) == null ? void 0 : _d.length) != null ? _e : 0} states`,
+          cls: "zoommap-muted"
+        });
+        const edit = row.createEl("button", { text: "Edit\u2026" });
+        edit.onclick = () => {
+          this.openTextPinEditor(preset, renderTextPins);
+        };
+        const del2 = row.createEl("button", { text: "Delete" });
+        del2.onclick = () => {
+          presets.splice(index, 1);
+          renderTextPins();
+        };
+      }
+      const add = textPinsWrap.createEl("button", {
+        text: "Add text pin"
+      });
+      add.onclick = () => {
+        const preset = {
+          id: `text-${Math.random().toString(36).slice(2, 8)}`,
+          name: `Text pin ${presets.length + 1}`,
+          states: [
+            {
+              id: `state-${Math.random().toString(36).slice(2, 8)}`,
+              name: "State 1",
+              text: ""
+            }
+          ],
+          style: defaultTextPinStyle()
+        };
+        presets.push(preset);
+        this.openTextPinEditor(preset, renderTextPins);
+      };
+    };
+    renderTextPins();
+    contentEl.createEl("h3", { text: "Number pins" });
+    const numberPinsWrap = contentEl.createDiv();
+    const renderNumberPins = () => {
+      var _a2, _b2;
+      numberPinsWrap.empty();
+      const presets = (_b2 = (_a2 = this.working.include).numberPins) != null ? _b2 : _a2.numberPins = [];
+      if (presets.length === 0) {
+        numberPinsWrap.createDiv({ text: "No number pins in this collection." }).addClass("zoommap-muted");
+      }
+      presets.forEach((preset, index) => {
+        var _a3, _b3;
+        const row = numberPinsWrap.createDiv({
+          cls: "zoommap-collection-text-pin-row"
+        });
+        const name = row.createEl("input", { type: "text" });
+        name.value = (_a3 = preset.name) != null ? _a3 : "";
+        name.oninput = () => {
+          preset.name = name.value.trim();
+        };
+        row.createSpan({
+          text: `${(_b3 = preset.initialValue) != null ? _b3 : 0} start`,
+          cls: "zoommap-muted"
+        });
+        const edit = row.createEl("button", { text: "Edit\u2026" });
+        edit.onclick = () => {
+          this.openNumberPinEditor(preset, renderNumberPins);
+        };
+        const del2 = row.createEl("button", { text: "Delete" });
+        del2.onclick = () => {
+          presets.splice(index, 1);
+          renderNumberPins();
+        };
+      });
+      const add = numberPinsWrap.createEl("button", {
+        text: "Add number pin"
+      });
+      add.onclick = () => {
+        const preset = {
+          id: `number-${Math.random().toString(36).slice(2, 8)}`,
+          name: `Number pin ${presets.length + 1}`,
+          initialValue: 0,
+          minValue: 0,
+          maxValue: 100,
+          step: 1,
+          style: defaultTextPinStyle()
+        };
+        presets.push(preset);
+        this.openNumberPinEditor(preset, renderNumberPins);
+      };
+    };
+    renderNumberPins();
     contentEl.createEl("h3", { text: "Party pins" });
     const pingWrap = contentEl.createDiv();
     const renderPings = () => {
@@ -3158,6 +3274,31 @@ var CollectionEditorModal = class extends import_obsidian12.Modal {
       }
     );
     modal.open();
+  }
+  openTextPinEditor(preset, onUpdated) {
+    new TextPinPresetEditorModal(this.app, preset, (updated) => {
+      preset.name = updated.name;
+      preset.states = updated.states;
+      preset.style = updated.style;
+      preset.layerName = updated.layerName;
+      preset.defaultHud = updated.defaultHud;
+      preset.defaultScaleLikeSticker = updated.defaultScaleLikeSticker;
+      onUpdated();
+    }).open();
+  }
+  openNumberPinEditor(preset, onUpdated) {
+    new NumberPinPresetEditorModal(this.app, preset, (updated) => {
+      preset.name = updated.name;
+      preset.initialValue = updated.initialValue;
+      preset.minValue = updated.minValue;
+      preset.maxValue = updated.maxValue;
+      preset.step = updated.step;
+      preset.style = updated.style;
+      preset.layerName = updated.layerName;
+      preset.defaultHud = updated.defaultHud;
+      preset.defaultScaleLikeSticker = updated.defaultScaleLikeSticker;
+      onUpdated();
+    }).open();
   }
   onClose() {
     this.contentEl.empty();
@@ -3344,6 +3485,515 @@ var SwapFramesEditorModal = class extends import_obsidian12.Modal {
       window.setTimeout(hide, 150);
     });
     hide();
+  }
+};
+function defaultTextPinStyle() {
+  return {
+    fontFamily: "var(--font-text)",
+    fontSize: 14,
+    color: "var(--text-normal)",
+    fontWeight: "400",
+    backgroundColor: "transparent",
+    borderColor: "transparent",
+    paddingX: 4,
+    paddingY: 2,
+    textAlign: "left",
+    anchorX: "left"
+  };
+}
+function normalizeNumericValue(value, fallback) {
+  const numeric = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(numeric) ? numeric : fallback;
+}
+function renderPinStyleFields(contentEl, style) {
+  const styleGrid = contentEl.createDiv({
+    cls: "zoommap-text-pin-style-grid"
+  });
+  const addField = (label, build, desc) => {
+    const field = styleGrid.createDiv({
+      cls: "zoommap-text-pin-style-field"
+    });
+    field.createEl("label", { text: label });
+    build(field);
+    if (desc) {
+      field.createDiv({
+        cls: "zoommap-text-pin-style-field__desc",
+        text: desc
+      });
+    }
+  };
+  addField("Font family", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "text" });
+    input.value = (_a2 = style.fontFamily) != null ? _a2 : "var(--font-text)";
+    input.oninput = () => {
+      style.fontFamily = input.value.trim() || "var(--font-text)";
+    };
+  });
+  addField("Font size (px)", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "number" });
+    input.value = String((_a2 = style.fontSize) != null ? _a2 : 14);
+    input.oninput = () => {
+      const n = Number(input.value.replace(",", "."));
+      if (Number.isFinite(n) && n > 1) style.fontSize = n;
+    };
+  });
+  addField("Text color", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "text" });
+    input.value = (_a2 = style.color) != null ? _a2 : "var(--text-normal)";
+    input.oninput = () => {
+      style.color = input.value.trim() || "var(--text-normal)";
+    };
+  });
+  addField("Font weight", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "text" });
+    input.value = (_a2 = style.fontWeight) != null ? _a2 : "400";
+    input.oninput = () => {
+      style.fontWeight = input.value.trim() || void 0;
+    };
+  });
+  addField("Italic", (field) => {
+    const toggle = field.createEl("input", { type: "checkbox" });
+    toggle.checked = !!style.italic;
+    toggle.onchange = () => {
+      style.italic = toggle.checked || void 0;
+    };
+  });
+  addField("Background color", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "text" });
+    input.value = (_a2 = style.backgroundColor) != null ? _a2 : "transparent";
+    input.oninput = () => {
+      style.backgroundColor = input.value.trim() || "transparent";
+    };
+  });
+  addField("Border color", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "text" });
+    input.value = (_a2 = style.borderColor) != null ? _a2 : "transparent";
+    input.oninput = () => {
+      style.borderColor = input.value.trim() || "transparent";
+    };
+  });
+  addField("Text alignment", (field) => {
+    var _a2;
+    const select = field.createEl("select");
+    select.createEl("option", { text: "Left", value: "left" });
+    select.createEl("option", { text: "Center", value: "center" });
+    select.createEl("option", { text: "Right", value: "right" });
+    select.value = (_a2 = style.textAlign) != null ? _a2 : "left";
+    select.onchange = () => {
+      style.textAlign = select.value === "center" || select.value === "right" ? select.value : "left";
+    };
+  });
+  addField("Horizontal pin anchor", (field) => {
+    var _a2;
+    const select = field.createEl("select");
+    select.createEl("option", { text: "Left edge", value: "left" });
+    select.createEl("option", { text: "Center", value: "center" });
+    select.createEl("option", { text: "Right edge", value: "right" });
+    select.value = (_a2 = style.anchorX) != null ? _a2 : "left";
+    select.onchange = () => {
+      style.anchorX = select.value === "center" || select.value === "right" ? select.value : "left";
+    };
+  });
+  addField("Padding X (px)", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "number" });
+    input.value = String((_a2 = style.paddingX) != null ? _a2 : 4);
+    input.oninput = () => {
+      const n = Number(input.value.replace(",", "."));
+      if (Number.isFinite(n) && n >= 0) style.paddingX = n;
+    };
+  });
+  addField("Padding Y (px)", (field) => {
+    var _a2;
+    const input = field.createEl("input", { type: "number" });
+    input.value = String((_a2 = style.paddingY) != null ? _a2 : 2);
+    input.oninput = () => {
+      const n = Number(input.value.replace(",", "."));
+      if (Number.isFinite(n) && n >= 0) style.paddingY = n;
+    };
+  });
+}
+var NumberPinPresetEditorModal = class extends import_obsidian12.Modal {
+  constructor(app, preset, onSave) {
+    var _a2;
+    super(app);
+    this.working = deepClone(preset);
+    this.working.initialValue = normalizeNumericValue(
+      this.working.initialValue,
+      0
+    );
+    this.working.step = Math.max(
+      1e-6,
+      normalizeNumericValue(this.working.step, 1)
+    );
+    this.working.style = {
+      ...defaultTextPinStyle(),
+      ...(_a2 = this.working.style) != null ? _a2 : {}
+    };
+    this.onSave = onSave;
+  }
+  onOpen() {
+    var _a2, _b2;
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h2", { text: "Number pin" });
+    new import_obsidian12.Setting(contentEl).setName("Name").addText((t) => {
+      var _a3;
+      t.setValue((_a3 = this.working.name) != null ? _a3 : "");
+      t.onChange((v) => {
+        this.working.name = v.trim();
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Initial value").addText((t) => {
+      t.inputEl.type = "number";
+      t.setValue(String(this.working.initialValue));
+      t.onChange((v) => {
+        this.working.initialValue = normalizeNumericValue(v, 0);
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Range: minimum / maximum").setDesc("Leave a field empty for no limit in that direction.").addText((t) => {
+      t.inputEl.type = "number";
+      t.setValue(
+        Number.isFinite(this.working.minValue) ? String(this.working.minValue) : ""
+      );
+      t.onChange((v) => {
+        const raw = v.trim();
+        this.working.minValue = raw ? normalizeNumericValue(raw, 0) : void 0;
+      });
+    }).addText((t) => {
+      t.inputEl.type = "number";
+      t.setValue(
+        Number.isFinite(this.working.maxValue) ? String(this.working.maxValue) : ""
+      );
+      t.onChange((v) => {
+        const raw = v.trim();
+        this.working.maxValue = raw ? normalizeNumericValue(raw, 0) : void 0;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Wheel step").setDesc("Normal mouse wheel changes this amount. Hold Shift for 10\xD7.").addText((t) => {
+      var _a3;
+      t.inputEl.type = "number";
+      t.inputEl.min = "0.000001";
+      t.setValue(String((_a3 = this.working.step) != null ? _a3 : 1));
+      t.onChange((v) => {
+        const n = normalizeNumericValue(v, 1);
+        if (n > 0) this.working.step = n;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Marker layer name (optional)").setDesc("New number pins use this marker layer; it is created if missing.").addText((t) => {
+      var _a3;
+      t.setValue((_a3 = this.working.layerName) != null ? _a3 : "");
+      t.onChange((v) => {
+        this.working.layerName = v.trim() || void 0;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Place as HUD pin by default").addToggle((tg) => {
+      tg.setValue(!!this.working.defaultHud).onChange((on) => {
+        this.working.defaultHud = on || void 0;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Scale like sticker by default").addToggle((tg) => {
+      tg.setValue(!!this.working.defaultScaleLikeSticker).onChange((on) => {
+        this.working.defaultScaleLikeSticker = on || void 0;
+      });
+    });
+    contentEl.createEl("h3", { text: "Style" });
+    renderPinStyleFields(
+      contentEl,
+      (_b2 = (_a2 = this.working).style) != null ? _b2 : _a2.style = defaultTextPinStyle()
+    );
+    const footer = contentEl.createDiv({ cls: "zoommap-modal-footer" });
+    footer.createEl("button", { text: "Save" }).onclick = () => {
+      this.working.name = this.working.name.trim() || "Number pin";
+      this.working.initialValue = normalizeNumericValue(
+        this.working.initialValue,
+        0
+      );
+      this.working.step = Math.max(
+        1e-6,
+        normalizeNumericValue(this.working.step, 1)
+      );
+      if (Number.isFinite(this.working.minValue) && Number.isFinite(this.working.maxValue) && this.working.minValue > this.working.maxValue) {
+        [this.working.minValue, this.working.maxValue] = [
+          this.working.maxValue,
+          this.working.minValue
+        ];
+      }
+      this.close();
+      this.onSave(this.working);
+    };
+    footer.createEl("button", { text: "Cancel" }).onclick = () => {
+      this.close();
+    };
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+var TextPinPresetEditorModal = class extends import_obsidian12.Modal {
+  constructor(app, preset, onSave) {
+    var _a2, _b2, _c;
+    super(app);
+    this.working = deepClone(preset);
+    (_b2 = (_a2 = this.working).states) != null ? _b2 : _a2.states = [];
+    this.working.style = {
+      ...defaultTextPinStyle(),
+      ...(_c = this.working.style) != null ? _c : {}
+    };
+    this.onSave = onSave;
+  }
+  onOpen() {
+    var _a2, _b2;
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h2", { text: "Text pin" });
+    new import_obsidian12.Setting(contentEl).setName("Name").addText((t) => {
+      var _a3;
+      t.setValue((_a3 = this.working.name) != null ? _a3 : "");
+      t.onChange((v) => {
+        this.working.name = v.trim();
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Marker layer name (optional)").setDesc("New text pins use this marker layer; it is created if missing.").addText((t) => {
+      var _a3;
+      t.setPlaceholder("Layer");
+      t.setValue((_a3 = this.working.layerName) != null ? _a3 : "");
+      t.onChange((v) => {
+        this.working.layerName = v.trim() || void 0;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Place as HUD pin by default").setDesc("New pins remain fixed in viewport space.").addToggle((tg) => {
+      tg.setValue(!!this.working.defaultHud).onChange((on) => {
+        this.working.defaultHud = on || void 0;
+      });
+    });
+    new import_obsidian12.Setting(contentEl).setName("Scale like sticker by default").setDesc("New world pins scale together with the map.").addToggle((tg) => {
+      tg.setValue(!!this.working.defaultScaleLikeSticker).onChange((on) => {
+        this.working.defaultScaleLikeSticker = on || void 0;
+      });
+    });
+    contentEl.createEl("h3", { text: "Style" });
+    const style = (_b2 = (_a2 = this.working).style) != null ? _b2 : _a2.style = defaultTextPinStyle();
+    const styleGrid = contentEl.createDiv({
+      cls: "zoommap-text-pin-style-grid"
+    });
+    const addStyleField = (label, build, desc) => {
+      const field = styleGrid.createDiv({
+        cls: "zoommap-text-pin-style-field"
+      });
+      field.createEl("label", { text: label });
+      build(field);
+      if (desc) {
+        field.createDiv({
+          cls: "zoommap-text-pin-style-field__desc",
+          text: desc
+        });
+      }
+    };
+    addStyleField("Font family", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "text" });
+      input.placeholder = "var(--font-text)";
+      input.value = (_a3 = style.fontFamily) != null ? _a3 : "var(--font-text)";
+      input.oninput = () => {
+        style.fontFamily = input.value.trim() || "var(--font-text)";
+      };
+    });
+    addStyleField("Font size (px)", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "number" });
+      input.value = String((_a3 = style.fontSize) != null ? _a3 : 14);
+      input.oninput = () => {
+        const n = Number(input.value.replace(",", "."));
+        if (Number.isFinite(n) && n > 1) style.fontSize = n;
+      };
+    });
+    addStyleField("Text color", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "text" });
+      input.placeholder = "var(--text-normal)";
+      input.value = (_a3 = style.color) != null ? _a3 : "var(--text-normal)";
+      input.oninput = () => {
+        style.color = input.value.trim() || "var(--text-normal)";
+      };
+    });
+    addStyleField("Font weight", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "text" });
+      input.placeholder = "400";
+      input.value = (_a3 = style.fontWeight) != null ? _a3 : "400";
+      input.oninput = () => {
+        style.fontWeight = input.value.trim() || void 0;
+      };
+    });
+    addStyleField("Italic", (field) => {
+      const toggle = field.createEl("input", { type: "checkbox" });
+      toggle.checked = !!style.italic;
+      toggle.onchange = () => {
+        style.italic = toggle.checked || void 0;
+      };
+    });
+    addStyleField("Background color", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "text" });
+      input.placeholder = "transparent";
+      input.value = (_a3 = style.backgroundColor) != null ? _a3 : "transparent";
+      input.oninput = () => {
+        style.backgroundColor = input.value.trim() || "transparent";
+      };
+    });
+    addStyleField("Border color", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "text" });
+      input.placeholder = "transparent";
+      input.value = (_a3 = style.borderColor) != null ? _a3 : "transparent";
+      input.oninput = () => {
+        style.borderColor = input.value.trim() || "transparent";
+      };
+    });
+    addStyleField("Text alignment", (field) => {
+      var _a3;
+      const select = field.createEl("select");
+      select.createEl("option", { text: "Left", value: "left" });
+      select.createEl("option", { text: "Center", value: "center" });
+      select.createEl("option", { text: "Right", value: "right" });
+      select.value = (_a3 = style.textAlign) != null ? _a3 : "left";
+      select.onchange = () => {
+        style.textAlign = select.value === "center" || select.value === "right" ? select.value : "left";
+      };
+    });
+    addStyleField(
+      "Horizontal pin anchor",
+      (field) => {
+        var _a3;
+        const select = field.createEl("select");
+        select.createEl("option", {
+          text: "Left edge (recommended)",
+          value: "left"
+        });
+        select.createEl("option", { text: "Center", value: "center" });
+        select.createEl("option", { text: "Right edge", value: "right" });
+        select.value = (_a3 = style.anchorX) != null ? _a3 : "left";
+        select.onchange = () => {
+          style.anchorX = select.value === "center" || select.value === "right" ? select.value : "left";
+        };
+      },
+      "Fixed map point when states have different text lengths."
+    );
+    addStyleField("Padding X (px)", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "number" });
+      input.value = String((_a3 = style.paddingX) != null ? _a3 : 4);
+      input.oninput = () => {
+        const n = Number(input.value.replace(",", "."));
+        if (Number.isFinite(n) && n >= 0) style.paddingX = n;
+      };
+    });
+    addStyleField("Padding Y (px)", (field) => {
+      var _a3;
+      const input = field.createEl("input", { type: "number" });
+      input.value = String((_a3 = style.paddingY) != null ? _a3 : 2);
+      input.oninput = () => {
+        const n = Number(input.value.replace(",", "."));
+        if (Number.isFinite(n) && n >= 0) style.paddingY = n;
+      };
+    });
+    contentEl.createEl("h3", { text: "States" });
+    const statesWrap = contentEl.createDiv();
+    const renderStates = () => {
+      var _a3, _b3, _c, _d;
+      statesWrap.empty();
+      const states = (_b3 = (_a3 = this.working).states) != null ? _b3 : _a3.states = [];
+      if (states.length === 0) {
+        statesWrap.createDiv({ text: "No states configured." }).addClass("zoommap-muted");
+      }
+      for (let index = 0; index < states.length; index += 1) {
+        const state = states[index];
+        const row = statesWrap.createDiv({
+          cls: "zoommap-text-pin-state-row"
+        });
+        const name = row.createEl("input", { type: "text" });
+        name.placeholder = "State name";
+        name.value = (_c = state.name) != null ? _c : "";
+        name.oninput = () => {
+          state.name = name.value.trim();
+        };
+        const text = row.createEl("textarea");
+        text.rows = 3;
+        text.placeholder = "Text shown on the map. Line breaks are preserved.";
+        text.value = (_d = state.text) != null ? _d : "";
+        text.oninput = () => {
+          state.text = text.value;
+        };
+        const del = row.createEl("button", { text: "Delete" });
+        del.onclick = () => {
+          states.splice(index, 1);
+          renderStates();
+        };
+      }
+      const add = statesWrap.createEl("button", { text: "Add state" });
+      add.onclick = () => {
+        const state = {
+          id: `state-${Math.random().toString(36).slice(2, 8)}`,
+          name: `State ${states.length + 1}`,
+          text: ""
+        };
+        states.push(state);
+        renderStates();
+      };
+    };
+    renderStates();
+    const footer = contentEl.createDiv({ cls: "zoommap-modal-footer" });
+    footer.createEl("button", { text: "Save" }).onclick = () => {
+      var _a3;
+      this.working.name = this.working.name.trim() || "Text pin";
+      this.working.states = ((_a3 = this.working.states) != null ? _a3 : []).map((state) => {
+        var _a4, _b3, _c;
+        return {
+          id: ((_a4 = state.id) == null ? void 0 : _a4.trim()) || `state-${Math.random().toString(36).slice(2, 8)}`,
+          name: ((_b3 = state.name) == null ? void 0 : _b3.trim()) || "State",
+          text: (_c = state.text) != null ? _c : ""
+        };
+      });
+      this.normalizeStyle();
+      this.close();
+      this.onSave(this.working);
+    };
+    footer.createEl("button", { text: "Cancel" }).onclick = () => {
+      this.close();
+    };
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+  normalizeStyle() {
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i;
+    const style = (_b2 = (_a2 = this.working).style) != null ? _b2 : _a2.style = defaultTextPinStyle();
+    style.fontFamily = ((_c = style.fontFamily) != null ? _c : "").trim() || "var(--font-text)";
+    style.color = ((_d = style.color) != null ? _d : "").trim() || "var(--text-normal)";
+    style.backgroundColor = ((_e = style.backgroundColor) != null ? _e : "").trim() || "transparent";
+    style.borderColor = ((_f = style.borderColor) != null ? _f : "").trim() || "transparent";
+    if (!Number.isFinite(style.fontSize) || ((_g = style.fontSize) != null ? _g : 0) <= 1) {
+      style.fontSize = 14;
+    }
+    if (!Number.isFinite(style.paddingX) || ((_h = style.paddingX) != null ? _h : 0) < 0) {
+      style.paddingX = 4;
+    }
+    if (!Number.isFinite(style.paddingY) || ((_i = style.paddingY) != null ? _i : 0) < 0) {
+      style.paddingY = 2;
+    }
+    if (style.textAlign !== "left" && style.textAlign !== "center" && style.textAlign !== "right") {
+      style.textAlign = "left";
+    }
+    if (style.anchorX !== "left" && style.anchorX !== "center" && style.anchorX !== "right") {
+      style.anchorX = "left";
+    }
   }
 };
 var PingPresetEditorModal = class extends import_obsidian12.Modal {
@@ -4233,338 +4883,9 @@ var SwitchPinModal = class extends import_obsidian17.Modal {
   }
 };
 
-// src/textBoxConfigModal.ts
-var import_obsidian18 = require("obsidian");
-function deepClone4(x2) {
-  if (typeof structuredClone === "function") return structuredClone(x2);
-  return JSON.parse(JSON.stringify(x2));
-}
-function normalizeHex2(v) {
-  const s = v.trim();
-  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)) return s;
-  if (s.length === 4) {
-    const r = s[1];
-    const g = s[2];
-    const b = s[3];
-    return `#${r}${r}${g}${g}${b}${b}`;
-  }
-  return s;
-}
-function collectLoadedFontFamilies(doc) {
-  const out = /* @__PURE__ */ new Set();
-  try {
-    const fs = doc.fonts;
-    if (fs && typeof fs.forEach === "function") {
-      fs.forEach((ff) => {
-        var _a2;
-        const fam = String((_a2 = ff.family) != null ? _a2 : "").replace(/["']/g, "").trim();
-        if (fam) out.add(fam);
-      });
-    }
-  } catch (e) {
-  }
-  return [...out].sort((a, b) => a.localeCompare(b));
-}
-function buildFontOptions(doc) {
-  const options = [];
-  const seen = /* @__PURE__ */ new Set();
-  const add = (value, label) => {
-    if (seen.has(value)) return;
-    seen.add(value);
-    options.push({ value, label });
-  };
-  add("var(--font-text)", "Theme text (default)");
-  add("var(--font-interface)", "Theme interface");
-  add("var(--font-monospace)", "Theme monospace");
-  add("system-ui", "System UI");
-  add("sans-serif", "Sans-serif");
-  add("serif", "Serif");
-  add("monospace", "Monospace");
-  for (const fam of collectLoadedFontFamilies(doc)) add(`${fam}, var(--font-text)`, fam);
-  return options;
-}
-function moveSettingDescriptionBelow2(setting) {
-  const description = setting.settingEl.querySelector(".setting-item-description");
-  if (description) setting.settingEl.appendChild(description);
-}
-var TextBoxConfigModal = class extends import_obsidian18.Modal {
-  constructor(app, box, onDone) {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h;
-    super(app);
-    this.working = deepClone4(box);
-    this.working.style = this.normalizeStyle(this.working.style);
-    (_b2 = (_a2 = this.working).autoFlow) != null ? _b2 : _a2.autoFlow = true;
-    (_d = (_c = this.working).allowAngledBaselines) != null ? _d : _c.allowAngledBaselines = false;
-    (_f = (_e = this.working).locked) != null ? _f : _e.locked = false;
-    if (this.working.mode === "auto") {
-      (_h = (_g = this.working).auto) != null ? _h : _g.auto = {
-        lineGapPx: 18,
-        padLeft: 0,
-        padRight: 0,
-        padTop: 4,
-        padBottom: 4
-      };
-    }
-    this.onDone = onDone;
-  }
-  onOpen() {
-    var _a2, _b2, _c, _d;
-    const { contentEl } = this;
-    contentEl.empty();
-    contentEl.createEl("h2", { text: "Text box settings" });
-    new import_obsidian18.Setting(contentEl).setName("Name").addText((t) => {
-      var _a3;
-      t.setValue((_a3 = this.working.name) != null ? _a3 : "");
-      t.onChange((v) => {
-        this.working.name = v.trim() || this.working.name;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Lock text box").setDesc("Prevents editing and moving this box.").addToggle((tg) => {
-      tg.setValue(!!this.working.locked).onChange((on) => {
-        this.working.locked = on;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Auto-flow between baselines").setDesc("If disabled: each baseline keeps its own text.").addToggle((tg) => {
-      tg.setValue(this.working.autoFlow !== false).onChange((on) => {
-        this.working.autoFlow = on;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Allow angled baselines").setDesc("If enabled: baselines snap horizontal by default, hold ctrl for free angle.").addToggle((tg) => {
-      tg.setValue(!!this.working.allowAngledBaselines).onChange((on) => {
-        this.working.allowAngledBaselines = on;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Mode").setDesc(this.working.mode === "auto" ? "Automatic baselines" : "Custom baselines").addText((t) => {
-      t.setValue(this.working.mode);
-      t.inputEl.disabled = true;
-    });
-    contentEl.createEl("h3", { text: "Font" });
-    const fontOptions = buildFontOptions(contentEl.ownerDocument);
-    const knownValues = new Set(fontOptions.map((o) => o.value));
-    const CUSTOM = "__custom__";
-    const currentFamily = (_b2 = (_a2 = this.working.style) == null ? void 0 : _a2.fontFamily) != null ? _b2 : "var(--font-text)";
-    const initialSelect = knownValues.has(currentFamily) ? currentFamily : CUSTOM;
-    let customSetting = null;
-    let customInputEl = null;
-    new import_obsidian18.Setting(contentEl).setName("Font family").addDropdown((dd) => {
-      for (const opt of fontOptions) dd.addOption(opt.value, opt.label);
-      dd.addOption(CUSTOM, "Custom\u2026");
-      dd.setValue(initialSelect);
-      dd.onChange((v) => {
-        if (v === CUSTOM) {
-          customSetting == null ? void 0 : customSetting.settingEl.toggle(true);
-          return;
-        }
-        this.working.style.fontFamily = v;
-        if (customInputEl) customInputEl.value = v;
-        customSetting == null ? void 0 : customSetting.settingEl.toggle(false);
-      });
-    });
-    customSetting = new import_obsidian18.Setting(contentEl).setName("Custom font-family").setDesc("CSS font-family value, e.g. Caveat, var(--font-text).");
-    customSetting.addText((t) => {
-      t.setPlaceholder("Caveat, var(--font-text)");
-      t.setValue(currentFamily);
-      customInputEl = t.inputEl;
-      t.onChange((v) => {
-        this.working.style.fontFamily = v.trim() || "var(--font-text)";
-      });
-    });
-    customSetting.settingEl.toggle(initialSelect === CUSTOM);
-    new import_obsidian18.Setting(contentEl).setName("Font size (px)").addText((t) => {
-      var _a3, _b3;
-      t.inputEl.type = "number";
-      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.fontSize) != null ? _b3 : 14));
-      t.onChange((v) => {
-        const n = Number(v);
-        if (Number.isFinite(n) && n > 1) this.working.style.fontSize = n;
-      });
-    });
-    const colorRow = new import_obsidian18.Setting(contentEl).setName("Color");
-    let colorTextEl;
-    const picker = colorRow.controlEl.createEl("input", {
-      attr: { type: "color", style: "margin-left:8px; vertical-align: middle;" }
-    });
-    colorRow.addText((t) => {
-      var _a3, _b3;
-      t.setPlaceholder("#000000");
-      t.setValue((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.color) != null ? _b3 : "var(--text-normal)");
-      colorTextEl = t.inputEl;
-      t.onChange((v) => {
-        this.working.style.color = v.trim() || "var(--text-normal)";
-        const hex = normalizeHex2(this.working.style.color);
-        if (/^#([0-9a-f]{6})$/i.test(hex)) picker.value = hex;
-      });
-    });
-    {
-      const hex = normalizeHex2((_d = (_c = this.working.style) == null ? void 0 : _c.color) != null ? _d : "");
-      if (/^#([0-9a-f]{6})$/i.test(hex)) picker.value = hex;
-    }
-    picker.oninput = () => {
-      this.working.style.color = picker.value;
-      colorTextEl.value = picker.value;
-    };
-    new import_obsidian18.Setting(contentEl).setName("Font weight").addText((t) => {
-      var _a3, _b3;
-      t.setPlaceholder("400");
-      t.setValue((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.fontWeight) != null ? _b3 : "");
-      t.onChange((v) => {
-        const s = v.trim();
-        this.working.style.fontWeight = s || void 0;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Italic").addToggle((tg) => {
-      var _a3;
-      tg.setValue(!!((_a3 = this.working.style) == null ? void 0 : _a3.italic)).onChange((on) => {
-        this.working.style.italic = on ? true : void 0;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Letter spacing (px)").addText((t) => {
-      var _a3;
-      t.inputEl.type = "number";
-      const v = (_a3 = this.working.style) == null ? void 0 : _a3.letterSpacing;
-      t.setPlaceholder("0");
-      t.setValue(typeof v === "number" ? String(v) : "");
-      t.onChange((raw) => {
-        const s = raw.trim();
-        if (!s) {
-          this.working.style.letterSpacing = void 0;
-          return;
-        }
-        const n = Number(s);
-        if (Number.isFinite(n)) this.working.style.letterSpacing = n;
-      });
-    });
-    contentEl.createEl("h3", { text: "Layout" });
-    new import_obsidian18.Setting(contentEl).setName("Line height (px)").setDesc("Height of each input line box. Leave empty to auto-calc from font size.").addText((t) => {
-      var _a3;
-      t.inputEl.type = "number";
-      const v = (_a3 = this.working.style) == null ? void 0 : _a3.lineHeight;
-      t.setPlaceholder("Auto");
-      t.setValue(typeof v === "number" ? String(v) : "");
-      t.onChange((raw) => {
-        const s = raw.trim();
-        if (!s) {
-          this.working.style.lineHeight = void 0;
-          return;
-        }
-        const n = Number(s);
-        if (Number.isFinite(n) && n > 1) this.working.style.lineHeight = n;
-      });
-    });
-    new import_obsidian18.Setting(contentEl).setName("Text padding left / right (px)").addText((t) => {
-      var _a3, _b3;
-      t.inputEl.type = "number";
-      t.setPlaceholder("0");
-      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.padLeft) != null ? _b3 : 0));
-      t.onChange((v) => {
-        const n = Number(v);
-        if (Number.isFinite(n) && n >= 0) this.working.style.padLeft = n;
-      });
-    }).addText((t) => {
-      var _a3, _b3;
-      t.inputEl.type = "number";
-      t.setPlaceholder("0");
-      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.padRight) != null ? _b3 : 0));
-      t.onChange((v) => {
-        const n = Number(v);
-        if (Number.isFinite(n) && n >= 0) this.working.style.padRight = n;
-      });
-    });
-    const canConfigureAuto = this.working.mode === "auto" && this.working.sourceDrawingKind !== "polyline";
-    if (canConfigureAuto) {
-      contentEl.createEl("h3", { text: "Automatic baselines" });
-      new import_obsidian18.Setting(contentEl).setName("Line gap (px)").addText((t) => {
-        var _a3, _b3;
-        t.inputEl.type = "number";
-        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.lineGapPx) != null ? _b3 : 18));
-        t.onChange((v) => {
-          const n = Number(String(v).replace(",", "."));
-          if (Number.isFinite(n) && n > 1) this.working.auto.lineGapPx = n;
-        });
-      });
-      const horizontalInsetSetting = new import_obsidian18.Setting(contentEl).setName("Box inset left / right (px)").setDesc("Shrinks the usable auto-baseline width inside the text box.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control").addText((t) => {
-        var _a3, _b3;
-        t.inputEl.type = "number";
-        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padLeft) != null ? _b3 : 0));
-        t.onChange((v) => {
-          const n = Number(String(v).replace(",", "."));
-          if (Number.isFinite(n) && n >= 0) this.working.auto.padLeft = n;
-        });
-      }).addText((t) => {
-        var _a3, _b3;
-        t.inputEl.type = "number";
-        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padRight) != null ? _b3 : 0));
-        t.onChange((v) => {
-          const n = Number(String(v).replace(",", "."));
-          if (Number.isFinite(n) && n >= 0) this.working.auto.padRight = n;
-        });
-      });
-      moveSettingDescriptionBelow2(horizontalInsetSetting);
-      const verticalInsetSetting = new import_obsidian18.Setting(contentEl).setName("Box inset top / bottom (px)").setDesc("Shrinks the usable auto-baseline height inside the text box.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control").addText((t) => {
-        var _a3, _b3;
-        t.inputEl.type = "number";
-        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padTop) != null ? _b3 : 4));
-        t.onChange((v) => {
-          const n = Number(String(v).replace(",", "."));
-          if (Number.isFinite(n) && n >= 0) this.working.auto.padTop = n;
-        });
-      }).addText((t) => {
-        var _a3, _b3;
-        t.inputEl.type = "number";
-        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padBottom) != null ? _b3 : 4));
-        t.onChange((v) => {
-          const n = Number(String(v).replace(",", "."));
-          if (Number.isFinite(n) && n >= 0) this.working.auto.padBottom = n;
-        });
-      });
-      moveSettingDescriptionBelow2(verticalInsetSetting);
-    }
-    const footer = contentEl.createDiv({ cls: "zoommap-modal-footer" });
-    footer.createEl("button", { text: "Save" }).onclick = () => {
-      this.working.style = this.normalizeStyle(this.working.style);
-      this.close();
-      this.onDone({ action: "save", box: this.working });
-    };
-    footer.createEl("button", { text: "Cancel" }).onclick = () => {
-      this.close();
-      this.onDone({ action: "cancel" });
-    };
-  }
-  defaultStyle() {
-    return {
-      fontFamily: "var(--font-text)",
-      fontSize: 14,
-      color: "var(--text-normal)",
-      fontWeight: "400",
-      baselineOffset: 0,
-      padLeft: 0,
-      padRight: 0
-    };
-  }
-  normalizeStyle(style) {
-    var _a2, _b2;
-    const s = { ...this.defaultStyle(), ...style != null ? style : {} };
-    s.fontFamily = ((_a2 = s.fontFamily) != null ? _a2 : "").trim() || "var(--font-text)";
-    s.color = ((_b2 = s.color) != null ? _b2 : "").trim() || "var(--text-normal)";
-    if (!Number.isFinite(s.fontSize) || s.fontSize <= 1) s.fontSize = 14;
-    if (typeof s.lineHeight === "number" && (!Number.isFinite(s.lineHeight) || s.lineHeight <= 1)) {
-      delete s.lineHeight;
-    }
-    if (typeof s.padLeft !== "number" || !Number.isFinite(s.padLeft) || s.padLeft < 0) s.padLeft = 0;
-    if (typeof s.padRight !== "number" || !Number.isFinite(s.padRight) || s.padRight < 0) s.padRight = 0;
-    if (typeof s.italic !== "boolean") delete s.italic;
-    if (typeof s.letterSpacing === "number" && !Number.isFinite(s.letterSpacing)) delete s.letterSpacing;
-    if (s.fontWeight != null) {
-      const fw = String(s.fontWeight).trim();
-      s.fontWeight = fw.length ? fw : void 0;
-    }
-    return s;
-  }
-};
-
 // src/secondScreenLayersModal.ts
-var import_obsidian19 = require("obsidian");
-var SecondScreenLayersModal = class extends import_obsidian19.Modal {
+var import_obsidian18 = require("obsidian");
+var SecondScreenLayersModal = class extends import_obsidian18.Modal {
   constructor(app, input, onDone) {
     super(app);
     this.showGrids = true;
@@ -4579,11 +4900,11 @@ var SecondScreenLayersModal = class extends import_obsidian19.Modal {
     contentEl.createDiv({
       text: "Choose which layers should be visible when the map is sent to the second screen."
     });
-    this.renderSection(contentEl, "Marker layers", this.input.markerLayers);
+    this.renderMarkerLayerSection(contentEl);
     this.renderSection(contentEl, "Draw layers", this.input.drawLayers);
     this.renderSection(contentEl, "Text layers", this.input.textLayers);
     contentEl.createEl("h3", { text: "Grids" });
-    new import_obsidian19.Setting(contentEl).setName("Show grids on second screen").setDesc("Includes grid overlays in the player screen note.").addToggle((tg) => {
+    new import_obsidian18.Setting(contentEl).setName("Show grids on second screen").setDesc("Includes grid overlays in the player screen note.").addToggle((tg) => {
       tg.setValue(this.showGrids).onChange((on) => this.showGrids = on);
     });
     const footer = contentEl.createDiv({ cls: "zoommap-modal-footer" });
@@ -4593,9 +4914,10 @@ var SecondScreenLayersModal = class extends import_obsidian19.Modal {
       this.close();
       this.onDone({
         action: "save",
-        markerLayerIds: this.input.markerLayers.filter((x2) => x2.selected).map((x2) => x2.id),
-        drawLayerIds: this.input.drawLayers.filter((x2) => x2.selected).map((x2) => x2.id),
-        textLayerIds: this.input.textLayers.filter((x2) => x2.selected).map((x2) => x2.id),
+        markerLayerIds: this.input.markerLayers.filter((x2) => x2.active).map((x2) => x2.id),
+        markerRevealLayerIds: this.input.markerLayers.filter((x2) => x2.active && x2.visible).map((x2) => x2.id),
+        drawLayerIds: this.input.drawLayers.filter((x2) => x2.active).map((x2) => x2.id),
+        textLayerIds: this.input.textLayers.filter((x2) => x2.active).map((x2) => x2.id),
         showGrids: this.showGrids
       });
     };
@@ -4622,19 +4944,91 @@ var SecondScreenLayersModal = class extends import_obsidian19.Modal {
       for (const item of items) {
         const row = list.createDiv({ cls: "zoommap-collection-base-row" });
         const cb = row.createEl("input", { type: "checkbox" });
-        cb.checked = item.selected;
+        cb.checked = item.active;
         cb.onchange = () => {
-          item.selected = cb.checked;
+          item.active = cb.checked;
         };
         row.createSpan({ text: item.name || "(unnamed)" });
       }
     };
     selectAll.onclick = () => {
-      items.forEach((x2) => x2.selected = true);
+      items.forEach((x2) => x2.active = true);
       rerender();
     };
     selectNone.onclick = () => {
-      items.forEach((x2) => x2.selected = false);
+      items.forEach((x2) => x2.active = false);
+      rerender();
+    };
+    rerender();
+  }
+  renderMarkerLayerSection(parent) {
+    parent.createEl("h3", { text: "Marker layers" });
+    parent.createDiv({
+      text: "Active includes the layer on the player screen. Visible reveals all markers in that layer immediately; otherwise markers must be revealed individually.",
+      cls: "zoommap-muted"
+    });
+    const actions = parent.createDiv({ cls: "zoommap-modal-footer" });
+    const allActive = actions.createEl("button", { text: "Activate all" });
+    const noneActive = actions.createEl("button", { text: "Deactivate all" });
+    const allVisible = actions.createEl("button", { text: "Reveal all" });
+    const noneVisible = actions.createEl("button", { text: "Hide all" });
+    const list = parent.createDiv({
+      cls: "zoommap-second-screen-marker-layers"
+    });
+    const rerender = () => {
+      list.empty();
+      const header = list.createDiv({
+        cls: "zoommap-second-screen-marker-layers__header"
+      });
+      header.createSpan({ text: "Marker layer" });
+      header.createSpan({ text: "Active" });
+      header.createSpan({ text: "Visible" });
+      for (const item of this.input.markerLayers) {
+        const row = list.createDiv({
+          cls: "zoommap-second-screen-marker-layers__row"
+        });
+        row.createSpan({ text: item.name || "(unnamed)" });
+        const active = row.createEl("input", { type: "checkbox" });
+        active.checked = item.active;
+        active.setAttr("aria-label", `Show ${item.name} on player screen`);
+        active.onchange = () => {
+          item.active = active.checked;
+          if (!item.active) item.visible = false;
+          rerender();
+        };
+        const visible = row.createEl("input", { type: "checkbox" });
+        visible.checked = item.active && item.visible;
+        visible.disabled = !item.active;
+        visible.setAttr("aria-label", `Reveal all markers from ${item.name}`);
+        visible.onchange = () => {
+          item.visible = visible.checked;
+        };
+      }
+    };
+    allActive.onclick = () => {
+      this.input.markerLayers.forEach((item) => {
+        item.active = true;
+      });
+      rerender();
+    };
+    noneActive.onclick = () => {
+      this.input.markerLayers.forEach((item) => {
+        item.active = false;
+        item.visible = false;
+      });
+      rerender();
+    };
+    allVisible.onclick = () => {
+      this.input.markerLayers.forEach((item) => {
+        item.active = true;
+        item.visible = true;
+      });
+      rerender();
+    };
+    noneVisible.onclick = () => {
+      this.input.markerLayers.forEach((item) => {
+        item.visible = false;
+      });
       rerender();
     };
     rerender();
@@ -4642,7 +5036,7 @@ var SecondScreenLayersModal = class extends import_obsidian19.Modal {
 };
 
 // src/dicePinModal.ts
-var import_obsidian20 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 var DEFAULT_DICE_SIDES = [4, 6, 8, 10, 12, 20, 100];
 function clampInt(n, min, max2) {
   const v = Math.round(n);
@@ -4652,7 +5046,7 @@ function toFormula(rolls) {
   const parts = (rolls != null ? rolls : []).filter((r) => r && Number.isFinite(r.count) && Number.isFinite(r.sides) && r.count > 0 && r.sides > 0).map((r) => `${Math.round(r.count)}d${Math.round(r.sides)}`);
   return parts.length ? parts.join(" + ") : "1d20";
 }
-var DicePinModal = class extends import_obsidian20.Modal {
+var DicePinModal = class extends import_obsidian19.Modal {
   constructor(app, plugin, initial, onDone) {
     var _a2, _b2, _c, _d;
     super(app);
@@ -4680,7 +5074,7 @@ var DicePinModal = class extends import_obsidian20.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Dice pin" });
-    new import_obsidian20.Setting(contentEl).setName("Icon").addDropdown((d) => {
+    new import_obsidian19.Setting(contentEl).setName("Icon").addDropdown((d) => {
       var _a2;
       const sorted = [...(_a2 = this.plugin.settings.icons) != null ? _a2 : []].map((i2) => {
         var _a3;
@@ -4690,19 +5084,19 @@ var DicePinModal = class extends import_obsidian20.Modal {
       d.setValue(this.value.iconKey);
       d.onChange((v) => this.value.iconKey = v);
     });
-    new import_obsidian20.Setting(contentEl).setName("Graphical roll (3d)").setDesc("Uses dice roller\u2019s dice view (if installed).").addToggle((tg) => {
+    new import_obsidian19.Setting(contentEl).setName("Graphical roll (3d)").setDesc("Uses dice roller\u2019s dice view (if installed).").addToggle((tg) => {
       tg.setValue(this.value.render3d);
       tg.onChange((on) => this.value.render3d = on);
     });
-    new import_obsidian20.Setting(contentEl).setName("Scale like sticker").setDesc("Pin scales with the map (no inverse wrapper).").addToggle((tg) => {
+    new import_obsidian19.Setting(contentEl).setName("Scale like sticker").setDesc("Pin scales with the map (no inverse wrapper).").addToggle((tg) => {
       tg.setValue(this.value.scaleLikeSticker);
       tg.onChange((on) => this.value.scaleLikeSticker = on);
     });
-    new import_obsidian20.Setting(contentEl).setName("Place as hud pin").setDesc("Places the pin in viewport space (stays fixed in the window).").addToggle((tg) => {
+    new import_obsidian19.Setting(contentEl).setName("Place as hud pin").setDesc("Places the pin in viewport space (stays fixed in the window).").addToggle((tg) => {
       tg.setValue(this.value.placeAsHudPin);
       tg.onChange((on) => this.value.placeAsHudPin = on);
     });
-    const formulaRow = new import_obsidian20.Setting(contentEl).setName("Formula");
+    const formulaRow = new import_obsidian19.Setting(contentEl).setName("Formula");
     const formulaEl = formulaRow.controlEl.createEl("code");
     formulaEl.setText(toFormula(this.value.rolls));
     contentEl.createEl("h3", { text: "Dice" });
@@ -4786,6 +5180,1986 @@ var DicePinModal = class extends import_obsidian20.Modal {
   }
   onClose() {
     this.contentEl.empty();
+  }
+};
+
+// src/textLayerController.ts
+var import_obsidian21 = require("obsidian");
+
+// src/textBoxConfigModal.ts
+var import_obsidian20 = require("obsidian");
+function deepClone4(x2) {
+  if (typeof structuredClone === "function") return structuredClone(x2);
+  return JSON.parse(JSON.stringify(x2));
+}
+function normalizeHex2(v) {
+  const s = v.trim();
+  if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(s)) return s;
+  if (s.length === 4) {
+    const r = s[1];
+    const g = s[2];
+    const b = s[3];
+    return `#${r}${r}${g}${g}${b}${b}`;
+  }
+  return s;
+}
+function collectLoadedFontFamilies(doc) {
+  const out = /* @__PURE__ */ new Set();
+  try {
+    const fs = doc.fonts;
+    if (fs && typeof fs.forEach === "function") {
+      fs.forEach((ff) => {
+        var _a2;
+        const fam = String((_a2 = ff.family) != null ? _a2 : "").replace(/["']/g, "").trim();
+        if (fam) out.add(fam);
+      });
+    }
+  } catch (e) {
+  }
+  return [...out].sort((a, b) => a.localeCompare(b));
+}
+function buildFontOptions(doc) {
+  const options = [];
+  const seen = /* @__PURE__ */ new Set();
+  const add = (value, label) => {
+    if (seen.has(value)) return;
+    seen.add(value);
+    options.push({ value, label });
+  };
+  add("var(--font-text)", "Theme text (default)");
+  add("var(--font-interface)", "Theme interface");
+  add("var(--font-monospace)", "Theme monospace");
+  add("system-ui", "System UI");
+  add("sans-serif", "Sans-serif");
+  add("serif", "Serif");
+  add("monospace", "Monospace");
+  for (const fam of collectLoadedFontFamilies(doc)) add(`${fam}, var(--font-text)`, fam);
+  return options;
+}
+function moveSettingDescriptionBelow2(setting) {
+  const description = setting.settingEl.querySelector(".setting-item-description");
+  if (description) setting.settingEl.appendChild(description);
+}
+var TextBoxConfigModal = class extends import_obsidian20.Modal {
+  constructor(app, box, onDone) {
+    var _a2, _b2, _c, _d, _e, _f, _g, _h;
+    super(app);
+    this.working = deepClone4(box);
+    this.working.style = this.normalizeStyle(this.working.style);
+    (_b2 = (_a2 = this.working).autoFlow) != null ? _b2 : _a2.autoFlow = true;
+    (_d = (_c = this.working).allowAngledBaselines) != null ? _d : _c.allowAngledBaselines = false;
+    (_f = (_e = this.working).locked) != null ? _f : _e.locked = false;
+    if (this.working.mode === "auto") {
+      (_h = (_g = this.working).auto) != null ? _h : _g.auto = {
+        lineGapPx: 18,
+        padLeft: 0,
+        padRight: 0,
+        padTop: 4,
+        padBottom: 4
+      };
+    }
+    this.onDone = onDone;
+  }
+  onOpen() {
+    var _a2, _b2, _c, _d;
+    const { contentEl } = this;
+    contentEl.empty();
+    contentEl.createEl("h2", { text: "Text box settings" });
+    new import_obsidian20.Setting(contentEl).setName("Name").addText((t) => {
+      var _a3;
+      t.setValue((_a3 = this.working.name) != null ? _a3 : "");
+      t.onChange((v) => {
+        this.working.name = v.trim() || this.working.name;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Lock text box").setDesc("Prevents editing and moving this box.").addToggle((tg) => {
+      tg.setValue(!!this.working.locked).onChange((on) => {
+        this.working.locked = on;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Auto-flow between baselines").setDesc("If disabled: each baseline keeps its own text.").addToggle((tg) => {
+      tg.setValue(this.working.autoFlow !== false).onChange((on) => {
+        this.working.autoFlow = on;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Allow angled baselines").setDesc("If enabled: baselines snap horizontal by default, hold ctrl for free angle.").addToggle((tg) => {
+      tg.setValue(!!this.working.allowAngledBaselines).onChange((on) => {
+        this.working.allowAngledBaselines = on;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Mode").setDesc(this.working.mode === "auto" ? "Automatic baselines" : "Custom baselines").addText((t) => {
+      t.setValue(this.working.mode);
+      t.inputEl.disabled = true;
+    });
+    contentEl.createEl("h3", { text: "Font" });
+    const fontOptions = buildFontOptions(contentEl.ownerDocument);
+    const knownValues = new Set(fontOptions.map((o) => o.value));
+    const CUSTOM = "__custom__";
+    const currentFamily = (_b2 = (_a2 = this.working.style) == null ? void 0 : _a2.fontFamily) != null ? _b2 : "var(--font-text)";
+    const initialSelect = knownValues.has(currentFamily) ? currentFamily : CUSTOM;
+    let customSetting = null;
+    let customInputEl = null;
+    new import_obsidian20.Setting(contentEl).setName("Font family").addDropdown((dd) => {
+      for (const opt of fontOptions) dd.addOption(opt.value, opt.label);
+      dd.addOption(CUSTOM, "Custom\u2026");
+      dd.setValue(initialSelect);
+      dd.onChange((v) => {
+        if (v === CUSTOM) {
+          customSetting == null ? void 0 : customSetting.settingEl.toggle(true);
+          return;
+        }
+        this.working.style.fontFamily = v;
+        if (customInputEl) customInputEl.value = v;
+        customSetting == null ? void 0 : customSetting.settingEl.toggle(false);
+      });
+    });
+    customSetting = new import_obsidian20.Setting(contentEl).setName("Custom font-family").setDesc("CSS font-family value, e.g. Caveat, var(--font-text).");
+    customSetting.addText((t) => {
+      t.setPlaceholder("Caveat, var(--font-text)");
+      t.setValue(currentFamily);
+      customInputEl = t.inputEl;
+      t.onChange((v) => {
+        this.working.style.fontFamily = v.trim() || "var(--font-text)";
+      });
+    });
+    customSetting.settingEl.toggle(initialSelect === CUSTOM);
+    new import_obsidian20.Setting(contentEl).setName("Font size (px)").addText((t) => {
+      var _a3, _b3;
+      t.inputEl.type = "number";
+      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.fontSize) != null ? _b3 : 14));
+      t.onChange((v) => {
+        const n = Number(v);
+        if (Number.isFinite(n) && n > 1) this.working.style.fontSize = n;
+      });
+    });
+    const colorRow = new import_obsidian20.Setting(contentEl).setName("Color");
+    let colorTextEl;
+    const picker = colorRow.controlEl.createEl("input", {
+      attr: { type: "color", style: "margin-left:8px; vertical-align: middle;" }
+    });
+    colorRow.addText((t) => {
+      var _a3, _b3;
+      t.setPlaceholder("#000000");
+      t.setValue((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.color) != null ? _b3 : "var(--text-normal)");
+      colorTextEl = t.inputEl;
+      t.onChange((v) => {
+        this.working.style.color = v.trim() || "var(--text-normal)";
+        const hex = normalizeHex2(this.working.style.color);
+        if (/^#([0-9a-f]{6})$/i.test(hex)) picker.value = hex;
+      });
+    });
+    {
+      const hex = normalizeHex2((_d = (_c = this.working.style) == null ? void 0 : _c.color) != null ? _d : "");
+      if (/^#([0-9a-f]{6})$/i.test(hex)) picker.value = hex;
+    }
+    picker.oninput = () => {
+      this.working.style.color = picker.value;
+      colorTextEl.value = picker.value;
+    };
+    new import_obsidian20.Setting(contentEl).setName("Font weight").addText((t) => {
+      var _a3, _b3;
+      t.setPlaceholder("400");
+      t.setValue((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.fontWeight) != null ? _b3 : "");
+      t.onChange((v) => {
+        const s = v.trim();
+        this.working.style.fontWeight = s || void 0;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Italic").addToggle((tg) => {
+      var _a3;
+      tg.setValue(!!((_a3 = this.working.style) == null ? void 0 : _a3.italic)).onChange((on) => {
+        this.working.style.italic = on ? true : void 0;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Letter spacing (px)").addText((t) => {
+      var _a3;
+      t.inputEl.type = "number";
+      const v = (_a3 = this.working.style) == null ? void 0 : _a3.letterSpacing;
+      t.setPlaceholder("0");
+      t.setValue(typeof v === "number" ? String(v) : "");
+      t.onChange((raw) => {
+        const s = raw.trim();
+        if (!s) {
+          this.working.style.letterSpacing = void 0;
+          return;
+        }
+        const n = Number(s);
+        if (Number.isFinite(n)) this.working.style.letterSpacing = n;
+      });
+    });
+    contentEl.createEl("h3", { text: "Layout" });
+    new import_obsidian20.Setting(contentEl).setName("Line height (px)").setDesc("Height of each input line box. Leave empty to auto-calc from font size.").addText((t) => {
+      var _a3;
+      t.inputEl.type = "number";
+      const v = (_a3 = this.working.style) == null ? void 0 : _a3.lineHeight;
+      t.setPlaceholder("Auto");
+      t.setValue(typeof v === "number" ? String(v) : "");
+      t.onChange((raw) => {
+        const s = raw.trim();
+        if (!s) {
+          this.working.style.lineHeight = void 0;
+          return;
+        }
+        const n = Number(s);
+        if (Number.isFinite(n) && n > 1) this.working.style.lineHeight = n;
+      });
+    });
+    new import_obsidian20.Setting(contentEl).setName("Text padding left / right (px)").addText((t) => {
+      var _a3, _b3;
+      t.inputEl.type = "number";
+      t.setPlaceholder("0");
+      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.padLeft) != null ? _b3 : 0));
+      t.onChange((v) => {
+        const n = Number(v);
+        if (Number.isFinite(n) && n >= 0) this.working.style.padLeft = n;
+      });
+    }).addText((t) => {
+      var _a3, _b3;
+      t.inputEl.type = "number";
+      t.setPlaceholder("0");
+      t.setValue(String((_b3 = (_a3 = this.working.style) == null ? void 0 : _a3.padRight) != null ? _b3 : 0));
+      t.onChange((v) => {
+        const n = Number(v);
+        if (Number.isFinite(n) && n >= 0) this.working.style.padRight = n;
+      });
+    });
+    const canConfigureAuto = this.working.mode === "auto" && this.working.sourceDrawingKind !== "polyline";
+    if (canConfigureAuto) {
+      contentEl.createEl("h3", { text: "Automatic baselines" });
+      new import_obsidian20.Setting(contentEl).setName("Line gap (px)").addText((t) => {
+        var _a3, _b3;
+        t.inputEl.type = "number";
+        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.lineGapPx) != null ? _b3 : 18));
+        t.onChange((v) => {
+          const n = Number(String(v).replace(",", "."));
+          if (Number.isFinite(n) && n > 1) this.working.auto.lineGapPx = n;
+        });
+      });
+      const horizontalInsetSetting = new import_obsidian20.Setting(contentEl).setName("Box inset left / right (px)").setDesc("Shrinks the usable auto-baseline width inside the text box.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control").addText((t) => {
+        var _a3, _b3;
+        t.inputEl.type = "number";
+        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padLeft) != null ? _b3 : 0));
+        t.onChange((v) => {
+          const n = Number(String(v).replace(",", "."));
+          if (Number.isFinite(n) && n >= 0) this.working.auto.padLeft = n;
+        });
+      }).addText((t) => {
+        var _a3, _b3;
+        t.inputEl.type = "number";
+        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padRight) != null ? _b3 : 0));
+        t.onChange((v) => {
+          const n = Number(String(v).replace(",", "."));
+          if (Number.isFinite(n) && n >= 0) this.working.auto.padRight = n;
+        });
+      });
+      moveSettingDescriptionBelow2(horizontalInsetSetting);
+      const verticalInsetSetting = new import_obsidian20.Setting(contentEl).setName("Box inset top / bottom (px)").setDesc("Shrinks the usable auto-baseline height inside the text box.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control").addText((t) => {
+        var _a3, _b3;
+        t.inputEl.type = "number";
+        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padTop) != null ? _b3 : 4));
+        t.onChange((v) => {
+          const n = Number(String(v).replace(",", "."));
+          if (Number.isFinite(n) && n >= 0) this.working.auto.padTop = n;
+        });
+      }).addText((t) => {
+        var _a3, _b3;
+        t.inputEl.type = "number";
+        t.setValue(String((_b3 = (_a3 = this.working.auto) == null ? void 0 : _a3.padBottom) != null ? _b3 : 4));
+        t.onChange((v) => {
+          const n = Number(String(v).replace(",", "."));
+          if (Number.isFinite(n) && n >= 0) this.working.auto.padBottom = n;
+        });
+      });
+      moveSettingDescriptionBelow2(verticalInsetSetting);
+    }
+    const footer = contentEl.createDiv({ cls: "zoommap-modal-footer" });
+    footer.createEl("button", { text: "Save" }).onclick = () => {
+      this.working.style = this.normalizeStyle(this.working.style);
+      this.close();
+      this.onDone({ action: "save", box: this.working });
+    };
+    footer.createEl("button", { text: "Cancel" }).onclick = () => {
+      this.close();
+      this.onDone({ action: "cancel" });
+    };
+  }
+  defaultStyle() {
+    return {
+      fontFamily: "var(--font-text)",
+      fontSize: 14,
+      color: "var(--text-normal)",
+      fontWeight: "400",
+      baselineOffset: 0,
+      padLeft: 0,
+      padRight: 0
+    };
+  }
+  normalizeStyle(style) {
+    var _a2, _b2;
+    const s = { ...this.defaultStyle(), ...style != null ? style : {} };
+    s.fontFamily = ((_a2 = s.fontFamily) != null ? _a2 : "").trim() || "var(--font-text)";
+    s.color = ((_b2 = s.color) != null ? _b2 : "").trim() || "var(--text-normal)";
+    if (!Number.isFinite(s.fontSize) || s.fontSize <= 1) s.fontSize = 14;
+    if (typeof s.lineHeight === "number" && (!Number.isFinite(s.lineHeight) || s.lineHeight <= 1)) {
+      delete s.lineHeight;
+    }
+    if (typeof s.padLeft !== "number" || !Number.isFinite(s.padLeft) || s.padLeft < 0) s.padLeft = 0;
+    if (typeof s.padRight !== "number" || !Number.isFinite(s.padRight) || s.padRight < 0) s.padRight = 0;
+    if (typeof s.italic !== "boolean") delete s.italic;
+    if (typeof s.letterSpacing === "number" && !Number.isFinite(s.letterSpacing)) delete s.letterSpacing;
+    if (s.fontWeight != null) {
+      const fw = String(s.fontWeight).trim();
+      s.fontWeight = fw.length ? fw : void 0;
+    }
+    return s;
+  }
+};
+
+// src/textLayout.ts
+function clamp(value, min, max2) {
+  return Math.min(max2, Math.max(min, value));
+}
+function defaultTextLayerStyle() {
+  return {
+    fontFamily: "var(--font-text)",
+    fontSize: 14,
+    color: "var(--text-normal)",
+    fontWeight: "400",
+    baselineOffset: 0,
+    padLeft: 0,
+    padRight: 0
+  };
+}
+function normalizeTextLayerStyle(style) {
+  var _a2, _b2, _c, _d, _e, _f, _g;
+  const normalized = {
+    ...defaultTextLayerStyle(),
+    ...style != null ? style : {}
+  };
+  normalized.fontFamily = ((_a2 = normalized.fontFamily) != null ? _a2 : "").trim() || "var(--font-text)";
+  normalized.color = ((_b2 = normalized.color) != null ? _b2 : "").trim() || "var(--text-normal)";
+  if (!Number.isFinite(normalized.fontSize) || normalized.fontSize <= 1) {
+    normalized.fontSize = 14;
+  }
+  if (!Number.isFinite((_c = normalized.baselineOffset) != null ? _c : 0)) {
+    normalized.baselineOffset = 0;
+  }
+  if (!Number.isFinite((_d = normalized.padLeft) != null ? _d : 0) || ((_e = normalized.padLeft) != null ? _e : 0) < 0) {
+    normalized.padLeft = 0;
+  }
+  if (!Number.isFinite((_f = normalized.padRight) != null ? _f : 0) || ((_g = normalized.padRight) != null ? _g : 0) < 0) {
+    normalized.padRight = 0;
+  }
+  if (typeof normalized.italic !== "boolean") {
+    delete normalized.italic;
+  }
+  if (typeof normalized.letterSpacing !== "number" || !Number.isFinite(normalized.letterSpacing)) {
+    delete normalized.letterSpacing;
+  }
+  if (normalized.fontWeight != null) {
+    const weight = String(normalized.fontWeight).trim();
+    normalized.fontWeight = weight || void 0;
+  }
+  if (typeof normalized.lineHeight === "number" && (!Number.isFinite(normalized.lineHeight) || normalized.lineHeight <= 1)) {
+    delete normalized.lineHeight;
+  }
+  return normalized;
+}
+function defaultTextBoxAutoConfig(style = defaultTextLayerStyle()) {
+  return {
+    lineGapPx: Math.round(style.fontSize * 1.35),
+    padLeft: 0,
+    padRight: 0,
+    padTop: 4,
+    padBottom: 4
+  };
+}
+function isTextLayerVisible(layer) {
+  return layer.visible !== false;
+}
+function isTextBoxLocked(box, layer) {
+  if (typeof box.locked === "boolean") return box.locked;
+  return !!(layer == null ? void 0 : layer.locked);
+}
+function isTextBoxAutoFlow(box, layer) {
+  if (typeof box.autoFlow === "boolean") return box.autoFlow;
+  return (layer == null ? void 0 : layer.autoFlow) !== false;
+}
+function isTextBoxAllowAngledBaselines(box, layer) {
+  if (typeof box.allowAngledBaselines === "boolean") {
+    return box.allowAngledBaselines;
+  }
+  return !!(layer == null ? void 0 : layer.allowAngledBaselines);
+}
+function getTextBoxStyle(box, layer) {
+  var _a2;
+  const style = normalizeTextLayerStyle((_a2 = box.style) != null ? _a2 : layer == null ? void 0 : layer.style);
+  if (!box.style) {
+    box.style = { ...style };
+  }
+  return style;
+}
+function normalizeTextBox(box, layer) {
+  var _a2, _b2;
+  (_a2 = box.lines) != null ? _a2 : box.lines = [];
+  box.style = getTextBoxStyle(box, layer);
+  if (typeof box.autoFlow !== "boolean") {
+    box.autoFlow = isTextBoxAutoFlow(box, layer);
+  }
+  if (typeof box.allowAngledBaselines !== "boolean") {
+    box.allowAngledBaselines = isTextBoxAllowAngledBaselines(box, layer);
+  }
+  if (typeof box.locked !== "boolean" && typeof (layer == null ? void 0 : layer.locked) === "boolean") {
+    box.locked = layer.locked;
+  }
+  if (box.mode === "auto") {
+    (_b2 = box.auto) != null ? _b2 : box.auto = defaultTextBoxAutoConfig(box.style);
+  }
+}
+function normalizeTextLayer(layer) {
+  var _a2;
+  (_a2 = layer.boxes) != null ? _a2 : layer.boxes = [];
+  if (typeof layer.visible !== "boolean") {
+    layer.visible = true;
+  }
+  const legacyStyle = normalizeTextLayerStyle(layer.style);
+  for (const box of layer.boxes) {
+    if (!box.style) {
+      box.style = { ...legacyStyle };
+    }
+    normalizeTextBox(box, layer);
+  }
+}
+function normalizeTextLayers(layers) {
+  for (const layer of layers) {
+    normalizeTextLayer(layer);
+  }
+}
+function rectToAbsolute(rect, image) {
+  const x0 = Math.min(rect.x0, rect.x1) * image.width;
+  const x1 = Math.max(rect.x0, rect.x1) * image.width;
+  const y0 = Math.min(rect.y0, rect.y1) * image.height;
+  const y1 = Math.max(rect.y0, rect.y1) * image.height;
+  return {
+    x: x0,
+    y: y0,
+    width: x1 - x0,
+    height: y1 - y0
+  };
+}
+function clampTextBoxDelta(rect, dx, dy) {
+  const minX = Math.min(rect.x0, rect.x1);
+  const maxX = Math.max(rect.x0, rect.x1);
+  const minY = Math.min(rect.y0, rect.y1);
+  const maxY = Math.max(rect.y0, rect.y1);
+  return {
+    dx: clamp(dx, -minX, 1 - maxX),
+    dy: clamp(dy, -minY, 1 - maxY)
+  };
+}
+function buildAutoTextBoxLines(rect, style, autoConfig, image, existing) {
+  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+  const minX = Math.min(rect.x0, rect.x1) * image.width;
+  const maxX = Math.max(rect.x0, rect.x1) * image.width;
+  const minY = Math.min(rect.y0, rect.y1) * image.height;
+  const maxY = Math.max(rect.y0, rect.y1) * image.height;
+  const padLeft = Math.max(0, (_a2 = autoConfig.padLeft) != null ? _a2 : 0);
+  const padRight = Math.max(0, (_b2 = autoConfig.padRight) != null ? _b2 : 0);
+  const padTop = Math.max(0, (_c = autoConfig.padTop) != null ? _c : 0);
+  const padBottom = Math.max(0, (_d = autoConfig.padBottom) != null ? _d : 0);
+  const x0 = minX + padLeft;
+  const x1 = maxX - padRight;
+  const usableTop = minY + padTop;
+  const usableBottom = maxY - padBottom;
+  const fontSize = style.fontSize;
+  const lineHeight = Number.isFinite(autoConfig.lineGapPx) && autoConfig.lineGapPx > 1 ? autoConfig.lineGapPx : typeof style.lineHeight === "number" && style.lineHeight > 1 ? style.lineHeight : Math.round(fontSize * 1.35);
+  const leading = Math.max(0, lineHeight - fontSize);
+  const ascent = Math.round(fontSize * 0.8);
+  const baselineRise = ascent + Math.round(leading / 2);
+  const lines = [];
+  let y = usableTop + baselineRise;
+  let index = 0;
+  while (y <= usableBottom) {
+    lines.push({
+      id: (_f = (_e = existing == null ? void 0 : existing[index]) == null ? void 0 : _e.id) != null ? _f : generateId("tln"),
+      x0: x0 / image.width,
+      y0: y / image.height,
+      x1: x1 / image.width,
+      y1: y / image.height,
+      text: (_h = (_g = existing == null ? void 0 : existing[index]) == null ? void 0 : _g.text) != null ? _h : ""
+    });
+    y += lineHeight;
+    index += 1;
+  }
+  if (lines.length === 0) {
+    const fallbackY = (minY + maxY) / 2;
+    lines.push({
+      id: (_j = (_i = existing == null ? void 0 : existing[0]) == null ? void 0 : _i.id) != null ? _j : generateId("tln"),
+      x0: x0 / image.width,
+      y0: fallbackY / image.height,
+      x1: x1 / image.width,
+      y1: fallbackY / image.height,
+      text: (_l = (_k = existing == null ? void 0 : existing[0]) == null ? void 0 : _k.text) != null ? _l : ""
+    });
+  }
+  return lines;
+}
+function regenerateAutoTextBoxLines(layer, box, image) {
+  var _a2;
+  if (box.mode !== "auto") return;
+  if (box.sourceDrawingKind === "polyline") return;
+  const style = getTextBoxStyle(box, layer);
+  (_a2 = box.auto) != null ? _a2 : box.auto = defaultTextBoxAutoConfig(style);
+  box.lines = buildAutoTextBoxLines(
+    box.rect,
+    style,
+    box.auto,
+    image,
+    box.lines
+  );
+}
+function polylineToBaselines(points, image) {
+  const lines = [];
+  for (let index = 1; index < points.length; index += 1) {
+    const a = points[index - 1];
+    const b = points[index];
+    const dx = (b.x - a.x) * image.width;
+    const dy = (b.y - a.y) * image.height;
+    const angleDeg = Math.atan2(dy, dx) * 180 / Math.PI;
+    const start = angleDeg > 90 || angleDeg < -90 ? b : a;
+    const end = angleDeg > 90 || angleDeg < -90 ? a : b;
+    lines.push({
+      id: generateId("tln"),
+      x0: start.x,
+      y0: start.y,
+      x1: end.x,
+      y1: end.y,
+      text: ""
+    });
+  }
+  return lines;
+}
+function drawingToTextBoxRect(kind, drawing, image) {
+  if (kind === "rect" && drawing.rect) {
+    return { ...drawing.rect };
+  }
+  if (kind === "polyline" && Array.isArray(drawing.polyline) && drawing.polyline.length >= 2) {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const point of drawing.polyline) {
+      minX = Math.min(minX, point.x);
+      minY = Math.min(minY, point.y);
+      maxX = Math.max(maxX, point.x);
+      maxY = Math.max(maxY, point.y);
+    }
+    const padX = 8 / Math.max(1, image.width);
+    const padY = 8 / Math.max(1, image.height);
+    return {
+      x0: clamp(minX - padX, 0, 1),
+      y0: clamp(minY - padY, 0, 1),
+      x1: clamp(maxX + padX, 0, 1),
+      y1: clamp(maxY + padY, 0, 1)
+    };
+  }
+  return null;
+}
+
+// src/textLayerRenderer.ts
+var TextLayerRenderer = class {
+  constructor(worldEl, viewportEl, host) {
+    this.svgWrap = null;
+    this.svg = null;
+    this.guidesLayer = null;
+    this.draftLayer = null;
+    this.textLayer = null;
+    this.hitboxesEl = null;
+    this.editorEl = null;
+    this.measureSpan = null;
+    this.inputs = /* @__PURE__ */ new Map();
+    this.worldEl = worldEl;
+    this.viewportEl = viewportEl;
+    this.host = host;
+  }
+  setup() {
+    if (this.svgWrap) return;
+    const doc = this.worldEl.ownerDocument;
+    const ns = "http://www.w3.org/2000/svg";
+    this.svgWrap = this.worldEl.createDiv({
+      cls: "zm-text"
+    });
+    this.svg = doc.createElementNS(ns, "svg");
+    this.svg.classList.add("zm-text__svg");
+    this.svgWrap.appendChild(this.svg);
+    this.guidesLayer = doc.createElementNS(ns, "g");
+    this.svg.appendChild(this.guidesLayer);
+    this.draftLayer = doc.createElementNS(ns, "g");
+    this.svg.appendChild(this.draftLayer);
+    this.textLayer = doc.createElementNS(ns, "g");
+    this.svg.appendChild(this.textLayer);
+    this.hitboxesEl = this.worldEl.createDiv({
+      cls: "zm-text-hitboxes"
+    });
+    this.editorEl = this.worldEl.createDiv({
+      cls: "zm-text-edit"
+    });
+    this.measureSpan = this.viewportEl.createSpan({
+      cls: "zm-text-measure"
+    });
+    this.updateInteractivity();
+  }
+  destroy() {
+    var _a2, _b2, _c, _d;
+    this.inputs.clear();
+    (_a2 = this.measureSpan) == null ? void 0 : _a2.remove();
+    (_b2 = this.editorEl) == null ? void 0 : _b2.remove();
+    (_c = this.hitboxesEl) == null ? void 0 : _c.remove();
+    (_d = this.svgWrap) == null ? void 0 : _d.remove();
+    this.measureSpan = null;
+    this.editorEl = null;
+    this.hitboxesEl = null;
+    this.svgWrap = null;
+    this.svg = null;
+    this.guidesLayer = null;
+    this.draftLayer = null;
+    this.textLayer = null;
+  }
+  getInput(lineId) {
+    var _a2;
+    return (_a2 = this.inputs.get(lineId)) != null ? _a2 : null;
+  }
+  getInputByLineIndex(box, index) {
+    var _a2;
+    const line = (_a2 = box.lines) == null ? void 0 : _a2[index];
+    if (!line) return null;
+    return this.getInput(line.id);
+  }
+  getMeasureSpan() {
+    return this.measureSpan;
+  }
+  clearEditor() {
+    var _a2;
+    this.inputs.clear();
+    (_a2 = this.editorEl) == null ? void 0 : _a2.replaceChildren();
+  }
+  updateInteractivity() {
+    var _a2;
+    (_a2 = this.hitboxesEl) == null ? void 0 : _a2.classList.toggle(
+      "zm-text-hitboxes--passive",
+      this.host.isInteractionPassive()
+    );
+  }
+  render() {
+    var _a2, _b2, _c;
+    this.setup();
+    if (!this.svg || !this.svgWrap || !this.guidesLayer || !this.draftLayer || !this.textLayer || !this.hitboxesEl) {
+      return;
+    }
+    const image = this.host.getImageSize();
+    this.svg.setAttribute("width", String(image.width));
+    this.svg.setAttribute("height", String(image.height));
+    this.svgWrap.style.width = `${image.width}px`;
+    this.svgWrap.style.height = `${image.height}px`;
+    this.hitboxesEl.style.width = `${image.width}px`;
+    this.hitboxesEl.style.height = `${image.height}px`;
+    (_a2 = this.editorEl) == null ? void 0 : _a2.style.setProperty("width", `${image.width}px`);
+    (_b2 = this.editorEl) == null ? void 0 : _b2.style.setProperty("height", `${image.height}px`);
+    this.guidesLayer.replaceChildren();
+    this.textLayer.replaceChildren();
+    this.hitboxesEl.replaceChildren();
+    this.updateInteractivity();
+    if (!this.host.isTextFeatureEnabled()) {
+      this.draftLayer.replaceChildren();
+      this.clearEditor();
+      return;
+    }
+    const state = this.host.getState();
+    const activeBase = this.host.getActiveBasePath();
+    for (const layer of this.host.getTextLayers()) {
+      if (!isTextLayerVisible(layer)) continue;
+      if (layer.boundBase && layer.boundBase !== activeBase) continue;
+      for (const box of (_c = layer.boxes) != null ? _c : []) {
+        this.renderBox(layer, box, state, image);
+      }
+    }
+    this.renderDraft();
+  }
+  renderDraft() {
+    this.setup();
+    if (!this.draftLayer) return;
+    this.draftLayer.replaceChildren();
+    if (!this.host.isTextFeatureEnabled()) return;
+    const state = this.host.getState();
+    const image = this.host.getImageSize();
+    const doc = this.worldEl.ownerDocument;
+    const ns = "http://www.w3.org/2000/svg";
+    if (state.mode === "draw-box" && state.drawStart && state.drawPreview) {
+      const a = this.toAbs(state.drawStart, image);
+      const b = this.toAbs(state.drawPreview, image);
+      const rect = doc.createElementNS(ns, "rect");
+      rect.classList.add("zm-text-guide-rect", "zm-text-guide--active");
+      rect.setAttribute("x", String(Math.min(a.x, b.x)));
+      rect.setAttribute("y", String(Math.min(a.y, b.y)));
+      rect.setAttribute("width", String(Math.abs(a.x - b.x)));
+      rect.setAttribute("height", String(Math.abs(a.y - b.y)));
+      this.draftLayer.appendChild(rect);
+    }
+    if (state.mode === "draw-lines" && state.lineStart && state.linePreview) {
+      const a = this.toAbs(state.lineStart, image);
+      const b = this.toAbs(state.linePreview, image);
+      const line = doc.createElementNS(ns, "line");
+      line.classList.add("zm-text-guide-draft", "zm-text-guide--active");
+      line.setAttribute("x1", String(a.x));
+      line.setAttribute("y1", String(a.y));
+      line.setAttribute("x2", String(b.x));
+      line.setAttribute("y2", String(b.y));
+      this.draftLayer.appendChild(line);
+    }
+  }
+  renderEditor(layer, box, onReady) {
+    var _a2;
+    this.setup();
+    const editorEl = this.editorEl;
+    if (!editorEl) return;
+    const image = this.host.getImageSize();
+    const style = getTextBoxStyle(box, layer);
+    this.clearEditor();
+    const sorted = [...(_a2 = box.lines) != null ? _a2 : []].sort((a, b) => {
+      const ay = (a.y0 + a.y1) / 2;
+      const by = (b.y0 + b.y1) / 2;
+      return ay - by || a.x0 - b.x0;
+    });
+    box.lines = sorted;
+    for (let index = 0; index < sorted.length; index += 1) {
+      const line = sorted[index];
+      this.createInputRow(editorEl, layer, box, line, index, style, image);
+    }
+    onReady == null ? void 0 : onReady();
+  }
+  syncInputsFromBox(box) {
+    var _a2, _b2, _c, _d, _e;
+    const active = (_a2 = this.editorEl) == null ? void 0 : _a2.ownerDocument.activeElement;
+    for (const line of (_b2 = box.lines) != null ? _b2 : []) {
+      const input = this.inputs.get(line.id);
+      if (!input) continue;
+      const nextValue = (_c = line.text) != null ? _c : "";
+      if (input.value === nextValue) continue;
+      if (active === input) {
+        const start = (_d = input.selectionStart) != null ? _d : nextValue.length;
+        const end = (_e = input.selectionEnd) != null ? _e : nextValue.length;
+        input.value = nextValue;
+        input.setSelectionRange(
+          Math.min(start, nextValue.length),
+          Math.min(end, nextValue.length)
+        );
+      } else {
+        input.value = nextValue;
+      }
+    }
+  }
+  renderBox(layer, box, state, image) {
+    var _a2, _b2;
+    if (!this.guidesLayer || !this.textLayer || !this.hitboxesEl) return;
+    const doc = this.worldEl.ownerDocument;
+    const ns = "http://www.w3.org/2000/svg";
+    const rect = rectToAbsolute(box.rect, image);
+    const hitbox = this.hitboxesEl.createDiv({
+      cls: "zm-text-hitbox"
+    });
+    hitbox.dataset.layerId = layer.id;
+    hitbox.dataset.boxId = box.id;
+    hitbox.style.left = `${rect.x}px`;
+    hitbox.style.top = `${rect.y}px`;
+    hitbox.style.width = `${rect.width}px`;
+    hitbox.style.height = `${rect.height}px`;
+    hitbox.ondragstart = (event) => event.preventDefault();
+    const moveActive = state.mode === "move" && state.activeLayerId === layer.id && state.activeBoxId === box.id;
+    hitbox.classList.toggle("zm-text-hitbox--move", moveActive);
+    hitbox.addEventListener("pointerdown", (event) => {
+      this.host.onBoxPointerDown(event, layer, box, hitbox);
+    });
+    hitbox.addEventListener("click", (event) => {
+      this.host.onBoxClick(event, layer, box);
+    });
+    hitbox.addEventListener("dblclick", (event) => {
+      this.host.onBoxDoubleClick(event, layer, box);
+    });
+    hitbox.addEventListener("contextmenu", (event) => {
+      this.host.onBoxContextMenu(event, layer, box);
+    });
+    this.hitboxesEl.appendChild(hitbox);
+    const selected = (state.mode === "draw-lines" || state.mode === "move") && state.activeLayerId === layer.id && state.activeBoxId === box.id;
+    if (selected) {
+      this.renderGuides(box, rect, image, doc, ns);
+    }
+    const editing = state.mode === "edit" && state.activeLayerId === layer.id && state.activeBoxId === box.id;
+    if (editing) return;
+    const style = getTextBoxStyle(box, layer);
+    for (const line of (_a2 = box.lines) != null ? _a2 : []) {
+      const text = ((_b2 = line.text) != null ? _b2 : "").trimEnd();
+      if (!text) continue;
+      this.renderStaticLine(line, text, style, image, doc, ns);
+    }
+  }
+  renderGuides(box, rect, image, doc, ns) {
+    var _a2;
+    if (!this.guidesLayer) return;
+    const boxRect = doc.createElementNS(ns, "rect");
+    boxRect.classList.add("zm-text-guide-rect", "zm-text-guide--active");
+    boxRect.setAttribute("x", String(rect.x));
+    boxRect.setAttribute("y", String(rect.y));
+    boxRect.setAttribute("width", String(rect.width));
+    boxRect.setAttribute("height", String(rect.height));
+    this.guidesLayer.appendChild(boxRect);
+    for (const line of (_a2 = box.lines) != null ? _a2 : []) {
+      const a = this.toAbs({ x: line.x0, y: line.y0 }, image);
+      const b = this.toAbs({ x: line.x1, y: line.y1 }, image);
+      const guide = doc.createElementNS(ns, "line");
+      guide.classList.add("zm-text-guide-line", "zm-text-guide--active");
+      guide.setAttribute("x1", String(a.x));
+      guide.setAttribute("y1", String(a.y));
+      guide.setAttribute("x2", String(b.x));
+      guide.setAttribute("y2", String(b.y));
+      this.guidesLayer.appendChild(guide);
+    }
+  }
+  renderStaticLine(line, content, style, image, doc, ns) {
+    var _a2, _b2;
+    if (!this.textLayer) return;
+    const a = this.toAbs({ x: line.x0, y: line.y0 }, image);
+    const b = this.toAbs({ x: line.x1, y: line.y1 }, image);
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    const x2 = a.x + ((_a2 = style.padLeft) != null ? _a2 : 0);
+    const y = a.y + ((_b2 = style.baselineOffset) != null ? _b2 : 0);
+    const text = doc.createElementNS(
+      ns,
+      "text"
+    );
+    text.setAttribute("x", String(x2));
+    text.setAttribute("y", String(y));
+    text.textContent = content;
+    text.style.fill = style.color;
+    text.style.fontFamily = style.fontFamily;
+    text.style.fontSize = `${style.fontSize}px`;
+    if (style.fontWeight) {
+      text.style.fontWeight = style.fontWeight;
+    }
+    if (style.italic) {
+      text.classList.add("zm-text-italic");
+    }
+    if (typeof style.letterSpacing === "number") {
+      text.style.letterSpacing = `${style.letterSpacing}px`;
+    }
+    if (Math.abs(angle) > 0.01) {
+      text.setAttribute("transform", `rotate(${angle} ${x2} ${y})`);
+    }
+    this.textLayer.appendChild(text);
+  }
+  createInputRow(parent, layer, box, line, lineIndex, style, image) {
+    var _a2, _b2, _c;
+    const x0 = line.x0 * image.width;
+    const y0 = line.y0 * image.height;
+    const x1 = line.x1 * image.width;
+    const y1 = line.y1 * image.height;
+    const dx = x1 - x0;
+    const dy = y1 - y0;
+    const length = Math.max(1, Math.hypot(dx, dy));
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    const fontSize = style.fontSize;
+    const lineHeight = typeof style.lineHeight === "number" && style.lineHeight > 1 ? style.lineHeight : Math.round(fontSize * 1.35);
+    const leading = Math.max(0, lineHeight - fontSize);
+    const ascent = Math.round(fontSize * 0.8);
+    const baselineRise = ascent + Math.round(leading / 2);
+    const unitX = dx / length;
+    const unitY = dy / length;
+    const normalX = -unitY;
+    const normalY = unitX;
+    const row = parent.createDiv({
+      cls: "zm-text-line"
+    });
+    row.style.left = `${x0 - normalX * baselineRise}px`;
+    row.style.top = `${y0 - normalY * baselineRise}px`;
+    row.style.width = `${length}px`;
+    row.style.height = `${lineHeight}px`;
+    row.style.transform = `rotate(${angle}deg)`;
+    const input = row.createEl("input", {
+      cls: "zm-text-input"
+    });
+    input.type = "text";
+    input.value = (_a2 = line.text) != null ? _a2 : "";
+    input.disabled = isTextBoxLocked(box, layer);
+    input.style.height = `${lineHeight}px`;
+    input.style.lineHeight = `${lineHeight}px`;
+    input.style.fontFamily = style.fontFamily;
+    input.style.fontSize = `${style.fontSize}px`;
+    input.style.color = style.color;
+    input.style.paddingLeft = `${(_b2 = style.padLeft) != null ? _b2 : 0}px`;
+    input.style.paddingRight = `${(_c = style.padRight) != null ? _c : 0}px`;
+    if (style.fontWeight) {
+      input.style.fontWeight = style.fontWeight;
+    }
+    if (style.italic) {
+      input.classList.add("zm-text-italic");
+    }
+    if (typeof style.letterSpacing === "number") {
+      input.style.letterSpacing = `${style.letterSpacing}px`;
+    }
+    const stop = (event) => event.stopPropagation();
+    input.addEventListener("pointerdown", stop);
+    input.addEventListener("click", stop);
+    input.addEventListener("dblclick", stop);
+    input.addEventListener("contextmenu", stop);
+    input.addEventListener("keydown", (event) => {
+      this.host.onInputKeyDown(event, layer, box, lineIndex, input);
+    });
+    input.addEventListener("input", () => {
+      this.host.onInputChanged(layer, box, lineIndex, input);
+    });
+    this.inputs.set(line.id, input);
+    row.appendChild(input);
+  }
+  toAbs(point, image) {
+    return {
+      x: point.x * image.width,
+      y: point.y * image.height
+    };
+  }
+};
+
+// src/textLayerController.ts
+var TextLayerController = class {
+  constructor(host) {
+    this.mode = null;
+    this.activeLayerId = null;
+    this.activeBoxId = null;
+    this.drawBoxMode = "custom";
+    this.drawStart = null;
+    this.drawPreview = null;
+    this.lineStart = null;
+    this.linePreview = null;
+    this.moveDragging = false;
+    this.movePointerId = null;
+    this.moveStart = null;
+    this.moveOrigin = null;
+    this.dirty = false;
+    this.saveTimer = null;
+    this.outsidePointerCleanup = null;
+    this.host = host;
+    this.renderer = new TextLayerRenderer(
+      host.getWorldEl(),
+      host.getViewportEl(),
+      this
+    );
+  }
+  setup() {
+    this.ensureData();
+    this.renderer.setup();
+  }
+  destroy() {
+    var _a2;
+    this.stopTextEdit(false);
+    if (this.saveTimer !== null) {
+      window.clearTimeout(this.saveTimer);
+      this.saveTimer = null;
+    }
+    (_a2 = this.outsidePointerCleanup) == null ? void 0 : _a2.call(this);
+    this.outsidePointerCleanup = null;
+    this.renderer.destroy();
+  }
+  render() {
+    this.ensureData();
+    this.renderer.render();
+    if (this.mode === "edit") {
+      const found = this.getActiveTextBox();
+      if (found) {
+        this.renderer.renderEditor(found.layer, found.box);
+      }
+    }
+  }
+  getMode() {
+    return this.mode;
+  }
+  isEditing() {
+    return this.mode === "edit";
+  }
+  isMoving() {
+    return this.mode === "move";
+  }
+  getActiveLayerId() {
+    return this.activeLayerId;
+  }
+  getActiveBoxId() {
+    return this.activeBoxId;
+  }
+  isMoveModeFor(layerId, boxId) {
+    return this.mode === "move" && this.activeLayerId === layerId && this.activeBoxId === boxId;
+  }
+  refreshInteractivity() {
+    this.renderer.updateInteractivity();
+  }
+  stopEditing(save = true) {
+    this.stopTextEdit(save);
+  }
+  cancelInteractionsForLayer(layerId, save = true) {
+    if (this.activeLayerId !== layerId) return;
+    if (this.mode === "edit") {
+      this.stopTextEdit(save);
+      return;
+    }
+    if (this.mode === "move") {
+      this.finishTextBoxMove(save);
+    }
+    this.clearInteractionState();
+    this.render();
+  }
+  handleEscape() {
+    if (this.mode === "move") {
+      this.finishTextBoxMove(false);
+      this.clearInteractionState();
+      this.render();
+      return true;
+    }
+    if (this.mode === "edit") {
+      this.stopTextEdit(true);
+      return true;
+    }
+    if (this.mode === "draw-box" || this.mode === "draw-lines") {
+      this.clearInteractionState();
+      this.render();
+      return true;
+    }
+    return false;
+  }
+  handlePointerMove(event) {
+    if (!this.host.isTextFeatureEnabled()) return false;
+    if (this.moveDragging) {
+      event.preventDefault();
+      event.stopPropagation();
+      this.updateTextBoxMove(this.clientToWorldNorm(event.clientX, event.clientY));
+      return true;
+    }
+    if (this.mode === "draw-box" && this.drawStart) {
+      this.drawPreview = this.clientToWorldNorm(event.clientX, event.clientY);
+      this.renderer.renderDraft();
+      return true;
+    }
+    if (this.mode === "draw-lines" && this.lineStart) {
+      this.linePreview = this.clientToWorldNorm(event.clientX, event.clientY);
+      this.renderer.renderDraft();
+      return true;
+    }
+    return false;
+  }
+  handlePointerUp(event) {
+    if (!this.moveDragging) return false;
+    if (event && this.movePointerId !== null && event.pointerId !== this.movePointerId) {
+      return false;
+    }
+    this.finishTextBoxMove(true);
+    return true;
+  }
+  handleViewportClick(event) {
+    if (!this.host.isTextFeatureEnabled()) return false;
+    if (this.mode === "draw-box") {
+      this.handleTextBoxDrawClick(event);
+      return true;
+    }
+    return false;
+  }
+  startDrawNewTextBox(layerId, mode) {
+    if (!this.host.isTextFeatureEnabled()) {
+      new import_obsidian21.Notice("Text layers are disabled in preferences.", 2500);
+      return;
+    }
+    const layer = this.getTextLayerById(layerId);
+    if (!layer) return;
+    if (layer.locked) {
+      new import_obsidian21.Notice("Text layer is locked.", 1500);
+      return;
+    }
+    this.stopTextEdit(true);
+    this.finishTextBoxMove(false);
+    this.host.stopMeasuring();
+    this.host.stopCalibrating();
+    this.host.stopDrawing();
+    this.mode = "draw-box";
+    this.activeLayerId = layerId;
+    this.activeBoxId = null;
+    this.drawBoxMode = mode;
+    this.drawStart = null;
+    this.drawPreview = null;
+    new import_obsidian21.Notice(
+      `Draw ${mode} text box: click the first corner, move the mouse, then click the opposite corner. Press esc to cancel.`,
+      5500
+    );
+  }
+  startMoveMode(layerId, boxId) {
+    const found = this.getTextBoxById(layerId, boxId);
+    if (!found) return;
+    if (isTextBoxLocked(found.box, found.layer)) {
+      new import_obsidian21.Notice("Text box is locked.", 1500);
+      return;
+    }
+    this.stopTextEdit(true);
+    this.finishTextBoxMove(false);
+    this.mode = "move";
+    this.activeLayerId = layerId;
+    this.activeBoxId = boxId;
+    this.renderer.renderDraft();
+    this.render();
+    new import_obsidian21.Notice(
+      "Move mode: drag the text box to move it. Toggle move again to stop.",
+      4e3
+    );
+  }
+  stopMoveMode(save = true) {
+    this.finishTextBoxMove(save);
+    if (this.mode === "move") {
+      this.clearInteractionState();
+      this.render();
+    }
+  }
+  openTextBoxConfigModal(layer, box) {
+    box.style = getTextBoxStyle(box, layer);
+    new TextBoxConfigModal(this.host.app, box, (result) => {
+      var _a2, _b2, _c;
+      if (result.action !== "save") return;
+      const target = ((_a2 = layer.boxes) != null ? _a2 : []).find(
+        (candidate) => candidate.id === box.id
+      );
+      if (!target) return;
+      target.name = result.box.name;
+      target.auto = result.box.auto;
+      target.style = normalizeTextLayerStyle(
+        (_c = (_b2 = result.box.style) != null ? _b2 : target.style) != null ? _c : layer.style
+      );
+      target.autoFlow = result.box.autoFlow !== false;
+      target.allowAngledBaselines = !!result.box.allowAngledBaselines;
+      target.locked = !!result.box.locked;
+      if (target.mode === "auto" && target.sourceDrawingKind !== "polyline") {
+        regenerateAutoTextBoxLines(
+          layer,
+          target,
+          this.host.getImageSize()
+        );
+      }
+      void this.host.saveSoon();
+      this.render();
+    }).open();
+  }
+  applyDrawingAsTextBox(drawing, mode) {
+    var _a2;
+    const layer = this.getPreferredTextLayer();
+    if (!layer) {
+      new import_obsidian21.Notice("Create a visible text layer first.", 2500);
+      return;
+    }
+    const image = this.host.getImageSize();
+    const rect = drawingToTextBoxRect(
+      drawing.kind,
+      {
+        rect: drawing.rect,
+        polyline: drawing.polyline
+      },
+      image
+    );
+    if (!rect) {
+      new import_obsidian21.Notice("This drawing cannot be converted to a text box.", 2500);
+      return;
+    }
+    const boxStyle = normalizeTextLayerStyle(layer.style);
+    const box = {
+      id: generateId("tbox"),
+      name: `${drawing.kind} text box`,
+      mode,
+      rect,
+      lines: [],
+      style: boxStyle,
+      autoFlow: true,
+      allowAngledBaselines: false,
+      locked: false,
+      sourceDrawingId: drawing.id,
+      sourceDrawingKind: drawing.kind
+    };
+    if (drawing.kind === "polyline" && drawing.polyline) {
+      box.lines = polylineToBaselines(drawing.polyline, image);
+    } else if (mode === "auto") {
+      box.auto = defaultTextBoxAutoConfig(boxStyle);
+      box.lines = buildAutoTextBoxLines(
+        rect,
+        boxStyle,
+        box.auto,
+        image
+      );
+    }
+    (_a2 = layer.boxes) != null ? _a2 : layer.boxes = [];
+    layer.boxes.push(box);
+    void this.host.saveSoon();
+    this.render();
+  }
+  deleteTextBox(layerId, boxId) {
+    var _a2;
+    const layer = this.getTextLayerById(layerId);
+    if (!layer) return false;
+    const index = ((_a2 = layer.boxes) != null ? _a2 : []).findIndex((box) => box.id === boxId);
+    if (index < 0) return false;
+    layer.boxes.splice(index, 1);
+    if (this.activeLayerId === layerId && this.activeBoxId === boxId) {
+      this.stopTextEdit(false);
+      this.stopMoveMode(false);
+      this.clearInteractionState();
+    }
+    void this.host.saveSoon();
+    this.render();
+    return true;
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Renderer host implementation                                           */
+  /* ---------------------------------------------------------------------- */
+  getImageSize() {
+    return this.host.getImageSize();
+  }
+  getActiveBasePath() {
+    return this.host.getActiveBasePath();
+  }
+  getTextLayers() {
+    return this.host.getTextLayers();
+  }
+  getState() {
+    return {
+      mode: this.mode,
+      activeLayerId: this.activeLayerId,
+      activeBoxId: this.activeBoxId,
+      drawStart: this.drawStart,
+      drawPreview: this.drawPreview,
+      lineStart: this.lineStart,
+      linePreview: this.linePreview
+    };
+  }
+  isTextFeatureEnabled() {
+    return this.host.isTextFeatureEnabled();
+  }
+  isInteractionPassive() {
+    return this.host.isMeasuring() || this.host.isCalibrating();
+  }
+  onBoxPointerDown(event, layer, box, hitbox) {
+    var _a2, _b2;
+    if (!this.host.isTextFeatureEnabled()) return;
+    if (event.button !== 0) return;
+    if (isTextBoxLocked(box, layer)) return;
+    const isMoveTarget = this.mode === "move" && this.activeLayerId === layer.id && this.activeBoxId === box.id;
+    if (!isMoveTarget) return;
+    event.preventDefault();
+    event.stopPropagation();
+    (_b2 = (_a2 = this.host).activateMap) == null ? void 0 : _b2.call(_a2);
+    this.startTextBoxMove(
+      layer.id,
+      box.id,
+      this.clientToWorldNorm(event.clientX, event.clientY),
+      event.pointerId,
+      hitbox
+    );
+  }
+  onBoxClick(event, layer, box) {
+    if (!this.host.isTextFeatureEnabled()) return;
+    if (this.mode === "draw-box") {
+      event.preventDefault();
+      event.stopPropagation();
+      this.handleTextBoxDrawClick(event);
+      return;
+    }
+    if (this.host.isDrawing()) {
+      return;
+    }
+    event.stopPropagation();
+    if (this.mode === "move" && this.activeLayerId === layer.id && this.activeBoxId === box.id) {
+      return;
+    }
+    if (this.mode === "draw-lines" && this.activeLayerId === layer.id && this.activeBoxId === box.id) {
+      this.onTextDrawLineClick(layer, box, event);
+      return;
+    }
+    this.onTextBoxClick(layer, box, event);
+  }
+  onBoxDoubleClick(event, _layer, _box) {
+    if (!this.host.isDrawing()) {
+      event.stopPropagation();
+    }
+  }
+  onBoxContextMenu(event, _layer, _box) {
+    var _a2, _b2;
+    if (this.host.isMeasuring() || this.host.isCalibrating()) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    (_b2 = (_a2 = this.host).forwardContextMenuPastTextHitbox) == null ? void 0 : _b2.call(_a2, event);
+  }
+  onInputKeyDown(event, layer, box, lineIndex, input) {
+    var _a2, _b2, _c;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      this.stopTextEdit(true);
+      return;
+    }
+    if (event.key === "Backspace" && isTextBoxAutoFlow(box, layer)) {
+      const selectionStart = (_a2 = input.selectionStart) != null ? _a2 : 0;
+      const selectionEnd = (_b2 = input.selectionEnd) != null ? _b2 : selectionStart;
+      if (selectionStart === 0 && selectionEnd === 0 && lineIndex > 0) {
+        event.preventDefault();
+        event.stopPropagation();
+        const previous = this.renderer.getInputByLineIndex(
+          box,
+          lineIndex - 1
+        );
+        if (!previous) return;
+        const joinPosition = previous.value.length;
+        previous.focus();
+        previous.setSelectionRange(joinPosition, joinPosition);
+        this.dirty = true;
+        this.reflowTextBox(box, getTextBoxStyle(box, layer), lineIndex - 1);
+        this.scheduleSave();
+        window.setTimeout(() => {
+          const position = Math.min(joinPosition, previous.value.length);
+          previous.focus();
+          previous.setSelectionRange(position, position);
+        }, 0);
+        return;
+      }
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      event.stopPropagation();
+      (_c = this.renderer.getInputByLineIndex(box, lineIndex + 1)) == null ? void 0 : _c.focus();
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      const next = this.renderer.getInputByLineIndex(box, lineIndex + 1);
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+      return;
+    }
+    if (event.key === "ArrowUp") {
+      const previous = this.renderer.getInputByLineIndex(box, lineIndex - 1);
+      if (!previous) return;
+      event.preventDefault();
+      previous.focus();
+    }
+  }
+  onInputChanged(layer, box, lineIndex, input) {
+    var _a2, _b2, _c, _d, _e;
+    if (isTextBoxLocked(box, layer)) {
+      const line2 = (_a2 = box.lines) == null ? void 0 : _a2[lineIndex];
+      input.value = (_b2 = line2 == null ? void 0 : line2.text) != null ? _b2 : "";
+      new import_obsidian21.Notice("Text box is locked.", 1200);
+      return;
+    }
+    const line = (_c = box.lines) == null ? void 0 : _c[lineIndex];
+    if (!line) return;
+    if (!isTextBoxAutoFlow(box, layer)) {
+      line.text = input.value;
+      this.dirty = true;
+      this.scheduleSave();
+      return;
+    }
+    const selectionStart = (_d = input.selectionStart) != null ? _d : input.value.length;
+    const selectionEnd = (_e = input.selectionEnd) != null ? _e : selectionStart;
+    const atEnd = selectionStart === selectionEnd && selectionStart === input.value.length;
+    line.text = input.value;
+    this.dirty = true;
+    const movement = this.reflowTextBox(
+      box,
+      getTextBoxStyle(box, layer),
+      lineIndex,
+      { advanceFocus: atEnd }
+    );
+    this.scheduleSave();
+    if (movement.advance) {
+      const advance = movement.advance;
+      window.setTimeout(() => {
+        if (this.mode !== "edit") return;
+        const next = this.renderer.getInputByLineIndex(
+          box,
+          advance.toIndex
+        );
+        if (!next) return;
+        next.focus();
+        const caret = Math.min(
+          advance.caret,
+          next.value.length
+        );
+        next.setSelectionRange(caret, caret);
+      }, 0);
+    }
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Daten / Auswahl                                                        */
+  /* ---------------------------------------------------------------------- */
+  ensureData() {
+    const layers = this.host.ensureTextLayers();
+    normalizeTextLayers(layers);
+  }
+  getTextLayerById(id) {
+    var _a2;
+    if (!id) return null;
+    return (_a2 = this.host.getTextLayers().find((layer) => layer.id === id)) != null ? _a2 : null;
+  }
+  getTextBoxById(layerId, boxId) {
+    var _a2;
+    const layer = this.getTextLayerById(layerId);
+    if (!layer || !boxId) return null;
+    const box = ((_a2 = layer.boxes) != null ? _a2 : []).find((candidate) => candidate.id === boxId);
+    return box ? { layer, box } : null;
+  }
+  getActiveTextBox() {
+    return this.getTextBoxById(this.activeLayerId, this.activeBoxId);
+  }
+  getPreferredTextLayer() {
+    var _a2;
+    const activeBase = this.host.getActiveBasePath();
+    const current = this.getTextLayerById(this.activeLayerId);
+    if (current && isTextLayerVisible(current) && (!current.boundBase || current.boundBase === activeBase)) {
+      return current;
+    }
+    return (_a2 = this.host.getTextLayers().find(
+      (layer) => isTextLayerVisible(layer) && (!layer.boundBase || layer.boundBase === activeBase)
+    )) != null ? _a2 : null;
+  }
+  clearInteractionState() {
+    this.mode = null;
+    this.activeLayerId = null;
+    this.activeBoxId = null;
+    this.drawStart = null;
+    this.drawPreview = null;
+    this.lineStart = null;
+    this.linePreview = null;
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Zeichnen von Textboxen / Baselines                                     */
+  /* ---------------------------------------------------------------------- */
+  handleTextBoxDrawClick(event) {
+    if (this.mode !== "draw-box") return;
+    const layer = this.getTextLayerById(this.activeLayerId);
+    if (!layer) {
+      this.clearInteractionState();
+      this.renderer.renderDraft();
+      return;
+    }
+    if (layer.locked) {
+      new import_obsidian21.Notice("Text layer is locked.", 1500);
+      return;
+    }
+    const point = this.clientToWorldNorm(event.clientX, event.clientY);
+    if (!this.drawStart) {
+      this.drawStart = point;
+      this.drawPreview = point;
+      this.renderer.renderDraft();
+      return;
+    }
+    this.drawPreview = point;
+    this.finishDrawNewTextBox();
+  }
+  finishDrawNewTextBox() {
+    var _a2, _b2, _c;
+    if (!this.drawStart || !this.drawPreview) return;
+    const layer = this.getTextLayerById(this.activeLayerId);
+    if (!layer) return;
+    const image = this.host.getImageSize();
+    const rect = {
+      x0: this.drawStart.x,
+      y0: this.drawStart.y,
+      x1: this.drawPreview.x,
+      y1: this.drawPreview.y
+    };
+    const width = Math.abs(rect.x1 - rect.x0) * image.width;
+    const height = Math.abs(rect.y1 - rect.y0) * image.height;
+    if (width < 12 || height < 12) {
+      new import_obsidian21.Notice("Text box too small.", 1500);
+      return;
+    }
+    const boxStyle = normalizeTextLayerStyle(layer.style);
+    const box = {
+      id: generateId("tbox"),
+      name: `Text box ${((_b2 = (_a2 = layer.boxes) == null ? void 0 : _a2.length) != null ? _b2 : 0) + 1}`,
+      mode: this.drawBoxMode,
+      rect,
+      lines: [],
+      style: boxStyle,
+      autoFlow: true,
+      allowAngledBaselines: false,
+      locked: false
+    };
+    if (box.mode === "auto") {
+      box.auto = defaultTextBoxAutoConfig(boxStyle);
+      box.lines = buildAutoTextBoxLines(
+        box.rect,
+        boxStyle,
+        box.auto,
+        image
+      );
+    }
+    (_c = layer.boxes) != null ? _c : layer.boxes = [];
+    layer.boxes.push(box);
+    this.mode = null;
+    this.drawStart = null;
+    this.drawPreview = null;
+    void this.host.saveSoon();
+    this.render();
+    if (box.mode === "custom") {
+      this.mode = "draw-lines";
+      this.activeLayerId = layer.id;
+      this.activeBoxId = box.id;
+      this.render();
+      new import_obsidian21.Notice(
+        "Draw baselines: click start + end. Hold ctrl for free angle (if enabled). Esc to exit.",
+        6e3
+      );
+      return;
+    }
+    this.openTextBoxConfigModal(layer, box);
+  }
+  onTextDrawLineClick(layer, box, event) {
+    var _a2;
+    if (isTextBoxLocked(box, layer)) {
+      new import_obsidian21.Notice("Text box is locked.", 1500);
+      return;
+    }
+    const point = this.clientToWorldNorm(event.clientX, event.clientY);
+    if (!this.lineStart) {
+      this.lineStart = point;
+      this.linePreview = point;
+      this.renderer.renderDraft();
+      return;
+    }
+    const a = this.lineStart;
+    const b = point;
+    const minX = Math.min(box.rect.x0, box.rect.x1);
+    const maxX = Math.max(box.rect.x0, box.rect.x1);
+    const minY = Math.min(box.rect.y0, box.rect.y1);
+    const maxY = Math.max(box.rect.y0, box.rect.y1);
+    let x0 = a.x;
+    let y0 = a.y;
+    let x1 = b.x;
+    let y1 = b.y;
+    const allowAngle = isTextBoxAllowAngledBaselines(box, layer);
+    const freeAngle = allowAngle && event.ctrlKey;
+    if (!freeAngle) {
+      const y = (y0 + y1) / 2;
+      y0 = y;
+      y1 = y;
+    }
+    if (x1 < x0) {
+      [x0, x1] = [x1, x0];
+      [y0, y1] = [y1, y0];
+    }
+    x0 = clamp(x0, minX, maxX);
+    x1 = clamp(x1, minX, maxX);
+    y0 = clamp(y0, minY, maxY);
+    y1 = clamp(y1, minY, maxY);
+    const image = this.host.getImageSize();
+    const pixelLength = Math.hypot(
+      (x1 - x0) * image.width,
+      (y1 - y0) * image.height
+    );
+    if (pixelLength < 6) {
+      new import_obsidian21.Notice("Baseline too short.", 1200);
+      this.lineStart = null;
+      this.linePreview = null;
+      this.renderer.renderDraft();
+      return;
+    }
+    (_a2 = box.lines) != null ? _a2 : box.lines = [];
+    box.lines.push({
+      id: generateId("tln"),
+      x0,
+      y0,
+      x1,
+      y1,
+      text: ""
+    });
+    box.lines.sort((left, right) => {
+      const leftY = (left.y0 + left.y1) / 2;
+      const rightY = (right.y0 + right.y1) / 2;
+      return leftY - rightY || left.x0 - right.x0;
+    });
+    this.lineStart = null;
+    this.linePreview = null;
+    void this.host.saveSoon();
+    this.render();
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Verschieben                                                            */
+  /* ---------------------------------------------------------------------- */
+  startTextBoxMove(layerId, boxId, start, pointerId, hitbox) {
+    var _a2, _b2;
+    const found = this.getTextBoxById(layerId, boxId);
+    if (!found) return;
+    const { layer, box } = found;
+    if (layer.visible === false) {
+      layer.visible = true;
+    }
+    this.stopTextEdit(true);
+    this.finishTextBoxMove(false);
+    this.host.stopMeasuring();
+    this.host.stopCalibrating();
+    this.host.stopDrawing();
+    this.mode = "move";
+    this.activeLayerId = layerId;
+    this.activeBoxId = boxId;
+    this.moveDragging = true;
+    this.movePointerId = pointerId;
+    this.moveStart = start;
+    this.moveOrigin = {
+      rect: { ...box.rect },
+      lines: ((_a2 = box.lines) != null ? _a2 : []).map((line) => ({ ...line }))
+    };
+    hitbox.classList.add("zm-text-hitbox--dragging");
+    (_b2 = hitbox.setPointerCapture) == null ? void 0 : _b2.call(hitbox, pointerId);
+    this.host.getViewportEl().ownerDocument.body.classList.add(
+      "zm-cursor-move-grabbing"
+    );
+  }
+  updateTextBoxMove(current) {
+    var _a2, _b2;
+    if (!this.moveDragging || !this.moveStart || !this.moveOrigin || !this.activeLayerId || !this.activeBoxId) {
+      return;
+    }
+    const found = this.getTextBoxById(
+      this.activeLayerId,
+      this.activeBoxId
+    );
+    if (!found) return;
+    const { layer, box } = found;
+    if (isTextBoxLocked(box, layer)) return;
+    const rawDx = current.x - this.moveStart.x;
+    const rawDy = current.y - this.moveStart.y;
+    const { dx, dy } = clampTextBoxDelta(
+      this.moveOrigin.rect,
+      rawDx,
+      rawDy
+    );
+    box.rect = {
+      x0: this.moveOrigin.rect.x0 + dx,
+      y0: this.moveOrigin.rect.y0 + dy,
+      x1: this.moveOrigin.rect.x1 + dx,
+      y1: this.moveOrigin.rect.y1 + dy
+    };
+    const sourceLines = this.moveOrigin.lines;
+    if (((_a2 = box.lines) != null ? _a2 : []).length !== sourceLines.length) {
+      const byId = new Map(
+        ((_b2 = box.lines) != null ? _b2 : []).map((line) => [line.id, line])
+      );
+      box.lines = sourceLines.map(
+        (source) => {
+          var _a3;
+          return (_a3 = byId.get(source.id)) != null ? _a3 : { ...source };
+        }
+      );
+    }
+    for (let index = 0; index < sourceLines.length; index += 1) {
+      const source = sourceLines[index];
+      const target = box.lines[index];
+      target.x0 = source.x0 + dx;
+      target.y0 = source.y0 + dy;
+      target.x1 = source.x1 + dx;
+      target.y1 = source.y1 + dy;
+    }
+    this.render();
+  }
+  finishTextBoxMove(commit) {
+    if (!this.moveDragging) return;
+    this.moveDragging = false;
+    this.movePointerId = null;
+    this.moveStart = null;
+    this.moveOrigin = null;
+    const doc = this.host.getViewportEl().ownerDocument;
+    doc.body.classList.remove("zm-cursor-move-grabbing");
+    this.host.getWorldEl().querySelectorAll(".zm-text-hitbox--dragging").forEach((element) => {
+      element.classList.remove("zm-text-hitbox--dragging");
+    });
+    if (commit) {
+      void this.host.saveSoon();
+    }
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Inline-Editor                                                          */
+  /* ---------------------------------------------------------------------- */
+  onTextBoxClick(layer, box, event) {
+    var _a2;
+    if (isTextBoxLocked(box, layer)) {
+      new import_obsidian21.Notice("Text box is locked.", 1500);
+      return;
+    }
+    if (((_a2 = box.lines) != null ? _a2 : []).length === 0) {
+      new import_obsidian21.Notice(
+        "No baselines in this text box yet. Use 'draw lines' first.",
+        3e3
+      );
+      return;
+    }
+    this.startTextEdit(
+      layer.id,
+      box.id,
+      this.clientToWorldNorm(event.clientX, event.clientY)
+    );
+  }
+  startTextEdit(layerId, boxId, focus) {
+    var _a2;
+    const found = this.getTextBoxById(layerId, boxId);
+    if (!found) return;
+    const { layer, box } = found;
+    if (isTextBoxLocked(box, layer)) return;
+    this.host.stopMeasuring();
+    this.host.stopCalibrating();
+    this.host.stopDrawing();
+    this.finishTextBoxMove(false);
+    this.stopTextEdit(true);
+    this.mode = "edit";
+    this.activeLayerId = layerId;
+    this.activeBoxId = boxId;
+    this.dirty = false;
+    (_a2 = box.lines) != null ? _a2 : box.lines = [];
+    box.style = getTextBoxStyle(box, layer);
+    this.renderer.render();
+    this.renderer.renderEditor(layer, box, () => {
+      var _a3;
+      if (focus) {
+        this.focusNearestBaseline(box, focus);
+      } else {
+        (_a3 = this.renderer.getInputByLineIndex(box, 0)) == null ? void 0 : _a3.focus();
+      }
+    });
+    this.installOutsideClickHandler();
+  }
+  stopTextEdit(save) {
+    var _a2;
+    if (this.mode !== "edit") return;
+    this.mode = null;
+    this.activeLayerId = null;
+    this.activeBoxId = null;
+    this.renderer.clearEditor();
+    (_a2 = this.outsidePointerCleanup) == null ? void 0 : _a2.call(this);
+    this.outsidePointerCleanup = null;
+    if (save) {
+      this.flushSaveNow();
+    } else {
+      if (this.saveTimer !== null) {
+        window.clearTimeout(this.saveTimer);
+        this.saveTimer = null;
+      }
+      this.dirty = false;
+    }
+    this.render();
+  }
+  installOutsideClickHandler() {
+    var _a2;
+    (_a2 = this.outsidePointerCleanup) == null ? void 0 : _a2.call(this);
+    const doc = this.host.getViewportEl().ownerDocument;
+    const handler = (event) => {
+      var _a3;
+      if (this.mode !== "edit") return;
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      const world = this.host.getWorldEl();
+      if ((_a3 = world.querySelector(".zm-text-edit")) == null ? void 0 : _a3.contains(target)) return;
+      const targetEl = target && typeof target === "object" ? target : null;
+      if ((targetEl == null ? void 0 : targetEl.instanceOf(Element)) && targetEl.closest(".zm-text-hitbox")) {
+        return;
+      }
+      this.stopTextEdit(true);
+    };
+    doc.addEventListener("pointerdown", handler, { capture: true });
+    this.outsidePointerCleanup = () => {
+      doc.removeEventListener("pointerdown", handler, true);
+    };
+  }
+  focusNearestBaseline(box, point) {
+    var _a2, _b2;
+    if (!((_a2 = box.lines) == null ? void 0 : _a2.length)) return;
+    let bestIndex = 0;
+    let bestDistance = Infinity;
+    for (let index = 0; index < box.lines.length; index += 1) {
+      const line = box.lines[index];
+      const y = (line.y0 + line.y1) / 2;
+      const distance = Math.abs(y - point.y);
+      if (distance < bestDistance) {
+        bestDistance = distance;
+        bestIndex = index;
+      }
+    }
+    (_b2 = this.renderer.getInputByLineIndex(box, bestIndex)) == null ? void 0 : _b2.focus();
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Textfluss                                                              */
+  /* ---------------------------------------------------------------------- */
+  scheduleSave(delayMs = 900) {
+    if (this.saveTimer !== null) {
+      window.clearTimeout(this.saveTimer);
+    }
+    this.saveTimer = window.setTimeout(() => {
+      this.saveTimer = null;
+      if (!this.dirty) return;
+      void this.host.saveSoon().then(() => {
+        this.dirty = false;
+      });
+    }, delayMs);
+  }
+  flushSaveNow() {
+    if (this.saveTimer !== null) {
+      window.clearTimeout(this.saveTimer);
+      this.saveTimer = null;
+    }
+    if (!this.dirty) return;
+    void this.host.saveSoon().then(() => {
+      this.dirty = false;
+    });
+  }
+  measureTextWidth(style, text) {
+    var _a2, _b2;
+    const span = this.renderer.getMeasureSpan();
+    if (!span) {
+      return text.length * ((_a2 = style.fontSize) != null ? _a2 : 14);
+    }
+    span.style.fontFamily = style.fontFamily;
+    span.style.fontSize = `${style.fontSize}px`;
+    span.style.fontWeight = (_b2 = style.fontWeight) != null ? _b2 : "400";
+    span.style.letterSpacing = typeof style.letterSpacing === "number" ? `${style.letterSpacing}px` : "normal";
+    span.textContent = text || "";
+    return span.getBoundingClientRect().width;
+  }
+  lineCapacity(style, line) {
+    var _a2, _b2;
+    const image = this.host.getImageSize();
+    const x0 = line.x0 * image.width;
+    const y0 = line.y0 * image.height;
+    const x1 = line.x1 * image.width;
+    const y1 = line.y1 * image.height;
+    const length = Math.hypot(x1 - x0, y1 - y0);
+    return Math.max(
+      10,
+      length - ((_a2 = style.padLeft) != null ? _a2 : 0) - ((_b2 = style.padRight) != null ? _b2 : 0)
+    );
+  }
+  splitToFit(style, line, text) {
+    const capacity = this.lineCapacity(style, line);
+    if (this.measureTextWidth(style, text) <= capacity) {
+      return {
+        fit: text,
+        rest: "",
+        overflowed: false,
+        boundaryOnly: false
+      };
+    }
+    for (let index = text.length - 1; index >= 0; index -= 1) {
+      if (text[index] !== " ") continue;
+      const left = text.slice(0, index).trimEnd();
+      const right = text.slice(index + 1).trimStart();
+      if (!left) continue;
+      if (this.measureTextWidth(style, left) <= capacity) {
+        return {
+          fit: left,
+          rest: right,
+          overflowed: true,
+          boundaryOnly: right.length === 0
+        };
+      }
+    }
+    let low = 0;
+    let high = text.length;
+    while (low < high) {
+      const middle = Math.ceil((low + high) / 2);
+      const left = text.slice(0, middle);
+      if (this.measureTextWidth(style, left) <= capacity) {
+        low = middle;
+      } else {
+        high = middle - 1;
+      }
+    }
+    return {
+      fit: text.slice(0, low).trimEnd(),
+      rest: text.slice(low).trimStart(),
+      overflowed: true,
+      boundaryOnly: false
+    };
+  }
+  pullWord(text) {
+    var _a2, _b2;
+    const trimmed = text.trimStart();
+    if (!trimmed) return null;
+    const match = /^(\S+)\s*(.*)$/.exec(trimmed);
+    if (!match) return null;
+    return {
+      word: (_a2 = match[1]) != null ? _a2 : "",
+      rest: (_b2 = match[2]) != null ? _b2 : ""
+    };
+  }
+  reflowTextBox(box, style, startIndex, options) {
+    var _a2, _b2, _c, _d, _e;
+    if (!((_a2 = box.lines) == null ? void 0 : _a2.length)) return {};
+    let advance;
+    for (let index = startIndex; index < box.lines.length; index += 1) {
+      const line = box.lines[index];
+      const result = this.splitToFit(style, line, (_b2 = line.text) != null ? _b2 : "");
+      if (!result.overflowed) {
+        line.text = result.fit;
+        continue;
+      }
+      line.text = result.fit;
+      const next = box.lines[index + 1];
+      if (!next) {
+        new import_obsidian21.Notice("No more baselines in this text box.", 1500);
+        continue;
+      }
+      if (result.rest) {
+        const nextText = ((_c = next.text) != null ? _c : "").trimStart();
+        next.text = (result.rest + (nextText ? ` ${nextText}` : "")).trimEnd();
+      }
+      if (!advance && index === startIndex && (options == null ? void 0 : options.advanceFocus)) {
+        advance = {
+          toIndex: index + 1,
+          caret: result.boundaryOnly ? 0 : result.rest.length
+        };
+      }
+    }
+    for (let index = startIndex; index < box.lines.length - 1; index += 1) {
+      const current = box.lines[index];
+      const next = box.lines[index + 1];
+      while (true) {
+        const picked = this.pullWord((_d = next.text) != null ? _d : "");
+        if (!picked) break;
+        const currentText = ((_e = current.text) != null ? _e : "").trimEnd();
+        const combined = currentText ? `${currentText} ${picked.word}` : picked.word;
+        if (this.measureTextWidth(style, combined) <= this.lineCapacity(style, current)) {
+          current.text = combined;
+          next.text = picked.rest.trimStart();
+        } else {
+          break;
+        }
+      }
+    }
+    this.renderer.syncInputsFromBox(box);
+    return { advance };
+  }
+  /* ---------------------------------------------------------------------- */
+  /* Koordinaten                                                            */
+  /* ---------------------------------------------------------------------- */
+  clientToWorldNorm(clientX, clientY) {
+    const viewport = this.host.getViewportEl().getBoundingClientRect();
+    const transform = this.host.getTransform();
+    const image = this.host.getImageSize();
+    const viewportX = clientX - viewport.left;
+    const viewportY = clientY - viewport.top;
+    const worldX = (viewportX - transform.tx) / transform.scale;
+    const worldY = (viewportY - transform.ty) / transform.scale;
+    return {
+      x: clamp(worldX / image.width, 0, 1),
+      y: clamp(worldY / image.height, 0, 1)
+    };
   }
 };
 
@@ -4998,7 +7372,7 @@ var PING_RELATED_BEGIN = "<!-- ZOOMMAP-PING-RELATED:BEGIN -->";
 var PING_RELATED_END = "<!-- ZOOMMAP-PING-RELATED:END -->";
 var PING_TRAVEL_BEGIN = "<!-- ZOOMMAP-PING-TRAVEL:BEGIN -->";
 var PING_TRAVEL_END = "<!-- ZOOMMAP-PING-TRAVEL:END -->";
-function clamp(n, min, max2) {
+function clamp2(n, min, max2) {
   return Math.min(Math.max(n, min), max2);
 }
 function basename(p) {
@@ -5039,9 +7413,6 @@ function stableEqual(a, b) {
 }
 function isImageBitmapLike(x2) {
   return typeof x2 === "object" && x2 !== null && "close" in x2 && typeof x2.close === "function";
-}
-function isNodeLike(x2) {
-  return typeof x2 === "object" && x2 !== null && "nodeType" in x2;
 }
 function isHtmlImageElementLike(x2) {
   return typeof x2 === "object" && x2 !== null && x2.tagName === "IMG";
@@ -5160,7 +7531,7 @@ function getMaxZoom(m) {
 function isScaleLikeSticker(m) {
   return !!m.scaleLikeSticker;
 }
-var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
+var MapInstance = class extends import_obsidian22.MarkdownRenderChild {
   constructor(app, plugin, el, cfg) {
     var _a2, _b2;
     super(el);
@@ -5193,23 +7564,8 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     this.svgUpgradeInFlight = /* @__PURE__ */ new Map();
     // Safety cap (avoid extreme allocations)
     this.svgRasterMaxSidePx = 8192;
-    this.textMode = null;
-    this.activeTextLayerId = null;
-    this.activeTextBoxId = null;
-    this.textDrawStart = null;
-    this.textDrawPreview = null;
-    this.textLineStart = null;
-    this.textLinePreview = null;
-    this.textInputs = /* @__PURE__ */ new Map();
-    this.textDirty = false;
-    this.textSaveTimer = null;
-    this.textOutsideCleanup = null;
-    this.textMoveDragging = false;
-    this.textMovePointerId = null;
-    this.textDrawBoxMode = "custom";
-    this.textMoveStart = null;
-    this.textMoveOrig = null;
-    this.textMeasureSpan = null;
+    // Text layers are encapsulated in TextLayerController.
+    this.textController = null;
     // Ping pins (notes + Bases)
     this.pingUpdateTimer = null;
     this.imgW = 0;
@@ -5224,6 +7580,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     this.draggingMarkerId = null;
     this.dragAnchorOffset = null;
     this.dragMoved = false;
+    this.activeNumberPinId = null;
     this.suppressClickMarkerId = null;
     this.markerClipboard = null;
     this.tooltipEl = null;
@@ -5402,7 +7759,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
   parseZoommapYamlFromBlock(lines, blk) {
     const raw = lines.slice(blk.start + 1, blk.end).map((ln2) => stripQuotePrefix(ln2)).join("\n");
     try {
-      const parsed = (0, import_obsidian21.parseYaml)(raw);
+      const parsed = (0, import_obsidian22.parseYaml)(raw);
       return this.isPlainObject(parsed) ? parsed : null;
     } catch (e) {
       return null;
@@ -5444,7 +7801,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
   }
   async upsertYamlMarkersPath(newMarkersPath) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) return false;
+    if (!(af instanceof import_obsidian22.TFile)) return false;
     let foundBlock = false;
     let didChange = false;
     await this.app.vault.process(af, (text) => {
@@ -5491,10 +7848,10 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     return foundBlock && didChange;
   }
   computeMarkersPathForBase(basePath) {
-    return (0, import_obsidian21.normalizePath)(`${basePath}.markers.json`);
+    return (0, import_obsidian22.normalizePath)(`${basePath}.markers.json`);
   }
   async ensureFolderForPath(path) {
-    const dir = (0, import_obsidian21.normalizePath)(path).split("/").slice(0, -1).join("/");
+    const dir = (0, import_obsidian22.normalizePath)(path).split("/").slice(0, -1).join("/");
     if (dir && !this.app.vault.getAbstractFileByPath(dir)) {
       await this.app.vault.createFolder(dir);
     }
@@ -5503,19 +7860,19 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     if (this.cfg.storageMode !== "json") {
       throw new Error("Cannot move markers.json when storage mode is 'note'.");
     }
-    const oldMarkersPath = (0, import_obsidian21.normalizePath)(this.store.getPath());
+    const oldMarkersPath = (0, import_obsidian22.normalizePath)(this.store.getPath());
     const oldAf = this.app.vault.getAbstractFileByPath(oldMarkersPath);
-    if (!(oldAf instanceof import_obsidian21.TFile)) {
+    if (!(oldAf instanceof import_obsidian22.TFile)) {
       throw new Error(`Current markers.json not found: ${oldMarkersPath}`);
     }
     await this.saveDataSoon();
     const wanted = this.computeMarkersPathForBase(newBasePath);
     await this.ensureFolderForPath(wanted);
-    let finalPath = (0, import_obsidian21.normalizePath)(wanted);
+    let finalPath = (0, import_obsidian22.normalizePath)(wanted);
     const base = finalPath.slice(0, -".markers.json".length);
     let i2 = 1;
     while (this.app.vault.getAbstractFileByPath(finalPath)) {
-      finalPath = (0, import_obsidian21.normalizePath)(`${base}-${i2}.markers.json`);
+      finalPath = (0, import_obsidian22.normalizePath)(`${base}-${i2}.markers.json`);
       i2++;
     }
     await this.app.vault.rename(oldAf, finalPath);
@@ -5534,8 +7891,8 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
   findZoommapBlockForThisMap(lines) {
     var _a2, _b2, _c;
     const wantId = ((_a2 = this.cfg.mapId) != null ? _a2 : "").trim();
-    const wantMarkers = this.cfg.storageMode === "json" ? (0, import_obsidian21.normalizePath)((_b2 = this.cfg.markersPath) != null ? _b2 : "") : "";
-    const wantImage = (0, import_obsidian21.normalizePath)((_c = this.cfg.imagePath) != null ? _c : "");
+    const wantMarkers = this.cfg.storageMode === "json" ? (0, import_obsidian22.normalizePath)((_b2 = this.cfg.markersPath) != null ? _b2 : "") : "";
+    const wantImage = (0, import_obsidian22.normalizePath)((_c = this.cfg.imagePath) != null ? _c : "");
     const all = this.findAllZoommapBlocks(lines);
     if (wantId) {
       let found = null;
@@ -5568,11 +7925,11 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
       if (!y) continue;
       const image = this.computeEffectiveImageFromYaml(y);
       const markers = this.computeEffectiveMarkersFromYaml(y);
-      if (!best && wantMarkers && markers && (0, import_obsidian21.normalizePath)(markers) === wantMarkers) {
+      if (!best && wantMarkers && markers && (0, import_obsidian22.normalizePath)(markers) === wantMarkers) {
         best = blk;
         continue;
       }
-      if (!best && wantImage && image && (0, import_obsidian21.normalizePath)(image) === wantImage) {
+      if (!best && wantImage && image && (0, import_obsidian22.normalizePath)(image) === wantImage) {
         best = blk;
       }
     }
@@ -5645,7 +8002,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     this.openViewEditorFromMap();
   }
   applyInitialView(zoom, center) {
-    const z = clamp(zoom, this.cfg.minZoom, this.cfg.maxZoom);
+    const z = clamp2(zoom, this.cfg.minZoom, this.cfg.maxZoom);
     const r = this.viewportEl.getBoundingClientRect();
     this.vw = r.width;
     this.vh = r.height;
@@ -5686,7 +8043,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     };
     const zoomX = this.vw / worldW;
     const zoomY = this.vh / worldH;
-    const z = clamp(Math.max(zoomX, zoomY), this.cfg.minZoom, this.cfg.maxZoom);
+    const z = clamp2(Math.max(zoomX, zoomY), this.cfg.minZoom, this.cfg.maxZoom);
     const worldX = center.x * this.imgW;
     const worldY = center.y * this.imgH;
     const tx = this.vw / 2 - worldX * z;
@@ -5707,8 +8064,8 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     this.lastGoodView = {
       scale: this.scale,
       center: {
-        x: clamp(worldX / this.imgW, 0, 1),
-        y: clamp(worldY / this.imgH, 0, 1)
+        x: clamp2(worldX / this.imgW, 0, 1),
+        y: clamp2(worldY / this.imgH, 0, 1)
       }
     };
   }
@@ -5734,7 +8091,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
     const notePath = ((_a2 = ping.pingNotePath) != null ? _a2 : "").trim();
     if (!notePath) return null;
     const existing = this.app.vault.getAbstractFileByPath(notePath);
-    if (existing instanceof import_obsidian21.TFile) return existing;
+    if (existing instanceof import_obsidian22.TFile) return existing;
     await this.ensureFolderForPath(notePath);
     const radius = (_b2 = ping.pingRadius) != null ? _b2 : 0;
     const unit = (_c = ping.pingRadiusUnit) != null ? _c : "km";
@@ -5764,7 +8121,7 @@ var MapInstance = class extends import_obsidian21.MarkdownRenderChild {
       zoommapPingUpdated: (/* @__PURE__ */ new Date()).toISOString()
     };
     const frontmatter = `---
-${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
+${(0, import_obsidian22.stringifyYaml)(fm).trimEnd()}
 ---
 
 `;
@@ -5862,17 +8219,17 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     this.renderAll();
     await this.saveDataSoon();
     this.schedulePingUpdate();
-    new import_obsidian21.Notice(`Undo: ${entry.label}`, 1400);
+    new import_obsidian22.Notice(`Undo: ${entry.label}`, 1400);
   }
   async saveDefaultViewToYaml() {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) {
-      new import_obsidian21.Notice("Source note not found.", 2500);
+    if (!(af instanceof import_obsidian22.TFile)) {
+      new import_obsidian22.Notice("Source note not found.", 2500);
       return;
     }
     const z = this.scale;
     if (!this.imgW || !this.imgH || !Number.isFinite(z) || z <= 0) {
-      new import_obsidian21.Notice("Cannot store default view (image not ready).", 2500);
+      new import_obsidian22.Notice("Cannot store default view (image not ready).", 2500);
       return;
     }
     const r = this.viewportEl.getBoundingClientRect();
@@ -5952,19 +8309,19 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       ].join("\n");
     });
     if (!foundBlock) {
-      new import_obsidian21.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
+      new import_obsidian22.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
       return;
     }
     if (!didChange) {
-      new import_obsidian21.Notice("Default view unchanged (already up to date).", 2e3);
+      new import_obsidian22.Notice("Default view unchanged (already up to date).", 2e3);
       return;
     }
-    new import_obsidian21.Notice("Default view stored in YAML.", 2e3);
+    new import_obsidian22.Notice("Default view stored in YAML.", 2e3);
   }
   async deleteDefaultViewFromYaml() {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) {
-      new import_obsidian21.Notice("Source note not found.", 2500);
+    if (!(af instanceof import_obsidian22.TFile)) {
+      new import_obsidian22.Notice("Source note not found.", 2500);
       return;
     }
     let foundBlock = false;
@@ -6013,19 +8370,19 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       ].join("\n");
     });
     if (!foundBlock) {
-      new import_obsidian21.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
+      new import_obsidian22.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
       return;
     }
     if (!didChange) {
-      new import_obsidian21.Notice("No default view found in YAML.", 2e3);
+      new import_obsidian22.Notice("No default view found in YAML.", 2e3);
       return;
     }
-    new import_obsidian21.Notice("Default view removed from YAML.", 2e3);
+    new import_obsidian22.Notice("Default view removed from YAML.", 2e3);
   }
   async applyViewEditorResult(cfg) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) {
-      new import_obsidian21.Notice("Source note not found.", 3e3);
+    if (!(af instanceof import_obsidian22.TFile)) {
+      new import_obsidian22.Notice("Source note not found.", 3e3);
       return;
     }
     const buildYaml = (pluginCfg) => this.plugin.buildYamlFromViewConfig(pluginCfg);
@@ -6042,7 +8399,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       const nextYamlStr = buildYaml(cfg);
       let nextObj = {};
       try {
-        const parsed = (0, import_obsidian21.parseYaml)(nextYamlStr);
+        const parsed = (0, import_obsidian22.parseYaml)(nextYamlStr);
         if (this.isPlainObject(parsed)) nextObj = parsed;
       } catch (e) {
         nextObj = {};
@@ -6074,7 +8431,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           delete merged[k];
         }
       }
-      const mergedYamlStr = (0, import_obsidian21.stringifyYaml)(merged).trimEnd();
+      const mergedYamlStr = (0, import_obsidian22.stringifyYaml)(merged).trimEnd();
       const yamlLinesRaw = mergedYamlStr.split("\n");
       const yamlLines = blkPrefix ? yamlLinesRaw.map((ln2) => `${blkPrefix}${ln2}`) : yamlLinesRaw;
       const before = lines.slice(blk.start + 1, blk.end).join("\n");
@@ -6087,11 +8444,11 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       ].join("\n");
     });
     if (!foundBlock) {
-      new import_obsidian21.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
+      new import_obsidian22.Notice("Could not locate zoommap block (embedded/callout?).", 3500);
       return;
     }
     if (!didChange) {
-      new import_obsidian21.Notice("No changes to apply.", 2e3);
+      new import_obsidian22.Notice("No changes to apply.", 2e3);
       return;
     }
     try {
@@ -6101,7 +8458,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     } catch (e) {
       console.warn("Failed to apply markerLayers to marker store", e);
     }
-    new import_obsidian21.Notice("View updated.", 2500);
+    new import_obsidian22.Notice("View updated.", 2500);
   }
   getScreenDisplayPlugin() {
     var _a2, _b2;
@@ -6125,6 +8482,12 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const ids = (_b2 = (_a2 = this.data) == null ? void 0 : _a2.secondScreen) == null ? void 0 : _b2.revealedMarkerIds;
     return new Set(Array.isArray(ids) ? ids : []);
   }
+  getPlayerRevealedLayerIdSet() {
+    var _a2, _b2;
+    return new Set(
+      Array.isArray((_b2 = (_a2 = this.data) == null ? void 0 : _a2.secondScreen) == null ? void 0 : _b2.markerRevealLayerIds) ? this.data.secondScreen.markerRevealLayerIds : []
+    );
+  }
   secondScreenFeatureEnabled() {
     return !!this.plugin.settings.enableSecondScreen;
   }
@@ -6139,21 +8502,31 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (!this.data) {
       return {
         markerLayerIds: /* @__PURE__ */ new Set(),
+        markerRevealLayerIds: /* @__PURE__ */ new Set(),
         drawLayerIds: /* @__PURE__ */ new Set(),
         textLayerIds: /* @__PURE__ */ new Set()
       };
     }
     const sec = this.ensureSecondScreenConfig();
     const markerLayerIds = Array.isArray(sec.markerLayerIds) ? new Set(sec.markerLayerIds) : new Set(((_a2 = this.data.layers) != null ? _a2 : []).map((l) => l.id));
+    const markerRevealLayerIds = Array.isArray(sec.markerRevealLayerIds) ? new Set(sec.markerRevealLayerIds) : /* @__PURE__ */ new Set();
     const drawLayerIds = Array.isArray(sec.drawLayerIds) ? new Set(sec.drawLayerIds) : new Set(((_b2 = this.data.drawLayers) != null ? _b2 : []).map((l) => l.id));
     const textLayerIds = Array.isArray(sec.textLayerIds) ? new Set(sec.textLayerIds) : new Set(((_c = this.data.textLayers) != null ? _c : []).map((l) => l.id));
-    return { markerLayerIds, drawLayerIds, textLayerIds };
+    return {
+      markerLayerIds,
+      markerRevealLayerIds,
+      drawLayerIds,
+      textLayerIds
+    };
   }
   openSecondScreenLayersModal() {
     var _a2, _b2, _c, _d, _e, _f;
     if (!this.data) return;
     const sec = this.ensureSecondScreenConfig();
     const markerSelected = Array.isArray(sec.markerLayerIds) ? new Set(sec.markerLayerIds) : new Set(((_a2 = this.data.layers) != null ? _a2 : []).map((l) => l.id));
+    const markerRevealed = Array.isArray(sec.markerRevealLayerIds) ? new Set(sec.markerRevealLayerIds) : new Set(
+      sec.markerVisibilityMode === "selected-layers" ? [...markerSelected] : []
+    );
     const drawSelected = Array.isArray(sec.drawLayerIds) ? new Set(sec.drawLayerIds) : new Set(((_b2 = this.data.drawLayers) != null ? _b2 : []).map((l) => l.id));
     const textSelected = Array.isArray(sec.textLayerIds) ? new Set(sec.textLayerIds) : new Set(((_c = this.data.textLayers) != null ? _c : []).map((l) => l.id));
     new SecondScreenLayersModal(
@@ -6164,7 +8537,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           return {
             id: l.id,
             name: (_a3 = l.name) != null ? _a3 : "Layer",
-            selected: markerSelected.has(l.id)
+            active: markerSelected.has(l.id),
+            visible: markerSelected.has(l.id) && markerRevealed.has(l.id)
           };
         }),
         drawLayers: ((_e = this.data.drawLayers) != null ? _e : []).map((l) => {
@@ -6172,7 +8546,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           return {
             id: l.id,
             name: (_a3 = l.name) != null ? _a3 : "Draw layer",
-            selected: drawSelected.has(l.id)
+            active: drawSelected.has(l.id),
+            visible: false
           };
         }),
         textLayers: ((_f = this.data.textLayers) != null ? _f : []).map((l) => {
@@ -6180,7 +8555,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           return {
             id: l.id,
             name: (_a3 = l.name) != null ? _a3 : "Text layer",
-            selected: textSelected.has(l.id)
+            active: textSelected.has(l.id),
+            visible: false
           };
         }),
         showGrids: sec.showGrids !== false
@@ -6189,18 +8565,20 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
         if (res.action !== "save" || !this.data) return;
         const cfg = this.ensureSecondScreenConfig();
         cfg.markerLayerIds = res.markerLayerIds;
+        cfg.markerRevealLayerIds = res.markerRevealLayerIds;
+        delete cfg.markerVisibilityMode;
         cfg.showGrids = res.showGrids;
         cfg.drawLayerIds = res.drawLayerIds;
         cfg.textLayerIds = res.textLayerIds;
         void this.saveDataSoon();
-        new import_obsidian21.Notice("Player screen layer setup saved.", 1200);
+        new import_obsidian22.Notice("Player screen layer setup saved.", 1200);
       }
     ).open();
   }
   async readMarkerFileDataFromPath(path) {
     try {
-      const af = this.app.vault.getAbstractFileByPath((0, import_obsidian21.normalizePath)(path));
-      if (!(af instanceof import_obsidian21.TFile)) return null;
+      const af = this.app.vault.getAbstractFileByPath((0, import_obsidian22.normalizePath)(path));
+      if (!(af instanceof import_obsidian22.TFile)) return null;
       const raw = await this.app.vault.read(af);
       return JSON.parse(raw);
     } catch (e) {
@@ -6208,7 +8586,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     }
   }
   mergeSecondScreenSnapshotWithExisting(snapshot, existing) {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
     if (!existing) {
       (_a2 = snapshot.secondScreen) != null ? _a2 : snapshot.secondScreen = {};
       (_c = (_b2 = snapshot.secondScreen).revealedMarkerIds) != null ? _c : _b2.revealedMarkerIds = [];
@@ -6224,12 +8602,13 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       notePath: (_g = (_f = snapshot.secondScreen) == null ? void 0 : _f.notePath) != null ? _g : existingSecond.notePath,
       markersPath: (_i = (_h = snapshot.secondScreen) == null ? void 0 : _h.markersPath) != null ? _i : existingSecond.markersPath,
       markerLayerIds: (_k = (_j = snapshot.secondScreen) == null ? void 0 : _j.markerLayerIds) != null ? _k : existingSecond.markerLayerIds,
-      drawLayerIds: (_m = (_l = snapshot.secondScreen) == null ? void 0 : _l.drawLayerIds) != null ? _m : existingSecond.drawLayerIds,
-      textLayerIds: (_o = (_n = snapshot.secondScreen) == null ? void 0 : _n.textLayerIds) != null ? _o : existingSecond.textLayerIds,
-      showGrids: (_q = (_p = snapshot.secondScreen) == null ? void 0 : _p.showGrids) != null ? _q : existingSecond.showGrids
+      markerRevealLayerIds: (_m = (_l = snapshot.secondScreen) == null ? void 0 : _l.markerRevealLayerIds) != null ? _m : existingSecond.markerRevealLayerIds,
+      drawLayerIds: (_o = (_n = snapshot.secondScreen) == null ? void 0 : _n.drawLayerIds) != null ? _o : existingSecond.drawLayerIds,
+      textLayerIds: (_q = (_p = snapshot.secondScreen) == null ? void 0 : _p.textLayerIds) != null ? _q : existingSecond.textLayerIds,
+      showGrids: (_s = (_r = snapshot.secondScreen) == null ? void 0 : _r.showGrids) != null ? _s : existingSecond.showGrids
     };
-    const existingMarkers = new Map(((_r = existing.markers) != null ? _r : []).map((m) => [m.id, m]));
-    snapshot.markers = ((_s = snapshot.markers) != null ? _s : []).map((fresh) => {
+    const existingMarkers = new Map(((_t = existing.markers) != null ? _t : []).map((m) => [m.id, m]));
+    snapshot.markers = ((_u = snapshot.markers) != null ? _u : []).map((fresh) => {
       const old = existingMarkers.get(fresh.id);
       if (!old) return fresh;
       const merged = {
@@ -6248,7 +8627,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       return merged;
     });
     const existingBasePaths = new Set(
-      ((_t = snapshot.bases) != null ? _t : []).map((b) => typeof b === "string" ? b : b.path)
+      ((_v = snapshot.bases) != null ? _v : []).map((b) => typeof b === "string" ? b : b.path)
     );
     if (existing.activeBase && existingBasePaths.has(existing.activeBase)) {
       snapshot.activeBase = existing.activeBase;
@@ -6262,7 +8641,12 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       JSON.stringify(sanitizeMarkerFileDataForSave(this.data))
     );
     const sec = this.ensureSecondScreenConfig();
-    const { markerLayerIds, drawLayerIds, textLayerIds } = this.getSecondScreenSelectedIds();
+    const {
+      markerLayerIds,
+      markerRevealLayerIds,
+      drawLayerIds,
+      textLayerIds
+    } = this.getSecondScreenSelectedIds();
     snapshot.layers = ((_a2 = snapshot.layers) != null ? _a2 : []).map((l) => ({
       ...l,
       visible: markerLayerIds.has(l.id),
@@ -6282,6 +8666,10 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     snapshot.secondScreen.notePath = notePath;
     snapshot.secondScreen.markersPath = playerMarkersPath;
     snapshot.secondScreen.markerLayerIds = [...markerLayerIds];
+    snapshot.secondScreen.markerRevealLayerIds = [
+      ...markerRevealLayerIds
+    ];
+    delete snapshot.secondScreen.markerVisibilityMode;
     snapshot.secondScreen.drawLayerIds = [...drawLayerIds];
     snapshot.secondScreen.textLayerIds = [...textLayerIds];
     snapshot.secondScreen.showGrids = sec.showGrids !== false;
@@ -6298,8 +8686,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const worldY = (vh / 2 - this.ty) / this.scale;
     return {
       zoom: this.scale,
-      centerX: clamp(worldX / this.imgW, 0, 1),
-      centerY: clamp(worldY / this.imgH, 0, 1)
+      centerX: clamp2(worldX / this.imgW, 0, 1),
+      centerY: clamp2(worldY / this.imgH, 0, 1)
     };
   }
   getCurrentViewRectForSecondScreen() {
@@ -6374,7 +8762,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       };
     }
     return `\`\`\`zoommap
-${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
+${(0, import_obsidian22.stringifyYaml)(yaml).trimEnd()}
 \`\`\`
 `;
   }
@@ -6382,28 +8770,28 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
     var _a2, _b2, _c;
     if (!this.data) return;
     if (!this.secondScreenFeatureEnabled()) {
-      new import_obsidian21.Notice("Player screen integration is disabled in preferences.", 2500);
+      new import_obsidian22.Notice("Player screen integration is disabled in preferences.", 2500);
       return;
     }
     const screen = this.getScreenDisplayPlugin();
     if (!screen) {
-      new import_obsidian21.Notice("Player screen plugin not found or not enabled.", 3500);
+      new import_obsidian22.Notice("Player screen plugin not found or not enabled.", 3500);
       return;
     }
-    const folder = (0, import_obsidian21.normalizePath)(
+    const folder = (0, import_obsidian22.normalizePath)(
       ((_a2 = this.plugin.settings.secondScreenFolder) != null ? _a2 : "ZoomMap/SecondScreen").trim() || "ZoomMap/SecondScreen"
     );
     const sec = this.ensureSecondScreenConfig();
     const stemBase = ((_b2 = this.cfg.mapId) == null ? void 0 : _b2.trim()) || basename(this.getActiveBasePath()).replace(/\.[^.]+$/, "") || "map";
     const safeStem = this.sanitizeFileName(`${stemBase}-screen`);
     const isInsideFolder = (path) => {
-      const normalized = (0, import_obsidian21.normalizePath)((path != null ? path : "").trim());
+      const normalized = (0, import_obsidian22.normalizePath)((path != null ? path : "").trim());
       return normalized === folder || normalized.startsWith(`${folder}/`);
     };
-    const notePath = (0, import_obsidian21.normalizePath)(
+    const notePath = (0, import_obsidian22.normalizePath)(
       isInsideFolder(sec.notePath) ? sec.notePath : `${folder}/${safeStem}.md`
     );
-    const markersPath = (0, import_obsidian21.normalizePath)(
+    const markersPath = (0, import_obsidian22.normalizePath)(
       isInsideFolder(sec.markersPath) ? sec.markersPath : `${folder}/${safeStem}.markers.json`
     );
     await this.ensureFolderForPath(notePath);
@@ -6413,13 +8801,13 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
     const screenMarkdown = this.buildSecondScreenNoteContent(markersPath, "player");
     const controllerMarkdown = this.buildSecondScreenNoteContent(markersPath, "controller");
     const markerAf = this.app.vault.getAbstractFileByPath(markersPath);
-    if (markerAf instanceof import_obsidian21.TFile) {
+    if (markerAf instanceof import_obsidian22.TFile) {
       await this.app.vault.modify(markerAf, json);
     } else {
       await this.app.vault.create(markersPath, json);
     }
     const noteAf = this.app.vault.getAbstractFileByPath(notePath);
-    if (noteAf instanceof import_obsidian21.TFile) {
+    if (noteAf instanceof import_obsidian22.TFile) {
       await this.app.vault.modify(noteAf, screenMarkdown);
     } else {
       await this.app.vault.create(notePath, screenMarkdown);
@@ -6506,7 +8894,7 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
   }
   async saveViewportFrameInsetsToYaml(insets) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) {
+    if (!(af instanceof import_obsidian22.TFile)) {
       throw new Error("Source note not found.");
     }
     let foundBlock = false;
@@ -6525,7 +8913,7 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
         bottom: insets.bottom,
         left: insets.left
       };
-      const yaml = (0, import_obsidian21.stringifyYaml)(current).trimEnd().split("\n").map((line) => `${prefix}${line}`);
+      const yaml = (0, import_obsidian22.stringifyYaml)(current).trimEnd().split("\n").map((line) => `${prefix}${line}`);
       return [
         ...lines.slice(0, blk.start + 1),
         ...yaml,
@@ -6674,7 +9062,7 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
     var _a2, _b2;
     if (!this.data) return null;
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) return null;
+    if (!(af instanceof import_obsidian22.TFile)) return null;
     const text = await this.app.vault.read(af);
     const lines = text.split("\n");
     const blk = this.findZoommapBlockForThisMap(lines);
@@ -6683,7 +9071,7 @@ ${(0, import_obsidian21.stringifyYaml)(yaml).trimEnd()}
     const yamlRaw = yamlLines.join("\n").trimEnd();
     let yamlObject = null;
     try {
-      const parsed = (0, import_obsidian21.parseYaml)(yamlRaw);
+      const parsed = (0, import_obsidian22.parseYaml)(yamlRaw);
       if (this.isPlainObject(parsed)) yamlObject = parsed;
     } catch (e) {
       yamlObject = null;
@@ -6737,7 +9125,7 @@ ${yamlRaw}
   }
   async saveZoomLockedToYaml(locked) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) {
+    if (!(af instanceof import_obsidian22.TFile)) {
       throw new Error("Source note not found.");
     }
     let foundBlock = false;
@@ -6754,7 +9142,7 @@ ${yamlRaw}
       } else {
         delete current.zoomLocked;
       }
-      const yaml = (0, import_obsidian21.stringifyYaml)(current).trimEnd().split("\n").map((line) => `${prefix}${line}`);
+      const yaml = (0, import_obsidian22.stringifyYaml)(current).trimEnd().split("\n").map((line) => `${prefix}${line}`);
       return [
         ...lines.slice(0, blk.start + 1),
         ...yaml,
@@ -6795,16 +9183,16 @@ ${yamlRaw}
   }
   async refreshOpenMarkdownViewsForPaths(paths) {
     const wanted = new Set(
-      paths.map((p) => (0, import_obsidian21.normalizePath)((p != null ? p : "").trim())).filter((p) => p.length > 0)
+      paths.map((p) => (0, import_obsidian22.normalizePath)((p != null ? p : "").trim())).filter((p) => p.length > 0)
     );
     if (wanted.size === 0) return;
     const leaves = this.app.workspace.getLeavesOfType("markdown");
     for (const leaf of leaves) {
       if (leaf.isDeferred) continue;
-      if (!(leaf.view instanceof import_obsidian21.MarkdownView)) continue;
+      if (!(leaf.view instanceof import_obsidian22.MarkdownView)) continue;
       const file = leaf.view.file;
-      if (!(file instanceof import_obsidian21.TFile)) continue;
-      const filePath = (0, import_obsidian21.normalizePath)(file.path);
+      if (!(file instanceof import_obsidian22.TFile)) continue;
+      const filePath = (0, import_obsidian22.normalizePath)(file.path);
       if (!wanted.has(filePath)) continue;
       this.refreshMarkdownViewKeepingScroll(leaf.view);
     }
@@ -6817,21 +9205,21 @@ ${yamlRaw}
   startDraw(kind) {
     var _a2;
     if (!this.plugin.settings.enableDrawing) {
-      new import_obsidian21.Notice("Drawing tools are disabled in the plugin preferences.", 2e3);
+      new import_obsidian22.Notice("Drawing tools are disabled in the plugin preferences.", 2e3);
       return;
     }
     if (!this.data) return;
     const layers = (_a2 = this.data.drawLayers) != null ? _a2 : [];
     const visible = layers.find((l) => l.visible);
     if (layers.length === 0) {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "No draw layers exist yet. Create one under image layers \u2192 draw layers \u2192 add draw layer\u2026",
         6e3
       );
       return;
     }
     if (!visible) {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "No draw layer is active. Enable a draw layer under image layers \u2192 draw layers.",
         6e3
       );
@@ -6848,22 +9236,22 @@ ${yamlRaw}
       this.drawDraftLayer.innerHTML = "";
     }
     if (kind === "rect") {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "Draw rectangle: click start point, move the mouse, click end point. Press esc to cancel.",
         5e3
       );
     } else if (kind === "circle") {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "Draw circle: click center, move the mouse, click radius point. Press esc to cancel.",
         5e3
       );
     } else if (kind === "polyline") {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "Draw polyline: click to add points, move the mouse for preview, double-click or right-click to finish. Press esc to cancel.",
         7e3
       );
     } else if (kind === "polygon") {
-      new import_obsidian21.Notice(
+      new import_obsidian22.Notice(
         "Draw polygon: click to add points, move the mouse for preview, double-click or right-click to finish. Press esc to cancel.",
         7e3
       );
@@ -6919,9 +9307,18 @@ ${yamlRaw}
     modal.open();
   }
   onPluginSettingsChanged() {
+    var _a2;
     this.applyGlobalHoverPopoverStyleVars();
     this.applyMeasureStyle();
+    this.applyPinCursorPreference();
     this.updateZoomControlsVisibility();
+    (_a2 = this.textController) == null ? void 0 : _a2.render();
+  }
+  applyPinCursorPreference() {
+    this.el.classList.toggle(
+      "zm-root--normal-pin-cursors",
+      this.plugin.settings.normalizePinCursors === true
+    );
   }
   onIconLibraryChanged() {
     this.tintedSvgCache.clear();
@@ -6933,20 +9330,22 @@ ${yamlRaw}
     void this.bootstrap().catch((err2) => {
       const msg = err2 instanceof Error ? err2.message : String(err2);
       console.error(err2);
-      new import_obsidian21.Notice(`Zoom Map error: ${msg}`, 6e3);
+      new import_obsidian22.Notice(`Zoom Map error: ${msg}`, 6e3);
     });
   }
   onunload() {
-    var _a2, _b2, _c;
+    var _a2, _b2, _c, _d;
     this.plugin.unregisterMapInstance(this);
+    (_a2 = this.textController) == null ? void 0 : _a2.destroy();
+    this.textController = null;
     if (this.zoomHudTimer !== null) {
       window.clearTimeout(this.zoomHudTimer);
       this.zoomHudTimer = null;
     }
     this.tintedSvgCache.clear();
-    (_a2 = this.tooltipEl) == null ? void 0 : _a2.remove();
-    (_b2 = this.ro) == null ? void 0 : _b2.disconnect();
-    (_c = this.calloutMo) == null ? void 0 : _c.disconnect();
+    (_b2 = this.tooltipEl) == null ? void 0 : _b2.remove();
+    (_c = this.ro) == null ? void 0 : _c.disconnect();
+    (_d = this.calloutMo) == null ? void 0 : _d.disconnect();
     this.menuSession.destroy();
     this.disposeBitmaps();
     for (const byLod of this.svgBaseCache.values()) {
@@ -7008,6 +9407,7 @@ ${yamlRaw}
     var _a2, _b2, _c, _d, _e, _f, _g, _h;
     this.el.classList.add("zm-root");
     this.el.classList.toggle("zm-root--framepad", this.hasViewportFrame());
+    this.applyPinCursorPreference();
     this.applyGlobalHoverPopoverStyleVars();
     if (this.isCanvas()) this.el.classList.add("zm-root--canvas-mode");
     if (this.cfg.responsive) this.el.classList.add("zm-root--responsive");
@@ -7108,6 +9508,9 @@ ${yamlRaw}
     this.registerDomEvent(this.viewportEl, "wheel", (e) => {
       const t = this.asElement(e.target);
       if (t == null ? void 0 : t.closest(".popover")) return;
+      if (this.handleNumberPinWheel(e)) {
+        return;
+      }
       if (this.cfg.responsive) return;
       if (t == null ? void 0 : t.closest(".zm-zoom-controls")) return;
       if (this.isZoomLocked()) return;
@@ -7172,6 +9575,7 @@ ${yamlRaw}
       this.onContextMenuViewport(e);
     });
     this.registerDomEvent(ownerWindow, "keydown", (e) => {
+      var _a3;
       if (this.gridAlignId) {
         if (this.isGridAlignIncreaseKey(e)) {
           e.preventDefault();
@@ -7187,36 +9591,12 @@ ${yamlRaw}
         }
       }
       if (e.key !== "Escape") return;
-      if (this.textMode === "move") {
-        this.finishTextBoxMove(false);
-        this.textMode = null;
-        this.activeTextLayerId = null;
-        this.activeTextBoxId = null;
-        this.renderTextDraft();
-        this.renderTextLayers();
+      if ((_a3 = this.textController) == null ? void 0 : _a3.handleEscape()) {
         this.closeMenu();
         return;
       }
       if (this.drawEditDrawingId) {
         this.stopEditDrawingGeometry(false);
-        this.closeMenu();
-        return;
-      }
-      if (this.textMode === "edit") {
-        this.stopTextEdit(true);
-        this.closeMenu();
-        return;
-      }
-      if (this.textMode === "draw-box" || this.textMode === "draw-lines") {
-        this.textMode = null;
-        this.activeTextLayerId = null;
-        this.activeTextBoxId = null;
-        this.textDrawStart = null;
-        this.textDrawPreview = null;
-        this.textLineStart = null;
-        this.textLinePreview = null;
-        this.renderTextDraft();
-        this.renderTextLayers();
         this.closeMenu();
         return;
       }
@@ -7233,7 +9613,7 @@ ${yamlRaw}
       if (this.gridAlignId) {
         this.stopGridAlignMode(false);
         this.closeMenu();
-        new import_obsidian21.Notice("Grid alignment cancelled.", 1200);
+        new import_obsidian22.Notice("Grid alignment cancelled.", 1200);
         return;
       }
       if (this.calibrating) {
@@ -7241,7 +9621,7 @@ ${yamlRaw}
         this.calibPts = [];
         this.calibPreview = null;
         this.renderCalibrate();
-        new import_obsidian21.Notice("Calibration cancelled.", 900);
+        new import_obsidian22.Notice("Calibration cancelled.", 900);
       } else if (this.measuring) {
         this.measuring = false;
         this.measurePreview = null;
@@ -7251,7 +9631,7 @@ ${yamlRaw}
     });
     this.registerEvent(
       this.app.vault.on("modify", (f) => {
-        if (!(f instanceof import_obsidian21.TFile)) return;
+        if (!(f instanceof import_obsidian22.TFile)) return;
         if (f.path !== this.store.getPath()) return;
         if (this.ignoreNextModify) {
           this.ignoreNextModify = false;
@@ -7756,8 +10136,8 @@ ${yamlRaw}
   }
   gridHexCellToPoint(cell) {
     return {
-      x: clamp(cell.x / this.imgW, 0, 1),
-      y: clamp(cell.y / this.imgH, 0, 1)
+      x: clamp2(cell.x / this.imgW, 0, 1),
+      y: clamp2(cell.y / this.imgH, 0, 1)
     };
   }
   gridHexDistance(a, b) {
@@ -8031,7 +10411,7 @@ ${yamlRaw}
         this.data.grids.push(res.grid);
         void this.saveDataSoon();
         this.renderGrids();
-        new import_obsidian21.Notice("Grid added.", 1200);
+        new import_obsidian22.Notice("Grid added.", 1200);
       }
     ).open();
   }
@@ -8053,6 +10433,7 @@ ${yamlRaw}
     ).open();
   }
   startGridAlignMode(gridId) {
+    var _a2;
     const grid = this.getGridById(gridId);
     if (!grid) return;
     this.stopTextEdit(true);
@@ -8061,7 +10442,7 @@ ${yamlRaw}
     this.measuring = false;
     this.calibrating = false;
     this.drawingMode = null;
-    this.textMode = null;
+    (_a2 = this.textController) == null ? void 0 : _a2.handleEscape();
     this.gridAlignId = gridId;
     this.gridAlignOriginalSpacing = Number.isFinite(grid.spacing) && grid.spacing > 1 ? grid.spacing : 64;
     this.gridAlignPreview = {
@@ -8069,7 +10450,7 @@ ${yamlRaw}
       y: Number.isFinite(grid.offsetY) ? grid.offsetY : 0
     };
     this.renderGrids();
-    new import_obsidian21.Notice(
+    new import_obsidian22.Notice(
       "Grid alignment: move the mouse and click to set the anchor. Press + / - to change spacing. Press esc to cancel.",
       6e3
     );
@@ -8114,7 +10495,7 @@ ${yamlRaw}
   startEditDrawingGeometry(d) {
     const mode = this.getEditableDrawingMode(d);
     if (!mode) {
-      new import_obsidian21.Notice("This drawing cannot be edited right now.", 2500);
+      new import_obsidian22.Notice("This drawing cannot be edited right now.", 2500);
       return;
     }
     this.stopTextEdit(true);
@@ -8136,11 +10517,11 @@ ${yamlRaw}
     this.renderDrawings();
     this.renderDrawingEditHandles();
     if (mode === "points") {
-      new import_obsidian21.Notice("Edit points: drag handles, drag green midpoint handles to add points, ctrl/cmd-click a point to delete it. Press esc to cancel.", 6e3);
+      new import_obsidian22.Notice("Edit points: drag handles, drag green midpoint handles to add points, ctrl/cmd-click a point to delete it. Press esc to cancel.", 6e3);
     } else if (mode === "rect") {
-      new import_obsidian21.Notice("Edit rectangle: drag corner handles. Press esc to cancel.", 4e3);
+      new import_obsidian22.Notice("Edit rectangle: drag corner handles. Press esc to cancel.", 4e3);
     } else {
-      new import_obsidian21.Notice("Edit circle: drag center or radius handle. Press esc to cancel.", 4e3);
+      new import_obsidian22.Notice("Edit circle: drag center or radius handle. Press esc to cancel.", 4e3);
     }
   }
   stopEditDrawingGeometry(commit) {
@@ -8173,10 +10554,10 @@ ${yamlRaw}
     if (!d) return null;
     const pts = this.getEditableDrawingPoints(d);
     if (!pts) return null;
-    const insertAt = clamp(segmentIndex + 1, 0, pts.length);
+    const insertAt = clamp2(segmentIndex + 1, 0, pts.length);
     pts.splice(insertAt, 0, {
-      x: clamp(p.x, 0, 1),
-      y: clamp(p.y, 0, 1)
+      x: clamp2(p.x, 0, 1),
+      y: clamp2(p.y, 0, 1)
     });
     return insertAt;
   }
@@ -8188,7 +10569,7 @@ ${yamlRaw}
     if (!pts) return;
     const minPoints = d.kind === "polygon" ? 3 : 2;
     if (pts.length <= minPoints) {
-      new import_obsidian21.Notice(`This ${d.kind} needs at least ${minPoints} points.`, 2e3);
+      new import_obsidian22.Notice(`This ${d.kind} needs at least ${minPoints} points.`, 2e3);
       return;
     }
     pts.splice(pointIndex, 1);
@@ -8206,8 +10587,8 @@ ${yamlRaw}
     const vy = clientY - vpRect.top;
     const wx = (vx - this.tx) / this.scale;
     const wy = (vy - this.ty) / this.scale;
-    const nx = clamp(wx / this.imgW, 0, 1);
-    const ny = clamp(wy / this.imgH, 0, 1);
+    const nx = clamp2(wx / this.imgW, 0, 1);
+    const ny = clamp2(wy / this.imgH, 0, 1);
     if (this.drawEditMode === "points") {
       const pts = this.getEditableDrawingPoints(d);
       if (!pts || this.drawEditPointIndex === null) return;
@@ -8377,1062 +10758,110 @@ ${yamlRaw}
       }
     }
   }
-  getTextLayerById(id) {
-    var _a2, _b2;
-    if (!id || !this.data) return null;
-    return (_b2 = ((_a2 = this.data.textLayers) != null ? _a2 : []).find((l) => l.id === id)) != null ? _b2 : null;
-  }
-  getTextBoxById(layerId, boxId) {
-    var _a2, _b2;
-    const layer = this.getTextLayerById(layerId);
-    if (!layer || !boxId) return null;
-    const box = (_b2 = ((_a2 = layer.boxes) != null ? _a2 : []).find((b) => b.id === boxId)) != null ? _b2 : null;
-    if (!box) return null;
-    return { layer, box };
-  }
-  isTextLayerVisible(layer) {
-    return layer.visible !== false;
-  }
-  getTextBoxStyle(box, layer) {
-    var _a2;
-    const style = this.normalizeTextLayerStyle((_a2 = box.style) != null ? _a2 : layer == null ? void 0 : layer.style);
-    if (!box.style) box.style = { ...style };
-    return style;
-  }
-  isTextBoxLocked(box, layer) {
-    if (typeof box.locked === "boolean") return box.locked;
-    return !!(layer == null ? void 0 : layer.locked);
-  }
-  isTextBoxAutoFlow(box, layer) {
-    if (typeof box.autoFlow === "boolean") return box.autoFlow;
-    return (layer == null ? void 0 : layer.autoFlow) !== false;
-  }
-  isTextBoxAllowAngled(box, layer) {
-    if (typeof box.allowAngledBaselines === "boolean") return box.allowAngledBaselines;
-    return !!(layer == null ? void 0 : layer.allowAngledBaselines);
-  }
-  defaultTextBoxAutoConfig() {
-    return {
-      lineGapPx: Math.round(this.defaultTextLayerStyle().fontSize * 1.35),
-      padLeft: 0,
-      padRight: 0,
-      padTop: 4,
-      padBottom: 4
-    };
-  }
-  buildAutoTextBoxLines(rect, style, autoCfg, existing) {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
-    const minX = Math.min(rect.x0, rect.x1) * this.imgW;
-    const maxX = Math.max(rect.x0, rect.x1) * this.imgW;
-    const minY = Math.min(rect.y0, rect.y1) * this.imgH;
-    const maxY = Math.max(rect.y0, rect.y1) * this.imgH;
-    const padLeft = Math.max(0, (_a2 = autoCfg.padLeft) != null ? _a2 : 0);
-    const padRight = Math.max(0, (_b2 = autoCfg.padRight) != null ? _b2 : 0);
-    const padTop = Math.max(0, (_c = autoCfg.padTop) != null ? _c : 0);
-    const padBottom = Math.max(0, (_d = autoCfg.padBottom) != null ? _d : 0);
-    const x0Px = minX + padLeft;
-    const x1Px = maxX - padRight;
-    const usableTop = minY + padTop;
-    const usableBottom = maxY - padBottom;
-    const fontSize = style.fontSize;
-    const lineH = Number.isFinite(autoCfg.lineGapPx) && autoCfg.lineGapPx > 1 ? autoCfg.lineGapPx : typeof style.lineHeight === "number" && style.lineHeight > 1 ? style.lineHeight : Math.round(fontSize * 1.35);
-    const leading = Math.max(0, lineH - fontSize);
-    const ascent = Math.round(fontSize * 0.8);
-    const rise = ascent + Math.round(leading / 2);
-    const out = [];
-    let y = usableTop + rise;
-    let idx = 0;
-    while (y <= usableBottom) {
-      out.push({
-        id: (_f = (_e = existing == null ? void 0 : existing[idx]) == null ? void 0 : _e.id) != null ? _f : generateId("tln"),
-        x0: x0Px / this.imgW,
-        y0: y / this.imgH,
-        x1: x1Px / this.imgW,
-        y1: y / this.imgH,
-        text: (_h = (_g = existing == null ? void 0 : existing[idx]) == null ? void 0 : _g.text) != null ? _h : ""
-      });
-      y += lineH;
-      idx += 1;
-    }
-    if (out.length === 0) {
-      const fallbackY = (minY + maxY) / 2;
-      out.push({
-        id: (_j = (_i = existing == null ? void 0 : existing[0]) == null ? void 0 : _i.id) != null ? _j : generateId("tln"),
-        x0: x0Px / this.imgW,
-        y0: fallbackY / this.imgH,
-        x1: x1Px / this.imgW,
-        y1: fallbackY / this.imgH,
-        text: (_l = (_k = existing == null ? void 0 : existing[0]) == null ? void 0 : _k.text) != null ? _l : ""
-      });
-    }
-    return out;
-  }
-  regenerateAutoTextBoxLines(layer, box) {
-    var _a2;
-    if (box.mode !== "auto") return;
-    if (box.sourceDrawingKind === "polyline") return;
-    box.style = this.getTextBoxStyle(box, layer);
-    (_a2 = box.auto) != null ? _a2 : box.auto = this.defaultTextBoxAutoConfig();
-    box.lines = this.buildAutoTextBoxLines(box.rect, box.style, box.auto, box.lines);
-  }
   ensureTextData() {
-    var _a2, _b2, _c, _d, _e;
+    var _a2, _b2;
     if (!this.data) return;
     (_b2 = (_a2 = this.data).textLayers) != null ? _b2 : _a2.textLayers = [];
-    for (const layer of this.data.textLayers) {
-      (_c = layer.boxes) != null ? _c : layer.boxes = [];
-      if (typeof layer.visible !== "boolean") layer.visible = true;
-      const legacyStyle = this.normalizeTextLayerStyle(layer.style);
-      for (const box of layer.boxes) {
-        box.style = this.normalizeTextLayerStyle((_d = box.style) != null ? _d : legacyStyle);
-        if (typeof box.autoFlow !== "boolean" && typeof layer.autoFlow === "boolean") {
-          box.autoFlow = layer.autoFlow;
-        }
-        if (typeof box.allowAngledBaselines !== "boolean" && typeof layer.allowAngledBaselines === "boolean") {
-          box.allowAngledBaselines = layer.allowAngledBaselines;
-        }
-        if (typeof box.locked !== "boolean" && typeof layer.locked === "boolean") {
-          box.locked = layer.locked;
-        }
-        if (box.mode === "auto") (_e = box.auto) != null ? _e : box.auto = this.defaultTextBoxAutoConfig();
-      }
-    }
-  }
-  defaultTextLayerStyle() {
-    return {
-      fontFamily: "var(--font-text)",
-      fontSize: 14,
-      color: "var(--text-normal)",
-      fontWeight: "400",
-      baselineOffset: 0,
-      padLeft: 0,
-      padRight: 0
-    };
-  }
-  normalizeTextLayerStyle(style) {
-    var _a2, _b2, _c, _d, _e, _f, _g;
-    const s = { ...this.defaultTextLayerStyle(), ...style != null ? style : {} };
-    s.fontFamily = ((_a2 = s.fontFamily) != null ? _a2 : "").trim() || "var(--font-text)";
-    s.color = ((_b2 = s.color) != null ? _b2 : "").trim() || "var(--text-normal)";
-    if (!Number.isFinite(s.fontSize) || s.fontSize <= 1) s.fontSize = 14;
-    if (!Number.isFinite((_c = s.baselineOffset) != null ? _c : 0)) s.baselineOffset = 0;
-    if (!Number.isFinite((_d = s.padLeft) != null ? _d : 0) || ((_e = s.padLeft) != null ? _e : 0) < 0) s.padLeft = 0;
-    if (!Number.isFinite((_f = s.padRight) != null ? _f : 0) || ((_g = s.padRight) != null ? _g : 0) < 0) s.padRight = 0;
-    if (typeof s.italic !== "boolean") delete s.italic;
-    if (typeof s.letterSpacing !== "number" || !Number.isFinite(s.letterSpacing)) {
-      delete s.letterSpacing;
-    }
-    if (s.fontWeight != null) {
-      const fw = String(s.fontWeight).trim();
-      s.fontWeight = fw.length ? fw : void 0;
-    }
-    return s;
-  }
-  openTextBoxConfigModal(layer, box) {
-    box.style = this.getTextBoxStyle(box, layer);
-    new TextBoxConfigModal(this.app, box, (res) => {
-      var _a2, _b2, _c;
-      if (res.action !== "save" || !this.data) return;
-      const target = ((_a2 = layer.boxes) != null ? _a2 : []).find((b) => b.id === box.id);
-      if (!target) return;
-      target.name = res.box.name;
-      target.auto = res.box.auto;
-      target.style = this.normalizeTextLayerStyle((_c = (_b2 = res.box.style) != null ? _b2 : target.style) != null ? _c : layer.style);
-      target.autoFlow = res.box.autoFlow !== false;
-      target.allowAngledBaselines = !!res.box.allowAngledBaselines;
-      target.locked = !!res.box.locked;
-      if (target.mode === "auto" && target.sourceDrawingKind !== "polyline") {
-        this.regenerateAutoTextBoxLines(layer, target);
-      }
-      void this.saveDataSoon();
-      this.renderTextLayers();
-    }).open();
-  }
-  setupTextOverlay() {
-    const ns = "http://www.w3.org/2000/svg";
-    const doc = this.getOwnerDocument();
-    this.textSvgWrap = this.worldEl.createDiv({ cls: "zm-text" });
-    this.textSvg = doc.createElementNS(ns, "svg");
-    this.textSvg.classList.add("zm-text__svg");
-    this.textSvg.setAttribute("width", String(this.imgW));
-    this.textSvg.setAttribute("height", String(this.imgH));
-    this.textSvgWrap.appendChild(this.textSvg);
-    this.textGuidesLayer = doc.createElementNS(ns, "g");
-    this.textSvg.appendChild(this.textGuidesLayer);
-    this.textDraftLayer = doc.createElementNS(ns, "g");
-    this.textSvg.appendChild(this.textDraftLayer);
-    this.textTextLayer = doc.createElementNS(ns, "g");
-    this.textSvg.appendChild(this.textTextLayer);
-    this.textHitEl = this.worldEl.createDiv({ cls: "zm-text-hitboxes" });
-    this.textEditEl = this.worldEl.createDiv({ cls: "zm-text-edit" });
-    this.updateTextHitboxInteractivity();
-    this.textMeasureSpan = this.viewportEl.createSpan({ cls: "zm-text-measure" });
-  }
-  updateTextHitboxInteractivity() {
-    if (!this.textHitEl) return;
-    const passive = this.measuring || this.calibrating;
-    this.textHitEl.classList.toggle("zm-text-hitboxes--passive", passive);
   }
   renderTextLayers() {
-    var _a2, _b2, _c, _d, _e, _f;
-    if (!this.data || !this.textSvg) return;
-    const enabled = !!this.plugin.settings.enableTextLayers;
-    this.ensureTextData();
-    if (!enabled) {
-      this.textGuidesLayer.innerHTML = "";
-      this.textDraftLayer.innerHTML = "";
-      this.textTextLayer.innerHTML = "";
-      this.textHitEl.empty();
-      this.stopTextEdit(false);
-      return;
-    }
-    this.textSvg.setAttribute("width", String(this.imgW));
-    this.textSvg.setAttribute("height", String(this.imgH));
-    this.textGuidesLayer.innerHTML = "";
-    this.textTextLayer.innerHTML = "";
-    this.textHitEl.empty();
-    this.updateTextHitboxInteractivity();
-    const ns = "http://www.w3.org/2000/svg";
-    const doc = this.getOwnerDocument();
-    const abs = (nx, ny) => ({ x: nx * this.imgW, y: ny * this.imgH });
-    const rectAbs = (r) => {
-      const x2 = Math.min(r.x0, r.x1) * this.imgW;
-      const y = Math.min(r.y0, r.y1) * this.imgH;
-      const w = Math.abs(r.x1 - r.x0) * this.imgW;
-      const h = Math.abs(r.y1 - r.y0) * this.imgH;
-      return { x: x2, y, w, h };
-    };
-    const layers = (_a2 = this.data.textLayers) != null ? _a2 : [];
-    for (const layer of layers) {
-      if (!this.isTextLayerVisible(layer)) continue;
-      const activeBase = this.getActiveBasePath();
-      if (layer.boundBase && layer.boundBase !== activeBase) continue;
-      const boxes = (_b2 = layer.boxes) != null ? _b2 : [];
-      for (const box of boxes) {
-        const r = rectAbs(box.rect);
-        const hb = this.textHitEl.createDiv({ cls: "zm-text-hitbox" });
-        hb.dataset.layerId = layer.id;
-        hb.dataset.boxId = box.id;
-        hb.style.left = `${r.x}px`;
-        hb.style.top = `${r.y}px`;
-        hb.style.width = `${r.w}px`;
-        hb.style.height = `${r.h}px`;
-        hb.ondragstart = (ev) => ev.preventDefault();
-        const moveActive = this.textMode === "move" && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id;
-        if (moveActive) hb.classList.add("zm-text-hitbox--move");
-        else hb.classList.remove("zm-text-hitbox--move");
-        hb.addEventListener("pointerdown", (e) => {
-          if (!this.data) return;
-          if (e.button !== 0) return;
-          if (!this.plugin.settings.enableTextLayers) return;
-          if (this.isTextBoxLocked(box, layer)) return;
-          if (!(this.textMode === "move" && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id)) return;
-          e.preventDefault();
-          e.stopPropagation();
-          this.plugin.setActiveMap(this);
-          const p = this.mouseEventToWorldNorm(e);
-          this.startTextBoxMove(layer.id, box.id, p, e.pointerId, hb);
-        });
-        hb.addEventListener("dblclick", (e) => {
-          if (this.drawingMode) {
-            e.preventDefault();
-            e.stopPropagation();
-            this.onDblClickViewport(e);
-            return;
-          }
-          e.stopPropagation();
-        });
-        hb.addEventListener("click", (e) => {
-          if (this.textMode === "draw-box") {
-            e.preventDefault();
-            e.stopPropagation();
-            this.handleTextBoxDrawClick(e);
-            return;
-          }
-          if (this.drawingMode) {
-            e.preventDefault();
-            e.stopPropagation();
-            this.handleDrawClick(e);
-            return;
-          }
-          e.stopPropagation();
-          if (this.suppressTextClickOnce) return;
-          if (this.textMode === "move" && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id) {
-            return;
-          }
-          if (this.textMode === "draw-lines" && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id) {
-            this.onTextDrawLineClick(layer, box, e);
-            return;
-          }
-          this.onTextBoxClick(layer, box, e);
-        });
-        hb.addEventListener("contextmenu", (e) => {
-          if (this.measuring || this.calibrating) {
-            return;
-          }
-          e.preventDefault();
-          e.stopPropagation();
-          this.forwardContextMenuPastTextHitbox(e);
-        });
-        const showNow = (this.textMode === "draw-lines" || this.textMode === "move") && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id;
-        if (showNow) {
-          const rect = doc.createElementNS(ns, "rect");
-          rect.classList.add("zm-text-guide-rect");
-          rect.classList.add("zm-text-guide--active");
-          rect.setAttribute("x", String(r.x));
-          rect.setAttribute("y", String(r.y));
-          rect.setAttribute("width", String(r.w));
-          rect.setAttribute("height", String(r.h));
-          this.textGuidesLayer.appendChild(rect);
-          for (const ln2 of (_c = box.lines) != null ? _c : []) {
-            const a = abs(ln2.x0, ln2.y0);
-            const b = abs(ln2.x1, ln2.y1);
-            const line = doc.createElementNS(ns, "line");
-            line.classList.add("zm-text-guide-line");
-            line.classList.add("zm-text-guide--active");
-            line.setAttribute("x1", String(a.x));
-            line.setAttribute("y1", String(a.y));
-            line.setAttribute("x2", String(b.x));
-            line.setAttribute("y2", String(b.y));
-            this.textGuidesLayer.appendChild(line);
-          }
-        }
-        const isEditingThis = this.textMode === "edit" && this.activeTextLayerId === layer.id && this.activeTextBoxId === box.id;
-        if (isEditingThis) continue;
-        const st = this.getTextBoxStyle(box, layer);
-        for (const ln2 of (_d = box.lines) != null ? _d : []) {
-          const txt = ((_e = ln2.text) != null ? _e : "").trimEnd();
-          if (!txt) continue;
-          const a = abs(ln2.x0, ln2.y0);
-          const b = abs(ln2.x1, ln2.y1);
-          const dx = b.x - a.x;
-          const dy = b.y - a.y;
-          const angleDeg = Math.atan2(dy, dx) * 180 / Math.PI;
-          const padLeft = (_f = st.padLeft) != null ? _f : 0;
-          const x2 = a.x + padLeft;
-          const y = a.y;
-          const t = doc.createElementNS(ns, "text");
-          t.setAttribute("x", String(x2));
-          t.setAttribute("y", String(y));
-          t.textContent = txt;
-          t.style.fill = st.color;
-          t.style.fontFamily = st.fontFamily;
-          t.style.fontSize = `${st.fontSize}px`;
-          if (st.fontWeight) t.style.fontWeight = st.fontWeight;
-          if (st.italic) t.classList.add("zm-text-italic");
-          if (typeof st.letterSpacing === "number") t.style.letterSpacing = `${st.letterSpacing}px`;
-          if (Math.abs(angleDeg) > 0.01) {
-            t.setAttribute("transform", `rotate(${angleDeg} ${x2} ${y})`);
-          }
-          this.textTextLayer.appendChild(t);
-        }
-      }
-    }
-    this.renderTextDraft();
+    var _a2;
+    (_a2 = this.textController) == null ? void 0 : _a2.render();
   }
   renderTextDraft() {
-    if (!this.textDraftLayer) return;
-    this.textDraftLayer.innerHTML = "";
-    const doc = this.getOwnerDocument();
-    const enabled = !!this.plugin.settings.enableTextLayers;
-    if (!enabled) return;
-    const ns = "http://www.w3.org/2000/svg";
-    const abs = (nx, ny) => ({ x: nx * this.imgW, y: ny * this.imgH });
-    if (this.textMode === "draw-box" && this.textDrawStart && this.textDrawPreview) {
-      const a = abs(this.textDrawStart.x, this.textDrawStart.y);
-      const b = abs(this.textDrawPreview.x, this.textDrawPreview.y);
-      const x2 = Math.min(a.x, b.x);
-      const y = Math.min(a.y, b.y);
-      const w = Math.abs(a.x - b.x);
-      const h = Math.abs(a.y - b.y);
-      const rect = doc.createElementNS(ns, "rect");
-      rect.classList.add("zm-text-guide-rect");
-      rect.classList.add("zm-text-guide--active");
-      rect.setAttribute("x", String(x2));
-      rect.setAttribute("y", String(y));
-      rect.setAttribute("width", String(w));
-      rect.setAttribute("height", String(h));
-      this.textDraftLayer.appendChild(rect);
-    }
-    if (this.textMode === "draw-lines" && this.textLineStart && this.textLinePreview) {
-      const a = abs(this.textLineStart.x, this.textLineStart.y);
-      const b = abs(this.textLinePreview.x, this.textLinePreview.y);
-      const line = doc.createElementNS(ns, "line");
-      line.classList.add("zm-text-guide-draft");
-      line.classList.add("zm-text-guide--active");
-      line.setAttribute("x1", String(a.x));
-      line.setAttribute("y1", String(a.y));
-      line.setAttribute("x2", String(b.x));
-      line.setAttribute("y2", String(b.y));
-      this.textDraftLayer.appendChild(line);
-    }
-  }
-  onTextBoxClick(layer, box, ev) {
     var _a2;
-    if (!this.data) return;
-    if (!this.plugin.settings.enableTextLayers) return;
-    if (this.isTextBoxLocked(box, layer)) {
-      new import_obsidian21.Notice("Text box is locked.", 1500);
+    (_a2 = this.textController) == null ? void 0 : _a2.render();
+  }
+  updateTextHitboxInteractivity() {
+    var _a2;
+    (_a2 = this.textController) == null ? void 0 : _a2.refreshInteractivity();
+  }
+  setupTextOverlay() {
+    if (this.textController) {
+      this.textController.setup();
       return;
     }
-    const lines = (_a2 = box.lines) != null ? _a2 : [];
-    if (lines.length === 0) {
-      new import_obsidian21.Notice("No baselines in this text box yet. Use 'draw lines' first.", 3e3);
-      return;
-    }
-    const p = this.mouseEventToWorldNorm(ev);
-    this.startTextEdit(layer.id, box.id, p);
-  }
-  mouseEventToWorldNorm(ev) {
-    const vpRect = this.viewportEl.getBoundingClientRect();
-    const vx = ev.clientX - vpRect.left;
-    const vy = ev.clientY - vpRect.top;
-    const wx = (vx - this.tx) / this.scale;
-    const wy = (vy - this.ty) / this.scale;
-    return {
-      x: clamp(wx / this.imgW, 0, 1),
-      y: clamp(wy / this.imgH, 0, 1)
-    };
-  }
-  clampTextBoxDelta(rect, dx, dy) {
-    const minX = Math.min(rect.x0, rect.x1);
-    const maxX = Math.max(rect.x0, rect.x1);
-    const minY = Math.min(rect.y0, rect.y1);
-    const maxY = Math.max(rect.y0, rect.y1);
-    const dxClamped = clamp(dx, -minX, 1 - maxX);
-    const dyClamped = clamp(dy, -minY, 1 - maxY);
-    return { dx: dxClamped, dy: dyClamped };
-  }
-  startTextBoxMove(layerId, boxId, start, pointerId, host) {
-    var _a2, _b2;
-    const found = this.getTextBoxById(layerId, boxId);
-    if (!found) return;
-    const { layer, box } = found;
-    if (layer.visible === false) layer.visible = true;
-    this.stopTextEdit(true);
-    this.finishTextBoxMove(false);
-    this.measuring = false;
-    this.calibrating = false;
-    this.drawingMode = null;
-    this.textMode = "move";
-    this.activeTextLayerId = layerId;
-    this.activeTextBoxId = boxId;
-    this.textMoveDragging = true;
-    this.textMovePointerId = pointerId;
-    this.textMoveStart = start;
-    this.textMoveOrig = {
-      rect: { ...box.rect },
-      lines: ((_a2 = box.lines) != null ? _a2 : []).map((ln2) => ({ ...ln2 }))
-    };
-    host.classList.add("zm-text-hitbox--dragging");
-    this.getOwnerBody().classList.add("zm-cursor-move-grabbing");
-    (_b2 = host.setPointerCapture) == null ? void 0 : _b2.call(host, pointerId);
-  }
-  updateTextBoxMove(cur) {
-    var _a2;
-    if (!this.data) return;
-    if (!this.textMoveDragging || !this.textMoveStart || !this.textMoveOrig || !this.activeTextLayerId || !this.activeTextBoxId) return;
-    const found = this.getTextBoxById(this.activeTextLayerId, this.activeTextBoxId);
-    if (!found) return;
-    const { layer, box } = found;
-    if (this.isTextBoxLocked(box, layer)) return;
-    const dxRaw = cur.x - this.textMoveStart.x;
-    const dyRaw = cur.y - this.textMoveStart.y;
-    const { dx, dy } = this.clampTextBoxDelta(this.textMoveOrig.rect, dxRaw, dyRaw);
-    box.rect = {
-      x0: this.textMoveOrig.rect.x0 + dx,
-      y0: this.textMoveOrig.rect.y0 + dy,
-      x1: this.textMoveOrig.rect.x1 + dx,
-      y1: this.textMoveOrig.rect.y1 + dy
-    };
-    const srcLines = this.textMoveOrig.lines;
-    (_a2 = box.lines) != null ? _a2 : box.lines = [];
-    if (box.lines.length !== srcLines.length) {
-      const byId = new Map(box.lines.map((ln2) => [ln2.id, ln2]));
-      box.lines = srcLines.map((s) => {
-        const existing = byId.get(s.id);
-        return existing != null ? existing : { ...s };
-      });
-    }
-    for (let i2 = 0; i2 < srcLines.length; i2 += 1) {
-      const s = srcLines[i2];
-      const ln2 = box.lines[i2];
-      ln2.x0 = s.x0 + dx;
-      ln2.y0 = s.y0 + dy;
-      ln2.x1 = s.x1 + dx;
-      ln2.y1 = s.y1 + dy;
-    }
-    this.renderTextLayers();
-  }
-  finishTextBoxMove(commit) {
-    var _a2;
-    if (!this.textMoveDragging) return;
-    this.textMoveDragging = false;
-    this.textMovePointerId = null;
-    this.textMoveStart = null;
-    this.textMoveOrig = null;
-    this.getOwnerBody().classList.remove("zm-cursor-move-grabbing");
-    (_a2 = this.textHitEl) == null ? void 0 : _a2.querySelectorAll(".zm-text-hitbox--dragging").forEach((el) => el.classList.remove("zm-text-hitbox--dragging"));
-    if (commit) {
-      void this.saveDataSoon();
-    }
-  }
-  startTextEdit(layerId, boxId, focus) {
-    var _a2, _b2, _c, _d, _e, _f;
-    if (!this.data) return;
-    this.measuring = false;
-    this.calibrating = false;
-    this.drawingMode = null;
-    this.finishTextBoxMove(false);
-    this.stopTextEdit(true);
-    this.textMode = "edit";
-    this.activeTextLayerId = layerId;
-    this.activeTextBoxId = boxId;
-    this.textDirty = false;
-    const found = this.getTextBoxById(layerId, boxId);
-    if (!found) return;
-    const { layer, box } = found;
-    if (this.isTextBoxLocked(box, layer)) return;
-    (_a2 = box.lines) != null ? _a2 : box.lines = [];
-    if (typeof box.autoFlow !== "boolean") box.autoFlow = this.isTextBoxAutoFlow(box, layer);
-    if (typeof box.allowAngledBaselines !== "boolean") box.allowAngledBaselines = this.isTextBoxAllowAngled(box, layer);
-    box.style = this.getTextBoxStyle(box, layer);
-    this.textEditEl.empty();
-    this.textInputs.clear();
-    const st = box.style;
-    const sorted = [...(_b2 = box.lines) != null ? _b2 : []].sort((a, b) => {
-      const ay = (a.y0 + a.y1) / 2;
-      const by = (b.y0 + b.y1) / 2;
-      return ay - by || a.x0 - b.x0;
+    this.textController = new TextLayerController({
+      app: this.app,
+      getWorldEl: () => this.worldEl,
+      getViewportEl: () => this.viewportEl,
+      getImageSize: () => ({
+        width: this.imgW,
+        height: this.imgH
+      }),
+      getTransform: () => ({
+        scale: this.scale,
+        tx: this.tx,
+        ty: this.ty
+      }),
+      getActiveBasePath: () => this.getActiveBasePath(),
+      getTextLayers: () => {
+        var _a2, _b2;
+        return (_b2 = (_a2 = this.data) == null ? void 0 : _a2.textLayers) != null ? _b2 : [];
+      },
+      ensureTextLayers: () => {
+        var _a2, _b2;
+        this.ensureTextData();
+        return (_b2 = (_a2 = this.data) == null ? void 0 : _a2.textLayers) != null ? _b2 : [];
+      },
+      isTextFeatureEnabled: () => !!this.plugin.settings.enableTextLayers,
+      isMeasuring: () => this.measuring,
+      isCalibrating: () => this.calibrating,
+      isDrawing: () => !!this.drawingMode,
+      stopMeasuring: () => {
+        this.measuring = false;
+        this.measurePreview = null;
+        this.renderMeasure();
+      },
+      stopCalibrating: () => {
+        this.calibrating = false;
+        this.calibPts = [];
+        this.calibPreview = null;
+        this.renderCalibrate();
+      },
+      stopDrawing: () => {
+        var _a2;
+        this.drawingMode = null;
+        this.drawingActiveLayerId = null;
+        this.drawRectStart = null;
+        this.drawCircleCenter = null;
+        this.drawPolygonPoints = [];
+        (_a2 = this.drawDraftLayer) == null ? void 0 : _a2.empty();
+      },
+      saveSoon: () => this.saveDataSoon(),
+      requestMapRender: () => this.renderTextLayers(),
+      forwardContextMenuPastTextHitbox: (event) => this.forwardContextMenuPastTextHitbox(event),
+      activateMap: () => this.plugin.setActiveMap(this)
     });
-    box.lines = sorted;
-    for (let i2 = 0; i2 < box.lines.length; i2 += 1) {
-      const ln2 = box.lines[i2];
-      const ax0 = ln2.x0 * this.imgW;
-      const ay0 = ln2.y0 * this.imgH;
-      const ax1 = ln2.x1 * this.imgW;
-      const ay1 = ln2.y1 * this.imgH;
-      const dx = ax1 - ax0;
-      const dy = ay1 - ay0;
-      const len = Math.max(1, Math.hypot(dx, dy));
-      const angle = Math.atan2(dy, dx) * 180 / Math.PI;
-      const fontSize = st.fontSize;
-      const lineH = typeof st.lineHeight === "number" && st.lineHeight > 1 ? st.lineHeight : Math.round(fontSize * 1.35);
-      const leading = Math.max(0, lineH - fontSize);
-      const ascent = Math.round(fontSize * 0.8);
-      const rise = ascent + Math.round(leading / 2);
-      const ux = dx / len;
-      const uy = dy / len;
-      const nx = -uy;
-      const ny = ux;
-      const row = this.textEditEl.createDiv({ cls: "zm-text-line" });
-      row.style.left = `${ax0 - nx * rise}px`;
-      row.style.top = `${ay0 - ny * rise}px`;
-      row.style.width = `${len}px`;
-      row.style.height = `${lineH}px`;
-      row.style.transform = `rotate(${angle}deg)`;
-      const input = row.createEl("input", { cls: "zm-text-input" });
-      input.type = "text";
-      input.value = (_c = ln2.text) != null ? _c : "";
-      input.style.height = `${lineH}px`;
-      input.style.lineHeight = `${lineH}px`;
-      input.style.fontFamily = st.fontFamily;
-      input.style.fontSize = `${st.fontSize}px`;
-      input.style.color = st.color;
-      if (st.fontWeight) input.style.fontWeight = st.fontWeight;
-      if (st.italic) input.classList.add("zm-text-italic");
-      if (typeof st.letterSpacing === "number") input.style.letterSpacing = `${st.letterSpacing}px`;
-      input.style.paddingLeft = `${(_d = st.padLeft) != null ? _d : 0}px`;
-      input.style.paddingRight = `${(_e = st.padRight) != null ? _e : 0}px`;
-      input.addEventListener("pointerdown", (e) => e.stopPropagation());
-      input.addEventListener("click", (e) => e.stopPropagation());
-      input.addEventListener("dblclick", (e) => e.stopPropagation());
-      input.addEventListener("contextmenu", (e) => e.stopPropagation());
-      input.addEventListener("keydown", (e) => {
-        var _a3, _b3;
-        if (e.key === "Escape") {
-          e.preventDefault();
-          e.stopPropagation();
-          this.stopTextEdit(true);
-          return;
-        }
-        if (e.key === "Backspace" && this.isTextBoxAutoFlow(box, layer)) {
-          const selStart = (_a3 = input.selectionStart) != null ? _a3 : 0;
-          const selEnd = (_b3 = input.selectionEnd) != null ? _b3 : selStart;
-          if (selStart === 0 && selEnd === 0 && i2 > 0) {
-            e.preventDefault();
-            e.stopPropagation();
-            const prev = this.getTextInputByIndex(i2 - 1);
-            if (!prev) return;
-            const joinPos = prev.value.length;
-            prev.focus();
-            prev.setSelectionRange(joinPos, joinPos);
-            this.textDirty = true;
-            this.reflowTextBox(box, st, i2 - 1, { advanceFocus: false });
-            this.scheduleTextSave();
-            window.setTimeout(() => {
-              if (this.textMode !== "edit") return;
-              const pos = Math.min(joinPos, prev.value.length);
-              prev.focus();
-              prev.setSelectionRange(pos, pos);
-            }, 0);
-            return;
-          }
-        }
-        if (e.key === "Enter") {
-          e.preventDefault();
-          e.stopPropagation();
-          const next = this.getTextInputByIndex(i2 + 1);
-          next == null ? void 0 : next.focus();
-          return;
-        }
-        if (e.key === "ArrowDown") {
-          const next = this.getTextInputByIndex(i2 + 1);
-          if (next) {
-            e.preventDefault();
-            next.focus();
-          }
-          return;
-        }
-        if (e.key === "ArrowUp") {
-          const prev = this.getTextInputByIndex(i2 - 1);
-          if (prev) {
-            e.preventDefault();
-            prev.focus();
-          }
-          return;
-        }
-      });
-      input.addEventListener("input", () => {
-        var _a3, _b3, _c2;
-        if (this.isTextBoxLocked(box, layer)) {
-          input.value = (_a3 = ln2.text) != null ? _a3 : "";
-          new import_obsidian21.Notice("Text box is locked.", 1200);
-          return;
-        }
-        if (!this.isTextBoxAutoFlow(box, layer)) {
-          ln2.text = input.value;
-          this.textDirty = true;
-          this.scheduleTextSave();
-          return;
-        }
-        const selStart = (_b3 = input.selectionStart) != null ? _b3 : input.value.length;
-        const selEnd = (_c2 = input.selectionEnd) != null ? _c2 : selStart;
-        const hasSelection = selEnd !== selStart;
-        const atEnd = !hasSelection && selStart === input.value.length;
-        ln2.text = input.value;
-        this.textDirty = true;
-        const move = this.reflowTextBox(box, st, i2, { advanceFocus: atEnd });
-        this.scheduleTextSave();
-        if (move.advance) {
-          window.setTimeout(() => {
-            if (this.textMode !== "edit") return;
-            const next = this.getTextInputByIndex(move.advance.toIndex);
-            if (!next) return;
-            next.focus();
-            const pos = Math.min(move.advance.caret, next.value.length);
-            next.setSelectionRange(pos, pos);
-          }, 0);
-        }
-      });
-      this.textInputs.set(ln2.id, input);
-    }
-    this.installTextOutsideClickHandler();
-    if (focus) {
-      this.focusNearestBaseline(box, focus);
-    } else {
-      (_f = this.getTextInputByIndex(0)) == null ? void 0 : _f.focus();
-    }
-    this.renderTextLayers();
+    this.textController.setup();
+  }
+  startDrawNewTextBox(layerId, mode) {
+    var _a2;
+    (_a2 = this.textController) == null ? void 0 : _a2.startDrawNewTextBox(layerId, mode);
+  }
+  openTextBoxConfigModal(layer, box) {
+    var _a2;
+    (_a2 = this.textController) == null ? void 0 : _a2.openTextBoxConfigModal(layer, box);
+  }
+  applyDrawingAsTextBox(drawing, mode) {
+    var _a2;
+    (_a2 = this.textController) == null ? void 0 : _a2.applyDrawingAsTextBox(drawing, mode);
   }
   stopTextEdit(save) {
     var _a2;
-    if (this.textMode !== "edit") return;
-    this.textMode = null;
-    this.activeTextLayerId = null;
-    this.activeTextBoxId = null;
-    this.textInputs.clear();
-    this.textEditEl.empty();
-    (_a2 = this.textOutsideCleanup) == null ? void 0 : _a2.call(this);
-    this.textOutsideCleanup = null;
-    if (save) {
-      this.flushTextSaveNow();
+    (_a2 = this.textController) == null ? void 0 : _a2.stopEditing(save);
+  }
+  finishTextBoxMove(commit) {
+    if (!this.textController) return;
+    if (commit) {
+      this.textController.stopMoveMode(true);
     } else {
-      if (this.textSaveTimer !== null) {
-        window.clearTimeout(this.textSaveTimer);
-        this.textSaveTimer = null;
-      }
-      this.textDirty = false;
+      this.textController.stopMoveMode(false);
     }
-    this.renderTextLayers();
-  }
-  installTextOutsideClickHandler() {
-    var _a2;
-    (_a2 = this.textOutsideCleanup) == null ? void 0 : _a2.call(this);
-    this.textOutsideCleanup = null;
-    const doc = this.el.ownerDocument;
-    const handler = (ev) => {
-      if (this.textMode !== "edit") return;
-      const t = ev.target;
-      if (!isNodeLike(t)) return;
-      if (this.textEditEl.contains(t)) return;
-      if (this.isOwnerElement(t) && t.closest(".zm-text-hitbox")) return;
-      if (this.activeTextLayerId && this.activeTextBoxId) {
-        const hb = this.textHitEl.querySelector(
-          `.zm-text-hitbox[data-layer-id="${this.activeTextLayerId}"][data-box-id="${this.activeTextBoxId}"]`
-        );
-        if (hb && hb.contains(t)) return;
-      }
-      this.stopTextEdit(true);
-    };
-    doc.addEventListener("pointerdown", handler, { capture: true });
-    this.textOutsideCleanup = () => {
-      doc.removeEventListener("pointerdown", handler, true);
-    };
-  }
-  getTextInputByIndex(index) {
-    var _a2, _b2;
-    const found = this.getTextBoxById(this.activeTextLayerId, this.activeTextBoxId);
-    if (!found) return null;
-    const ln2 = (_a2 = found.box.lines) == null ? void 0 : _a2[index];
-    if (!ln2) return null;
-    return (_b2 = this.textInputs.get(ln2.id)) != null ? _b2 : null;
-  }
-  focusNearestBaseline(box, p) {
-    var _a2, _b2;
-    if (!((_a2 = box.lines) == null ? void 0 : _a2.length)) return;
-    const py = p.y;
-    let bestIdx = 0;
-    let bestDist = Infinity;
-    for (let i2 = 0; i2 < box.lines.length; i2 += 1) {
-      const ln2 = box.lines[i2];
-      const y = (ln2.y0 + ln2.y1) / 2;
-      const d = Math.abs(y - py);
-      if (d < bestDist) {
-        bestDist = d;
-        bestIdx = i2;
-      }
-    }
-    (_b2 = this.getTextInputByIndex(bestIdx)) == null ? void 0 : _b2.focus();
-  }
-  scheduleTextSave(delayMs = 900) {
-    if (!this.data) return;
-    if (this.textSaveTimer !== null) window.clearTimeout(this.textSaveTimer);
-    this.textSaveTimer = window.setTimeout(() => {
-      this.textSaveTimer = null;
-      if (!this.textDirty) return;
-      void this.saveDataSoon().then(() => {
-        this.textDirty = false;
-      });
-    }, delayMs);
-  }
-  flushTextSaveNow() {
-    if (!this.data) return;
-    if (this.textSaveTimer !== null) {
-      window.clearTimeout(this.textSaveTimer);
-      this.textSaveTimer = null;
-    }
-    if (!this.textDirty) return;
-    void this.saveDataSoon().then(() => {
-      this.textDirty = false;
-    });
-  }
-  measureTextWidthPx(style, text) {
-    var _a2, _b2;
-    const span = this.textMeasureSpan;
-    if (!span) return text.length * ((_a2 = style.fontSize) != null ? _a2 : 14);
-    span.style.fontFamily = style.fontFamily;
-    span.style.fontSize = `${style.fontSize}px`;
-    span.style.fontWeight = (_b2 = style.fontWeight) != null ? _b2 : "400";
-    span.style.letterSpacing = typeof style.letterSpacing === "number" ? `${style.letterSpacing}px` : "normal";
-    span.textContent = text || "";
-    return span.getBoundingClientRect().width;
-  }
-  lineCapacityPx(style, ln2) {
-    var _a2, _b2;
-    const ax0 = ln2.x0 * this.imgW;
-    const ay0 = ln2.y0 * this.imgH;
-    const ax1 = ln2.x1 * this.imgW;
-    const ay1 = ln2.y1 * this.imgH;
-    const len = Math.hypot(ax1 - ax0, ay1 - ay0);
-    const cap = len - ((_a2 = style.padLeft) != null ? _a2 : 0) - ((_b2 = style.padRight) != null ? _b2 : 0);
-    return Math.max(10, cap);
-  }
-  splitToFit(style, ln2, text) {
-    const cap = this.lineCapacityPx(style, ln2);
-    const st = style;
-    if (this.measureTextWidthPx(st, text) <= cap) {
-      return { fit: text, rest: "", overflowed: false, boundaryOnly: false };
-    }
-    for (let i2 = text.length - 1; i2 >= 0; i2 -= 1) {
-      if (text[i2] !== " ") continue;
-      const left = text.slice(0, i2).trimEnd();
-      const right = text.slice(i2 + 1).trimStart();
-      if (!left) continue;
-      if (this.measureTextWidthPx(st, left) <= cap) {
-        return { fit: left, rest: right, overflowed: true, boundaryOnly: right.length === 0 };
-      }
-    }
-    let lo = 0;
-    let hi = text.length;
-    while (lo < hi) {
-      const mid = Math.ceil((lo + hi) / 2);
-      const left = text.slice(0, mid);
-      if (this.measureTextWidthPx(st, left) <= cap) lo = mid;
-      else hi = mid - 1;
-    }
-    const fit = text.slice(0, lo).trimEnd();
-    const rest = text.slice(lo).trimStart();
-    return { fit, rest, overflowed: true, boundaryOnly: false };
-  }
-  pullWord(text) {
-    var _a2, _b2;
-    const s = text.trimStart();
-    if (!s) return null;
-    const m = /^(\S+)\s*(.*)$/.exec(s);
-    if (!m) return null;
-    return { word: (_a2 = m[1]) != null ? _a2 : "", rest: (_b2 = m[2]) != null ? _b2 : "" };
-  }
-  reflowTextBox(box, style, startIndex, opts) {
-    var _a2, _b2, _c, _d, _e;
-    if (!((_a2 = box.lines) == null ? void 0 : _a2.length)) return {};
-    let advance;
-    for (let i2 = startIndex; i2 < box.lines.length; i2 += 1) {
-      const ln2 = box.lines[i2];
-      const txt = (_b2 = ln2.text) != null ? _b2 : "";
-      const { fit, rest, overflowed, boundaryOnly } = this.splitToFit(style, ln2, txt);
-      if (!overflowed) {
-        ln2.text = fit;
-        continue;
-      }
-      ln2.text = fit;
-      const next = box.lines[i2 + 1];
-      if (!next) {
-        new import_obsidian21.Notice("No more baselines in this text box.", 1500);
-        continue;
-      }
-      if (rest) {
-        const nextTxt = ((_c = next.text) != null ? _c : "").trimStart();
-        next.text = (rest + (nextTxt ? " " + nextTxt : "")).trimEnd();
-      }
-      if (!advance && i2 === startIndex && (opts == null ? void 0 : opts.advanceFocus)) {
-        advance = { toIndex: i2 + 1, caret: boundaryOnly ? 0 : rest.length };
-      }
-    }
-    for (let i2 = startIndex; i2 < box.lines.length - 1; i2 += 1) {
-      const cur = box.lines[i2];
-      const next = box.lines[i2 + 1];
-      if (!next) continue;
-      while (true) {
-        const pick = this.pullWord((_d = next.text) != null ? _d : "");
-        if (!pick) break;
-        const candidate = ((_e = cur.text) != null ? _e : "").trimEnd();
-        const joined = candidate ? `${candidate} ${pick.word}` : pick.word;
-        if (this.measureTextWidthPx(style, joined) <= this.lineCapacityPx(style, cur)) {
-          cur.text = joined;
-          next.text = pick.rest.trimStart();
-        } else {
-          break;
-        }
-      }
-    }
-    this.syncInputsFromBox(box);
-    return { advance };
-  }
-  syncInputsFromBox(box) {
-    var _a2, _b2, _c, _d;
-    const active = this.el.ownerDocument.activeElement;
-    for (const ln2 of (_a2 = box.lines) != null ? _a2 : []) {
-      const input = this.textInputs.get(ln2.id);
-      if (!input) continue;
-      const want = (_b2 = ln2.text) != null ? _b2 : "";
-      if (input.value === want) continue;
-      if (active === input) {
-        const selStart = (_c = input.selectionStart) != null ? _c : want.length;
-        const selEnd = (_d = input.selectionEnd) != null ? _d : want.length;
-        input.value = want;
-        const s = Math.min(selStart, want.length);
-        const e = Math.min(selEnd, want.length);
-        input.setSelectionRange(s, e);
-      } else {
-        input.value = want;
-      }
-    }
-  }
-  onTextDrawLineClick(layer, box, ev) {
-    var _a2;
-    if (!this.data) return;
-    if (this.isTextBoxLocked(box, layer)) {
-      new import_obsidian21.Notice("Text box is locked.", 1500);
-      return;
-    }
-    const p = this.mouseEventToWorldNorm(ev);
-    if (!this.textLineStart) {
-      this.textLineStart = p;
-      this.textLinePreview = p;
-      this.renderTextDraft();
-      return;
-    }
-    const a = this.textLineStart;
-    const b = p;
-    const rect = box.rect;
-    const minX = Math.min(rect.x0, rect.x1);
-    const maxX = Math.max(rect.x0, rect.x1);
-    const minY = Math.min(rect.y0, rect.y1);
-    const maxY = Math.max(rect.y0, rect.y1);
-    let x0 = a.x;
-    let y0 = a.y;
-    let x1 = b.x;
-    let y1 = b.y;
-    const allowAngled = this.isTextBoxAllowAngled(box, layer);
-    const freeAngle = allowAngled && ev.ctrlKey;
-    if (!freeAngle) {
-      const y = (y0 + y1) / 2;
-      y0 = y;
-      y1 = y;
-    }
-    if (x1 < x0) {
-      [x0, x1] = [x1, x0];
-      [y0, y1] = [y1, y0];
-    }
-    x0 = clamp(x0, minX, maxX);
-    x1 = clamp(x1, minX, maxX);
-    y0 = clamp(y0, minY, maxY);
-    y1 = clamp(y1, minY, maxY);
-    const pxLen = Math.hypot((x1 - x0) * this.imgW, (y1 - y0) * this.imgH);
-    if (pxLen < 6) {
-      new import_obsidian21.Notice("Baseline too short.", 1200);
-      this.textLineStart = null;
-      this.textLinePreview = null;
-      this.renderTextDraft();
-      return;
-    }
-    (_a2 = box.lines) != null ? _a2 : box.lines = [];
-    box.lines.push({
-      id: generateId("tln"),
-      x0,
-      y0,
-      x1,
-      y1,
-      text: ""
-    });
-    box.lines.sort((u, v) => {
-      const uy = (u.y0 + u.y1) / 2;
-      const vy = (v.y0 + v.y1) / 2;
-      return uy - vy || u.x0 - v.x0;
-    });
-    this.textLineStart = null;
-    this.textLinePreview = null;
-    void this.saveDataSoon();
-    this.renderTextLayers();
-  }
-  startDrawNewTextBox(layerId, mode) {
-    if (!this.data) return;
-    if (!this.plugin.settings.enableTextLayers) {
-      new import_obsidian21.Notice("Text layers are disabled in preferences.", 2500);
-      return;
-    }
-    const layer = this.getTextLayerById(layerId);
-    if (!layer) return;
-    if (layer.locked) {
-      new import_obsidian21.Notice("Text layer is locked.", 1500);
-      return;
-    }
-    this.stopTextEdit(true);
-    this.finishTextBoxMove(false);
-    this.measuring = false;
-    this.calibrating = false;
-    this.drawingMode = null;
-    this.textMode = "draw-box";
-    this.activeTextLayerId = layerId;
-    this.activeTextBoxId = null;
-    this.textDrawBoxMode = mode;
-    this.textDrawStart = null;
-    this.textDrawPreview = null;
-    new import_obsidian21.Notice(`Draw ${mode} text box: click the first corner, move the mouse, then click the opposite corner. Press esc to cancel.`, 5500);
-  }
-  handleTextBoxDrawClick(e) {
-    if (this.textMode !== "draw-box") return false;
-    if (!this.data) return true;
-    const layer = this.getTextLayerById(this.activeTextLayerId);
-    if (!layer) {
-      this.textMode = null;
-      this.textDrawStart = null;
-      this.textDrawPreview = null;
-      this.renderTextDraft();
-      return true;
-    }
-    if (layer.locked) {
-      new import_obsidian21.Notice("Text layer is locked.", 1500);
-      return true;
-    }
-    const point = this.mouseEventToWorldNorm(e);
-    if (!this.textDrawStart) {
-      this.textDrawStart = point;
-      this.textDrawPreview = point;
-      this.renderTextDraft();
-      return true;
-    }
-    this.textDrawPreview = point;
-    this.finishDrawNewTextBox();
-    return true;
-  }
-  finishDrawNewTextBox() {
-    var _a2, _b2, _c;
-    if (!this.data || !this.textDrawStart || !this.textDrawPreview) return;
-    const layer = this.getTextLayerById(this.activeTextLayerId);
-    if (!layer) return;
-    const a = this.textDrawStart;
-    const b = this.textDrawPreview;
-    const rect = {
-      x0: a.x,
-      y0: a.y,
-      x1: b.x,
-      y1: b.y
-    };
-    const pxW = Math.abs(rect.x1 - rect.x0) * this.imgW;
-    const pxH = Math.abs(rect.y1 - rect.y0) * this.imgH;
-    if (pxW < 12 || pxH < 12) {
-      new import_obsidian21.Notice("Text box too small.", 1500);
-      return;
-    }
-    const box = {
-      id: generateId("tbox"),
-      name: `Text box ${((_b2 = (_a2 = layer.boxes) == null ? void 0 : _a2.length) != null ? _b2 : 0) + 1}`,
-      mode: this.textDrawBoxMode,
-      rect,
-      lines: [],
-      style: this.normalizeTextLayerStyle(layer.style),
-      autoFlow: true,
-      allowAngledBaselines: false,
-      locked: false
-    };
-    if (box.mode === "auto") {
-      box.auto = this.defaultTextBoxAutoConfig();
-      box.lines = this.buildAutoTextBoxLines(box.rect, box.style, box.auto);
-    }
-    (_c = layer.boxes) != null ? _c : layer.boxes = [];
-    layer.boxes.push(box);
-    this.textMode = null;
-    this.textDrawStart = null;
-    this.textDrawPreview = null;
-    this.renderTextLayers();
-    void this.saveDataSoon();
-    if (box.mode === "custom") {
-      this.textMode = "draw-lines";
-      this.activeTextLayerId = layer.id;
-      this.activeTextBoxId = box.id;
-      this.renderTextLayers();
-      new import_obsidian21.Notice("Draw baselines: click start + end. Hold ctrl for free angle (if enabled). Esc to exit.", 6e3);
-      return;
-    }
-    this.openTextBoxConfigModal(layer, box);
   }
   renderMeasure() {
     var _a2;
     if (!this.measureSvg) return;
     this.measureSvg.setAttribute("width", String(this.imgW));
-    this.updateTextHitboxInteractivity();
     this.measureSvg.setAttribute("height", String(this.imgH));
     const rawPts = [...this.measurePts];
     if (this.measuring && this.measurePreview) {
@@ -9461,7 +10890,6 @@ ${yamlRaw}
   }
   renderCalibrate() {
     if (!this.measureSvg) return;
-    this.updateTextHitboxInteractivity();
     const toAbs = (p) => ({ x: p.x * this.imgW, y: p.y * this.imgH });
     const pts = [...this.calibPts];
     if (this.calibrating && this.calibPts.length === 1 && this.calibPreview) pts.push(this.calibPreview);
@@ -9527,19 +10955,19 @@ ${yamlRaw}
     var _a2, _b2, _c, _d;
     if (!this.plugin.settings.enableMeasurePro) return;
     if (this.measurePts.length < 2) {
-      new import_obsidian21.Notice("Measure terrains: add at least 2 points first.", 2500);
+      new import_obsidian22.Notice("Measure terrains: add at least 2 points first.", 2500);
       return;
     }
     const terrains = this.plugin.getActiveTerrains();
     if (terrains.length === 0) {
-      new import_obsidian21.Notice("No terrains configured. Add terrains in settings \u2192 travel rules.", 4500);
+      new import_obsidian22.Notice("No terrains configured. Add terrains in settings \u2192 travel rules.", 4500);
       return;
     }
     this.ensureMeasureProTerrainIds();
     const unit = (_c = (_b2 = (_a2 = this.data) == null ? void 0 : _a2.measurement) == null ? void 0 : _b2.displayUnit) != null ? _c : "auto-metric";
     const mpp = this.getMetersPerPixel();
     if (!mpp && unit !== "custom") {
-      new import_obsidian21.Notice("Scale is not calibrated.", 2500);
+      new import_obsidian22.Notice("Scale is not calibrated.", 2500);
       return;
     }
     const segments = [];
@@ -9561,6 +10989,7 @@ ${yamlRaw}
     }).open();
   }
   toggleMeasureFromCommand() {
+    var _a2;
     if (!this.ready) return;
     if (this.calibrating) {
       this.calibrating = false;
@@ -9572,6 +11001,7 @@ ${yamlRaw}
     if (!this.measuring) {
       this.measurePreview = null;
     }
+    (_a2 = this.textController) == null ? void 0 : _a2.refreshInteractivity();
     this.updateMeasureHud();
     this.renderMeasure();
   }
@@ -9923,9 +11353,9 @@ ${yamlRaw}
   }
   resolveTFile(pathOrWiki, from) {
     const byPath = this.app.vault.getAbstractFileByPath(pathOrWiki);
-    if (byPath instanceof import_obsidian21.TFile) return byPath;
+    if (byPath instanceof import_obsidian22.TFile) return byPath;
     const dest = this.app.metadataCache.getFirstLinkpathDest(pathOrWiki, from);
-    return dest instanceof import_obsidian21.TFile ? dest : null;
+    return dest instanceof import_obsidian22.TFile ? dest : null;
   }
   resolveResourceUrl(pathOrData) {
     if (!pathOrData) return "";
@@ -9997,8 +11427,8 @@ ${yamlRaw}
     const factor = (_a2 = this.plugin.settings.wheelZoomFactor) != null ? _a2 : 1.1;
     const step = Math.pow(factor, e.deltaY < 0 ? 1 : -1);
     const vpRect = this.viewportEl.getBoundingClientRect();
-    const cx = clamp(e.clientX - vpRect.left, 0, this.vw);
-    const cy = clamp(e.clientY - vpRect.top, 0, this.vh);
+    const cx = clamp2(e.clientX - vpRect.left, 0, this.vw);
+    const cy = clamp2(e.clientY - vpRect.top, 0, this.vh);
     this.zoomAt(cx, cy, step);
   }
   panButtonMatches(e) {
@@ -10009,13 +11439,14 @@ ${yamlRaw}
     return e.button === 0;
   }
   onPointerDownViewport(e) {
+    var _a2, _b2;
     if (!this.ready) return;
     if (this.gridAlignId) {
       e.preventDefault();
       e.stopPropagation();
       return;
     }
-    if (this.textMode === "draw-box") {
+    if (((_a2 = this.textController) == null ? void 0 : _a2.getMode()) === "draw-box") {
       return;
     }
     this.plugin.setActiveMap(this);
@@ -10023,7 +11454,11 @@ ${yamlRaw}
     const captureTarget = this.asElement(e.target);
     captureTarget == null ? void 0 : captureTarget.setPointerCapture(e.pointerId);
     const tgt = this.asElement(e.target);
-    if (tgt == null ? void 0 : tgt.closest(".zm-marker")) return;
+    const markerId = (_b2 = tgt == null ? void 0 : tgt.closest(".zm-marker[data-id]")) == null ? void 0 : _b2.dataset.id;
+    if (markerId !== this.activeNumberPinId) {
+      this.deactivateNumberPin();
+    }
+    if (markerId) return;
     if (this.cfg.responsive) return;
     if (this.activePointers.size === 2) {
       this.startPinch();
@@ -10041,28 +11476,19 @@ ${yamlRaw}
     this.viewDragMoved = false;
   }
   onPointerMove(e) {
-    var _a2, _b2, _c;
+    var _a2, _b2, _c, _d;
     if (!this.ready) return;
+    if ((_a2 = this.textController) == null ? void 0 : _a2.handlePointerMove(e)) {
+      return;
+    }
     if (this.gridAlignId) {
       const vpRect = this.viewportEl.getBoundingClientRect();
       const vx = e.clientX - vpRect.left;
       const vy = e.clientY - vpRect.top;
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
-      this.gridAlignPreview = { x: clamp(wx, 0, this.imgW), y: clamp(wy, 0, this.imgH) };
+      this.gridAlignPreview = { x: clamp2(wx, 0, this.imgW), y: clamp2(wy, 0, this.imgH) };
       this.renderGrids();
-      return;
-    }
-    if (this.textMoveDragging) {
-      e.preventDefault();
-      e.stopPropagation();
-      const vpRect = this.viewportEl.getBoundingClientRect();
-      const vx = e.clientX - vpRect.left;
-      const vy = e.clientY - vpRect.top;
-      const wx = (vx - this.tx) / this.scale;
-      const wy = (vy - this.ty) / this.scale;
-      const p = { x: clamp(wx / this.imgW, 0, 1), y: clamp(wy / this.imgH, 0, 1) };
-      this.updateTextBoxMove(p);
       return;
     }
     if (this.drawEditPointerId !== null && e.pointerId === this.drawEditPointerId) {
@@ -10080,26 +11506,6 @@ ${yamlRaw}
         e.stopPropagation();
       }
     }
-    if (this.textMode === "draw-box" && this.textDrawStart) {
-      const vpRect = this.viewportEl.getBoundingClientRect();
-      const vx = e.clientX - vpRect.left;
-      const vy = e.clientY - vpRect.top;
-      const wx = (vx - this.tx) / this.scale;
-      const wy = (vy - this.ty) / this.scale;
-      this.textDrawPreview = { x: clamp(wx / this.imgW, 0, 1), y: clamp(wy / this.imgH, 0, 1) };
-      this.renderTextDraft();
-      return;
-    }
-    if (this.textMode === "draw-lines" && this.textLineStart) {
-      const vpRect = this.viewportEl.getBoundingClientRect();
-      const vx = e.clientX - vpRect.left;
-      const vy = e.clientY - vpRect.top;
-      const wx = (vx - this.tx) / this.scale;
-      const wy = (vy - this.ty) / this.scale;
-      this.textLinePreview = { x: clamp(wx / this.imgW, 0, 1), y: clamp(wy / this.imgH, 0, 1) };
-      this.renderTextDraft();
-      return;
-    }
     if (this.updateDrawPreview(e)) {
       return;
     }
@@ -10116,14 +11522,14 @@ ${yamlRaw}
       const vpRect = this.viewportEl.getBoundingClientRect();
       const vx = e.clientX - vpRect.left;
       const vy = e.clientY - vpRect.top;
-      const off = (_a2 = this.dragAnchorOffset) != null ? _a2 : { dx: 0, dy: 0 };
+      const off = (_b2 = this.dragAnchorOffset) != null ? _b2 : { dx: 0, dy: 0 };
       if (m.anchorSpace === "viewport") {
         const vw = vpRect.width || 1;
         const vh = vpRect.height || 1;
         const leftScreen = vx - off.dx;
         const topScreen = vy - off.dy;
-        const prevX = (_b2 = m.hudX) != null ? _b2 : leftScreen;
-        const prevY = (_c = m.hudY) != null ? _c : topScreen;
+        const prevX = (_c = m.hudX) != null ? _c : leftScreen;
+        const prevY = (_d = m.hudY) != null ? _d : topScreen;
         m.hudX = leftScreen;
         m.hudY = topScreen;
         m.hudLastWidth = vw;
@@ -10135,8 +11541,8 @@ ${yamlRaw}
       } else {
         const wx = (vx - this.tx) / this.scale;
         const wy = (vy - this.ty) / this.scale;
-        const nx = clamp((wx - off.dx) / this.imgW, 0, 1);
-        const ny = clamp((wy - off.dy) / this.imgH, 0, 1);
+        const nx = clamp2((wx - off.dx) / this.imgW, 0, 1);
+        const ny = clamp2((wy - off.dy) / this.imgH, 0, 1);
         const movedEnough = Math.hypot(
           (nx - m.x) * this.imgW,
           (ny - m.y) * this.imgH
@@ -10155,8 +11561,8 @@ ${yamlRaw}
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
       this.measurePreview = this.snapMeasurePointToGrid({
-        x: clamp(wx / this.imgW, 0, 1),
-        y: clamp(wy / this.imgH, 0, 1)
+        x: clamp2(wx / this.imgW, 0, 1),
+        y: clamp2(wy / this.imgH, 0, 1)
       });
       this.renderMeasure();
     }
@@ -10167,8 +11573,8 @@ ${yamlRaw}
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
       this.calibPreview = {
-        x: clamp(wx / this.imgW, 0, 1),
-        y: clamp(wy / this.imgH, 0, 1)
+        x: clamp2(wx / this.imgW, 0, 1),
+        y: clamp2(wy / this.imgH, 0, 1)
       };
       this.renderCalibrate();
     }
@@ -10186,17 +11592,16 @@ ${yamlRaw}
     this.requestPanFrame();
   }
   onPointerUp(e) {
-    var _a2;
+    var _a2, _b2;
+    if ((_a2 = this.textController) == null ? void 0 : _a2.handlePointerUp(e)) {
+      return;
+    }
     if (this.drawEditPointerId !== null && (!e || e.pointerId === this.drawEditPointerId)) {
       this.drawEditPointerId = null;
       this.drawEditPointIndex = null;
       void this.saveDataSoon();
       this.renderDrawings();
       this.renderDrawingEditHandles();
-      return;
-    }
-    if (this.textMoveDragging) {
-      this.finishTextBoxMove(true);
       return;
     }
     if (e) {
@@ -10218,7 +11623,7 @@ ${yamlRaw}
         void this.saveDataSoon();
         this.schedulePingUpdate();
       }
-      const host = (_a2 = this.markersEl.querySelector(`.zm-marker[data-id="${draggedId}"]`)) != null ? _a2 : this.hudMarkersEl.querySelector(`.zm-marker[data-id="${draggedId}"]`);
+      const host = (_b2 = this.markersEl.querySelector(`.zm-marker[data-id="${draggedId}"]`)) != null ? _b2 : this.hudMarkersEl.querySelector(`.zm-marker[data-id="${draggedId}"]`);
       if (host) host.classList.remove("zm-marker--dragging");
     }
     this.draggingMarkerId = null;
@@ -10263,14 +11668,14 @@ ${yamlRaw}
     const curDist = this.dist(pts[0], pts[1]);
     if (this.pinchStartDist <= 0) return;
     if (!this.isZoomLocked()) {
-      const targetScale = clamp(
+      const targetScale = clamp2(
         this.pinchStartScale * (curDist / this.pinchStartDist),
         this.cfg.minZoom,
         this.cfg.maxZoom
       );
       const vpRect = this.viewportEl.getBoundingClientRect();
-      const cx = clamp(center.x - vpRect.left, 0, this.vw);
-      const cy = clamp(center.y - vpRect.top, 0, this.vh);
+      const cx = clamp2(center.x - vpRect.left, 0, this.vw);
+      const cy = clamp2(center.y - vpRect.top, 0, this.vh);
       const factor = targetScale / this.scale;
       if (Math.abs(factor - 1) > 1e-3) this.zoomAt(cx, cy, factor);
     }
@@ -10333,6 +11738,7 @@ ${yamlRaw}
     this.lastTouchTapClient = null;
   }
   handleTouchTapOnPointerUp(e) {
+    var _a2, _b2, _c;
     if (e.pointerType !== "touch") return;
     const target = e.target;
     if (!this.isOwnerElement(target)) {
@@ -10348,7 +11754,7 @@ ${yamlRaw}
       this.resetTouchDoubleTapState();
       return;
     }
-    if (this.draggingMarkerId || this.viewDragMoved || this.pinchActive || this.calibrating || this.drawingMode || this.textMode === "draw-box" || this.textMode === "draw-lines" || this.textMode === "move") {
+    if (this.draggingMarkerId || this.viewDragMoved || this.pinchActive || this.calibrating || this.drawingMode || ((_a2 = this.textController) == null ? void 0 : _a2.getMode()) === "draw-box" || ((_b2 = this.textController) == null ? void 0 : _b2.getMode()) === "draw-lines" || ((_c = this.textController) == null ? void 0 : _c.getMode()) === "move") {
       this.resetTouchDoubleTapState();
       return;
     }
@@ -10364,29 +11770,31 @@ ${yamlRaw}
     this.handleTouchDoubleTapAction(e.clientX, e.clientY);
   }
   handleTouchDoubleTapAction(clientX, clientY) {
+    var _a2;
     if (!this.ready) return;
     if (this.measuring) {
       this.measuring = false;
       this.clearMeasure();
       this.updateMeasureHud();
-      new import_obsidian21.Notice("Measurement cleared.", 1200);
+      new import_obsidian22.Notice("Measurement cleared.", 1200);
       return;
     }
     if (this.cfg.displayOnly) return;
-    if (this.textMode === "edit") return;
+    if ((_a2 = this.textController) == null ? void 0 : _a2.isEditing()) return;
     const vpRect = this.viewportEl.getBoundingClientRect();
     const vx = clientX - vpRect.left;
     const vy = clientY - vpRect.top;
     const wx = (vx - this.tx) / this.scale;
     const wy = (vy - this.ty) / this.scale;
-    const nx = clamp(wx / this.imgW, 0, 1);
-    const ny = clamp(wy / this.imgH, 0, 1);
+    const nx = clamp2(wx / this.imgW, 0, 1);
+    const ny = clamp2(wy / this.imgH, 0, 1);
     this.addMarkerInteractive(nx, ny);
   }
   onDblClickViewport(e) {
+    var _a2;
     if (!this.ready) return;
     if (this.isZoomLocked()) return;
-    if (this.textMode === "draw-box") {
+    if (((_a2 = this.textController) == null ? void 0 : _a2.getMode()) === "draw-box") {
       return;
     }
     if (this.gridAlignId) {
@@ -10410,8 +11818,12 @@ ${yamlRaw}
     this.zoomAt(cx, cy, 1.5);
   }
   onClickViewport(e) {
-    var _a2;
+    var _a2, _b2;
     if (!this.ready) return;
+    const target = this.asElement(e.target);
+    if (!(target == null ? void 0 : target.closest(".zm-marker[data-id]"))) {
+      this.deactivateNumberPin();
+    }
     if (this.gridAlignId) {
       const vpRect = this.viewportEl.getBoundingClientRect();
       const vx = e.clientX - vpRect.left;
@@ -10419,13 +11831,13 @@ ${yamlRaw}
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
       this.gridAlignPreview = {
-        x: clamp(wx, 0, this.imgW),
-        y: clamp(wy, 0, this.imgH)
+        x: clamp2(wx, 0, this.imgW),
+        y: clamp2(wy, 0, this.imgH)
       };
       this.stopGridAlignMode(true);
       return;
     }
-    if (this.handleTextBoxDrawClick(e)) {
+    if ((_a2 = this.textController) == null ? void 0 : _a2.handleViewportClick(e)) {
       return;
     }
     if (this.handleDrawClick(e)) {
@@ -10438,8 +11850,8 @@ ${yamlRaw}
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
       const p = {
-        x: clamp(wx / this.imgW, 0, 1),
-        y: clamp(wy / this.imgH, 0, 1)
+        x: clamp2(wx / this.imgW, 0, 1),
+        y: clamp2(wy / this.imgH, 0, 1)
       };
       this.calibPts.push(p);
       if (this.calibPts.length === 2) {
@@ -10447,7 +11859,7 @@ ${yamlRaw}
           (this.calibPts[1].x - this.calibPts[0].x) * this.imgW,
           (this.calibPts[1].y - this.calibPts[0].y) * this.imgH
         );
-        const meas = (_a2 = this.data) == null ? void 0 : _a2.measurement;
+        const meas = (_b2 = this.data) == null ? void 0 : _b2.measurement;
         const customDefs = this.plugin.getActiveCustomUnits();
         let initialUnit = "km";
         if ((meas == null ? void 0 : meas.displayUnit) === "custom" && typeof meas.customUnitId === "string" && meas.customUnitId.trim()) {
@@ -10460,7 +11872,7 @@ ${yamlRaw}
           pxDist,
           (result) => {
             void (async () => {
-              var _a3, _b2, _c;
+              var _a3, _b3, _c;
               if (typeof result.metersPerPixel === "number") {
                 await this.applyScaleCalibration(result.metersPerPixel);
                 this.ensureMeasurement();
@@ -10471,13 +11883,13 @@ ${yamlRaw}
                     await this.saveDataSoon();
                   }
                 }
-                new import_obsidian21.Notice(`Scale set: ${result.metersPerPixel.toFixed(6)} m/px`, 2e3);
+                new import_obsidian22.Notice(`Scale set: ${result.metersPerPixel.toFixed(6)} m/px`, 2e3);
               } else if (result.customUnitId && typeof result.pixelsPerUnit === "number") {
                 await this.applyCustomUnitCalibration(result.customUnitId, result.pixelsPerUnit);
                 const defs = this.plugin.getActiveCustomUnits();
                 const def = defs.find((d) => d.id === result.customUnitId);
-                const label = ((_c = (_b2 = def == null ? void 0 : def.abbreviation) != null ? _b2 : def == null ? void 0 : def.name) != null ? _c : result.customUnitId).trim();
-                new import_obsidian21.Notice(`Unit scale set: ${result.pixelsPerUnit.toFixed(3)} px/${label}`, 2500);
+                const label = ((_c = (_b3 = def == null ? void 0 : def.abbreviation) != null ? _b3 : def == null ? void 0 : def.name) != null ? _c : result.customUnitId).trim();
+                new import_obsidian22.Notice(`Unit scale set: ${result.pixelsPerUnit.toFixed(3)} px/${label}`, 2500);
               }
               this.updateMeasureHud();
             })();
@@ -10502,8 +11914,8 @@ ${yamlRaw}
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
       const p = this.snapMeasurePointToGrid({
-        x: clamp(wx / this.imgW, 0, 1),
-        y: clamp(wy / this.imgH, 0, 1)
+        x: clamp2(wx / this.imgW, 0, 1),
+        y: clamp2(wy / this.imgH, 0, 1)
       });
       this.measurePts.push(p);
       this.renderMeasure();
@@ -10516,8 +11928,8 @@ ${yamlRaw}
       const vy = e.clientY - vpRect.top;
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
-      const nx = clamp(wx / this.imgW, 0, 1);
-      const ny = clamp(wy / this.imgH, 0, 1);
+      const nx = clamp2(wx / this.imgW, 0, 1);
+      const ny = clamp2(wy / this.imgH, 0, 1);
       this.addMarkerInteractive(nx, ny);
     }
   }
@@ -10678,6 +12090,34 @@ ${yamlRaw}
         return ((_b2 = (_a2 = c.include) == null ? void 0 : _a2.pingPins) != null ? _b2 : []).forEach((pp) => pingGlobal.push(pp));
       }
     );
+    const textBase = [];
+    matched.forEach(
+      (c) => {
+        var _a2, _b2;
+        return ((_b2 = (_a2 = c.include) == null ? void 0 : _a2.textPins) != null ? _b2 : []).forEach((tp) => textBase.push(tp));
+      }
+    );
+    const textGlobal = [];
+    globals.forEach(
+      (c) => {
+        var _a2, _b2;
+        return ((_b2 = (_a2 = c.include) == null ? void 0 : _a2.textPins) != null ? _b2 : []).forEach((tp) => textGlobal.push(tp));
+      }
+    );
+    const numberBase = [];
+    matched.forEach(
+      (c) => {
+        var _a2, _b2;
+        return ((_b2 = (_a2 = c.include) == null ? void 0 : _a2.numberPins) != null ? _b2 : []).forEach((np) => numberBase.push(np));
+      }
+    );
+    const numberGlobal = [];
+    globals.forEach(
+      (c) => {
+        var _a2, _b2;
+        return ((_b2 = (_a2 = c.include) == null ? void 0 : _a2.numberPins) != null ? _b2 : []).forEach((np) => numberGlobal.push(np));
+      }
+    );
     return {
       pinsBase,
       pinsGlobal,
@@ -10688,7 +12128,11 @@ ${yamlRaw}
       swapBase,
       swapGlobal,
       pingBase,
-      pingGlobal
+      pingGlobal,
+      textBase,
+      textGlobal,
+      numberBase,
+      numberGlobal
     };
   }
   findSwapPresetById(id) {
@@ -10711,6 +12155,116 @@ ${yamlRaw}
     }
     return void 0;
   }
+  findTextPinPresetById(id) {
+    var _a2, _b2, _c;
+    for (const collection of (_a2 = this.plugin.settings.baseCollections) != null ? _a2 : []) {
+      const found = ((_c = (_b2 = collection.include) == null ? void 0 : _b2.textPins) != null ? _c : []).find(
+        (preset) => preset.id === id
+      );
+      if (found) return found;
+    }
+    return void 0;
+  }
+  findNumberPinPresetById(id) {
+    var _a2, _b2, _c;
+    for (const collection of (_a2 = this.plugin.settings.baseCollections) != null ? _a2 : []) {
+      const found = ((_c = (_b2 = collection.include) == null ? void 0 : _b2.numberPins) != null ? _c : []).find(
+        (preset) => preset.id === id
+      );
+      if (found) return found;
+    }
+    return void 0;
+  }
+  getTextPinStateForMarker(marker) {
+    var _a2, _b2, _c;
+    if (marker.type !== "text" || !marker.textPinKey) return null;
+    const preset = this.findTextPinPresetById(marker.textPinKey);
+    if (!preset) return null;
+    const states = (_a2 = preset.states) != null ? _a2 : [];
+    if (states.length === 0) return null;
+    const requestedStateId = ((_b2 = marker.textPinStateId) != null ? _b2 : "").trim();
+    const state = (_c = states.find((candidate) => candidate.id === requestedStateId)) != null ? _c : states[0];
+    return { preset, state };
+  }
+  getNextTextPinLayoutText(preset, currentStateId) {
+    var _a2, _b2, _c;
+    const states = (_a2 = preset == null ? void 0 : preset.states) != null ? _a2 : [];
+    if (states.length === 0) return "";
+    const currentIndex = states.findIndex(
+      (candidate) => candidate.id === currentStateId
+    );
+    for (let offset = 1; offset <= states.length; offset += 1) {
+      const index = ((currentIndex >= 0 ? currentIndex : -1) + offset) % states.length;
+      const text = (_c = (_b2 = states[index]) == null ? void 0 : _b2.text) != null ? _c : "";
+      if (text.trim().length > 0) {
+        return text;
+      }
+    }
+    return "";
+  }
+  getNumberPinPresetForMarker(marker) {
+    var _a2;
+    if (marker.type !== "number" || !marker.numberPinKey) {
+      return null;
+    }
+    return (_a2 = this.findNumberPinPresetById(marker.numberPinKey)) != null ? _a2 : null;
+  }
+  normalizeNumberPinValue(value, preset) {
+    const fallback = Number.isFinite(preset.initialValue) ? preset.initialValue : 0;
+    let next = Number.isFinite(value) ? value : fallback;
+    if (Number.isFinite(preset.minValue) && next < preset.minValue) {
+      next = preset.minValue;
+    }
+    if (Number.isFinite(preset.maxValue) && next > preset.maxValue) {
+      next = preset.maxValue;
+    }
+    return next;
+  }
+  formatNumberPinValue(value) {
+    if (!Number.isFinite(value)) return "0";
+    return Number.isInteger(value) ? String(value) : String(Math.round(value * 100) / 100);
+  }
+  selectNumberPin(markerId) {
+    if (this.activeNumberPinId === markerId) return;
+    this.activeNumberPinId = markerId;
+    this.renderMarkersOnly();
+  }
+  deactivateNumberPin() {
+    if (!this.activeNumberPinId) return;
+    this.activeNumberPinId = null;
+    this.renderMarkersOnly();
+  }
+  handleNumberPinWheel(event) {
+    var _a2, _b2;
+    if (!this.data || !this.activeNumberPinId) return false;
+    const target = this.asElement(event.target);
+    const markerEl = target == null ? void 0 : target.closest(".zm-marker[data-id]");
+    const markerId = markerEl == null ? void 0 : markerEl.dataset.id;
+    if (!markerId || markerId !== this.activeNumberPinId) return false;
+    const marker = this.data.markers.find((candidate) => candidate.id === markerId);
+    if (!marker || marker.type !== "number") return false;
+    const preset = this.getNumberPinPresetForMarker(marker);
+    if (!preset) return false;
+    const step = Number.isFinite(preset.step) && ((_a2 = preset.step) != null ? _a2 : 0) > 0 ? preset.step : 1;
+    const deltaBase = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 1 : event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? 8 : Math.max(1, Math.round(Math.abs(event.deltaY) / 45));
+    const direction = event.deltaY < 0 ? 1 : -1;
+    const speed = event.shiftKey ? 10 : 1;
+    const oldValue = this.normalizeNumberPinValue(
+      (_b2 = marker.numberPinValue) != null ? _b2 : preset.initialValue,
+      preset
+    );
+    const nextValue = this.normalizeNumberPinValue(
+      oldValue + direction * deltaBase * speed * step,
+      preset
+    );
+    event.preventDefault();
+    event.stopPropagation();
+    if (nextValue === oldValue) return true;
+    marker.numberPinValue = nextValue;
+    void this.saveDataSoon();
+    this.renderMarkersOnly();
+    return true;
+  }
   getSwapFrameForMarker(m) {
     if (m.type !== "swap" || !m.swapKey) return null;
     const preset = this.findSwapPresetById(m.swapKey);
@@ -10728,8 +12282,8 @@ ${yamlRaw}
   }
   viewportPxToWorldNorm(hx, hy) {
     return {
-      x: clamp((hx - this.tx) / this.scale / this.imgW, 0, 1),
-      y: clamp((hy - this.ty) / this.scale / this.imgH, 0, 1)
+      x: clamp2((hx - this.tx) / this.scale / this.imgW, 0, 1),
+      y: clamp2((hy - this.ty) / this.scale / this.imgH, 0, 1)
     };
   }
   getPingPresetsSplitForActive() {
@@ -10797,14 +12351,123 @@ ${yamlRaw}
     } else {
       const wx = (vx - this.tx) / this.scale;
       const wy = (vy - this.ty) / this.scale;
-      marker.x = clamp(wx / this.imgW, 0, 1);
-      marker.y = clamp(wy / this.imgH, 0, 1);
+      marker.x = clamp2(wx / this.imgW, 0, 1);
+      marker.y = clamp2(wy / this.imgH, 0, 1);
     }
     if (scaleLike) marker.scaleLikeSticker = true;
     this.data.markers.push(marker);
     void this.saveDataSoon();
     this.renderMarkersOnly();
-    new import_obsidian21.Notice("Swap pin added.", 900);
+    new import_obsidian22.Notice("Swap pin added.", 900);
+  }
+  addTextPinHere(preset, vx, vy) {
+    var _a2;
+    if (!this.data) return;
+    const states = (_a2 = preset.states) != null ? _a2 : [];
+    if (states.length === 0) {
+      new import_obsidian22.Notice("This text-pin preset has no states.", 2500);
+      return;
+    }
+    let layerId = this.getPreferredNewMarkerLayerId();
+    if (preset.layerName) {
+      const existing = this.data.layers.find(
+        (layer) => layer.name === preset.layerName
+      );
+      if (existing) {
+        layerId = existing.id;
+      } else {
+        layerId = generateId("layer");
+        this.data.layers.push({
+          id: layerId,
+          name: preset.layerName,
+          visible: true,
+          locked: false
+        });
+      }
+    }
+    const marker = {
+      id: generateId("text"),
+      type: "text",
+      layer: layerId,
+      x: 0,
+      y: 0,
+      textPinKey: preset.id,
+      textPinStateId: states[0].id
+    };
+    if (preset.defaultScaleLikeSticker) {
+      marker.scaleLikeSticker = true;
+    }
+    if (preset.defaultHud) {
+      marker.anchorSpace = "viewport";
+      marker.hudX = vx;
+      marker.hudY = vy;
+      this.classifyHudMetaFromCurrentPosition(
+        marker,
+        this.viewportEl.getBoundingClientRect()
+      );
+    } else {
+      const wx = (vx - this.tx) / this.scale;
+      const wy = (vy - this.ty) / this.scale;
+      marker.x = clamp2(wx / this.imgW, 0, 1);
+      marker.y = clamp2(wy / this.imgH, 0, 1);
+    }
+    this.data.markers.push(marker);
+    void this.saveDataSoon();
+    this.renderMarkersOnly();
+    new import_obsidian22.Notice("Text pin added.", 900);
+  }
+  addNumberPinHere(preset, vx, vy) {
+    if (!this.data) return;
+    let layerId = this.getPreferredNewMarkerLayerId();
+    if (preset.layerName) {
+      const existing = this.data.layers.find(
+        (layer) => layer.name === preset.layerName
+      );
+      if (existing) {
+        layerId = existing.id;
+      } else {
+        layerId = generateId("layer");
+        this.data.layers.push({
+          id: layerId,
+          name: preset.layerName,
+          visible: true,
+          locked: false
+        });
+      }
+    }
+    const marker = {
+      id: generateId("number"),
+      type: "number",
+      layer: layerId,
+      x: 0,
+      y: 0,
+      numberPinKey: preset.id,
+      numberPinValue: this.normalizeNumberPinValue(
+        preset.initialValue,
+        preset
+      )
+    };
+    if (preset.defaultScaleLikeSticker) {
+      marker.scaleLikeSticker = true;
+    }
+    if (preset.defaultHud) {
+      marker.anchorSpace = "viewport";
+      marker.hudX = vx;
+      marker.hudY = vy;
+      this.classifyHudMetaFromCurrentPosition(
+        marker,
+        this.viewportEl.getBoundingClientRect()
+      );
+    } else {
+      const wx = (vx - this.tx) / this.scale;
+      const wy = (vy - this.ty) / this.scale;
+      marker.x = clamp2(wx / this.imgW, 0, 1);
+      marker.y = clamp2(wy / this.imgH, 0, 1);
+    }
+    this.data.markers.push(marker);
+    void this.saveDataSoon();
+    this.renderMarkersOnly();
+    new import_obsidian22.Notice("Number pin added.", 900);
   }
   async rollDiceMarker(m) {
     var _a2;
@@ -10828,14 +12491,14 @@ ${yamlRaw}
     if (api && typeof api.parseDice === "function") {
       try {
         const res = await api.parseDice(formula, this.cfg.sourcePath);
-        new import_obsidian21.Notice(`Roll: ${formula}
+        new import_obsidian22.Notice(`Roll: ${formula}
 Result: ${formatDiceApiResult(res == null ? void 0 : res.result)}`.trim(), 5e3);
         return;
       } catch (e) {
       }
     }
     const local = localRollDice(rolls);
-    new import_obsidian21.Notice(`Roll: ${formula}
+    new import_obsidian22.Notice(`Roll: ${formula}
 ${local.details}
 Total: ${local.total}`, 6e3);
   }
@@ -10880,103 +12543,9 @@ Total: ${local.total}`, 6e3);
         this.data.markers.push(marker);
         void this.saveDataSoon();
         this.renderMarkersOnly();
-        new import_obsidian21.Notice("Dice pin added.", 900);
+        new import_obsidian22.Notice("Dice pin added.", 900);
       }
     ).open();
-  }
-  getPreferredTextLayer() {
-    var _a2, _b2;
-    if (!this.data) return null;
-    const activeBase = this.getActiveBasePath();
-    const current = this.getTextLayerById(this.activeTextLayerId);
-    if (current && this.isTextLayerVisible(current) && (!current.boundBase || current.boundBase === activeBase)) {
-      return current;
-    }
-    return (_b2 = ((_a2 = this.data.textLayers) != null ? _a2 : []).find((l) => this.isTextLayerVisible(l) && (!l.boundBase || l.boundBase === activeBase))) != null ? _b2 : null;
-  }
-  drawingToTextBoxRect(d) {
-    if (d.kind === "rect" && d.rect) {
-      return { ...d.rect };
-    }
-    if (d.kind === "polyline" && d.polyline && d.polyline.length >= 2) {
-      let minX = Infinity;
-      let minY = Infinity;
-      let maxX = -Infinity;
-      let maxY = -Infinity;
-      for (const p of d.polyline) {
-        minX = Math.min(minX, p.x);
-        minY = Math.min(minY, p.y);
-        maxX = Math.max(maxX, p.x);
-        maxY = Math.max(maxY, p.y);
-      }
-      const padX = 8 / this.imgW;
-      const padY = 8 / this.imgH;
-      return {
-        x0: clamp(minX - padX, 0, 1),
-        y0: clamp(minY - padY, 0, 1),
-        x1: clamp(maxX + padX, 0, 1),
-        y1: clamp(maxY + padY, 0, 1)
-      };
-    }
-    return null;
-  }
-  polylineToBaselines(points) {
-    const out = [];
-    for (let i2 = 1; i2 < points.length; i2 += 1) {
-      const a = points[i2 - 1];
-      const b = points[i2];
-      const dxPx = (b.x - a.x) * this.imgW;
-      const dyPx = (b.y - a.y) * this.imgH;
-      const angleDeg = Math.atan2(dyPx, dxPx) * 180 / Math.PI;
-      const start = angleDeg > 90 || angleDeg < -90 ? b : a;
-      const end = angleDeg > 90 || angleDeg < -90 ? a : b;
-      out.push({
-        id: generateId("tln"),
-        x0: start.x,
-        y0: start.y,
-        x1: end.x,
-        y1: end.y,
-        text: ""
-      });
-    }
-    return out;
-  }
-  applyDrawingAsTextBox(d, mode) {
-    var _a2;
-    if (!this.data) return;
-    const layer = this.getPreferredTextLayer();
-    if (!layer) {
-      new import_obsidian21.Notice("Create a visible text layer first.", 2500);
-      return;
-    }
-    const rect = this.drawingToTextBoxRect(d);
-    if (!rect) {
-      new import_obsidian21.Notice("This drawing cannot be converted to a text box.", 2500);
-      return;
-    }
-    const box = {
-      id: generateId("tbox"),
-      name: `${d.kind} text box`,
-      mode,
-      rect,
-      lines: [],
-      style: this.normalizeTextLayerStyle(layer.style),
-      autoFlow: true,
-      allowAngledBaselines: false,
-      locked: false,
-      sourceDrawingId: d.id,
-      sourceDrawingKind: d.kind
-    };
-    if (d.kind === "polyline" && d.polyline) {
-      box.lines = this.polylineToBaselines(d.polyline);
-    } else if (mode === "auto") {
-      box.auto = this.defaultTextBoxAutoConfig();
-      box.lines = this.buildAutoTextBoxLines(rect, box.style, box.auto);
-    }
-    (_a2 = layer.boxes) != null ? _a2 : layer.boxes = [];
-    layer.boxes.push(box);
-    void this.saveDataSoon();
-    this.renderTextLayers();
   }
   buildMeasureMenuItems() {
     var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u;
@@ -11155,7 +12724,7 @@ Total: ${local.total}`, 6e3);
         {
           label: "(No max travel time presets configured)",
           action: () => {
-            new import_obsidian21.Notice(
+            new import_obsidian22.Notice(
               "Configure max travel time presets in settings \u2192 travel rules.",
               3500
             );
@@ -11188,7 +12757,7 @@ Total: ${local.total}`, 6e3);
       travelTimeItems.push({
         label: "(No travel presets configured)",
         action: () => {
-          new import_obsidian21.Notice("Configure presets in settings \u2192 travel rules.", 3e3);
+          new import_obsidian22.Notice("Configure presets in settings \u2192 travel rules.", 3e3);
         }
       });
     }
@@ -11243,6 +12812,7 @@ Total: ${local.total}`, 6e3);
       {
         label: this.calibrating ? "Stop calibration" : "Calibrate scale\u2026",
         action: () => {
+          var _a3;
           if (this.calibrating) {
             this.calibrating = false;
             this.calibPts = [];
@@ -11253,8 +12823,9 @@ Total: ${local.total}`, 6e3);
             this.calibPts = [];
             this.calibPreview = null;
             this.renderCalibrate();
-            new import_obsidian21.Notice("Calibration: click two points.", 1500);
+            new import_obsidian22.Notice("Calibration: click two points.", 1500);
           }
+          (_a3 = this.textController) == null ? void 0 : _a3.refreshInteractivity();
           this.closeMenu();
         }
       }
@@ -11303,8 +12874,8 @@ Total: ${local.total}`, 6e3);
     const vy = e.clientY - vpRect.top;
     const wx = (vx - this.tx) / this.scale;
     const wy = (vy - this.ty) / this.scale;
-    const nx = clamp(wx / this.imgW, 0, 1);
-    const ny = clamp(wy / this.imgH, 0, 1);
+    const nx = clamp2(wx / this.imgW, 0, 1);
+    const ny = clamp2(wy / this.imgH, 0, 1);
     const bases = this.getBasesNormalized();
     const baseItems = bases.map((b) => {
       var _a3;
@@ -11323,7 +12894,7 @@ Total: ${local.total}`, 6e3);
             if (chk) chk.textContent = "\u2713";
           }).catch((err2) => {
             console.error("Set base failed:", err2);
-            new import_obsidian21.Notice("Failed to set base image.", 2500);
+            new import_obsidian22.Notice("Failed to set base image.", 2500);
           });
         }
       };
@@ -11439,7 +13010,11 @@ Total: ${local.total}`, 6e3);
       swapBase,
       swapGlobal,
       pingBase,
-      pingGlobal
+      pingGlobal,
+      textBase,
+      textGlobal,
+      numberBase,
+      numberGlobal
     } = this.computeCollectionSets();
     const pinItemFromKey = (key) => {
       const info = this.getIconInfo(key);
@@ -11481,6 +13056,14 @@ Total: ${local.total}`, 6e3);
     const stickersBaseMenu = stickerItems(stickersBase);
     const stickersGlobalMenu = stickerItems(stickersGlobal);
     const allSwapPresets = [...swapBase, ...swapGlobal];
+    const allTextPinPresets = [
+      ...textBase,
+      ...textGlobal
+    ].filter(Boolean);
+    const allNumberPinPresets = [
+      ...numberBase,
+      ...numberGlobal
+    ].filter(Boolean);
     const addHereChildren = [
       {
         label: "Default (open editor)",
@@ -11535,7 +13118,7 @@ Total: ${local.total}`, 6e3);
         if (!this.data) return;
         const bases2 = this.getBasesNormalized();
         if (!bases2.length) {
-          new import_obsidian21.Notice("No base images configured.", 2500);
+          new import_obsidian22.Notice("No base images configured.", 2500);
           return;
         }
         const iconKey = this.plugin.settings.defaultIconKey;
@@ -11573,7 +13156,7 @@ Total: ${local.total}`, 6e3);
             this.data.markers.push(marker);
             void this.saveDataSoon();
             this.renderMarkersOnly();
-            new import_obsidian21.Notice("Switch pin added.", 900);
+            new import_obsidian22.Notice("Switch pin added.", 900);
           }
         );
         this.closeMenu();
@@ -11628,6 +13211,48 @@ Total: ${local.total}`, 6e3);
           label: sp.name || "(swap pin)",
           action: () => {
             this.addSwapPinHere(sp, vx, vy);
+            this.closeMenu();
+          }
+        }))
+      });
+    }
+    if (allNumberPinPresets.length === 1) {
+      const preset = allNumberPinPresets[0];
+      addHereChildren.push({
+        label: "Add number pin here",
+        action: () => {
+          this.addNumberPinHere(preset, vx, vy);
+          this.closeMenu();
+        }
+      });
+    } else if (allNumberPinPresets.length > 1) {
+      addHereChildren.push({
+        label: "Add number pin here",
+        children: allNumberPinPresets.map((preset) => ({
+          label: preset.name || "(number pin)",
+          action: () => {
+            this.addNumberPinHere(preset, vx, vy);
+            this.closeMenu();
+          }
+        }))
+      });
+    }
+    if (allTextPinPresets.length === 1) {
+      const preset = allTextPinPresets[0];
+      addHereChildren.push({
+        label: "Add text pin here",
+        action: () => {
+          this.addTextPinHere(preset, vx, vy);
+          this.closeMenu();
+        }
+      });
+    } else if (allTextPinPresets.length > 1) {
+      addHereChildren.push({
+        label: "Add text pin here",
+        children: allTextPinPresets.map((preset) => ({
+          label: preset.name || "(text pin)",
+          action: () => {
+            this.addTextPinHere(preset, vx, vy);
             this.closeMenu();
           }
         }))
@@ -11944,7 +13569,7 @@ Total: ${local.total}`, 6e3);
               action: () => {
                 const others = this.data.layers.filter((x2) => x2.id !== l.id);
                 if (others.length === 0) {
-                  new import_obsidian21.Notice("Cannot delete the last layer.", 2e3);
+                  new import_obsidian22.Notice("Cannot delete the last layer.", 2e3);
                   return;
                 }
                 const hasMarkers = this.data.markers.some(
@@ -11966,30 +13591,17 @@ Total: ${local.total}`, 6e3);
       }
     );
     if (this.plugin.settings.enableTextLayers && this.data) {
+      const data = this.data;
       this.ensureTextData();
+      const textController = this.textController;
+      if (!textController) return;
       const stopTextInteractionForLayer = (layerId) => {
-        if (this.textMode === "edit" && this.activeTextLayerId === layerId) {
-          this.stopTextEdit(false);
-        }
-        if (this.textMode === "move" && this.activeTextLayerId === layerId) {
-          this.finishTextBoxMove(false);
-          this.textMode = null;
-          this.activeTextLayerId = null;
-          this.activeTextBoxId = null;
-        }
-        if ((this.textMode === "draw-lines" || this.textMode === "draw-box") && this.activeTextLayerId === layerId) {
-          this.textMode = null;
-          this.activeTextLayerId = null;
-          this.activeTextBoxId = null;
-          this.textLineStart = null;
-          this.textLinePreview = null;
-          this.renderTextDraft();
-        }
+        textController.cancelInteractionsForLayer(layerId, false);
       };
-      const textLayerItems = ((_g = this.data.textLayers) != null ? _g : []).map((tl) => {
+      const textLayerItems = ((_g = data.textLayers) != null ? _g : []).map((tl) => {
         var _a3;
         const boxChildren = ((_a3 = tl.boxes) != null ? _a3 : []).map((box) => {
-          const boxLocked = this.isTextBoxLocked(box, tl);
+          const boxLocked = isTextBoxLocked(box, tl);
           return {
             label: box.name || "(text box)",
             children: [
@@ -12002,27 +13614,18 @@ Total: ${local.total}`, 6e3);
               },
               {
                 label: "Move",
-                checked: this.textMode === "move" && this.activeTextLayerId === tl.id && this.activeTextBoxId === box.id,
+                checked: textController.isMoveModeFor(tl.id, box.id),
                 action: (rowEl) => {
                   if (boxLocked) {
-                    new import_obsidian21.Notice("Text box is locked.", 1500);
+                    new import_obsidian22.Notice("Text box is locked.", 1500);
                     return;
                   }
-                  const isOn = this.textMode === "move" && this.activeTextLayerId === tl.id && this.activeTextBoxId === box.id;
+                  const isOn = textController.isMoveModeFor(tl.id, box.id);
                   if (isOn) {
-                    this.finishTextBoxMove(true);
-                    this.textMode = null;
-                    this.activeTextLayerId = null;
-                    this.activeTextBoxId = null;
+                    textController.stopMoveMode(true);
                   } else {
-                    this.stopTextEdit(true);
-                    this.finishTextBoxMove(false);
-                    this.textMode = "move";
-                    this.activeTextLayerId = tl.id;
-                    this.activeTextBoxId = box.id;
-                    new import_obsidian21.Notice("Move mode: drag the text box to move it. Toggle move again to stop.", 4e3);
+                    textController.startMoveMode(tl.id, box.id);
                   }
-                  this.renderTextDraft();
                   this.renderTextLayers();
                   const chk = rowEl.querySelector(".zm-menu__check");
                   if (chk) chk.textContent = isOn ? "" : "\u2713";
@@ -12031,7 +13634,7 @@ Total: ${local.total}`, 6e3);
               {
                 label: "Delete box",
                 action: () => {
-                  var _a4, _b3;
+                  var _a4;
                   this.pushDeleteUndo(
                     {
                       kind: "text-box",
@@ -12041,18 +13644,7 @@ Total: ${local.total}`, 6e3);
                     },
                     `Delete text box: ${box.name || "Text box"}`
                   );
-                  tl.boxes = ((_b3 = tl.boxes) != null ? _b3 : []).filter((b) => b.id !== box.id);
-                  if (this.textMode === "edit" && this.activeTextLayerId === tl.id && this.activeTextBoxId === box.id) {
-                    this.stopTextEdit(false);
-                  }
-                  if (this.textMode === "move" && this.activeTextLayerId === tl.id && this.activeTextBoxId === box.id) {
-                    this.finishTextBoxMove(false);
-                    this.textMode = null;
-                    this.activeTextLayerId = null;
-                    this.activeTextBoxId = null;
-                  }
-                  void this.saveDataSoon();
-                  this.renderTextLayers();
+                  textController.deleteTextBox(tl.id, box.id);
                   this.closeMenu();
                 }
               }
@@ -12067,9 +13659,9 @@ Total: ${local.total}`, 6e3);
               children: [
                 {
                   label: "Visible",
-                  checked: this.isTextLayerVisible(tl),
+                  checked: isTextLayerVisible(tl),
                   action: (rowEl) => {
-                    tl.visible = !this.isTextLayerVisible(tl);
+                    tl.visible = !isTextLayerVisible(tl);
                     if (!tl.visible) stopTextInteractionForLayer(tl.id);
                     void this.saveDataSoon();
                     this.renderTextLayers();
@@ -12171,15 +13763,7 @@ Total: ${local.total}`, 6e3);
                 },
                 `Delete text layer: ${tl.name || tl.id}`
               );
-              if (this.textMode === "edit" && this.activeTextLayerId === tl.id) {
-                this.stopTextEdit(false);
-              }
-              if (this.textMode === "move" && this.activeTextLayerId === tl.id) {
-                this.finishTextBoxMove(false);
-                this.textMode = null;
-                this.activeTextLayerId = null;
-                this.activeTextBoxId = null;
-              }
+              textController.cancelInteractionsForLayer(tl.id, false);
               this.data.textLayers = ((_b3 = this.data.textLayers) != null ? _b3 : []).filter((x2) => x2.id !== tl.id);
               void this.saveDataSoon();
               this.renderTextLayers();
@@ -12475,7 +14059,7 @@ Total: ${local.total}`, 6e3);
           label: "Zoom +",
           action: () => {
             if (this.isZoomLocked()) {
-              new import_obsidian21.Notice("Zoom is locked.", 1200);
+              new import_obsidian22.Notice("Zoom is locked.", 1200);
               return;
             }
             this.zoomAt(vx, vy, 1.2);
@@ -12491,13 +14075,13 @@ Total: ${local.total}`, 6e3);
                 ".zm-menu__check"
               );
               if (check) check.textContent = next ? "\u2713" : "";
-              new import_obsidian21.Notice(
+              new import_obsidian22.Notice(
                 next ? "Zoom locked for this map block. Mouse wheel scrolls the note." : "Zoom unlocked for this map block.",
                 1800
               );
             }).catch((error) => {
               console.error("Zoom Map: failed to update zoom lock YAML", error);
-              new import_obsidian21.Notice(
+              new import_obsidian22.Notice(
                 "Could not save the zoom lock in the zoommap YAML.",
                 3500
               );
@@ -12508,7 +14092,7 @@ Total: ${local.total}`, 6e3);
           label: "Zoom \u2212",
           action: () => {
             if (this.isZoomLocked()) {
-              new import_obsidian21.Notice("Zoom is locked.", 1200);
+              new import_obsidian22.Notice("Zoom is locked.", 1200);
               return;
             }
             this.zoomAt(vx, vy, 1 / 1.2);
@@ -12603,7 +14187,7 @@ Total: ${local.total}`, 6e3);
   async getSvgIntrinsicSize(svgPath) {
     var _a2, _b2, _c;
     const af = this.app.vault.getAbstractFileByPath(svgPath);
-    if (!(af instanceof import_obsidian21.TFile)) return null;
+    if (!(af instanceof import_obsidian22.TFile)) return null;
     try {
       const raw = await this.app.vault.read(af);
       const doc = new DOMParser().parseFromString(raw, "image/svg+xml");
@@ -12683,12 +14267,12 @@ Total: ${local.total}`, 6e3);
     if (dir && !this.app.vault.getAbstractFileByPath(dir)) {
       await this.app.vault.createFolder(dir);
     }
-    let finalPath = (0, import_obsidian21.normalizePath)(outPath);
+    let finalPath = (0, import_obsidian22.normalizePath)(outPath);
     const lower = finalPath.toLowerCase();
     const base = lower.endsWith(".webp") ? finalPath.slice(0, -5) : finalPath;
     let i2 = 1;
     while (this.app.vault.getAbstractFileByPath(finalPath)) {
-      finalPath = (0, import_obsidian21.normalizePath)(`${base}-${i2}.webp`);
+      finalPath = (0, import_obsidian22.normalizePath)(`${base}-${i2}.webp`);
       i2++;
     }
     await this.app.vault.adapter.writeBinary(finalPath, await blob.arrayBuffer());
@@ -12715,7 +14299,7 @@ Total: ${local.total}`, 6e3);
   async handleSvgExportResult(res) {
     if (res.action !== "export" || !res.result) return;
     try {
-      new import_obsidian21.Notice("Exporting SVG\u2026 (this may take a moment)", 4e3);
+      new import_obsidian22.Notice("Exporting SVG\u2026 (this may take a moment)", 4e3);
       const out = await this.exportActiveSvgBaseToWebp(
         res.result.longEdge,
         res.result.quality,
@@ -12725,7 +14309,7 @@ Total: ${local.total}`, 6e3);
       await this.setActiveBase(out);
       if (res.result.moveMarkersJson) {
         if (this.cfg.storageMode !== "json") {
-          new import_obsidian21.Notice("Cannot move markers.json when storage mode is 'note'.", 6e3);
+          new import_obsidian22.Notice("Cannot move markers.json when storage mode is 'note'.", 6e3);
         } else {
           await this.saveDataSoon();
           const newMarkersPath = await this.moveCurrentMarkersFileToBase(out);
@@ -12733,19 +14317,19 @@ Total: ${local.total}`, 6e3);
           this.store = new MarkerStore(this.app, this.cfg.sourcePath, newMarkersPath);
           const ok = await this.upsertYamlMarkersPath(newMarkersPath);
           if (!ok) {
-            new import_obsidian21.Notice("Exported and moved markers.json, but YAML could not be updated.", 6e3);
+            new import_obsidian22.Notice("Exported and moved markers.json, but YAML could not be updated.", 6e3);
           } else {
-            new import_obsidian21.Notice(
+            new import_obsidian22.Notice(
               "Markers.json moved to the exported base. Important: other maps using the old markers.json must be updated manually.",
               9e3
             );
           }
         }
       }
-      new import_obsidian21.Notice(`Exported: ${out}`, 3e3);
+      new import_obsidian22.Notice(`Exported: ${out}`, 3e3);
     } catch (e) {
       console.error(e);
-      new import_obsidian21.Notice(`SVG export failed: ${e instanceof Error ? e.message : String(e)}`, 6e3);
+      new import_obsidian22.Notice(`SVG export failed: ${e instanceof Error ? e.message : String(e)}`, 6e3);
     }
   }
   triStateIndicator(state) {
@@ -12802,7 +14386,7 @@ Total: ${local.total}`, 6e3);
   applyTransform(scale, tx, ty, render = true) {
     var _a2, _b2;
     const prevScale = this.scale;
-    const s = clamp(scale, this.cfg.minZoom, this.cfg.maxZoom);
+    const s = clamp2(scale, this.cfg.minZoom, this.cfg.maxZoom);
     const scaledW = this.imgW * s;
     const scaledH = this.imgH * s;
     const clampPan = (_b2 = (_a2 = this.data) == null ? void 0 : _a2.panClamp) != null ? _b2 : true;
@@ -12814,12 +14398,12 @@ Total: ${local.total}`, 6e3);
       if (scaledW <= this.vw) {
         tx = (this.vw - scaledW) / 2;
       } else {
-        tx = clamp(tx, minTx, maxTx);
+        tx = clamp2(tx, minTx, maxTx);
       }
       if (scaledH <= this.vh) {
         ty = (this.vh - scaledH) / 2;
       } else {
-        ty = clamp(ty, minTy, maxTy);
+        ty = clamp2(ty, minTy, maxTy);
       }
     }
     const txr = Math.round(tx);
@@ -12848,7 +14432,7 @@ Total: ${local.total}`, 6e3);
   }
   zoomAt(cx, cy, factor) {
     const sOld = this.scale;
-    const sNew = clamp(sOld * factor, this.cfg.minZoom, this.cfg.maxZoom);
+    const sNew = clamp2(sOld * factor, this.cfg.minZoom, this.cfg.maxZoom);
     const wx = (cx - this.tx) / sOld;
     const wy = (cy - this.ty) / sOld;
     const txNew = cx - wx * sNew;
@@ -12879,7 +14463,7 @@ Total: ${local.total}`, 6e3);
     }
     if (!this.imgW || !this.imgH) return;
     const s = Math.min(this.vw / this.imgW, this.vh / this.imgH);
-    const scale = clamp(s, this.cfg.minZoom, this.cfg.maxZoom);
+    const scale = clamp2(s, this.cfg.minZoom, this.cfg.maxZoom);
     const tx = (this.vw - this.imgW * scale) / 2;
     const ty = (this.vh - this.imgH * scale) / 2;
     this.applyTransform(scale, tx, ty);
@@ -12951,7 +14535,7 @@ Total: ${local.total}`, 6e3);
       if (res.action === "save" && res.marker && this.data) {
         this.data.markers.push(res.marker);
         void this.saveDataSoon();
-        new import_obsidian21.Notice("Marker added.", 900);
+        new import_obsidian22.Notice("Marker added.", 900);
         this.renderMarkersOnly();
         this.schedulePingUpdate();
       }
@@ -12966,7 +14550,7 @@ Total: ${local.total}`, 6e3);
         action: () => {
           this.markerClipboard = cloneForUndo(m);
           this.closeMenu();
-          new import_obsidian21.Notice(
+          new import_obsidian22.Notice(
             m.type === "sticker" ? "Sticker copied. Right-click on the map to paste or cancel." : "Pin copied. Right-click on the map to paste or cancel.",
             2200
           );
@@ -13002,7 +14586,7 @@ Total: ${local.total}`, 6e3);
     this.data.markers.push(pasted);
     void this.saveDataSoon();
     this.renderMarkersOnly();
-    new import_obsidian21.Notice(
+    new import_obsidian22.Notice(
       pasted.type === "sticker" ? "Sticker pasted." : "Pin pasted.",
       900
     );
@@ -13022,7 +14606,7 @@ Total: ${local.total}`, 6e3);
         action: () => {
           this.markerClipboard = null;
           this.closeMenu();
-          new import_obsidian21.Notice("Pin clipboard cleared.", 900);
+          new import_obsidian22.Notice("Pin clipboard cleared.", 900);
         }
       }
     ]);
@@ -13036,8 +14620,8 @@ Total: ${local.total}`, 6e3);
     return {
       vx,
       vy,
-      nx: clamp(wx / this.imgW, 0, 1),
-      ny: clamp(wy / this.imgH, 0, 1)
+      nx: clamp2(wx / this.imgW, 0, 1),
+      ny: clamp2(wy / this.imgH, 0, 1)
     };
   }
   placePinAt(iconKey, nx, ny) {
@@ -13061,7 +14645,7 @@ Total: ${local.total}`, 6e3);
           this.data.markers.push(res.marker);
           void this.saveDataSoon();
           this.renderMarkersOnly();
-          new import_obsidian21.Notice("Marker added.", 900);
+          new import_obsidian22.Notice("Marker added.", 900);
         }
       });
       modal.open();
@@ -13069,7 +14653,7 @@ Total: ${local.total}`, 6e3);
       this.data.markers.push(draft);
       void this.saveDataSoon();
       this.renderMarkersOnly();
-      new import_obsidian21.Notice("Marker added.", 900);
+      new import_obsidian22.Notice("Marker added.", 900);
       this.schedulePingUpdate();
     }
   }
@@ -13104,7 +14688,7 @@ Total: ${local.total}`, 6e3);
             this.data.markers.push(res.marker);
             void this.saveDataSoon();
             this.renderMarkersOnly();
-            new import_obsidian21.Notice("Hud pin added.", 900);
+            new import_obsidian22.Notice("Hud pin added.", 900);
           }
         }
       );
@@ -13113,7 +14697,7 @@ Total: ${local.total}`, 6e3);
       this.data.markers.push(draft);
       void this.saveDataSoon();
       this.renderMarkersOnly();
-      new import_obsidian21.Notice("Hud pin added.", 900);
+      new import_obsidian22.Notice("Hud pin added.", 900);
     }
   }
   placePresetAt(p, nx, ny, overrideLayerId) {
@@ -13149,7 +14733,7 @@ Total: ${local.total}`, 6e3);
           this.data.markers.push(res.marker);
           void this.saveDataSoon();
           this.renderMarkersOnly();
-          new import_obsidian21.Notice("Marker added (favorite).", 900);
+          new import_obsidian22.Notice("Marker added (favorite).", 900);
         }
       });
       modal.open();
@@ -13157,7 +14741,7 @@ Total: ${local.total}`, 6e3);
       this.data.markers.push(draft);
       void this.saveDataSoon();
       this.renderMarkersOnly();
-      new import_obsidian21.Notice("Marker added (favorite).", 900);
+      new import_obsidian22.Notice("Marker added (favorite).", 900);
       this.schedulePingUpdate();
     }
   }
@@ -13189,7 +14773,7 @@ Total: ${local.total}`, 6e3);
           this.data.markers.push(res.marker);
           void this.saveDataSoon();
           this.renderMarkersOnly();
-          new import_obsidian21.Notice("Sticker added.", 900);
+          new import_obsidian22.Notice("Sticker added.", 900);
         }
       });
       modal.open();
@@ -13197,7 +14781,7 @@ Total: ${local.total}`, 6e3);
       this.data.markers.push(draft);
       void this.saveDataSoon();
       this.renderMarkersOnly();
-      new import_obsidian21.Notice("Sticker added.", 900);
+      new import_obsidian22.Notice("Sticker added.", 900);
       this.schedulePingUpdate();
     }
   }
@@ -13206,6 +14790,7 @@ Total: ${local.total}`, 6e3);
     if (!this.data) return;
     const index = this.data.markers.findIndex((mm) => mm.id === m.id);
     if (index < 0) return;
+    if (this.activeNumberPinId === m.id) this.activeNumberPinId = null;
     this.pushDeleteUndo(
       {
         kind: "marker",
@@ -13218,7 +14803,7 @@ Total: ${local.total}`, 6e3);
     this.data.markers.splice(index, 1);
     void this.saveDataSoon();
     this.renderMarkersOnly();
-    new import_obsidian21.Notice("Marker deleted.", 900);
+    new import_obsidian22.Notice("Marker deleted.", 900);
     this.schedulePingUpdate();
   }
   // ===== Ping pins =====
@@ -13616,7 +15201,7 @@ ${after}`;
         }
       ]
     };
-    return (0, import_obsidian21.stringifyYaml)(baseObj).trimEnd();
+    return (0, import_obsidian22.stringifyYaml)(baseObj).trimEnd();
   }
   buildPingTravelTimesTable(fromPath, inRangeFiles, metersByPath) {
     var _a2;
@@ -13651,12 +15236,12 @@ ${after}`;
     const unit = (_a2 = preset.unit) != null ? _a2 : "km";
     const customUnitId = preset.customUnitId;
     if (unit === "custom" && (!customUnitId || !customUnitId.trim())) {
-      new import_obsidian21.Notice("Party preset uses a custom unit but no customunitid is set.", 4e3);
+      new import_obsidian22.Notice("Party preset uses a custom unit but no customunitid is set.", 4e3);
       return;
     }
     const radiusPx = this.pingToPixels(distanceValue, unit, customUnitId);
     if (radiusPx == null) {
-      new import_obsidian21.Notice("Cannot create party pin: map scale is not calibrated for this unit.", 5e3);
+      new import_obsidian22.Notice("Cannot create party pin: map scale is not calibrated for this unit.", 5e3);
       return;
     }
     let layerId = this.getPreferredNewMarkerLayerId();
@@ -13687,11 +15272,11 @@ ${after}`;
     };
     const folder = ((_c = preset.noteFolder) != null ? _c : "ZoomMap/Pings").trim() || "ZoomMap/Pings";
     const baseName = this.sanitizeFileName(`Party - ${preset.name || "Party"} - ${distanceLabel} - ${marker.id}`);
-    let outPath = (0, import_obsidian21.normalizePath)(`${folder}/${baseName}.md`);
+    let outPath = (0, import_obsidian22.normalizePath)(`${folder}/${baseName}.md`);
     await this.ensureFolderForPath(outPath);
     let i2 = 1;
     while (this.app.vault.getAbstractFileByPath(outPath)) {
-      outPath = (0, import_obsidian21.normalizePath)(`${folder}/${baseName}-${i2}.md`);
+      outPath = (0, import_obsidian22.normalizePath)(`${folder}/${baseName}-${i2}.md`);
       i2++;
     }
     const unitLabel = this.pingUnitLabel(unit, customUnitId);
@@ -13718,7 +15303,7 @@ ${after}`;
       zoommapPingUpdated: (/* @__PURE__ */ new Date()).toISOString()
     };
     const frontmatter = `---
-${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
+${(0, import_obsidian22.stringifyYaml)(fm).trimEnd()}
 ---
 
 `;
@@ -13745,7 +15330,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     await this.saveDataSoon();
     this.renderMarkersOnly();
     await this.updatePingNoteForMarker(marker);
-    new import_obsidian21.Notice("Party pin created.", 1200);
+    new import_obsidian22.Notice("Party pin created.", 1200);
   }
   async updatePingNoteForMarker(ping) {
     var _a2, _b2, _c, _d, _e, _f, _g, _h, _i;
@@ -13753,7 +15338,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (ping.type !== "ping") return;
     const preset = ping.pingPresetId ? this.findPingPresetById(ping.pingPresetId) : void 0;
     const af = await this.ensurePingNoteFileForMarker(ping, preset);
-    if (!(af instanceof import_obsidian21.TFile)) return;
+    if (!(af instanceof import_obsidian22.TFile)) return;
     const radius = (_a2 = ping.pingRadius) != null ? _a2 : 0;
     const unit = (_b2 = ping.pingRadiusUnit) != null ? _b2 : "km";
     const customUnitId = ping.pingRadiusCustomUnitId;
@@ -13842,7 +15427,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const includeRelated = sections.related !== false;
     const includeTravel = sections.travelTimes !== false;
     let relatedBody = "";
-    const inRangeFiles = listSorted.map((p) => this.app.vault.getAbstractFileByPath(p)).filter((x2) => x2 instanceof import_obsidian21.TFile).map((file) => {
+    const inRangeFiles = listSorted.map((p) => this.app.vault.getAbstractFileByPath(p)).filter((x2) => x2 instanceof import_obsidian22.TFile).map((file) => {
       var _a3;
       return { file, dist: (_a3 = distances[file.path]) != null ? _a3 : 0 };
     }).filter(({ file }) => this.fileMatchesPartyFilters(file, preset)).sort((a, b) => a.dist - b.dist || a.file.path.localeCompare(b.file.path));
@@ -13863,7 +15448,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
             lines.push(`| ${pinLabel} | Backlinks |`);
             lines.push("| --- | --- |");
             const sourcePaths = this.getBacklinkSourcePaths(c.file);
-            const sources = sourcePaths.map((p) => this.app.vault.getAbstractFileByPath(p)).filter((x2) => x2 instanceof import_obsidian21.TFile).filter((f) => f.path !== c.file.path && f.path !== af.path).sort((a, b) => a.basename.localeCompare(b.basename, void 0, { sensitivity: "base" }));
+            const sources = sourcePaths.map((p) => this.app.vault.getAbstractFileByPath(p)).filter((x2) => x2 instanceof import_obsidian22.TFile).filter((f) => f.path !== c.file.path && f.path !== af.path).sort((a, b) => a.basename.localeCompare(b.basename, void 0, { sensitivity: "base" }));
             const slice = sources.slice(0, maxPerNote);
             const rest = sources.length - slice.length;
             const links = slice.map((f) => this.formatWikiLink(f, af.path));
@@ -13958,7 +15543,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const p = ((_a2 = m.pingNotePath) != null ? _a2 : "").trim();
     if (!p) return;
     const af = this.app.vault.getAbstractFileByPath(p);
-    if (!(af instanceof import_obsidian21.TFile)) return;
+    if (!(af instanceof import_obsidian22.TFile)) return;
     const frontmatter = (_b2 = this.app.metadataCache.getFileCache(af)) == null ? void 0 : _b2.frontmatter;
     const owner = this.isPlainObject(frontmatter) ? frontmatter.zoommapPingId : void 0;
     if (owner !== m.id) return;
@@ -13973,7 +15558,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (!this.data) return;
     const usedKeys = /* @__PURE__ */ new Set();
     for (const m of this.data.markers) {
-      if (m.type === "sticker") continue;
+      if (m.type === "sticker" || m.type === "text") continue;
       if (m.type === "swap" && m.swapKey) {
         const preset = this.findSwapPresetById(m.swapKey);
         if ((_a2 = preset == null ? void 0 : preset.frames) == null ? void 0 : _a2.length) {
@@ -13989,7 +15574,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       if (key) usedKeys.add(key);
     }
     if (usedKeys.size === 0) {
-      new import_obsidian21.Notice("No pins on this map yet.", 2e3);
+      new import_obsidian22.Notice("No pins on this map yet.", 2e3);
       return;
     }
     const rows = [];
@@ -14292,7 +15877,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       const patternKind = d.kind === "polyline" ? "none" : (_f = style.fillPattern) != null ? _f : style.fillColor ? "solid" : "none";
       if (!regionInvisible && (patternKind === "striped" || patternKind === "cross" || patternKind === "wavy")) {
         const af = d.bakedPath ? this.app.vault.getAbstractFileByPath(d.bakedPath) : null;
-        if (!d.bakedPath || !(af instanceof import_obsidian21.TFile)) {
+        if (!d.bakedPath || !(af instanceof import_obsidian22.TFile)) {
           void this.bakePatternSvgToFile(d, {
             minX,
             minY,
@@ -14305,7 +15890,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       if (!regionInvisible && (patternKind === "striped" || patternKind === "cross" || patternKind === "wavy")) {
         if (d.bakedPath) {
           const af = this.app.vault.getAbstractFileByPath(d.bakedPath);
-          if (af instanceof import_obsidian21.TFile) {
+          if (af instanceof import_obsidian22.TFile) {
             const url = this.app.vault.getResourcePath(af);
             patternHref = url;
           } else {
@@ -14598,19 +16183,21 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     return svg;
   }
   async bakePatternSvgToFile(d, box) {
-    var _a2;
+    var _a2, _b2;
     const svg = this.buildPatternSvgMarkup(d, box);
     if (!svg) return;
     const vault = this.app.vault;
-    const folder = "ZoomMap/draw-overlays";
+    const folder = (0, import_obsidian22.normalizePath)(
+      ((_a2 = this.plugin.settings.drawingOverlaysFolder) != null ? _a2 : "ZoomMap/draw-overlays").trim() || "ZoomMap/draw-overlays"
+    );
     if (!vault.getAbstractFileByPath(folder)) {
       await vault.createFolder(folder);
     }
-    const mapId = (_a2 = this.cfg.mapId) != null ? _a2 : this.cfg.sourcePath.replace(/[\\/]/g, "_").replace(/[^\w.-]/g, "_");
+    const mapId = (_b2 = this.cfg.mapId) != null ? _b2 : this.cfg.sourcePath.replace(/[\\/]/g, "_").replace(/[^\w.-]/g, "_");
     const fileName = `${mapId}-${d.id}.svg`;
-    const fullPath = `${folder}/${fileName}`;
+    const fullPath = (0, import_obsidian22.normalizePath)(`${folder}/${fileName}`);
     const existing = vault.getAbstractFileByPath(fullPath);
-    if (existing instanceof import_obsidian21.TFile) {
+    if (existing instanceof import_obsidian22.TFile) {
       await vault.modify(existing, svg);
     } else {
       await vault.create(fullPath, svg);
@@ -14646,7 +16233,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     }
     if (d.bakedPath) {
       const af = this.app.vault.getAbstractFileByPath(d.bakedPath);
-      if (af instanceof import_obsidian21.TFile) {
+      if (af instanceof import_obsidian22.TFile) {
         try {
           await this.app.fileManager.trashFile(af);
         } catch (err2) {
@@ -14657,7 +16244,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     this.data.drawings = ((_b2 = this.data.drawings) != null ? _b2 : []).filter((x2) => x2.id !== d.id);
     await this.saveDataSoon();
     this.renderDrawings();
-    new import_obsidian21.Notice("Drawing deleted.", 900);
+    new import_obsidian22.Notice("Drawing deleted.", 900);
   }
   onDrawingContextMenu(ev, d) {
     if (this.measuring || this.calibrating) {
@@ -14790,8 +16377,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const vy = e.clientY - vpRect.top;
     const wx = (vx - this.tx) / this.scale;
     const wy = (vy - this.ty) / this.scale;
-    const nx = clamp(wx / this.imgW, 0, 1);
-    const ny = clamp(wy / this.imgH, 0, 1);
+    const nx = clamp2(wx / this.imgW, 0, 1);
+    const ny = clamp2(wy / this.imgH, 0, 1);
     const layerId = (_a2 = this.drawingActiveLayerId) != null ? _a2 : this.getOrCreateDefaultDrawLayer().id;
     if ((this.drawingMode === "polygon" || this.drawingMode === "polyline") && e.detail > 1) {
       return true;
@@ -14995,8 +16582,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const vy = e.clientY - vpRect.top;
     const wx = (vx - this.tx) / this.scale;
     const wy = (vy - this.ty) / this.scale;
-    const nx = clamp(wx / this.imgW, 0, 1);
-    const ny = clamp(wy / this.imgH, 0, 1);
+    const nx = clamp2(wx / this.imgW, 0, 1);
+    const ny = clamp2(wy / this.imgH, 0, 1);
     this.drawDraftLayer.innerHTML = "";
     if (this.drawingMode === "rect") {
       if (!this.drawRectStart) return false;
@@ -15080,7 +16667,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (!this.plugin.settings.enableDrawing) return;
     if (!this.data) return;
     if (this.measurePts.length < 2) {
-      new import_obsidian21.Notice("No measurement to save (need at least 2 points).", 2500);
+      new import_obsidian22.Notice("No measurement to save (need at least 2 points).", 2500);
       return;
     }
     const layerId = this.getOrCreateDefaultDrawLayer().id;
@@ -15110,7 +16697,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           this.data.drawings.push(res.drawing);
           void this.saveDataSoon();
           this.renderDrawings();
-          new import_obsidian21.Notice("Saved as polyline.", 1200);
+          new import_obsidian22.Notice("Saved as polyline.", 1200);
         }
       }
     ).open();
@@ -15136,18 +16723,6 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       this.drawHitboxesEl.style.width = `${this.imgW}px`;
       this.drawHitboxesEl.style.height = `${this.imgH}px`;
     }
-    if (this.textSvgWrap) {
-      this.textSvgWrap.style.width = `${this.imgW}px`;
-      this.textSvgWrap.style.height = `${this.imgH}px`;
-    }
-    if (this.textHitEl) {
-      this.textHitEl.style.width = `${this.imgW}px`;
-      this.textHitEl.style.height = `${this.imgH}px`;
-    }
-    if (this.textEditEl) {
-      this.textEditEl.style.width = `${this.imgW}px`;
-      this.textEditEl.style.height = `${this.imgH}px`;
-    }
     this.renderGrids();
     this.markersEl.empty();
     this.renderMarkersOnly();
@@ -15160,7 +16735,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     this.renderTextLayers();
   }
   renderMarkersOnly() {
-    var _a2, _b2, _c, _d, _e, _f, _g;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r;
     if (!this.data) return;
     const s = this.scale;
     this.markersEl.empty();
@@ -15171,10 +16746,11 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     const isPlayerView = this.isSecondScreenPlayerView();
     const isControllerView = this.isSecondScreenControllerView();
     const revealedMarkerIds = this.getRevealedMarkerIdSet();
+    const revealedLayerIds = this.getPlayerRevealedLayerIdSet();
     const rank = (m) => m.type === "sticker" ? 0 : 1;
     const toRender = this.data.markers.filter((m) => visibleLayers.has(m.layer)).filter((m) => {
       if (!isPlayerView) return true;
-      return revealedMarkerIds.has(m.id);
+      return revealedLayerIds.has(m.layer) || revealedMarkerIds.has(m.id);
     }).sort((a, b) => rank(a) - rank(b));
     const applyIconStyles = (imgEl, info) => {
       if (info.rotationDeg) imgEl.style.transform = `rotate(${info.rotationDeg}deg)`;
@@ -15217,20 +16793,75 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
         if (!visibleByZoom) host.classList.add("zm-hidden");
       }
       if (this.isLayerLocked(m.layer)) host.classList.add("zm-marker--locked");
-      if (isControllerView && !revealedMarkerIds.has(m.id)) {
+      if (isControllerView && !revealedLayerIds.has(m.layer) && !revealedMarkerIds.has(m.id)) {
         host.classList.add("zm-marker--player-hidden");
       }
-      let icon;
-      if (m.type === "sticker") {
-        const size = Math.max(1, Math.round((_e = m.stickerSize) != null ? _e : 64));
+      if (m.type === "text" || m.type === "number") {
+        const resolved = this.getTextPinStateForMarker(m);
+        const textPreset = resolved == null ? void 0 : resolved.preset;
+        const state = resolved == null ? void 0 : resolved.state;
+        const numberPreset = this.getNumberPinPresetForMarker(m);
+        const preset = textPreset != null ? textPreset : numberPreset;
+        const style = (_e = preset == null ? void 0 : preset.style) != null ? _e : {};
+        const scaleLike = isScaleLikeSticker(m);
+        const parent = !isHud && !scaleLike ? host.createDiv({ cls: "zm-marker-inv" }) : host;
+        if (parent !== host) {
+          const invScale = this.cfg.responsive ? 1 : 1 / s;
+          parent.style.transform = `scale(${invScale})`;
+        }
+        const textPin = parent.createDiv({
+          cls: m.type === "number" ? "zm-text-pin zm-number-pin" : "zm-text-pin"
+        });
+        if (m.type === "number" && this.activeNumberPinId === m.id) {
+          textPin.addClass("zm-number-pin--active");
+        }
+        const stateText = m.type === "number" ? numberPreset ? this.formatNumberPinValue(
+          this.normalizeNumberPinValue(
+            (_f = m.numberPinValue) != null ? _f : numberPreset.initialValue,
+            numberPreset
+          )
+        ) : "(Missing number-pin preset)" : (_g = state == null ? void 0 : state.text) != null ? _g : textPreset ? "" : "(Missing text-pin preset)";
+        textPin.createSpan({
+          cls: "zm-text-pin__text",
+          text: stateText
+        });
+        if (m.type === "text" && textPreset && stateText.trim().length === 0) {
+          const layoutText = this.getNextTextPinLayoutText(
+            textPreset,
+            state == null ? void 0 : state.id
+          );
+          if (layoutText) {
+            const sizer = textPin.createSpan({
+              cls: "zm-text-pin__sizer",
+              text: layoutText
+            });
+            sizer.setAttr("aria-hidden", "true");
+          }
+        }
+        textPin.style.fontFamily = ((_h = style.fontFamily) != null ? _h : "").trim() || "var(--font-text)";
+        textPin.style.fontSize = `${Number.isFinite(style.fontSize) && ((_i = style.fontSize) != null ? _i : 0) > 1 ? style.fontSize : 14}px`;
+        textPin.style.color = ((_j = style.color) != null ? _j : "").trim() || "var(--text-normal)";
+        textPin.style.fontWeight = ((_k = style.fontWeight) != null ? _k : "").trim() || "400";
+        textPin.style.fontStyle = style.italic ? "italic" : "normal";
+        textPin.style.backgroundColor = ((_l = style.backgroundColor) != null ? _l : "").trim() || "transparent";
+        textPin.style.borderColor = ((_m = style.borderColor) != null ? _m : "").trim() || "transparent";
+        textPin.style.textAlign = style.textAlign === "center" || style.textAlign === "right" ? style.textAlign : "left";
+        const anchorX = style.anchorX === "center" || style.anchorX === "right" ? style.anchorX : "left";
+        textPin.style.transform = anchorX === "center" ? "translate(-50%, -50%)" : anchorX === "right" ? "translate(-100%, -50%)" : "translate(0, -50%)";
+        const paddingX = Number.isFinite(style.paddingX) && ((_n = style.paddingX) != null ? _n : 0) >= 0 ? style.paddingX : 4;
+        const paddingY = Number.isFinite(style.paddingY) && ((_o = style.paddingY) != null ? _o : 0) >= 0 ? style.paddingY : 2;
+        textPin.style.padding = `${paddingY}px ${paddingX}px`;
+      } else if (m.type === "sticker") {
+        const size = Math.max(1, Math.round((_p = m.stickerSize) != null ? _p : 64));
         const anch = host.createDiv({ cls: "zm-marker-anchor" });
         anch.style.transform = `translate(${-size / 2}px, ${-size / 2}px)`;
-        icon = anch.createEl("img", { cls: "zm-marker-icon" });
-        icon.src = this.resolveResourceUrl((_f = m.stickerPath) != null ? _f : "");
+        const icon = anch.createEl("img", { cls: "zm-marker-icon" });
+        icon.src = this.resolveResourceUrl((_q = m.stickerPath) != null ? _q : "");
         icon.style.width = `${size}px`;
         icon.draggable = false;
         anch.appendChild(icon);
       } else {
+        let icon;
         const scaleLike = isScaleLikeSticker(m);
         let effectiveKey = m.iconKey;
         if (m.type === "swap") {
@@ -15241,7 +16872,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
         }
         const info = this.getIconInfo(effectiveKey, m.sizeOverride);
         let imgUrl = info.imgUrl;
-        const markerColor = (_g = m.iconColor) == null ? void 0 : _g.trim();
+        const markerColor = (_r = m.iconColor) == null ? void 0 : _r.trim();
         if (markerColor && isSvgDataUrl(imgUrl)) {
           imgUrl = this.getTintedSvgDataUrl(imgUrl, markerColor);
         }
@@ -15287,7 +16918,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
         }
       }
       const markerLabel = this.getAlwaysVisibleMarkerLabel(m);
-      if (m.type !== "sticker" && !!m.tooltipLabelAlways && markerLabel.length > 0) {
+      if (m.type !== "sticker" && m.type !== "text" && !!m.tooltipLabelAlways && markerLabel.length > 0) {
         const effectiveKey = (() => {
           var _a3;
           if (m.type === "swap") {
@@ -15341,6 +16972,10 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           if (this.suppressClickMarkerId === m.id || this.dragMoved) return;
           if (m.type === "sticker") return;
           if (m.type === "switch") return;
+          if (m.type === "number") {
+            this.selectNumberPin(m.id);
+            return;
+          }
           if (m.type === "dice") {
             void this.rollDiceMarker(m);
             return;
@@ -15380,6 +17015,9 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
             return;
           }
           e.stopPropagation();
+          if (m.type !== "number") {
+            this.deactivateNumberPin();
+          }
           if (e.button !== 0) return;
           if (this.isLayerLocked(m.layer)) return;
           this.hideTooltipSoon(0);
@@ -15416,6 +17054,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
           }
         });
         host.addEventListener("contextmenu", (ev) => {
+          var _a3, _b3, _c2, _d2;
           ev.preventDefault();
           ev.stopPropagation();
           if (this.markerClipboard) {
@@ -15455,25 +17094,25 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
               {
                 label: "Edit switch pin\u2026",
                 action: () => {
-                  var _a3;
+                  var _a4;
                   this.closeMenu();
                   if (!this.data) return;
                   const bases = this.getBasesNormalized();
                   if (!bases.length) {
-                    new import_obsidian21.Notice("No base images configured.", 2500);
+                    new import_obsidian22.Notice("No base images configured.", 2500);
                     return;
                   }
                   this.openSwitchPinModal(
                     {
                       basePaths: bases,
-                      initialIconKey: ((_a3 = m.iconKey) != null ? _a3 : this.plugin.settings.defaultIconKey).trim() || this.plugin.settings.defaultIconKey,
+                      initialIconKey: ((_a4 = m.iconKey) != null ? _a4 : this.plugin.settings.defaultIconKey).trim() || this.plugin.settings.defaultIconKey,
                       initialRotate: !!m.switchRotate || !(typeof m.switchBase === "string" && m.switchBase.trim().length > 0),
                       initialSwitchBase: m.switchBase,
                       initialScaleLikeSticker: !!m.scaleLikeSticker,
                       initialHud: m.anchorSpace === "viewport"
                     },
                     (res) => {
-                      var _a4, _b3, _c2;
+                      var _a5, _b4, _c3;
                       if (!this.data) return;
                       if (res.action !== "save" || !res.value) return;
                       m.iconKey = res.value.iconKey;
@@ -15482,15 +17121,15 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
                         delete m.switchBase;
                       } else {
                         delete m.switchRotate;
-                        m.switchBase = ((_a4 = res.value.switchBase) != null ? _a4 : "").trim() || void 0;
+                        m.switchBase = ((_a5 = res.value.switchBase) != null ? _a5 : "").trim() || void 0;
                       }
                       if (res.value.scaleLikeSticker) m.scaleLikeSticker = true;
                       else delete m.scaleLikeSticker;
                       if (res.value.placeAsHudPin) {
                         if (m.anchorSpace !== "viewport") {
                           m.anchorSpace = "viewport";
-                          m.hudX = (_b3 = m.hudX) != null ? _b3 : 0;
-                          m.hudY = (_c2 = m.hudY) != null ? _c2 : 0;
+                          m.hudX = (_b4 = m.hudX) != null ? _b4 : 0;
+                          m.hudY = (_c3 = m.hudY) != null ? _c3 : 0;
                           this.classifyHudMetaFromCurrentPosition(m, this.viewportEl.getBoundingClientRect());
                         }
                       } else {
@@ -15532,21 +17171,21 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
               {
                 label: "Edit dice pin\u2026",
                 action: () => {
-                  var _a3, _b3;
+                  var _a4, _b4;
                   this.closeMenu();
                   if (!this.data) return;
                   new DicePinModal(
                     this.app,
                     this.plugin,
                     {
-                      iconKey: ((_a3 = m.iconKey) != null ? _a3 : this.plugin.settings.defaultIconKey).trim(),
-                      rolls: (_b3 = m.diceRolls) != null ? _b3 : [{ count: 1, sides: 20 }],
+                      iconKey: ((_a4 = m.iconKey) != null ? _a4 : this.plugin.settings.defaultIconKey).trim(),
+                      rolls: (_b4 = m.diceRolls) != null ? _b4 : [{ count: 1, sides: 20 }],
                       scaleLikeSticker: !!m.scaleLikeSticker,
                       placeAsHudPin: m.anchorSpace === "viewport",
                       render3d: !!m.diceRender3d
                     },
                     (res) => {
-                      var _a4, _b4, _c2;
+                      var _a5, _b5, _c3;
                       if (!this.data) return;
                       if (res.action !== "save") return;
                       m.type = "dice";
@@ -15566,8 +17205,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
                         m.hudY = pos.y;
                         this.classifyHudMetaFromCurrentPosition(m, vpRect2);
                       } else if (!wantHud && isHud2) {
-                        const hx = typeof m.hudX === "number" ? m.hudX : ((_a4 = m.x) != null ? _a4 : 0.5) * (vpRect2.width || 1);
-                        const hy = typeof m.hudY === "number" ? m.hudY : ((_b4 = m.y) != null ? _b4 : 0.5) * (vpRect2.height || 1);
+                        const hx = typeof m.hudX === "number" ? m.hudX : ((_a5 = m.x) != null ? _a5 : 0.5) * (vpRect2.width || 1);
+                        const hy = typeof m.hudY === "number" ? m.hudY : ((_b5 = m.y) != null ? _b5 : 0.5) * (vpRect2.height || 1);
                         const world = this.viewportPxToWorldNorm(hx, hy);
                         m.x = world.x;
                         m.y = world.y;
@@ -15579,7 +17218,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
                         delete m.hudLastWidth;
                         delete m.hudLastHeight;
                       }
-                      if (!m.tooltip || m.tooltip.trim() === diceRollsToFormula((_c2 = m.diceRolls) != null ? _c2 : [])) {
+                      if (!m.tooltip || m.tooltip.trim() === diceRollsToFormula((_c3 = m.diceRolls) != null ? _c3 : [])) {
                         m.tooltip = diceRollsToFormula(res.value.rolls);
                       }
                       void this.saveDataSoon();
@@ -15590,6 +17229,155 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
               },
               {
                 label: "Delete dice pin",
+                action: () => {
+                  this.closeMenu();
+                  this.deleteMarker(m);
+                }
+              }
+            ], m);
+            this.openMenuAt(ev.clientX, ev.clientY, items2);
+            return;
+          }
+          if (m.type === "text") {
+            const mapData = this.data;
+            if (!mapData) return;
+            const preset = m.textPinKey ? this.findTextPinPresetById(m.textPinKey) : void 0;
+            if (!preset) {
+              new import_obsidian22.Notice("Text-pin preset not found.", 2500);
+              return;
+            }
+            const selectedStateId = (_b3 = (_a3 = this.getTextPinStateForMarker(m)) == null ? void 0 : _a3.state.id) != null ? _b3 : "";
+            const stateItems = ((_c2 = preset.states) != null ? _c2 : []).length ? ((_d2 = preset.states) != null ? _d2 : []).map((state) => ({
+              label: state.name || "(unnamed state)",
+              checked: state.id === selectedStateId,
+              action: (rowEl) => {
+                var _a4;
+                m.textPinStateId = state.id;
+                void this.saveDataSoon();
+                this.renderMarkersOnly();
+                (_a4 = rowEl.parentElement) == null ? void 0 : _a4.querySelectorAll(".zm-menu__check").forEach((check2) => {
+                  check2.textContent = "";
+                });
+                const check = rowEl.querySelector(".zm-menu__check");
+                if (check) check.textContent = "\u2713";
+              }
+            })) : [
+              {
+                label: "(No states configured)",
+                action: () => {
+                  new import_obsidian22.Notice(
+                    "Add states in the text-pin preset editor.",
+                    2500
+                  );
+                }
+              }
+            ];
+            const markerLayers = mapData.layers;
+            const markerLayerItems = markerLayers.map(
+              (layer) => ({
+                label: layer.name || "(unnamed layer)",
+                checked: m.layer === layer.id,
+                action: (rowEl) => {
+                  var _a4;
+                  if (this.isLayerLocked(layer.id)) {
+                    new import_obsidian22.Notice("This marker layer is locked.", 1500);
+                    return;
+                  }
+                  m.layer = layer.id;
+                  void this.saveDataSoon();
+                  this.renderMarkersOnly();
+                  (_a4 = rowEl.parentElement) == null ? void 0 : _a4.querySelectorAll(".zm-menu__check").forEach((check2) => {
+                    check2.textContent = "";
+                  });
+                  const check = rowEl.querySelector(".zm-menu__check");
+                  if (check) check.textContent = "\u2713";
+                }
+              })
+            );
+            const items2 = this.applyPlayerRevealItems(
+              [
+                ...this.buildCopyMarkerMenuItems(m),
+                {
+                  label: "Select state",
+                  children: stateItems
+                },
+                {
+                  label: "Move to marker layer",
+                  children: markerLayerItems
+                },
+                {
+                  label: "Edit text-pin preset\u2026",
+                  action: () => {
+                    this.closeMenu();
+                    new TextPinPresetEditorModal(
+                      this.app,
+                      preset,
+                      (updated) => {
+                        preset.name = updated.name;
+                        preset.states = updated.states;
+                        preset.style = updated.style;
+                        preset.layerName = updated.layerName;
+                        preset.defaultHud = updated.defaultHud;
+                        preset.defaultScaleLikeSticker = updated.defaultScaleLikeSticker;
+                        void this.plugin.saveSettings();
+                        this.renderMarkersOnly();
+                      }
+                    ).open();
+                  }
+                },
+                {
+                  label: "Delete text pin",
+                  action: () => {
+                    this.closeMenu();
+                    this.deleteMarker(m);
+                  }
+                }
+              ],
+              m
+            );
+            this.openMenuAt(ev.clientX, ev.clientY, items2);
+            return;
+          }
+          if (m.type === "number") {
+            const preset = this.getNumberPinPresetForMarker(m);
+            if (!preset) {
+              new import_obsidian22.Notice("Number-pin preset not found.", 2500);
+              return;
+            }
+            const items2 = this.applyPlayerRevealItems([
+              {
+                label: "Activate number pin",
+                checked: this.activeNumberPinId === m.id,
+                action: () => {
+                  this.selectNumberPin(m.id);
+                  this.closeMenu();
+                }
+              },
+              {
+                label: "Edit number-pin preset\u2026",
+                action: () => {
+                  this.closeMenu();
+                  new NumberPinPresetEditorModal(
+                    this.app,
+                    preset,
+                    (updated) => {
+                      preset.name = updated.name;
+                      preset.initialValue = updated.initialValue;
+                      preset.minValue = updated.minValue;
+                      preset.maxValue = updated.maxValue;
+                      preset.step = updated.step;
+                      preset.style = updated.style;
+                      preset.layerName = updated.layerName;
+                      preset.defaultHud = updated.defaultHud;
+                      preset.defaultScaleLikeSticker = updated.defaultScaleLikeSticker;
+                      void this.plugin.saveSettings();
+                      this.renderMarkersOnly();
+                    }
+                  ).open();
+                }
+              },
+              {
+                label: "Delete number pin",
                 action: () => {
                   this.closeMenu();
                   this.deleteMarker(m);
@@ -15613,7 +17401,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
                 action: () => {
                   this.closeMenu();
                   void this.updatePingNoteForMarker(m).then(() => {
-                    new import_obsidian21.Notice("Party note updated.", 1200);
+                    new import_obsidian22.Notice("Party note updated.", 1200);
                   });
                 }
               },
@@ -15666,10 +17454,10 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
               {
                 label: "Pin sizes for this map\u2026",
                 action: () => {
-                  var _a3, _b3;
+                  var _a4, _b4;
                   this.closeMenu();
                   const fr = this.getSwapFrameForMarker(m);
-                  const key = ((_b3 = (_a3 = fr == null ? void 0 : fr.iconKey) != null ? _a3 : m.iconKey) != null ? _b3 : this.plugin.settings.defaultIconKey).trim();
+                  const key = ((_b4 = (_a4 = fr == null ? void 0 : fr.iconKey) != null ? _a4 : m.iconKey) != null ? _b4 : this.plugin.settings.defaultIconKey).trim();
                   this.openPinSizeEditor(key);
                 }
               },
@@ -15745,8 +17533,8 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
             items.push({
               label: "Pin sizes for this map\u2026",
               action: () => {
-                var _a3;
-                const key = (_a3 = m.iconKey) != null ? _a3 : this.plugin.settings.defaultIconKey;
+                var _a4;
+                const key = (_a4 = m.iconKey) != null ? _a4 : this.plugin.settings.defaultIconKey;
                 this.openPinSizeEditor(key);
                 this.closeMenu();
               }
@@ -16057,7 +17845,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     } else {
       const file = this.resolveTFile(path, this.cfg.sourcePath);
       if (!file) {
-        new import_obsidian21.Notice(`Base image not found: ${path}`);
+        new import_obsidian22.Notice(`Base image not found: ${path}`);
         return;
       }
       const url = this.app.vault.getResourcePath(file);
@@ -16144,7 +17932,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       this.renderCalibrate();
     } catch (e) {
       const message = e instanceof Error ? e.message : String(e);
-      new import_obsidian21.Notice(`Failed to reload markers: ${message}`);
+      new import_obsidian22.Notice(`Failed to reload markers: ${message}`);
       return;
     }
     if (this.isSecondScreenPlayerView()) {
@@ -16280,7 +18068,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
   async isYamlKeyPresent(key) {
     try {
       const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-      if (!(af instanceof import_obsidian21.TFile)) return false;
+      if (!(af instanceof import_obsidian22.TFile)) return false;
       const text = await this.app.vault.read(af);
       const lines = text.split("\n");
       const blk = this.findZoommapBlockForThisMap(lines);
@@ -16293,7 +18081,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
   }
   async replaceYamlScalarIfEquals(key, oldValue, newValue) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) return false;
+    if (!(af instanceof import_obsidian22.TFile)) return false;
     let foundBlock = false;
     const stripQuotes = (s) => {
       const t = s.trim();
@@ -16397,21 +18185,21 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (!this.data) return;
     const exists = this.getBasesNormalized().some((b) => b.path === path);
     if (exists) {
-      new import_obsidian21.Notice("Base already exists.", 1500);
+      new import_obsidian22.Notice("Base already exists.", 1500);
       return;
     }
     this.data.bases = (_a2 = this.data.bases) != null ? _a2 : [];
     this.data.bases.push({ path, name: (name != null ? name : "") || void 0 });
     await this.saveDataSoon();
     void this.appendLayerToYaml("base", path, name != null ? name : "");
-    new import_obsidian21.Notice("Base added.", 1200);
+    new import_obsidian22.Notice("Base added.", 1200);
   }
   async addOverlayByPath(path, name) {
     var _a2;
     if (!this.data) return;
     this.data.overlays = (_a2 = this.data.overlays) != null ? _a2 : [];
     if (this.data.overlays.some((o) => o.path === path)) {
-      new import_obsidian21.Notice("Overlay already exists.", 1500);
+      new import_obsidian22.Notice("Overlay already exists.", 1500);
       return;
     }
     this.data.overlays.push({ path, name: (name != null ? name : "") || void 0, visible: true });
@@ -16425,14 +18213,14 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       await this.updateOverlayVisibility();
     }
     void this.appendLayerToYaml("overlay", path, name != null ? name : "");
-    new import_obsidian21.Notice("Overlay added.", 1200);
+    new import_obsidian22.Notice("Overlay added.", 1200);
   }
   confirmDeleteBase(path) {
     var _a2, _b2;
     if (!this.data) return;
     const bases = this.getBasesNormalized();
     if (bases.length <= 1) {
-      new import_obsidian21.Notice("Cannot delete the last base image.", 2500);
+      new import_obsidian22.Notice("Cannot delete the last base image.", 2500);
       return;
     }
     const label = (_b2 = (_a2 = bases.find((b) => b.path === path)) == null ? void 0 : _a2.name) != null ? _b2 : basename(path);
@@ -16450,7 +18238,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (!this.data) return;
     const basesBefore = this.getBasesNormalized();
     if (basesBefore.length <= 1) {
-      new import_obsidian21.Notice("Cannot delete the last base image.", 2500);
+      new import_obsidian22.Notice("Cannot delete the last base image.", 2500);
       return;
     }
     const idx = basesBefore.findIndex((b) => b.path === path);
@@ -16485,7 +18273,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (newActive) {
       await this.replaceYamlScalarIfEquals("image", path, newActive);
     }
-    new import_obsidian21.Notice("Base removed.", 1200);
+    new import_obsidian22.Notice("Base removed.", 1200);
   }
   confirmDeleteOverlay(path) {
     var _a2, _b2;
@@ -16517,21 +18305,21 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
       await this.updateOverlayVisibility();
     }
     await this.removeFromYamlList("imageOverlays", path);
-    new import_obsidian21.Notice("Overlay removed.", 1200);
+    new import_obsidian22.Notice("Overlay removed.", 1200);
   }
   async appendLayerToYaml(kind, path, name) {
     try {
       const key = kind === "base" ? "imageBases" : "imageOverlays";
       const ok = await this.updateYamlList(key, path, { name });
-      if (!ok) new import_obsidian21.Notice("Added, but YAML could not be updated.", 2500);
+      if (!ok) new import_obsidian22.Notice("Added, but YAML could not be updated.", 2500);
     } catch (err2) {
       console.error("Zoom Map: failed to update YAML", err2);
-      new import_obsidian21.Notice("Added, but YAML update failed.", 2500);
+      new import_obsidian22.Notice("Added, but YAML update failed.", 2500);
     }
   }
   async updateYamlList(key, newPath, opts) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) return false;
+    if (!(af instanceof import_obsidian22.TFile)) return false;
     let foundBlock = false;
     await this.app.vault.process(af, (text) => {
       const lines = text.split("\n");
@@ -16554,7 +18342,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
   }
   async removeFromYamlList(key, removePath) {
     const af = this.app.vault.getAbstractFileByPath(this.cfg.sourcePath);
-    if (!(af instanceof import_obsidian21.TFile)) return false;
+    if (!(af instanceof import_obsidian22.TFile)) return false;
     let foundBlock = false;
     await this.app.vault.process(af, (text) => {
       const lines = text.split("\n");
@@ -16750,13 +18538,13 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     layer.name = finalName;
     await this.saveDataSoon();
     this.renderMarkersOnly();
-    new import_obsidian21.Notice("Layer renamed.", 1e3);
+    new import_obsidian22.Notice("Layer renamed.", 1e3);
   }
   async deleteMarkerLayer(layer, decision) {
     if (!this.data) return;
     const others = this.data.layers.filter((l) => l.id !== layer.id);
     if (others.length === 0) {
-      new import_obsidian21.Notice("Cannot delete the last layer.", 2e3);
+      new import_obsidian22.Notice("Cannot delete the last layer.", 2e3);
       return;
     }
     const layerIndex = this.data.layers.findIndex((l) => l.id === layer.id);
@@ -16781,7 +18569,7 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     if (decision.mode === "move") {
       const targetId = decision.targetId;
       if (!targetId || targetId === layer.id) {
-        new import_obsidian21.Notice("Invalid target layer.", 1500);
+        new import_obsidian22.Notice("Invalid target layer.", 1500);
         return;
       }
       for (const m of this.data.markers) if (m.layer === layer.id) m.layer = targetId;
@@ -16795,11 +18583,11 @@ ${(0, import_obsidian21.stringifyYaml)(fm).trimEnd()}
     this.data.layers = this.data.layers.filter((l) => l.id !== layer.id);
     await this.saveDataSoon();
     this.renderMarkersOnly();
-    new import_obsidian21.Notice("Layer deleted.", 1e3);
+    new import_obsidian22.Notice("Layer deleted.", 1e3);
     this.schedulePingUpdate();
   }
 };
-var ConfirmModal = class extends import_obsidian21.Modal {
+var ConfirmModal = class extends import_obsidian22.Modal {
   constructor(app, titleText, messageText, onConfirm, opts) {
     var _a2, _b2;
     super(app);
@@ -16829,8 +18617,8 @@ var ConfirmModal = class extends import_obsidian21.Modal {
 };
 
 // src/jsonFileSuggest.ts
-var import_obsidian22 = require("obsidian");
-var JsonFileSuggestModal = class extends import_obsidian22.FuzzySuggestModal {
+var import_obsidian23 = require("obsidian");
+var JsonFileSuggestModal = class extends import_obsidian23.FuzzySuggestModal {
   constructor(app, onChoose) {
     super(app);
     this.appRef = app;
@@ -16853,8 +18641,8 @@ var JsonFileSuggestModal = class extends import_obsidian22.FuzzySuggestModal {
 };
 
 // src/faIconPickerModal.ts
-var import_obsidian23 = require("obsidian");
-var FaIconPickerModal = class extends import_obsidian23.Modal {
+var import_obsidian24 = require("obsidian");
+var FaIconPickerModal = class extends import_obsidian24.Modal {
   constructor(app, folder, onChoose) {
     super(app);
     this.files = [];
@@ -16877,14 +18665,14 @@ var FaIconPickerModal = class extends import_obsidian23.Modal {
     this.renderChunkSize = 12;
     this.debounceMs = 180;
     this.scrollThresholdPx = 120;
-    this.folder = (0, import_obsidian23.normalizePath)(folder);
+    this.folder = (0, import_obsidian24.normalizePath)(folder);
     this.onChoose = onChoose;
   }
   collectFiles() {
     var _a2;
     const result = [];
     const root = this.app.vault.getAbstractFileByPath(this.folder);
-    if (!(root instanceof import_obsidian23.TFolder)) {
+    if (!(root instanceof import_obsidian24.TFolder)) {
       console.warn(`Zoom Map: SVG icon folder not found: ${this.folder}`);
       this.files = [];
       return;
@@ -16893,9 +18681,9 @@ var FaIconPickerModal = class extends import_obsidian23.Modal {
     while (stack.length > 0) {
       const current = stack.pop();
       for (const child of current.children) {
-        if (child instanceof import_obsidian23.TFolder) {
+        if (child instanceof import_obsidian24.TFolder) {
           stack.push(child);
-        } else if (child instanceof import_obsidian23.TFile) {
+        } else if (child instanceof import_obsidian24.TFile) {
           if (((_a2 = child.extension) == null ? void 0 : _a2.toLowerCase()) === "svg") {
             result.push(child);
           }
@@ -17103,8 +18891,8 @@ var FaIconPickerModal = class extends import_obsidian23.Modal {
 };
 
 // src/preferencesModal.ts
-var import_obsidian24 = require("obsidian");
-var PreferencesModal = class extends import_obsidian24.Modal {
+var import_obsidian25 = require("obsidian");
+var PreferencesModal = class extends import_obsidian25.Modal {
   constructor(app, plugin) {
     super(app);
     this.embedded = false;
@@ -17132,14 +18920,14 @@ var PreferencesModal = class extends import_obsidian24.Modal {
       keepOverlayToggle == null ? void 0 : keepOverlayToggle.toggleAttribute("disabled", !on);
       hybridToggle == null ? void 0 : hybridToggle.toggleAttribute("disabled", !on);
     };
-    new import_obsidian24.Setting(contentEl).setName("Enable session image cache").setDesc("Caches decoded images across the entire Obsidian session (ref-counted, evicts only when near limit).").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable session image cache").setDesc("Caches decoded images across the entire Obsidian session (ref-counted, evicts only when near limit).").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableSessionImageCache).onChange(async (value) => {
         this.plugin.settings.enableSessionImageCache = value;
         await this.plugin.saveSettings();
         applyEnabledState();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Cache size in megabyte").setDesc("Maximum memory used for cached decoded images. Default: 512 megabyte.").setClass("zoommap-setting--wrap-control").addText((t) => {
+    new import_obsidian25.Setting(contentEl).setName("Cache size in megabyte").setDesc("Maximum memory used for cached decoded images. Default: 512 megabyte.").setClass("zoommap-setting--wrap-control").addText((t) => {
       var _a2;
       t.inputEl.type = "number";
       t.setValue(String((_a2 = this.plugin.settings.sessionImageCacheMb) != null ? _a2 : 512));
@@ -17151,14 +18939,14 @@ var PreferencesModal = class extends import_obsidian24.Modal {
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Keep overlays loaded").setDesc("When enabled, all overlays of an open map are kept in the session cache (even if hidden).").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Keep overlays loaded").setDesc("When enabled, all overlays of an open map are kept in the session cache (even if hidden).").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.keepOverlaysLoaded).onChange(async (value) => {
         this.plugin.settings.keepOverlaysLoaded = value;
         await this.plugin.saveSettings();
       });
       keepOverlayToggle = toggle.toggleEl;
     });
-    new import_obsidian24.Setting(contentEl).setName("Hybrid render: canvas images + DOM markers").setDesc("When enabled (and cache is enabled), maps will use canvas rendering for base/overlay images while markers stay DOM. Useful for fast image redraw on weaker devices.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Hybrid render: canvas images + DOM markers").setDesc("When enabled (and cache is enabled), maps will use canvas rendering for base/overlay images while markers stay DOM. Useful for fast image redraw on weaker devices.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.preferCanvasImagesWhenCaching).onChange(async (value) => {
         this.plugin.settings.preferCanvasImagesWhenCaching = value;
         await this.plugin.saveSettings();
@@ -17166,25 +18954,31 @@ var PreferencesModal = class extends import_obsidian24.Modal {
       hybridToggle = toggle.toggleEl;
     });
     contentEl.createEl("h3", { text: "Other preferences" });
-    new import_obsidian24.Setting(contentEl).setName("Show linked file name on hover").setDesc("Shows the linked note\u2019s filename inside the map tooltip. Useful when linked notes are still empty.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Show linked file name on hover").setDesc("Shows the linked note\u2019s filename inside the map tooltip. Useful when linked notes are still empty.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.showLinkFileNameInTooltip).onChange(async (value) => {
         this.plugin.settings.showLinkFileNameInTooltip = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Show zoom +/- buttons on maps").setDesc("Displays small hud buttons for zooming in and out.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Show zoom +/- buttons on maps").setDesc("Displays small hud buttons for zooming in and out.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.showZoomButtonsHud).onChange(async (value) => {
         this.plugin.settings.showZoomButtonsHud = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Middle click pins opens linked note in new tab").setDesc("When enabled: middle click on a pin opens its linked note in a new tab.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Middle click pins opens linked note in new tab").setDesc("When enabled: middle click on a pin opens its linked note in a new tab.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.middleClickOpensLinkInNewTab).onChange(async (value) => {
         this.plugin.settings.middleClickOpensLinkInNewTab = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Max SVG raster scale").setDesc("Controls the maximum raster lod for SVG base images. Higher = sharper at high zoom, but more RAM and slower upgrades.").setClass("zoommap-setting--wrap-control").addDropdown((d) => {
+    new import_obsidian25.Setting(contentEl).setName("Use normal cursor over pins").setDesc("Keeps the standard cursor over pins, including locked layers and inactive number pins. Dragging still shows the grabbing cursor.").addToggle((toggle) => {
+      toggle.setValue(!!this.plugin.settings.normalizePinCursors).onChange(async (value) => {
+        this.plugin.settings.normalizePinCursors = value;
+        await this.plugin.saveSettings();
+      });
+    });
+    new import_obsidian25.Setting(contentEl).setName("Max SVG raster scale").setDesc("Controls the maximum raster lod for SVG base images. Higher = sharper at high zoom, but more RAM and slower upgrades.").setClass("zoommap-setting--wrap-control").addDropdown((d) => {
       var _a2;
       d.addOption("2", "2\xD7 (low-end)");
       d.addOption("4", "4\xD7 (balanced)");
@@ -17197,45 +18991,58 @@ var PreferencesModal = class extends import_obsidian24.Modal {
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Settings UI: show preview for image icons").setDesc("Shows a small preview thumbnail for non-SVG image icons in the icon library list.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Settings UI: show preview for image icons").setDesc("Shows a small preview thumbnail for non-SVG image icons in the icon library list.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.showImageIconPreviewInSettings).onChange(async (value) => {
         this.plugin.settings.showImageIconPreviewInSettings = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Enable text layers").setDesc("Enables text boxes with baselines and inline typing on maps.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable text layers").setDesc("Enables text boxes with baselines and inline typing on maps.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableTextLayers).onChange(async (value) => {
         this.plugin.settings.enableTextLayers = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Enable grids").setDesc("Enables SVG grid overlays, grid editing and grid menu entries on maps.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable grids").setDesc("Enables SVG grid overlays, grid editing and grid menu entries on maps.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableGrid).onChange(async (value) => {
         this.plugin.settings.enableGrid = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Enable measure pro (terrain segments)").setDesc("Allows assigning terrain factors per measurement segment for travel time.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable measure pro (terrain segments)").setDesc("Allows assigning terrain factors per measurement segment for travel time.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableMeasurePro).onChange(async (value) => {
         this.plugin.settings.enableMeasurePro = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName('Pins: "scale like sticker" by default').setDesc('When enabled, new pins will have "scale like sticker" enabled in the marker editor.').addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName('Pins: "scale like sticker" by default').setDesc('When enabled, new pins will have "scale like sticker" enabled in the marker editor.').addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.defaultScaleLikeSticker).onChange(async (value) => {
         this.plugin.settings.defaultScaleLikeSticker = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Prefer first active layer for new markers").setDesc("When enabled, markers default to the first visible unlocked layer, whether created or placed.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Prefer first active layer for new markers").setDesc("When enabled, markers default to the first visible unlocked layer, whether created or placed.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.preferActiveLayerInEditor).onChange(async (value) => {
         this.plugin.settings.preferActiveLayerInEditor = value;
         await this.plugin.saveSettings();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Enable drawing tools").setDesc("When enabled, the draw menu and draw layers become available on maps.").addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable drawing tools").setDesc("When enabled, the draw menu and draw layers become available on maps.").addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableDrawing).onChange(async (value) => {
         this.plugin.settings.enableDrawing = value;
+        await this.plugin.saveSettings();
+      });
+    });
+    new import_obsidian25.Setting(contentEl).setName("Pattern drawing assets folder").setDesc(
+      "Vault folder for generated SVG files used by striped, cross and wavy drawing fills. Existing files are not moved automatically."
+    ).setClass("zoommap-setting--wrap-control").addText((t) => {
+      var _a2;
+      t.setPlaceholder("ZoomMap/draw-overlays");
+      t.setValue(
+        (_a2 = this.plugin.settings.drawingOverlaysFolder) != null ? _a2 : "ZoomMap/draw-overlays"
+      );
+      t.onChange(async (value) => {
+        this.plugin.settings.drawingOverlaysFolder = value.trim() || "ZoomMap/draw-overlays";
         await this.plugin.saveSettings();
       });
     });
@@ -17245,14 +19052,14 @@ var PreferencesModal = class extends import_obsidian24.Modal {
       const on = !!this.plugin.settings.enableSecondScreen;
       if (folderInput) folderInput.disabled = !on;
     };
-    new import_obsidian24.Setting(contentEl).setName("Enable second screen integration").setDesc('Enables "send to screen" integration with the plugin "ttrpg tools: screen display".').addToggle((toggle) => {
+    new import_obsidian25.Setting(contentEl).setName("Enable second screen integration").setDesc('Enables "send to screen" integration with the plugin "ttrpg tools: screen display".').addToggle((toggle) => {
       toggle.setValue(!!this.plugin.settings.enableSecondScreen).onChange(async (value) => {
         this.plugin.settings.enableSecondScreen = value;
         await this.plugin.saveSettings();
         applySecondScreenState();
       });
     });
-    new import_obsidian24.Setting(contentEl).setName("Second screen note folder").setDesc("Folder where temporary map notes and marker snapshots for the second screen are written.").setClass("zoommap-setting--wrap-control").addText((t) => {
+    new import_obsidian25.Setting(contentEl).setName("Second screen note folder").setDesc("Folder where temporary map notes and marker snapshots for the second screen are written.").setClass("zoommap-setting--wrap-control").addText((t) => {
       var _a2;
       t.setPlaceholder("Zoommap/secondscreen");
       t.setValue((_a2 = this.plugin.settings.secondScreenFolder) != null ? _a2 : "ZoomMap/SecondScreen");
@@ -17276,8 +19083,8 @@ var PreferencesModal = class extends import_obsidian24.Modal {
 };
 
 // src/iconOutlineModal.ts
-var import_obsidian25 = require("obsidian");
-var IconOutlineModal = class extends import_obsidian25.Modal {
+var import_obsidian26 = require("obsidian");
+var IconOutlineModal = class extends import_obsidian26.Modal {
   constructor(app, plugin, icon, onApplied, opts) {
     var _a2, _b2;
     super(app);
@@ -17330,7 +19137,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
     }
     if (src.toLowerCase().endsWith(".svg")) {
       const af = this.app.vault.getAbstractFileByPath(src);
-      if (af instanceof import_obsidian25.TFile) {
+      if (af instanceof import_obsidian26.TFile) {
         try {
           return await this.app.vault.read(af);
         } catch (e) {
@@ -17584,7 +19391,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
       if (defaultOpacity > 1.001) defaultOpacity = defaultOpacity / 100;
       defaultOpacity = Math.min(1, Math.max(0, defaultOpacity));
     }
-    const colorSetting = new import_obsidian25.Setting(contentEl).setName("Outline color");
+    const colorSetting = new import_obsidian26.Setting(contentEl).setName("Outline color");
     this.colorText = colorSetting.controlEl.createEl("input", {
       type: "text"
     });
@@ -17610,7 +19417,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
       this.outlineColor = hex;
       this.updatePreview();
     };
-    const widthSetting = new import_obsidian25.Setting(contentEl).setName("Stroke width");
+    const widthSetting = new import_obsidian26.Setting(contentEl).setName("Stroke width");
     this.widthInput = widthSetting.controlEl.createEl("input", {
       type: "number"
     });
@@ -17624,7 +19431,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
       this.outlineWidth = Number.isFinite(n) && n >= 0 ? n : 0;
       this.updatePreview();
     };
-    const opacitySetting = new import_obsidian25.Setting(contentEl).setName("Opacity (%)");
+    const opacitySetting = new import_obsidian26.Setting(contentEl).setName("Opacity (%)");
     this.opacityInput = opacitySetting.controlEl.createEl("input", {
       type: "number"
     });
@@ -17648,7 +19455,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
     let strokeSetting = null;
     let innerOffsetSetting = null;
     let innerOffsetXSetting = null;
-    new import_obsidian25.Setting(contentEl).setName("Add base").setDesc("Adds a background shape under the icon (separate color, optional outline).").addToggle((tg) => {
+    new import_obsidian26.Setting(contentEl).setName("Add base").setDesc("Adds a background shape under the icon (separate color, optional outline).").addToggle((tg) => {
       tg.setValue(this.baseEnabled).onChange((on) => {
         this.baseEnabled = on;
         kindSetting == null ? void 0 : kindSetting.settingEl.toggle(on);
@@ -17660,7 +19467,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    kindSetting = new import_obsidian25.Setting(contentEl).setName("Base shape").setDesc("Use existing SVG icon as the base.").addDropdown((d) => {
+    kindSetting = new import_obsidian26.Setting(contentEl).setName("Base shape").setDesc("Use existing SVG icon as the base.").addDropdown((d) => {
       var _a3, _b3, _c2;
       const svgIcons = ((_a3 = this.plugin.settings.icons) != null ? _a3 : []).filter((i2) => this.isSvgIconProfile(i2)).slice().sort((a, b) => {
         var _a4, _b4;
@@ -17678,7 +19485,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    scaleSetting = new import_obsidian25.Setting(contentEl).setName("Base scale (%)").addText((t) => {
+    scaleSetting = new import_obsidian26.Setting(contentEl).setName("Base scale (%)").addText((t) => {
       t.inputEl.type = "number";
       t.setValue(String(this.baseScalePct));
       t.onChange((v) => {
@@ -17687,7 +19494,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    fillSetting = new import_obsidian25.Setting(contentEl).setName("Base fill");
+    fillSetting = new import_obsidian26.Setting(contentEl).setName("Base fill");
     {
       const txt = fillSetting.controlEl.createEl("input", { type: "text" });
       txt.classList.add("zoommap-drawing-editor__color-text");
@@ -17707,7 +19514,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       };
     }
-    strokeSetting = new import_obsidian25.Setting(contentEl).setName("Base outline");
+    strokeSetting = new import_obsidian26.Setting(contentEl).setName("Base outline");
     {
       const strokeTxt = strokeSetting.controlEl.createEl("input", { type: "text" });
       strokeTxt.classList.add("zoommap-drawing-editor__color-text");
@@ -17748,7 +19555,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       };
     }
-    innerOffsetXSetting = new import_obsidian25.Setting(contentEl).setName("Icon offset X (px)").setDesc("Moves the actual icon relative to the base. Negative = left, positive = right.").addText((t) => {
+    innerOffsetXSetting = new import_obsidian26.Setting(contentEl).setName("Icon offset X (px)").setDesc("Moves the actual icon relative to the base. Negative = left, positive = right.").addText((t) => {
       var _a3;
       t.inputEl.type = "number";
       t.setPlaceholder("0");
@@ -17760,7 +19567,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    innerOffsetSetting = new import_obsidian25.Setting(contentEl).setName("Icon offset y (px)").setDesc("Moves the actual icon relative to the base. Negative = up, positive = down.").addText((t) => {
+    innerOffsetSetting = new import_obsidian26.Setting(contentEl).setName("Icon offset y (px)").setDesc("Moves the actual icon relative to the base. Negative = up, positive = down.").addText((t) => {
       var _a3;
       t.inputEl.type = "number";
       t.setPlaceholder("0");
@@ -17787,14 +19594,14 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
       shadowOffsetXSetting == null ? void 0 : shadowOffsetXSetting.settingEl.toggle(on);
       shadowOffsetYSetting == null ? void 0 : shadowOffsetYSetting.settingEl.toggle(on);
     };
-    new import_obsidian25.Setting(contentEl).setName("Enable shadow").addToggle((tg) => {
+    new import_obsidian26.Setting(contentEl).setName("Enable shadow").addToggle((tg) => {
       tg.setValue(this.shadowEnabled).onChange((on) => {
         this.shadowEnabled = on;
         toggleShadowRows();
         this.updatePreview();
       });
     });
-    shadowColorSetting = new import_obsidian25.Setting(contentEl).setName("Shadow color");
+    shadowColorSetting = new import_obsidian26.Setting(contentEl).setName("Shadow color");
     {
       const txt = shadowColorSetting.controlEl.createEl("input", { type: "text" });
       txt.classList.add("zoommap-drawing-editor__color-text");
@@ -17814,7 +19621,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       };
     }
-    shadowBlurSetting = new import_obsidian25.Setting(contentEl).setName("Shadow blur (px)").addText((t) => {
+    shadowBlurSetting = new import_obsidian26.Setting(contentEl).setName("Shadow blur (px)").addText((t) => {
       t.inputEl.type = "number";
       t.setValue(String(this.shadowBlurPx));
       t.onChange((v) => {
@@ -17823,7 +19630,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    shadowOffsetXSetting = new import_obsidian25.Setting(contentEl).setName("Shadow offset x (px)").addText((t) => {
+    shadowOffsetXSetting = new import_obsidian26.Setting(contentEl).setName("Shadow offset x (px)").addText((t) => {
       t.inputEl.type = "number";
       t.setValue(String(this.shadowOffsetXPx));
       t.onChange((v) => {
@@ -17832,7 +19639,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
         this.updatePreview();
       });
     });
-    shadowOffsetYSetting = new import_obsidian25.Setting(contentEl).setName("Shadow offset y (px)").addText((t) => {
+    shadowOffsetYSetting = new import_obsidian26.Setting(contentEl).setName("Shadow offset y (px)").addText((t) => {
       t.inputEl.type = "number";
       t.setValue(String(this.shadowOffsetYPx));
       t.onChange((v) => {
@@ -17868,7 +19675,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
     }
     if (src.toLowerCase().endsWith(".svg")) {
       const af = this.app.vault.getAbstractFileByPath(src);
-      if (af instanceof import_obsidian25.TFile) {
+      if (af instanceof import_obsidian26.TFile) {
         return this.app.vault.read(af);
       }
     }
@@ -17932,7 +19739,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
   async applyAndSave() {
     var _a2, _b2, _c;
     if (!this.svgSource) {
-      new import_obsidian25.Notice("SVG content not loaded.", 2e3);
+      new import_obsidian26.Notice("SVG content not loaded.", 2e3);
       return;
     }
     if (this.baseEnabled) {
@@ -17940,7 +19747,7 @@ var IconOutlineModal = class extends import_obsidian25.Modal {
       const svgIcons = ((_b2 = this.plugin.settings.icons) != null ? _b2 : []).filter((i2) => this.isSvgIconProfile(i2));
       const exists = svgIcons.some((i2) => i2.key === k);
       if (!k || !exists) {
-        new import_obsidian25.Notice("Please choose a base icon (SVG) from the library.", 3e3);
+        new import_obsidian26.Notice("Please choose a base icon (SVG) from the library.", 3e3);
         return;
       }
     }
@@ -18293,7 +20100,7 @@ var ImageCache = class {
 };
 
 // src/mapShare.ts
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
@@ -19273,13 +21080,13 @@ function unzipSync(data, opts) {
 }
 
 // src/folderSuggest.ts
-var import_obsidian26 = require("obsidian");
-var FolderSuggestModal = class extends import_obsidian26.FuzzySuggestModal {
+var import_obsidian27 = require("obsidian");
+var FolderSuggestModal = class extends import_obsidian27.FuzzySuggestModal {
   constructor(app, onChoose) {
     super(app);
     this.appRef = app;
     this.onChoose = onChoose;
-    this.folders = this.appRef.vault.getAllLoadedFiles().filter((f) => f instanceof import_obsidian26.TFolder).sort((a, b) => a.path.localeCompare(b.path));
+    this.folders = this.appRef.vault.getAllLoadedFiles().filter((f) => f instanceof import_obsidian27.TFolder).sort((a, b) => a.path.localeCompare(b.path));
     this.setPlaceholder("Choose folder\u2026");
   }
   getItems() {
@@ -19378,12 +21185,12 @@ function sanitizePathSegment(seg) {
   return cleaned || "_";
 }
 function safeRelativePath(originalPath) {
-  const parts = (0, import_obsidian27.normalizePath)(originalPath).split("/").map((p) => p.trim()).filter((p) => p.length > 0 && p !== "." && p !== "..").map(sanitizePathSegment);
+  const parts = (0, import_obsidian28.normalizePath)(originalPath).split("/").map((p) => p.trim()).filter((p) => p.length > 0 && p !== "." && p !== "..").map(sanitizePathSegment);
   return parts.length ? parts.join("/") : sanitizePathSegment(basename2(originalPath || "item"));
 }
 function joinRoot(root, originalPath) {
   const rel = safeRelativePath(originalPath);
-  return (0, import_obsidian27.normalizePath)(`${root}/${rel}`);
+  return (0, import_obsidian28.normalizePath)(`${root}/${rel}`);
 }
 function toArrayBuffer(bytes) {
   const copy = new Uint8Array(bytes.byteLength);
@@ -19576,12 +21383,12 @@ function downloadZip(filename, bytes, doc) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
 }
 async function deleteVaultPathIfExists(app, path) {
-  const existing = app.vault.getAbstractFileByPath((0, import_obsidian27.normalizePath)(path));
-  if (!(existing instanceof import_obsidian27.TFile)) return;
+  const existing = app.vault.getAbstractFileByPath((0, import_obsidian28.normalizePath)(path));
+  if (!(existing instanceof import_obsidian28.TFile)) return;
   await app.fileManager.trashFile(existing);
 }
 async function ensureFolderPathExists(app, folder) {
-  const normalized = (0, import_obsidian27.normalizePath)(folder).trim();
+  const normalized = (0, import_obsidian28.normalizePath)(folder).trim();
   if (!normalized) return;
   const parts = normalized.split("/").filter(Boolean);
   let current = "";
@@ -19593,7 +21400,7 @@ async function ensureFolderPathExists(app, folder) {
   }
 }
 async function uniqueVaultPath(app, desiredPath, reserved) {
-  const normalized = (0, import_obsidian27.normalizePath)(desiredPath);
+  const normalized = (0, import_obsidian28.normalizePath)(desiredPath);
   if (!app.vault.getAbstractFileByPath(normalized) && !(reserved == null ? void 0 : reserved.has(normalized))) {
     reserved == null ? void 0 : reserved.add(normalized);
     return normalized;
@@ -19605,7 +21412,7 @@ async function uniqueVaultPath(app, desiredPath, reserved) {
   const ext = dot >= 0 ? base.slice(dot) : "";
   let i2 = 1;
   while (true) {
-    const candidate = (0, import_obsidian27.normalizePath)(`${dir}/${stem}-${i2}${ext}`);
+    const candidate = (0, import_obsidian28.normalizePath)(`${dir}/${stem}-${i2}${ext}`);
     if (!app.vault.getAbstractFileByPath(candidate) && !(reserved == null ? void 0 : reserved.has(candidate))) {
       reserved == null ? void 0 : reserved.add(candidate);
       return candidate;
@@ -19627,16 +21434,16 @@ async function readVaultBinary(app, file) {
   throw new Error(`Cannot read binary file: ${file.path}`);
 }
 async function writeVaultBinary(app, path, bytes) {
-  const normalized = (0, import_obsidian27.normalizePath)(path);
+  const normalized = (0, import_obsidian28.normalizePath)(path);
   await ensureFolderPathExists(app, folderOf2(normalized));
   const existing = app.vault.getAbstractFileByPath(normalized);
   const buf = toArrayBuffer(bytes);
   const vaultAny = app.vault;
-  if (existing instanceof import_obsidian27.TFile && typeof vaultAny.modifyBinary === "function") {
+  if (existing instanceof import_obsidian28.TFile && typeof vaultAny.modifyBinary === "function") {
     await vaultAny.modifyBinary(existing, buf);
     return;
   }
-  if (!(existing instanceof import_obsidian27.TFile) && typeof vaultAny.createBinary === "function") {
+  if (!(existing instanceof import_obsidian28.TFile) && typeof vaultAny.createBinary === "function") {
     await vaultAny.createBinary(normalized, buf);
     return;
   }
@@ -19648,10 +21455,10 @@ async function writeVaultBinary(app, path, bytes) {
   throw new Error(`Cannot write binary file: ${normalized}`);
 }
 async function writeVaultText(app, path, text) {
-  const normalized = (0, import_obsidian27.normalizePath)(path);
+  const normalized = (0, import_obsidian28.normalizePath)(path);
   await ensureFolderPathExists(app, folderOf2(normalized));
   const existing = app.vault.getAbstractFileByPath(normalized);
-  if (existing instanceof import_obsidian27.TFile) {
+  if (existing instanceof import_obsidian28.TFile) {
     await app.vault.modify(existing, text);
   } else {
     await app.vault.create(normalized, text);
@@ -19661,9 +21468,9 @@ function resolveFile(app, pathOrLink, fromPath) {
   const trimmed = (pathOrLink != null ? pathOrLink : "").trim();
   if (!trimmed) return null;
   const byPath = app.vault.getAbstractFileByPath(trimmed);
-  if (byPath instanceof import_obsidian27.TFile) return byPath;
+  if (byPath instanceof import_obsidian28.TFile) return byPath;
   const dest = app.metadataCache.getFirstLinkpathDest(trimmed, fromPath);
-  return dest instanceof import_obsidian27.TFile ? dest : null;
+  return dest instanceof import_obsidian28.TFile ? dest : null;
 }
 function normalizeIconSignature(icon) {
   const copy = deepClone5(icon);
@@ -19676,6 +21483,11 @@ function normalizeSwapSignature(preset) {
   return stableStringify2(copy);
 }
 function normalizePingSignature(preset) {
+  const copy = deepClone5(preset);
+  delete copy.id;
+  return stableStringify2(copy);
+}
+function normalizeTextPinSignature(preset) {
   const copy = deepClone5(preset);
   delete copy.id;
   return stableStringify2(copy);
@@ -19721,7 +21533,7 @@ function collectCustomFonts(data) {
   return [...out].sort((a, b) => a.localeCompare(b));
 }
 function ensureCollectionArrays(col) {
-  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n;
+  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
   (_a2 = col.bindings) != null ? _a2 : col.bindings = { basePaths: [] };
   (_c = (_b2 = col.bindings).basePaths) != null ? _c : _b2.basePaths = [];
   (_d = col.include) != null ? _d : col.include = {
@@ -19729,13 +21541,15 @@ function ensureCollectionArrays(col) {
     favorites: [],
     stickers: [],
     swapPins: [],
-    pingPins: []
+    pingPins: [],
+    textPins: []
   };
   (_f = (_e = col.include).pinKeys) != null ? _f : _e.pinKeys = [];
   (_h = (_g = col.include).favorites) != null ? _h : _g.favorites = [];
   (_j = (_i = col.include).stickers) != null ? _j : _i.stickers = [];
   (_l = (_k = col.include).swapPins) != null ? _l : _k.swapPins = [];
   (_n = (_m = col.include).pingPins) != null ? _n : _m.pingPins = [];
+  (_p = (_o = col.include).textPins) != null ? _p : _o.textPins = [];
 }
 function createSyntheticStickerPresets(data) {
   var _a2, _b2;
@@ -19774,6 +21588,16 @@ function findPingPreset(plugin, id) {
   }
   return null;
 }
+function findTextPinPreset(plugin, id) {
+  var _a2, _b2, _c;
+  for (const collection of (_a2 = plugin.settings.baseCollections) != null ? _a2 : []) {
+    const found = ((_c = (_b2 = collection.include) == null ? void 0 : _b2.textPins) != null ? _c : []).find(
+      (preset) => preset.id === id
+    );
+    if (found) return deepClone5(found);
+  }
+  return null;
+}
 function findIconLike(plugin, key) {
   var _a2;
   const existing = ((_a2 = plugin.settings.icons) != null ? _a2 : []).find((i2) => i2.key === key);
@@ -19803,10 +21627,12 @@ function collectUsedCollectionSubset(plugin, data, bundleName) {
   const pinKeys = /* @__PURE__ */ new Set();
   const swapPins = [];
   const pingPins = [];
+  const textPins = [];
   const seenSwap = /* @__PURE__ */ new Set();
   const seenPing = /* @__PURE__ */ new Set();
+  const seenTextPin = /* @__PURE__ */ new Set();
   for (const marker of (_a2 = data.markers) != null ? _a2 : []) {
-    if (marker.type !== "sticker") {
+    if (marker.type !== "sticker" && marker.type !== "text") {
       const key = ((_c = (_b2 = marker.iconKey) != null ? _b2 : plugin.settings.defaultIconKey) != null ? _c : "").trim();
       if (key) pinKeys.add(key);
     }
@@ -19830,6 +21656,13 @@ function collectUsedCollectionSubset(plugin, data, bundleName) {
         if (key) pinKeys.add(key);
       }
     }
+    if (marker.type === "text" && marker.textPinKey && !seenTextPin.has(marker.textPinKey)) {
+      const preset = findTextPinPreset(plugin, marker.textPinKey);
+      if (preset) {
+        textPins.push(preset);
+        seenTextPin.add(marker.textPinKey);
+      }
+    }
   }
   return {
     suggestedName: `Imported ${bundleName}`,
@@ -19837,7 +21670,8 @@ function collectUsedCollectionSubset(plugin, data, bundleName) {
     favorites: [],
     stickers: createSyntheticStickerPresets(data),
     swapPins,
-    pingPins
+    pingPins,
+    textPins
   };
 }
 function collectUsedIconKeys(plugin, data, subset, fallbackDefaultIconKey) {
@@ -19845,7 +21679,7 @@ function collectUsedIconKeys(plugin, data, subset, fallbackDefaultIconKey) {
   const keys = /* @__PURE__ */ new Set();
   let needsFallbackDefault = false;
   for (const marker of (_a2 = data.markers) != null ? _a2 : []) {
-    if (marker.type === "sticker") continue;
+    if (marker.type === "sticker" || marker.type === "text") continue;
     const key = ((_b2 = marker.iconKey) != null ? _b2 : "").trim();
     if (key) keys.add(key);
     else needsFallbackDefault = true;
@@ -19906,7 +21740,7 @@ function collectDirectResolvedNoteLinks(app, file, options) {
   }
   for (const raw of rawLinks) {
     const resolved = resolveFile(app, raw, file.path);
-    if (!(resolved instanceof import_obsidian27.TFile)) continue;
+    if (!(resolved instanceof import_obsidian28.TFile)) continue;
     resolvedLinks[raw] = resolved.path;
     const ext = (_d = (_c = resolved.extension) == null ? void 0 : _c.toLowerCase()) != null ? _d : "";
     if (ext === "md") {
@@ -19948,7 +21782,7 @@ function collectRecursiveLinkedNotes(app, seedPaths, options) {
     const path = queue.shift();
     if (!path || linkedNotePaths.has(path)) continue;
     const af = app.vault.getAbstractFileByPath(path);
-    if (!(af instanceof import_obsidian27.TFile)) continue;
+    if (!(af instanceof import_obsidian28.TFile)) continue;
     if (((_a2 = af.extension) == null ? void 0 : _a2.toLowerCase()) !== "md") continue;
     linkedNotePaths.add(af.path);
     const direct = collectDirectResolvedNoteLinks(app, af, options);
@@ -20060,7 +21894,7 @@ function rewriteImportedNoteText(app, text, originalSourcePath, sourceResolvedLi
     const importedPath = (_c = notePathMap.get(resolvedOriginalPath)) != null ? _c : filePathMap.get(resolvedOriginalPath);
     if (!importedPath) return stripUnresolved ? fallbackText : null;
     const af = app.vault.getAbstractFileByPath(importedPath);
-    if (!(af instanceof import_obsidian27.TFile)) return stripUnresolved ? fallbackText : null;
+    if (!(af instanceof import_obsidian28.TFile)) return stripUnresolved ? fallbackText : null;
     const parsed = splitRawLink(rawLink);
     const linktext = app.metadataCache.fileToLinktext(af, targetNotePath);
     return buildRawLink(linktext, parsed.anchor, parsed.alias);
@@ -20117,7 +21951,7 @@ function addResolvedLink(app, resolvedLinks, includedNotePaths, rawLink, fromPat
   const parsed = splitRawLink(raw);
   if (!parsed.path) return;
   const file = resolveFile(app, parsed.path, fromPath);
-  if (!(file instanceof import_obsidian27.TFile)) return;
+  if (!(file instanceof import_obsidian28.TFile)) return;
   resolvedLinks[raw] = file.path;
   if (includeLinkedNotes && ((_a2 = file.extension) == null ? void 0 : _a2.toLowerCase()) === "md") {
     includedNotePaths.add(file.path);
@@ -20156,7 +21990,7 @@ function rewriteLinkIfImported(app, rawLink, resolvedLinks, notePathMap, targetN
   const importedPath = notePathMap.get(resolvedPath);
   if (!importedPath) return raw;
   const file = app.vault.getAbstractFileByPath(importedPath);
-  if (!(file instanceof import_obsidian27.TFile)) return raw;
+  if (!(file instanceof import_obsidian28.TFile)) return raw;
   const parsed = splitRawLink(raw);
   const linktext = app.metadataCache.fileToLinktext(file, targetNotePath);
   return buildRawLink(linktext, parsed.anchor, parsed.alias);
@@ -20264,27 +22098,28 @@ function patchMarkerDataPaths(app, data, filePathMap, notePathMap, resolvedLinks
   return out;
 }
 function remapCollectionSubset(app, subset, iconKeyMap, filePathMap, notePathMap, resolvedLinks, targetNotePath, notesRoot) {
+  var _a2;
   const out = deepClone5(subset);
   out.pinKeys = out.pinKeys.map((k) => {
-    var _a2;
-    return (_a2 = iconKeyMap.get(k)) != null ? _a2 : k;
+    var _a3;
+    return (_a3 = iconKeyMap.get(k)) != null ? _a3 : k;
   });
   out.stickers = out.stickers.map((s) => {
-    var _a2;
+    var _a3;
     return {
       ...s,
-      imagePath: (_a2 = filePathMap.get(s.imagePath)) != null ? _a2 : s.imagePath
+      imagePath: (_a3 = filePathMap.get(s.imagePath)) != null ? _a3 : s.imagePath
     };
   });
   out.swapPins = out.swapPins.map((sp) => {
-    var _a2;
+    var _a3;
     return {
       ...sp,
-      frames: ((_a2 = sp.frames) != null ? _a2 : []).map((fr) => {
-        var _a3, _b2;
+      frames: ((_a3 = sp.frames) != null ? _a3 : []).map((fr) => {
+        var _a4, _b2;
         return {
           ...fr,
-          iconKey: (_a3 = iconKeyMap.get(fr.iconKey)) != null ? _a3 : fr.iconKey,
+          iconKey: (_a4 = iconKeyMap.get(fr.iconKey)) != null ? _a4 : fr.iconKey,
           link: (_b2 = rewriteLinkIfImported(
             app,
             fr.link,
@@ -20297,13 +22132,14 @@ function remapCollectionSubset(app, subset, iconKeyMap, filePathMap, notePathMap
     };
   });
   out.pingPins = out.pingPins.map((pp) => {
-    var _a2;
+    var _a3;
     return {
       ...pp,
-      iconKey: pp.iconKey ? (_a2 = iconKeyMap.get(pp.iconKey)) != null ? _a2 : pp.iconKey : pp.iconKey,
+      iconKey: pp.iconKey ? (_a3 = iconKeyMap.get(pp.iconKey)) != null ? _a3 : pp.iconKey : pp.iconKey,
       noteFolder: notesRoot
     };
   });
+  out.textPins = ((_a2 = out.textPins) != null ? _a2 : []).map((preset) => deepClone5(preset));
   return out;
 }
 async function buildBundleBytes(app, plugin, ctx, options, preparedInput) {
@@ -20374,7 +22210,7 @@ async function buildBundleBytes(app, plugin, ctx, options, preparedInput) {
   files[BUNDLE_JSON_PATH] = utf8Encode(JSON.stringify(bundle, null, 2));
   for (const asset of assets) {
     const file = app.vault.getAbstractFileByPath(asset.originalPath);
-    if (!(file instanceof import_obsidian27.TFile)) continue;
+    if (!(file instanceof import_obsidian28.TFile)) continue;
     if (asset.kind === "linked-note") {
       files[asset.zipPath] = utf8Encode(await app.vault.read(file));
     } else {
@@ -20451,21 +22287,36 @@ function ensureImportedIcons(app, plugin, icons, resolvedLinks, notePathMap, tar
   return { changed, keyMap };
 }
 function importCollectionSubset(plugin, subset, mode, importedBasePaths, mergeCollectionId, newCollectionName) {
-  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q;
+  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w;
   const warnings = [];
   const swapIdMap = /* @__PURE__ */ new Map();
   const pingIdMap = /* @__PURE__ */ new Map();
+  const textPinIdMap = /* @__PURE__ */ new Map();
   if (!subset) {
-    return { changed: false, warnings, swapIdMap, pingIdMap };
+    return {
+      changed: false,
+      warnings,
+      swapIdMap,
+      pingIdMap,
+      textPinIdMap
+    };
   }
-  const needsCollection = ((_b2 = (_a2 = subset.swapPins) == null ? void 0 : _a2.length) != null ? _b2 : 0) > 0 || ((_d = (_c = subset.pingPins) == null ? void 0 : _c.length) != null ? _d : 0) > 0;
+  const needsCollection = ((_b2 = (_a2 = subset.swapPins) == null ? void 0 : _a2.length) != null ? _b2 : 0) > 0 || ((_d = (_c = subset.pingPins) == null ? void 0 : _c.length) != null ? _d : 0) > 0 || ((_f = (_e = subset.textPins) == null ? void 0 : _e.length) != null ? _f : 0) > 0;
   if (mode === "none") {
     if (needsCollection) {
-      warnings.push("Collections were skipped. Swap pins and party pins may not work until their presets are imported.");
+      warnings.push(
+        "Collections were skipped. Swap pins, party pins and text pins may not work until their presets are imported."
+      );
     }
-    return { changed: false, warnings, swapIdMap, pingIdMap };
+    return {
+      changed: false,
+      warnings,
+      swapIdMap,
+      pingIdMap,
+      textPinIdMap
+    };
   }
-  const collections = (_f = (_e = plugin.settings).baseCollections) != null ? _f : _e.baseCollections = [];
+  const collections = (_h = (_g = plugin.settings).baseCollections) != null ? _h : _g.baseCollections = [];
   let target;
   let changed = false;
   if (mode === "merge") {
@@ -20484,7 +22335,8 @@ function importCollectionSubset(plugin, subset, mode, importedBasePaths, mergeCo
         favorites: [],
         stickers: [],
         swapPins: [],
-        pingPins: []
+        pingPins: [],
+        textPins: []
       }
     };
     collections.push(target);
@@ -20497,64 +22349,87 @@ function importCollectionSubset(plugin, subset, mode, importedBasePaths, mergeCo
       changed = true;
     }
   }
-  for (const key of (_g = subset.pinKeys) != null ? _g : []) {
+  for (const key of (_i = subset.pinKeys) != null ? _i : []) {
     if (!target.include.pinKeys.includes(key)) {
       target.include.pinKeys.push(key);
       changed = true;
     }
   }
-  for (const sticker of (_h = subset.stickers) != null ? _h : []) {
+  for (const sticker of (_j = subset.stickers) != null ? _j : []) {
     const sig = normalizeStickerSignature(sticker);
-    const exists = ((_i = target.include.stickers) != null ? _i : []).some((s) => normalizeStickerSignature(s) === sig);
+    const exists = ((_k = target.include.stickers) != null ? _k : []).some((s) => normalizeStickerSignature(s) === sig);
     if (!exists) {
       target.include.stickers.push(deepClone5(sticker));
       changed = true;
     }
   }
   const takenIds = new Set(collections.flatMap((c) => {
-    var _a3, _b3, _c2, _d2;
+    var _a3, _b3, _c2, _d2, _e2, _f2;
     return [
       ...((_b3 = (_a3 = c.include) == null ? void 0 : _a3.swapPins) != null ? _b3 : []).map((p) => p.id),
-      ...((_d2 = (_c2 = c.include) == null ? void 0 : _c2.pingPins) != null ? _d2 : []).map((p) => p.id)
+      ...((_d2 = (_c2 = c.include) == null ? void 0 : _c2.pingPins) != null ? _d2 : []).map((p) => p.id),
+      ...((_f2 = (_e2 = c.include) == null ? void 0 : _e2.textPins) != null ? _f2 : []).map((p) => p.id)
     ];
   }));
-  for (const preset of (_j = subset.swapPins) != null ? _j : []) {
+  for (const preset of (_l = subset.swapPins) != null ? _l : []) {
     const sig = normalizeSwapSignature(preset);
-    const same = ((_k = target.include.swapPins) != null ? _k : []).find((sp) => normalizeSwapSignature(sp) === sig);
+    const same = ((_m = target.include.swapPins) != null ? _m : []).find((sp) => normalizeSwapSignature(sp) === sig);
     if (same) {
       swapIdMap.set(preset.id, same.id);
       continue;
     }
     const clone = deepClone5(preset);
     clone.id = uniqueCollectionItemId("swp", takenIds, clone.id);
-    ((_m = (_l = target.include).swapPins) != null ? _m : _l.swapPins = []).push(clone);
+    ((_o = (_n = target.include).swapPins) != null ? _o : _n.swapPins = []).push(clone);
     swapIdMap.set(preset.id, clone.id);
     changed = true;
   }
-  for (const preset of (_n = subset.pingPins) != null ? _n : []) {
+  for (const preset of (_p = subset.pingPins) != null ? _p : []) {
     const sig = normalizePingSignature(preset);
-    const same = ((_o = target.include.pingPins) != null ? _o : []).find((pp) => normalizePingSignature(pp) === sig);
+    const same = ((_q = target.include.pingPins) != null ? _q : []).find((pp) => normalizePingSignature(pp) === sig);
     if (same) {
       pingIdMap.set(preset.id, same.id);
       continue;
     }
     const clone = deepClone5(preset);
     clone.id = uniqueCollectionItemId("ping", takenIds, clone.id);
-    ((_q = (_p = target.include).pingPins) != null ? _q : _p.pingPins = []).push(clone);
+    ((_s = (_r = target.include).pingPins) != null ? _s : _r.pingPins = []).push(clone);
     pingIdMap.set(preset.id, clone.id);
     changed = true;
   }
-  return { changed, warnings, swapIdMap, pingIdMap };
+  for (const preset of (_t = subset.textPins) != null ? _t : []) {
+    const signature = normalizeTextPinSignature(preset);
+    const existing = ((_u = target.include.textPins) != null ? _u : []).find(
+      (candidate) => normalizeTextPinSignature(candidate) === signature
+    );
+    if (existing) {
+      textPinIdMap.set(preset.id, existing.id);
+      continue;
+    }
+    const clone = deepClone5(preset);
+    clone.id = uniqueCollectionItemId("text", takenIds, clone.id);
+    ((_w = (_v = target.include).textPins) != null ? _w : _v.textPins = []).push(clone);
+    textPinIdMap.set(preset.id, clone.id);
+    changed = true;
+  }
+  return {
+    changed,
+    warnings,
+    swapIdMap,
+    pingIdMap,
+    textPinIdMap
+  };
 }
-function remapImportedPresetIds(data, swapIdMap, pingIdMap) {
+function remapImportedPresetIds(data, swapIdMap, pingIdMap, textPinIdMap) {
   var _a2;
   const out = deepClone5(data);
   out.markers = ((_a2 = out.markers) != null ? _a2 : []).map((m) => {
-    var _a3, _b2;
+    var _a3, _b2, _c;
     return {
       ...m,
       swapKey: m.swapKey ? (_a3 = swapIdMap.get(m.swapKey)) != null ? _a3 : m.swapKey : m.swapKey,
-      pingPresetId: m.pingPresetId ? (_b2 = pingIdMap.get(m.pingPresetId)) != null ? _b2 : m.pingPresetId : m.pingPresetId
+      pingPresetId: m.pingPresetId ? (_b2 = pingIdMap.get(m.pingPresetId)) != null ? _b2 : m.pingPresetId : m.pingPresetId,
+      textPinKey: m.textPinKey ? (_c = textPinIdMap.get(m.textPinKey)) != null ? _c : m.textPinKey : m.textPinKey
     };
   });
   return out;
@@ -20569,7 +22444,7 @@ function rewriteYamlForImport(bundle, data, mapId, storageMode, markersPath, fra
     obj = deepClone5(bundle.map.yamlObject);
   } else {
     try {
-      const parsed = (0, import_obsidian27.parseYaml)(bundle.map.yamlRaw);
+      const parsed = (0, import_obsidian28.parseYaml)(bundle.map.yamlRaw);
       if (isRecord3(parsed)) {
         obj = parsed;
       }
@@ -20597,7 +22472,7 @@ function rewriteYamlForImport(bundle, data, mapId, storageMode, markersPath, fra
     if (typeof vf === "string" && !vf.trim()) delete obj.viewportFrame;
   }
   return `\`\`\`zoommap
-${(0, import_obsidian27.stringifyYaml)(obj).trimEnd()}
+${(0, import_obsidian28.stringifyYaml)(obj).trimEnd()}
 \`\`\`
 `;
 }
@@ -20683,14 +22558,19 @@ async function importBundleToVault(app, plugin, loaded, options) {
       options.newCollectionName
     );
     warnings.push(...collectionImport.warnings);
-    data = remapImportedPresetIds(data, collectionImport.swapIdMap, collectionImport.pingIdMap);
+    data = remapImportedPresetIds(
+      data,
+      collectionImport.swapIdMap,
+      collectionImport.pingIdMap,
+      collectionImport.textPinIdMap
+    );
     const settingsChanged = importedIcons.changed || collectionImport.changed;
     let markersPath;
     if (effectiveStorage === "json") {
       const baseName = sanitizeFileName(basename2(bundle.map.markersPath || `${bundle.bundleName}.markers.json`));
       markersPath = await uniqueVaultPath(
         app,
-        (0, import_obsidian27.normalizePath)(`${options.markersRoot}/${baseName || `${sanitizeFileName(bundle.bundleName)}.markers.json`}`),
+        (0, import_obsidian28.normalizePath)(`${options.markersRoot}/${baseName || `${sanitizeFileName(bundle.bundleName)}.markers.json`}`),
         reservedPaths
       );
     }
@@ -20756,7 +22636,7 @@ async function importBundleToVault(app, plugin, loaded, options) {
     throw err2;
   }
 }
-var ExportMapBundleModal = class extends import_obsidian27.Modal {
+var ExportMapBundleModal = class extends import_obsidian28.Modal {
   constructor(app, plugin, map) {
     super(app);
     this.ctx = null;
@@ -20888,21 +22768,21 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
     if (!this.zipName.trim()) {
       this.zipName = suggested || "zoommap-export";
     }
-    new import_obsidian27.Setting(contentEl).setName("ZIP name").setDesc("The exported file will be downloaded as a ZIP.").addText((t) => {
+    new import_obsidian28.Setting(contentEl).setName("ZIP name").setDesc("The exported file will be downloaded as a ZIP.").addText((t) => {
       t.setPlaceholder("Zoommap-export");
       t.setValue(this.zipName);
       t.onChange((v) => {
         this.zipName = sanitizeFileName(v) || suggested || "zoommap-export";
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Include linked notes from pins").setDesc("Copies linked .md files referenced by pins, swap-pin frames and imported icon default links.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Include linked notes from pins").setDesc("Copies linked .md files referenced by pins, swap-pin frames and imported icon default links.").addToggle((tg) => {
       tg.setValue(this.includeLinkedNotes).onChange((on) => {
         this.includeLinkedNotes = on;
         this.applyLinkedNotesToggleState();
         this.scheduleRefreshSummary();
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Follow note links recursively").setDesc("Also include notes that are linked inside already included notes.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Follow note links recursively").setDesc("Also include notes that are linked inside already included notes.").addToggle((tg) => {
       tg.setValue(this.includeRecursiveLinkedNotes).onChange((on) => {
         this.includeRecursiveLinkedNotes = on;
         this.scheduleRefreshSummary();
@@ -20910,7 +22790,7 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
       this.includeRecursiveToggleEl = tg.toggleEl;
       tg.setDisabled(!this.includeLinkedNotes);
     });
-    new import_obsidian27.Setting(contentEl).setName("Include note images").setDesc("Exports image files referenced inside included notes.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Include note images").setDesc("Exports image files referenced inside included notes.").addToggle((tg) => {
       tg.setValue(this.includeNoteImages).onChange((on) => {
         this.includeNoteImages = on;
         this.scheduleRefreshSummary();
@@ -20918,7 +22798,7 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
       this.includeNoteImagesToggleEl = tg.toggleEl;
       tg.setDisabled(!this.includeLinkedNotes);
     });
-    new import_obsidian27.Setting(contentEl).setName("Include note videos").setDesc("Exports video files referenced inside included notes.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Include note videos").setDesc("Exports video files referenced inside included notes.").addToggle((tg) => {
       tg.setValue(this.includeNoteVideos).onChange((on) => {
         this.includeNoteVideos = on;
         this.scheduleRefreshSummary();
@@ -20926,7 +22806,7 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
       this.includeNoteVideosToggleEl = tg.toggleEl;
       tg.setDisabled(!this.includeLinkedNotes);
     });
-    new import_obsidian27.Setting(contentEl).setName("Include note PDFs").setDesc("Exports PDF files referenced inside included notes.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Include note PDFs").setDesc("Exports PDF files referenced inside included notes.").addToggle((tg) => {
       tg.setValue(this.includeNotePdfs).onChange((on) => {
         this.includeNotePdfs = on;
         this.scheduleRefreshSummary();
@@ -20934,7 +22814,7 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
       this.includeNotePdfsToggleEl = tg.toggleEl;
       tg.setDisabled(!this.includeLinkedNotes);
     });
-    new import_obsidian27.Setting(contentEl).setName("Include note audio").setDesc("Exports audio files referenced inside included notes.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Include note audio").setDesc("Exports audio files referenced inside included notes.").addToggle((tg) => {
       tg.setValue(this.includeNoteAudio).onChange((on) => {
         this.includeNoteAudio = on;
         this.scheduleRefreshSummary();
@@ -20961,7 +22841,7 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
     if (!this.ctx) return;
     try {
       const fileName = `${sanitizeFileName(this.zipName || "zoommap-export") || "zoommap-export"}.zip`;
-      new import_obsidian27.Notice("Building map package\u2026", 2e3);
+      new import_obsidian28.Notice("Building map package\u2026", 2e3);
       const prepared = await prepareExportData(this.app, this.plugin, this.ctx, {
         zipName: sanitizeFileName(this.zipName || "zoommap-export") || "zoommap-export",
         includeLinkedNotes: this.includeLinkedNotes,
@@ -20981,15 +22861,15 @@ var ExportMapBundleModal = class extends import_obsidian27.Modal {
         includeNoteAudio: this.includeNoteAudio
       }, prepared);
       downloadZip(fileName, bytes, this.contentEl.ownerDocument);
-      new import_obsidian27.Notice(`Export ready: ${fileName}`, 2500);
+      new import_obsidian28.Notice(`Export ready: ${fileName}`, 2500);
       this.close();
     } catch (err2) {
       console.error(err2);
-      new import_obsidian27.Notice(`Export failed: ${err2 instanceof Error ? err2.message : String(err2)}`, 5e3);
+      new import_obsidian28.Notice(`Export failed: ${err2 instanceof Error ? err2.message : String(err2)}`, 5e3);
     }
   }
 };
-var ImportMapBundleModal = class extends import_obsidian27.Modal {
+var ImportMapBundleModal = class extends import_obsidian28.Modal {
   constructor(app, plugin, editor, view) {
     super(app);
     this.selectedFile = null;
@@ -21029,7 +22909,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
     this.contentEl.empty();
   }
   render() {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Import map package" });
@@ -21080,7 +22960,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
       warningWrap.createDiv({ text: `\u2022 ${line}` }).addClass("zoommap-muted");
     }
     contentEl.createEl("h3", { text: "Import options" });
-    new import_obsidian27.Setting(contentEl).setName("Import storage mode").setDesc("Import as JSON beside the map or inline inside the current note.").addDropdown((d) => {
+    new import_obsidian28.Setting(contentEl).setName("Import storage mode").setDesc("Import as JSON beside the map or inline inside the current note.").addDropdown((d) => {
       d.addOption("match-export", `Match export (${bundle.map.storageMode})`);
       d.addOption("json", "JSON file");
       d.addOption("note", "Inline in note");
@@ -21092,7 +22972,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         }
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Assets folder").setDesc("Base images, overlays, frame image and sticker images are copied here.").addText((t) => {
+    new import_obsidian28.Setting(contentEl).setName("Assets folder").setDesc("Base images, overlays, frame image and sticker images are copied here.").addText((t) => {
       t.setPlaceholder(defaults.assetsRoot);
       t.setValue(this.assetsRoot);
       t.onChange((v) => {
@@ -21108,7 +22988,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Drawings folder").setDesc("Pattern SVG files are copied here.").addText((t) => {
+    new import_obsidian28.Setting(contentEl).setName("Drawings folder").setDesc("Pattern SVG files are copied here.").addText((t) => {
       t.setPlaceholder(defaults.drawingsRoot);
       t.setValue(this.drawingsRoot);
       t.onChange((v) => {
@@ -21124,7 +23004,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Notes folder").setDesc("Imported linked note files are copied here.").addText((t) => {
+    new import_obsidian28.Setting(contentEl).setName("Notes folder").setDesc("Imported linked note files are copied here.").addText((t) => {
       t.setPlaceholder(defaults.notesRoot);
       t.setValue(this.notesRoot);
       t.onChange((v) => {
@@ -21140,13 +23020,13 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       });
     });
-    new import_obsidian27.Setting(contentEl).setName("Remove unresolved links inside imported notes").setDesc("If enabled, links inside imported note files that were not imported will be converted to plain text instead of keeping broken links.").addToggle((tg) => {
+    new import_obsidian28.Setting(contentEl).setName("Remove unresolved links inside imported notes").setDesc("If enabled, links inside imported note files that were not imported will be converted to plain text instead of keeping broken links.").addToggle((tg) => {
       tg.setValue(this.stripUnresolvedNoteLinks).onChange((on) => {
         this.stripUnresolvedNoteLinks = on;
       });
     });
     if (this.storageMode === "json" || this.storageMode === "match-export" && bundle.map.storageMode === "json") {
-      new import_obsidian27.Setting(contentEl).setName("Marker JSON folder").setDesc("The marker.json is copied here when importing as JSON.").addText((t) => {
+      new import_obsidian28.Setting(contentEl).setName("Marker JSON folder").setDesc("The marker.json is copied here when importing as JSON.").addText((t) => {
         t.setPlaceholder(defaults.markersRoot);
         t.setValue(this.markersRoot);
         t.onChange((v) => {
@@ -21163,10 +23043,10 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       });
     }
-    const hasCollectionSubset = ((_d = (_c = (_b2 = bundle.collectionSubset) == null ? void 0 : _b2.swapPins) == null ? void 0 : _c.length) != null ? _d : 0) > 0 || ((_g = (_f = (_e = bundle.collectionSubset) == null ? void 0 : _e.pingPins) == null ? void 0 : _f.length) != null ? _g : 0) > 0 || ((_j = (_i = (_h = bundle.collectionSubset) == null ? void 0 : _h.pinKeys) == null ? void 0 : _i.length) != null ? _j : 0) > 0 || ((_m = (_l = (_k = bundle.collectionSubset) == null ? void 0 : _k.stickers) == null ? void 0 : _l.length) != null ? _m : 0) > 0;
+    const hasCollectionSubset = ((_d = (_c = (_b2 = bundle.collectionSubset) == null ? void 0 : _b2.swapPins) == null ? void 0 : _c.length) != null ? _d : 0) > 0 || ((_g = (_f = (_e = bundle.collectionSubset) == null ? void 0 : _e.pingPins) == null ? void 0 : _f.length) != null ? _g : 0) > 0 || ((_j = (_i = (_h = bundle.collectionSubset) == null ? void 0 : _h.pinKeys) == null ? void 0 : _i.length) != null ? _j : 0) > 0 || ((_m = (_l = (_k = bundle.collectionSubset) == null ? void 0 : _k.stickers) == null ? void 0 : _l.length) != null ? _m : 0) > 0 || ((_p = (_o = (_n = bundle.collectionSubset) == null ? void 0 : _n.textPins) == null ? void 0 : _o.length) != null ? _p : 0) > 0;
     if (hasCollectionSubset) {
       const collections = existingCollectionOptions(this.plugin);
-      new import_obsidian27.Setting(contentEl).setName("Collection import").setDesc("Used items from collections can be merged into an existing collection or imported into a new one.").addDropdown((d) => {
+      new import_obsidian28.Setting(contentEl).setName("Collection import").setDesc("Used items from collections can be merged into an existing collection or imported into a new one.").addDropdown((d) => {
         d.addOption("create", "Create new collection");
         d.addOption("merge", "Merge into existing collection");
         d.addOption("none", "Do not import collection items");
@@ -21179,7 +23059,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       });
       if (this.collectionMode === "create") {
-        new import_obsidian27.Setting(contentEl).setName("New collection name").addText((t) => {
+        new import_obsidian28.Setting(contentEl).setName("New collection name").addText((t) => {
           var _a3, _b3;
           t.setPlaceholder((_b3 = (_a3 = bundle.collectionSubset) == null ? void 0 : _a3.suggestedName) != null ? _b3 : "Imported map");
           t.setValue(this.newCollectionName);
@@ -21190,7 +23070,7 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
         });
       }
       if (this.collectionMode === "merge") {
-        new import_obsidian27.Setting(contentEl).setName("Target collection").addDropdown((d) => {
+        new import_obsidian28.Setting(contentEl).setName("Target collection").addDropdown((d) => {
           var _a3;
           for (const opt of collections) d.addOption(opt.id, opt.name);
           d.setValue(this.mergeCollectionId || ((_a3 = collections[0]) == null ? void 0 : _a3.id) || "");
@@ -21225,13 +23105,13 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
       this.render();
     } catch (err2) {
       console.error(err2);
-      new import_obsidian27.Notice(`Import file could not be read: ${err2 instanceof Error ? err2.message : String(err2)}`, 5e3);
+      new import_obsidian28.Notice(`Import file could not be read: ${err2 instanceof Error ? err2.message : String(err2)}`, 5e3);
     }
   }
   async runImport() {
     if (!this.loaded) return;
     if (!this.view.file) {
-      new import_obsidian27.Notice("Please import into a saved note.", 3e3);
+      new import_obsidian28.Notice("Please import into a saved note.", 3e3);
       return;
     }
     try {
@@ -21258,20 +23138,20 @@ var ImportMapBundleModal = class extends import_obsidian27.Modal {
       this.editor.replaceRange(insertText, this.editor.getCursor());
       const allWarnings = prepared.warnings;
       if (allWarnings.length > 0) {
-        new import_obsidian27.Notice(allWarnings.join("\n"), 9e3);
+        new import_obsidian28.Notice(allWarnings.join("\n"), 9e3);
       } else {
-        new import_obsidian27.Notice("Map package imported.", 2500);
+        new import_obsidian28.Notice("Map package imported.", 2500);
       }
       this.close();
     } catch (err2) {
       console.error(err2);
-      new import_obsidian27.Notice(`Import failed: ${err2 instanceof Error ? err2.message : String(err2)}`, 6e3);
+      new import_obsidian28.Notice(`Import failed: ${err2 instanceof Error ? err2.message : String(err2)}`, 6e3);
     }
   }
 };
 
 // src/travelRulesModals.ts
-var import_obsidian28 = require("obsidian");
+var import_obsidian29 = require("obsidian");
 function genId(prefix) {
   return `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -21319,7 +23199,7 @@ function isTravelRulesPack(x2) {
   return true;
 }
 async function ensureFolderPathExists2(app, folder) {
-  const normalized = (0, import_obsidian28.normalizePath)(folder).trim();
+  const normalized = (0, import_obsidian29.normalizePath)(folder).trim();
   if (!normalized) return;
   const parts = normalized.split("/").filter(Boolean);
   let current = "";
@@ -21331,17 +23211,17 @@ async function ensureFolderPathExists2(app, folder) {
   }
 }
 async function writeVaultText2(app, path, text) {
-  const normalized = (0, import_obsidian28.normalizePath)(path);
+  const normalized = (0, import_obsidian29.normalizePath)(path);
   await ensureFolderPathExists2(app, normalized.split("/").slice(0, -1).join("/"));
   const existing = app.vault.getAbstractFileByPath(normalized);
-  if (existing instanceof import_obsidian28.TFile) {
+  if (existing instanceof import_obsidian29.TFile) {
     await app.vault.modify(existing, text);
   } else {
     await app.vault.create(normalized, text);
   }
 }
 async function writeJsonToVault(app, path, payload) {
-  const p = (0, import_obsidian28.normalizePath)(path);
+  const p = (0, import_obsidian29.normalizePath)(path);
   const json = JSON.stringify(payload, null, 2);
   await writeVaultText2(
     app,
@@ -21350,7 +23230,7 @@ async function writeJsonToVault(app, path, payload) {
   );
   return p;
 }
-var TravelRulesManagerModal = class extends import_obsidian28.Modal {
+var TravelRulesManagerModal = class extends import_obsidian29.Modal {
   constructor(app, plugin, onDone) {
     super(app);
     this.embeddedContainer = null;
@@ -21419,17 +23299,17 @@ var TravelRulesManagerModal = class extends import_obsidian28.Modal {
       exportBtn.onclick = () => {
         void (async () => {
           try {
-            const outPath = (0, import_obsidian28.normalizePath)(`ZoomMap/travel-pack-${p.id}.json`);
+            const outPath = (0, import_obsidian29.normalizePath)(`ZoomMap/travel-pack-${p.id}.json`);
             const payload = {
               version: 1,
               pack: p,
               exportedAt: (/* @__PURE__ */ new Date()).toISOString()
             };
             const written = await writeJsonToVault(this.app, outPath, payload);
-            new import_obsidian28.Notice(`Exported: ${written}`, 2500);
+            new import_obsidian29.Notice(`Exported: ${written}`, 2500);
           } catch (e) {
             console.error(e);
-            new import_obsidian28.Notice("Export failed.", 3e3);
+            new import_obsidian29.Notice("Export failed.", 3e3);
           }
         })();
       };
@@ -21468,13 +23348,13 @@ var TravelRulesManagerModal = class extends import_obsidian28.Modal {
     exportAllBtn.onclick = () => {
       void (async () => {
         try {
-          const outPath = (0, import_obsidian28.normalizePath)("ZoomMap/travel-rules-packs.json");
+          const outPath = (0, import_obsidian29.normalizePath)("ZoomMap/travel-rules-packs.json");
           const payload = { version: 1, packs, exportedAt: (/* @__PURE__ */ new Date()).toISOString() };
           const written = await writeJsonToVault(this.app, outPath, payload);
-          new import_obsidian28.Notice(`Exported: ${written}`, 2500);
+          new import_obsidian29.Notice(`Exported: ${written}`, 2500);
         } catch (e) {
           console.error(e);
-          new import_obsidian28.Notice("Export failed.", 3e3);
+          new import_obsidian29.Notice("Export failed.", 3e3);
         }
       })();
     };
@@ -21504,7 +23384,7 @@ var TravelRulesManagerModal = class extends import_obsidian28.Modal {
       if (isRecord4(obj) && "version" in obj) {
         const v = obj.version;
         if (v !== 1) {
-          new import_obsidian28.Notice("Unsupported import format.", 3500);
+          new import_obsidian29.Notice("Unsupported import format.", 3500);
           return;
         }
         if ("packs" in obj && Array.isArray(obj.packs)) {
@@ -21514,25 +23394,25 @@ var TravelRulesManagerModal = class extends import_obsidian28.Modal {
         } else if ("pack" in obj && isTravelRulesPack(obj.pack)) {
           addPack(obj.pack);
         } else {
-          new import_obsidian28.Notice("Invalid travel rules JSON.", 3500);
+          new import_obsidian29.Notice("Invalid travel rules JSON.", 3500);
           return;
         }
       } else {
         if (!isTravelRulesPack(obj)) {
-          new import_obsidian28.Notice("Invalid travel pack JSON.", 3500);
+          new import_obsidian29.Notice("Invalid travel pack JSON.", 3500);
           return;
         }
         addPack(obj);
       }
       await this.plugin.saveSettings();
-      new import_obsidian28.Notice("Import successful.", 2e3);
+      new import_obsidian29.Notice("Import successful.", 2e3);
     } catch (e) {
       console.error(e);
-      new import_obsidian28.Notice("Import failed.", 3e3);
+      new import_obsidian29.Notice("Import failed.", 3e3);
     }
   }
 };
-var TravelRulesPackEditorModal = class extends import_obsidian28.Modal {
+var TravelRulesPackEditorModal = class extends import_obsidian29.Modal {
   constructor(app, plugin, pack, onDone) {
     var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j;
     super(app);
@@ -21557,7 +23437,7 @@ var TravelRulesPackEditorModal = class extends import_obsidian28.Modal {
     const { contentEl } = this;
     contentEl.empty();
     contentEl.createEl("h2", { text: "Edit travel pack" });
-    new import_obsidian28.Setting(contentEl).setName("Name").addText((t) => {
+    new import_obsidian29.Setting(contentEl).setName("Name").addText((t) => {
       var _a2;
       t.setValue((_a2 = this.working.name) != null ? _a2 : "");
       t.onChange((v) => this.working.name = v.trim() || this.working.name);
@@ -21913,6 +23793,7 @@ var DEFAULT_SETTINGS = {
   travelRulesPacks: [],
   defaultScaleLikeSticker: false,
   enableDrawing: false,
+  drawingOverlaysFolder: "ZoomMap/draw-overlays",
   preferActiveLayerInEditor: false,
   enableTextLayers: false,
   enableMeasurePro: false,
@@ -21925,6 +23806,7 @@ var DEFAULT_SETTINGS = {
   showImageIconPreviewInSettings: false,
   enableGrid: false,
   middleClickOpensLinkInNewTab: false,
+  normalizePinCursors: false,
   enableSecondScreen: false,
   secondScreenFolder: "ZoomMap/SecondScreen",
   openZoomMapNotesInReadingMode: false
@@ -22036,8 +23918,8 @@ function parseResizeHandle(v) {
 }
 async function readSavedFrame(app, markersPath) {
   try {
-    const file = app.vault.getAbstractFileByPath((0, import_obsidian29.normalizePath)(markersPath));
-    if (!(file instanceof import_obsidian29.TFile)) return null;
+    const file = app.vault.getAbstractFileByPath((0, import_obsidian30.normalizePath)(markersPath));
+    if (!(file instanceof import_obsidian30.TFile)) return null;
     const raw = await app.vault.read(file);
     const parsed = JSON.parse(raw);
     let fw = Number.NaN;
@@ -22057,7 +23939,7 @@ async function readSavedFrame(app, markersPath) {
   }
   return null;
 }
-var ZoomMapPlugin = class extends import_obsidian29.Plugin {
+var ZoomMapPlugin = class extends import_obsidian30.Plugin {
   constructor() {
     super(...arguments);
     this.settings = DEFAULT_SETTINGS;
@@ -22090,10 +23972,10 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     this.activeMap = null;
   }
   getMapControlKey(inst) {
-    return `${(0, import_obsidian29.normalizePath)(inst.getSourcePath())}::${inst.getMapId().trim()}`;
+    return `${(0, import_obsidian30.normalizePath)(inst.getSourcePath())}::${inst.getMapId().trim()}`;
   }
   makeMapRestoreKey(sourcePath, mapId) {
-    return `${(0, import_obsidian29.normalizePath)(sourcePath)}::${mapId.trim()}`;
+    return `${(0, import_obsidian30.normalizePath)(sourcePath)}::${mapId.trim()}`;
   }
   registerMapInstance(inst) {
     this.mapInstances.add(inst);
@@ -22123,7 +24005,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
   }
   snapshotMapsForSourceNote(sourcePath) {
     for (const inst of this.mapInstances) {
-      if ((0, import_obsidian29.normalizePath)(inst.getSourcePath()) !== (0, import_obsidian29.normalizePath)(sourcePath)) continue;
+      if ((0, import_obsidian30.normalizePath)(inst.getSourcePath()) !== (0, import_obsidian30.normalizePath)(sourcePath)) continue;
       const mapId = inst.getMapId();
       const state = inst.captureRestoreState();
       if (state && mapId.trim()) this.stashMapRestore(sourcePath, mapId, state);
@@ -22148,7 +24030,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         return restored;
       }
     }
-    new import_obsidian29.Notice(
+    new import_obsidian30.Notice(
       "No active map is available. Click or interact with a map first.",
       3e3
     );
@@ -22353,7 +24235,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     this.notifyControlsActionsChanged();
     if (next) {
       void this.openZoomMapNoteInReadingMode(
-        this.app.workspace.getActiveViewOfType(import_obsidian29.MarkdownView)
+        this.app.workspace.getActiveViewOfType(import_obsidian30.MarkdownView)
       );
     }
   }
@@ -22403,7 +24285,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     }
   }
   rememberActiveMarkdownEditor() {
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian29.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian30.MarkdownView);
     if (!(view == null ? void 0 : view.file)) {
       return;
     }
@@ -22426,7 +24308,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
   openInsertNewMapFromControls() {
     const target = this.lastInsertMapTarget;
     if (!(target == null ? void 0 : target.view.file)) {
-      new import_obsidian29.Notice(
+      new import_obsidian30.Notice(
         "No recent note editor was found. Click into a note first.",
         3500
       );
@@ -22497,7 +24379,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     this.app.workspace.onLayoutReady(() => {
       this.rememberActiveMarkdownEditor();
       void this.openZoomMapNoteInReadingMode(
-        this.app.workspace.getActiveViewOfType(import_obsidian29.MarkdownView)
+        this.app.workspace.getActiveViewOfType(import_obsidian30.MarkdownView)
       );
     });
     this.registerEvent(
@@ -22505,20 +24387,20 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         this.rememberActiveMarkdownEditor();
         const view = leaf == null ? void 0 : leaf.view;
         void this.openZoomMapNoteInReadingMode(
-          view instanceof import_obsidian29.MarkdownView ? view : null
+          view instanceof import_obsidian30.MarkdownView ? view : null
         );
       })
     );
     this.registerEvent(
       this.app.workspace.on("file-open", () => {
         void this.openZoomMapNoteInReadingMode(
-          this.app.workspace.getActiveViewOfType(import_obsidian29.MarkdownView)
+          this.app.workspace.getActiveViewOfType(import_obsidian30.MarkdownView)
         );
       })
     );
     this.registerEvent(
       this.app.workspace.on("editor-change", (editor, view) => {
-        if (view instanceof import_obsidian29.MarkdownView) {
+        if (view instanceof import_obsidian30.MarkdownView) {
           this.rememberInsertMapTarget(editor, view);
         }
       })
@@ -22552,7 +24434,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         const mdView = view;
         const file = mdView.file;
         if (!file) {
-          new import_obsidian29.Notice("Please open a note in edit mode first.", 2500);
+          new import_obsidian30.Notice("Please open a note in edit mode first.", 2500);
           return;
         }
         new ImportMapBundleModal(this.app, this, editor, mdView).open();
@@ -22584,7 +24466,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         var _a2, _b2, _c, _d;
         let opts = {};
         try {
-          const parsed = (0, import_obsidian29.parseYaml)(src);
+          const parsed = (0, import_obsidian30.parseYaml)(src);
           if (parsed && typeof parsed === "object") {
             opts = parsed;
           }
@@ -22643,7 +24525,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         const markersPathRaw = typeof opts.markers === "string" ? opts.markers : void 0;
         const minZoom = responsive ? 1e-6 : parseZoomYaml(opts.minZoom, 0.25);
         const maxZoom = responsive ? 1e6 : parseZoomYaml(opts.maxZoom, 8);
-        const markersPath = (0, import_obsidian29.normalizePath)(markersPathRaw != null ? markersPathRaw : `${image}.markers.json`);
+        const markersPath = (0, import_obsidian30.normalizePath)(markersPathRaw != null ? markersPathRaw : `${image}.markers.json`);
         const align = parseAlign(opts.align);
         const wrap = !!opts.wrap;
         const classesValue = opts.classes;
@@ -22719,7 +24601,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
   openInsertNewMapModal(editor, view, insertionCursor) {
     const file = view.file;
     if (!file) {
-      new import_obsidian29.Notice("Please open a saved note in edit mode first.", 2500);
+      new import_obsidian30.Notice("Please open a saved note in edit mode first.", 2500);
       return;
     }
     const initialConfig = {
@@ -22846,7 +24728,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     };
   }
   async loadSettings() {
-    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K, _L, _M, _N, _O, _P, _Q, _R, _S, _T, _U, _V, _W, _X, _Y, _Z, __, _$, _aa, _ba, _ca;
+    var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _A, _B, _C, _D, _E, _F, _G, _H, _I, _J, _K, _L, _M, _N, _O, _P, _Q, _R, _S, _T, _U, _V, _W, _X, _Y, _Z, __, _$, _aa, _ba, _ca, _da, _ea, _fa, _ga, _ha, _ia, _ja, _ka, _la, _ma, _na, _oa, _pa, _qa, _ra, _sa, _ta, _ua, _va, _wa, _xa, _ya, _za;
     const savedUnknown = await this.loadData();
     const merged = { ...DEFAULT_SETTINGS };
     if (isPlainObject(savedUnknown)) {
@@ -22900,24 +24782,46 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
     this.settings.travelPerDay.unit = ((_x = this.settings.travelPerDay.unit) != null ? _x : "").trim() || "h";
     (_z = (_y = this.settings).enableTextLayers) != null ? _z : _y.enableTextLayers = false;
     (_B = (_A = this.settings).enableMeasurePro) != null ? _B : _A.enableMeasurePro = false;
-    (_D = (_C = this.settings).showLinkFileNameInTooltip) != null ? _D : _C.showLinkFileNameInTooltip = false;
-    (_F = (_E = this.settings).showZoomButtonsHud) != null ? _F : _E.showZoomButtonsHud = false;
-    (_H = (_G = this.settings).enableGrid) != null ? _H : _G.enableGrid = false;
-    (_J = (_I = this.settings).applyHoverPopoverSizeGlobally) != null ? _J : _I.applyHoverPopoverSizeGlobally = false;
-    (_L = (_K = this.settings).enableSessionImageCache) != null ? _L : _K.enableSessionImageCache = false;
-    (_N = (_M = this.settings).sessionImageCacheMb) != null ? _N : _M.sessionImageCacheMb = 512;
-    (_P = (_O = this.settings).keepOverlaysLoaded) != null ? _P : _O.keepOverlaysLoaded = false;
-    (_R = (_Q = this.settings).preferCanvasImagesWhenCaching) != null ? _R : _Q.preferCanvasImagesWhenCaching = false;
-    (_T = (_S = this.settings).svgRasterMaxScale) != null ? _T : _S.svgRasterMaxScale = 8;
-    (_V = (_U = this.settings).showImageIconPreviewInSettings) != null ? _V : _U.showImageIconPreviewInSettings = false;
-    (_X = (_W = this.settings).middleClickOpensLinkInNewTab) != null ? _X : _W.middleClickOpensLinkInNewTab = false;
-    (_Z = (_Y = this.settings).enableSecondScreen) != null ? _Z : _Y.enableSecondScreen = false;
-    (_$ = (__ = this.settings).secondScreenFolder) != null ? _$ : __.secondScreenFolder = "ZoomMap/SecondScreen";
-    (_ba = (_aa = this.settings).openZoomMapNotesInReadingMode) != null ? _ba : _aa.openZoomMapNotesInReadingMode = false;
-    for (const ico of (_ca = this.settings.icons) != null ? _ca : []) {
+    (_D = (_C = this.settings).drawingOverlaysFolder) != null ? _D : _C.drawingOverlaysFolder = "ZoomMap/draw-overlays";
+    (_F = (_E = this.settings).showLinkFileNameInTooltip) != null ? _F : _E.showLinkFileNameInTooltip = false;
+    (_H = (_G = this.settings).showZoomButtonsHud) != null ? _H : _G.showZoomButtonsHud = false;
+    (_J = (_I = this.settings).enableGrid) != null ? _J : _I.enableGrid = false;
+    (_L = (_K = this.settings).applyHoverPopoverSizeGlobally) != null ? _L : _K.applyHoverPopoverSizeGlobally = false;
+    (_N = (_M = this.settings).enableSessionImageCache) != null ? _N : _M.enableSessionImageCache = false;
+    (_P = (_O = this.settings).sessionImageCacheMb) != null ? _P : _O.sessionImageCacheMb = 512;
+    (_R = (_Q = this.settings).keepOverlaysLoaded) != null ? _R : _Q.keepOverlaysLoaded = false;
+    (_T = (_S = this.settings).preferCanvasImagesWhenCaching) != null ? _T : _S.preferCanvasImagesWhenCaching = false;
+    (_V = (_U = this.settings).svgRasterMaxScale) != null ? _V : _U.svgRasterMaxScale = 8;
+    (_X = (_W = this.settings).showImageIconPreviewInSettings) != null ? _X : _W.showImageIconPreviewInSettings = false;
+    (_Z = (_Y = this.settings).middleClickOpensLinkInNewTab) != null ? _Z : _Y.middleClickOpensLinkInNewTab = false;
+    (_$ = (__ = this.settings).normalizePinCursors) != null ? _$ : __.normalizePinCursors = false;
+    (_ba = (_aa = this.settings).enableSecondScreen) != null ? _ba : _aa.enableSecondScreen = false;
+    (_da = (_ca = this.settings).secondScreenFolder) != null ? _da : _ca.secondScreenFolder = "ZoomMap/SecondScreen";
+    (_fa = (_ea = this.settings).openZoomMapNotesInReadingMode) != null ? _fa : _ea.openZoomMapNotesInReadingMode = false;
+    for (const ico of (_ga = this.settings.icons) != null ? _ga : []) {
       if (typeof ico.inCollections !== "boolean") {
         ico.inCollections = true;
       }
+    }
+    for (const collection of (_ha = this.settings.baseCollections) != null ? _ha : []) {
+      (_ia = collection.bindings) != null ? _ia : collection.bindings = { basePaths: [] };
+      (_ka = (_ja = collection.bindings).basePaths) != null ? _ka : _ja.basePaths = [];
+      (_la = collection.include) != null ? _la : collection.include = {
+        pinKeys: [],
+        favorites: [],
+        stickers: [],
+        swapPins: [],
+        pingPins: [],
+        textPins: [],
+        numberPins: []
+      };
+      (_na = (_ma = collection.include).pinKeys) != null ? _na : _ma.pinKeys = [];
+      (_pa = (_oa = collection.include).favorites) != null ? _pa : _oa.favorites = [];
+      (_ra = (_qa = collection.include).stickers) != null ? _ra : _qa.stickers = [];
+      (_ta = (_sa = collection.include).swapPins) != null ? _ta : _sa.swapPins = [];
+      (_va = (_ua = collection.include).pingPins) != null ? _va : _ua.pingPins = [];
+      (_xa = (_wa = collection.include).textPins) != null ? _xa : _wa.textPins = [];
+      (_za = (_ya = collection.include).numberPins) != null ? _za : _ya.numberPins = [];
     }
   }
   async saveSettings() {
@@ -22953,7 +24857,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
   }
   async saveLibraryToPath(path) {
     var _a2, _b2, _c;
-    const p = (0, import_obsidian29.normalizePath)(path);
+    const p = (0, import_obsidian30.normalizePath)(path);
     const ext = this.settings;
     const payload = {
       version: 1,
@@ -22966,17 +24870,17 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
       await this.ensureFolder(p);
       const existing = this.app.vault.getAbstractFileByPath(p);
       const json = JSON.stringify(payload, null, 2);
-      if (existing instanceof import_obsidian29.TFile) {
+      if (existing instanceof import_obsidian30.TFile) {
         await this.app.vault.modify(existing, json);
       } else {
         await this.app.vault.create(p, json);
       }
       ext.libraryFilePath = p;
       await this.saveSettings();
-      new import_obsidian29.Notice(`Library saved to ${p}`, 2e3);
+      new import_obsidian30.Notice(`Library saved to ${p}`, 2e3);
     } catch (e) {
       console.error("Save library failed", e);
-      new import_obsidian29.Notice("Failed to save library.", 2500);
+      new import_obsidian30.Notice("Failed to save library.", 2500);
     }
   }
   async loadLibraryFromFile(file) {
@@ -22984,7 +24888,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
       const raw = await this.app.vault.read(file);
       const obj = JSON.parse(raw);
       if (!isPlainObject(obj)) {
-        new import_obsidian29.Notice("Invalid library file.", 2500);
+        new import_obsidian30.Notice("Invalid library file.", 2500);
         return;
       }
       const hasIcons = (x2) => isPlainObject(x2) && "icons" in x2;
@@ -23001,64 +24905,64 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
       this.settings.baseCollections = cols;
       this.settings.libraryFilePath = file.path;
       await this.saveSettings();
-      new import_obsidian29.Notice(`Library loaded from ${file.path}`, 2e3);
+      new import_obsidian30.Notice(`Library loaded from ${file.path}`, 2e3);
     } catch (e) {
       console.error("Load library failed", e);
-      new import_obsidian29.Notice("Failed to load library.", 2500);
+      new import_obsidian30.Notice("Failed to load library.", 2500);
     }
   }
   async downloadFontAwesomeZip() {
     var _a2;
     const ext = this.settings;
-    const folder = (0, import_obsidian29.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
-    const zipPath = (0, import_obsidian29.normalizePath)(`${folder}/fontawesome-free.zip`);
+    const folder = (0, import_obsidian30.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
+    const zipPath = (0, import_obsidian30.normalizePath)(`${folder}/fontawesome-free.zip`);
     try {
       if (!this.app.vault.getAbstractFileByPath(folder)) {
         await this.app.vault.createFolder(folder);
       }
-      new import_obsidian29.Notice("Downloading font awesome free zip\u2026", 2500);
-      const res = await (0, import_obsidian29.requestUrl)({
+      new import_obsidian30.Notice("Downloading font awesome free zip\u2026", 2500);
+      const res = await (0, import_obsidian30.requestUrl)({
         url: DEFAULT_FA_ZIP_URL,
         method: "GET"
       });
       await this.app.vault.adapter.writeBinary(zipPath, res.arrayBuffer);
-      new import_obsidian29.Notice(
+      new import_obsidian30.Notice(
         `Downloaded Font Awesome ZIP to ${zipPath}. Please unzip it so that SVG files are available in this folder.`,
         6e3
       );
     } catch (e) {
       console.error("Download Font Awesome ZIP failed", e);
-      new import_obsidian29.Notice("Failed to download font awesome zip.", 4e3);
+      new import_obsidian30.Notice("Failed to download font awesome zip.", 4e3);
     }
   }
   async downloadRpgAwesomeZip() {
     var _a2;
     const ext = this.settings;
-    const folder = (0, import_obsidian29.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
-    const zipPath = (0, import_obsidian29.normalizePath)(`${folder}/rpg-awesome.zip`);
+    const folder = (0, import_obsidian30.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
+    const zipPath = (0, import_obsidian30.normalizePath)(`${folder}/rpg-awesome.zip`);
     try {
       if (!this.app.vault.getAbstractFileByPath(folder)) {
         await this.app.vault.createFolder(folder);
       }
-      new import_obsidian29.Notice("Downloading rpg awesome SVG pack\u2026", 2500);
-      const res = await (0, import_obsidian29.requestUrl)({
+      new import_obsidian30.Notice("Downloading rpg awesome SVG pack\u2026", 2500);
+      const res = await (0, import_obsidian30.requestUrl)({
         url: DEFAULT_RPG_ZIP_URL,
         method: "GET"
       });
       await this.app.vault.adapter.writeBinary(zipPath, res.arrayBuffer);
-      new import_obsidian29.Notice(
+      new import_obsidian30.Notice(
         `Downloaded RPG Awesome ZIP to ${zipPath}. Please unzip it so that the SVG files are available in this folder.`,
         6e3
       );
     } catch (e) {
       console.error("Download RPG Awesome ZIP failed", e);
-      new import_obsidian29.Notice("Failed to download rpg awesome zip.", 4e3);
+      new import_obsidian30.Notice("Failed to download rpg awesome zip.", 4e3);
     }
   }
   rescanSvgFolder() {
     var _a2;
     const ext = this.settings;
-    const folder = (0, import_obsidian29.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
+    const folder = (0, import_obsidian30.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
     const files = this.app.vault.getFiles();
     const prefix = folder.endsWith("/") ? folder : folder + "/";
     const count = files.filter((f) => {
@@ -23066,7 +24970,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
       if (((_a3 = f.extension) == null ? void 0 : _a3.toLowerCase()) !== "svg") return false;
       return f.path === folder || f.path.startsWith(prefix);
     }).length;
-    new import_obsidian29.Notice(
+    new import_obsidian30.Notice(
       `Found ${count} SVG files under ${folder}. They will be available in the \u201CAdd SVG icon\u201D picker.`,
       4e3
     );
@@ -23139,7 +25043,7 @@ var ZoomMapPlugin = class extends import_obsidian29.Plugin {
         };
       }
     }
-    return (0, import_obsidian29.stringifyYaml)(obj).trimEnd();
+    return (0, import_obsidian30.stringifyYaml)(obj).trimEnd();
   }
 };
 function tintSvgMarkup2(svg, color) {
@@ -23190,7 +25094,7 @@ function tintSvgMarkup2(svg, color) {
     return svg;
   }
 }
-var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
+var ZoomMapSettingTab = class extends import_obsidian30.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.svgFileCache = /* @__PURE__ */ new Map();
@@ -23312,7 +25216,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
       this.update();
     } catch (e) {
       console.error("Zoom Map: failed to add Font Awesome icon", e);
-      new import_obsidian29.Notice("Failed to add font awesome icon.", 2500);
+      new import_obsidian30.Notice("Failed to add font awesome icon.", 2500);
     }
   }
   async recolorIconSvg(icon, color) {
@@ -23337,7 +25241,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         svg = cached;
       } else {
         const f = this.app.vault.getAbstractFileByPath(src);
-        if (f instanceof import_obsidian29.TFile) {
+        if (f instanceof import_obsidian30.TFile) {
           try {
             const text = await this.app.vault.read(f);
             this.svgFileCache.set(src, text);
@@ -23514,8 +25418,8 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     }
   }
   renderGeneralTab(containerEl) {
-    new import_obsidian29.Setting(containerEl).setName("Storage").setHeading();
-    new import_obsidian29.Setting(containerEl).setName("Storage location by default").setDesc("Store marker data in JSON beside image, or inline in the note.").addDropdown((d) => {
+    new import_obsidian30.Setting(containerEl).setName("Storage").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Storage location by default").setDesc("Store marker data in JSON beside image, or inline in the note.").addDropdown((d) => {
       var _a2;
       d.addOption("json", "JSON file (beside image)");
       d.addOption("note", "Inside the note (hidden comment)");
@@ -23525,8 +25429,8 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         void this.plugin.saveSettings();
       });
     });
-    new import_obsidian29.Setting(containerEl).setName("Layout").setHeading();
-    new import_obsidian29.Setting(containerEl).setName("Default width when wrapped").setDesc("Initial width if wrap: true and no width is set in the code block.").addText((t) => {
+    new import_obsidian30.Setting(containerEl).setName("Layout").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Default width when wrapped").setDesc("Initial width if wrap: true and no width is set in the code block.").addText((t) => {
       var _a2;
       const ext = this.plugin.settings;
       t.setPlaceholder("50%");
@@ -23536,8 +25440,8 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         void this.plugin.saveSettings();
       });
     });
-    new import_obsidian29.Setting(containerEl).setName("Interaction").setHeading();
-    new import_obsidian29.Setting(containerEl).setName("Mouse wheel zoom factor").setDesc("Multiplier per step. 1.1 = 10% per tick.").addText(
+    new import_obsidian30.Setting(containerEl).setName("Interaction").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Mouse wheel zoom factor").setDesc("Multiplier per step. 1.1 = 10% per tick.").addText(
       (t) => t.setPlaceholder("1.1").setValue(String(this.plugin.settings.wheelZoomFactor)).onChange((v) => {
         const n = Number(v);
         if (!Number.isNaN(n) && n > 1.001 && n < 2.5) {
@@ -23546,7 +25450,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         }
       })
     );
-    new import_obsidian29.Setting(containerEl).setName("Panning mouse button").setDesc("Which mouse button pans the map?").addDropdown((d) => {
+    new import_obsidian30.Setting(containerEl).setName("Panning mouse button").setDesc("Which mouse button pans the map?").addDropdown((d) => {
       var _a2;
       d.addOption("left", "Left");
       d.addOption("middle", "Middle");
@@ -23558,7 +25462,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         void this.plugin.saveSettings();
       });
     });
-    new import_obsidian29.Setting(containerEl).setName("Hover popover size").setDesc("Max width and height in pixels.").setClass("zoommap-setting--hover-popover-size zoommap-setting--wrap-control").addToggle(
+    new import_obsidian30.Setting(containerEl).setName("Hover popover size").setDesc("Max width and height in pixels.").setClass("zoommap-setting--hover-popover-size zoommap-setting--wrap-control").addToggle(
       (tg) => tg.setValue(!!this.plugin.settings.applyHoverPopoverSizeGlobally).onChange((v) => {
         this.plugin.settings.applyHoverPopoverSizeGlobally = v;
         void this.plugin.saveSettings();
@@ -23580,13 +25484,13 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         }
       })
     );
-    new import_obsidian29.Setting(containerEl).setName("Force popovers without ctrl").setDesc("Opens preview popovers on simple hover.").addToggle(
+    new import_obsidian30.Setting(containerEl).setName("Force popovers without ctrl").setDesc("Opens preview popovers on simple hover.").addToggle(
       (t) => t.setValue(!!this.plugin.settings.forcePopoverWithoutModKey).onChange((v) => {
         this.plugin.settings.forcePopoverWithoutModKey = v;
         void this.plugin.saveSettings();
       })
     );
-    new import_obsidian29.Setting(containerEl).setName("Open editor when placing pin from menu").setDesc("When enabled, placing a pin from the pins menu opens the marker editor.").addToggle(
+    new import_obsidian30.Setting(containerEl).setName("Open editor when placing pin from menu").setDesc("When enabled, placing a pin from the pins menu opens the marker editor.").addToggle(
       (t) => t.setValue(!!this.plugin.settings.pinPlaceOpensEditor).onChange((v) => {
         this.plugin.settings.pinPlaceOpensEditor = v;
         void this.plugin.saveSettings();
@@ -23596,7 +25500,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
   }
   renderTravelTab(containerEl) {
     var _a2;
-    new import_obsidian29.Setting(containerEl).setName("Ruler").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Ruler").setHeading();
     const applyStyleToAll = () => {
       var _a3, _b2;
       const color = ((_a3 = this.plugin.settings.measureLineColor) != null ? _a3 : "var(--text-accent)").trim();
@@ -23613,7 +25517,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         }
       });
     };
-    const colorRow = new import_obsidian29.Setting(containerEl).setName("Line color").setDesc("CSS color, e.g. #ff0055.");
+    const colorRow = new import_obsidian30.Setting(containerEl).setName("Line color").setDesc("CSS color, e.g. #ff0055.");
     colorRow.addText(
       (t) => {
         var _a3;
@@ -23640,7 +25544,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
       void this.plugin.saveSettings();
       applyStyleToAll();
     };
-    new import_obsidian29.Setting(containerEl).setName("Line width").setDesc("Stroke width in pixels.").addText(
+    new import_obsidian30.Setting(containerEl).setName("Line width").setDesc("Stroke width in pixels.").addText(
       (t) => {
         var _a3;
         return t.setPlaceholder("2").setValue(String((_a3 = this.plugin.settings.measureLineWidth) != null ? _a3 : 2)).onChange((v) => {
@@ -23653,7 +25557,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         });
       }
     );
-    new import_obsidian29.Setting(containerEl).setName("Travel rules").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Travel rules").setHeading();
     const travelRulesContainer = containerEl.createDiv();
     const travelEditor = new TravelRulesManagerModal(
       this.app,
@@ -23663,7 +25567,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     travelEditor.renderEmbedded(travelRulesContainer);
   }
   renderCollectionsTab(containerEl) {
-    new import_obsidian29.Setting(containerEl).setName("Collections (base-bound)").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Collections (base-bound)").setHeading();
     const collectionsWrap = containerEl.createDiv();
     const renderCollections = () => {
       var _a2;
@@ -23678,13 +25582,13 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         list.createDiv({ text: "No collections yet." });
       } else {
         cols.forEach((c) => {
-          var _a3, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o;
+          var _a3, _b2, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x;
           const row = list.createDiv({ cls: "zoommap-collections-row" });
           const left = row.createDiv();
           const name = left.createDiv({ text: c.name || "(unnamed collection)" });
           name.addClass("zoommap-collections-name");
           const meta = left.createDiv({
-            text: `${(_c = (_b2 = (_a3 = c.bindings) == null ? void 0 : _a3.basePaths) == null ? void 0 : _b2.length) != null ? _c : 0} bases \u2022 ${(_f = (_e = (_d = c.include) == null ? void 0 : _d.pinKeys) == null ? void 0 : _e.length) != null ? _f : 0} pins \u2022 ${(_i = (_h = (_g = c.include) == null ? void 0 : _g.favorites) == null ? void 0 : _h.length) != null ? _i : 0} favorites \u2022 ${(_l = (_k = (_j = c.include) == null ? void 0 : _j.stickers) == null ? void 0 : _k.length) != null ? _l : 0} stickers \u2022 ${(_o = (_n = (_m = c.include) == null ? void 0 : _m.swapPins) == null ? void 0 : _n.length) != null ? _o : 0} swap pins`
+            text: `${(_c = (_b2 = (_a3 = c.bindings) == null ? void 0 : _a3.basePaths) == null ? void 0 : _b2.length) != null ? _c : 0} bases \u2022 ${(_f = (_e = (_d = c.include) == null ? void 0 : _d.pinKeys) == null ? void 0 : _e.length) != null ? _f : 0} pins \u2022 ${(_i = (_h = (_g = c.include) == null ? void 0 : _g.favorites) == null ? void 0 : _h.length) != null ? _i : 0} favorites \u2022 ${(_l = (_k = (_j = c.include) == null ? void 0 : _j.stickers) == null ? void 0 : _k.length) != null ? _l : 0} stickers \u2022 ${(_o = (_n = (_m = c.include) == null ? void 0 : _m.swapPins) == null ? void 0 : _n.length) != null ? _o : 0} swap pins \u2022 ${(_r = (_q = (_p = c.include) == null ? void 0 : _p.pingPins) == null ? void 0 : _q.length) != null ? _r : 0} party pins \u2022 ${(_u = (_t = (_s = c.include) == null ? void 0 : _s.textPins) == null ? void 0 : _t.length) != null ? _u : 0} text pins \u2022 ${(_x = (_w = (_v = c.include) == null ? void 0 : _v.numberPins) == null ? void 0 : _w.length) != null ? _x : 0} number pins`
           });
           meta.addClass("zoommap-collections-meta");
           const edit = row.createEl("button", { text: "Edit" });
@@ -23726,7 +25630,15 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
           id: `col-${Math.random().toString(36).slice(2, 8)}`,
           name: "New Collection",
           bindings: { basePaths: [] },
-          include: { pinKeys: [], favorites: [], stickers: [], swapPins: [], pingPins: [] }
+          include: {
+            pinKeys: [],
+            favorites: [],
+            stickers: [],
+            swapPins: [],
+            pingPins: [],
+            textPins: [],
+            numberPins: []
+          }
         };
         new CollectionEditorModal(this.app, this.plugin, fresh, ({ updated, deleted }) => {
           var _a3;
@@ -23744,8 +25656,8 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     renderCollections();
   }
   renderLibrarySettings(containerEl) {
-    new import_obsidian29.Setting(containerEl).setName("Marker icons (library)").setHeading();
-    const libRow = new import_obsidian29.Setting(containerEl).setName("Library file").setDesc("Save/load your icons and collections to/from a JSON file.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
+    new import_obsidian30.Setting(containerEl).setName("Marker icons (library)").setHeading();
+    const libRow = new import_obsidian30.Setting(containerEl).setName("Library file").setDesc("Save/load your icons and collections to/from a JSON file.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
     moveSettingDescriptionBelow3(libRow);
     libRow.addText((t) => {
       var _a2;
@@ -23795,12 +25707,12 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     new PreferencesModal(this.app, this.plugin).renderEmbedded(containerEl);
   }
   renderSvgIconSettings(containerEl) {
-    new import_obsidian29.Setting(containerEl).setName("SVG icons").setHeading();
-    const addSvgSetting = new import_obsidian29.Setting(containerEl).setName("Add SVG icon or sort the list").setDesc("Create a pin icon from an SVG file in the configured folder, or sort the SVG icon list alphabetically.");
+    new import_obsidian30.Setting(containerEl).setName("SVG icons").setHeading();
+    const addSvgSetting = new import_obsidian30.Setting(containerEl).setName("Add SVG icon or sort the list").setDesc("Create a pin icon from an SVG file in the configured folder, or sort the SVG icon list alphabetically.");
     const infoIcon = addSvgSetting.controlEl.createDiv({
       cls: "zoommap-info-icon"
     });
-    (0, import_obsidian29.setIcon)(infoIcon, "info");
+    (0, import_obsidian30.setIcon)(infoIcon, "info");
     infoIcon.setAttr(
       "title",
       "Rendering many SVG files in the picker can cause noticeable delays while previews are generated."
@@ -23811,7 +25723,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         const icons = (_a2 = this.plugin.settings.icons) != null ? _a2 : [];
         const svgIcons = icons.filter((icon) => this.isSvgIcon(icon));
         if (svgIcons.length <= 1) {
-          new import_obsidian29.Notice("No SVG icons to sort.", 2e3);
+          new import_obsidian30.Notice("No SVG icons to sort.", 2e3);
           return;
         }
         const sorted = [...svgIcons].sort(
@@ -23829,7 +25741,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         );
         void this.plugin.saveSettings().then(() => {
           renderSvgIcons();
-          new import_obsidian29.Notice(`Sorted ${sorted.length} SVG icons.`, 2e3);
+          new import_obsidian30.Notice(`Sorted ${sorted.length} SVG icons.`, 2e3);
         });
       })
     );
@@ -23948,7 +25860,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
           attr: { title: "SVG outline\u2026" }
         });
         outlineBtn.addClass("zm-icon-btn");
-        (0, import_obsidian29.setIcon)(outlineBtn, "gear");
+        (0, import_obsidian30.setIcon)(outlineBtn, "gear");
         outlineBtn.onclick = () => {
           void (async () => {
             outlineBtn.disabled = true;
@@ -24021,7 +25933,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         };
         const del = row.createEl("button", { attr: { title: "Delete" } });
         del.addClass("zm-icon-btn");
-        (0, import_obsidian29.setIcon)(del, "trash");
+        (0, import_obsidian30.setIcon)(del, "trash");
         del.onclick = () => {
           var _a3;
           this.plugin.settings.icons = ((_a3 = this.plugin.settings.icons) != null ? _a3 : []).filter((candidate) => candidate !== icon);
@@ -24031,8 +25943,8 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
       }
     };
     renderSvgIcons();
-    new import_obsidian29.Setting(containerEl).setName("SVG icon sources").setHeading();
-    const svgFolderRow = new import_obsidian29.Setting(containerEl).setName("SVG icon folder in vault").setDesc("Folder that contains SVG packs.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
+    new import_obsidian30.Setting(containerEl).setName("SVG icon sources").setHeading();
+    const svgFolderRow = new import_obsidian30.Setting(containerEl).setName("SVG icon folder in vault").setDesc("Folder that contains SVG packs.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
     moveSettingDescriptionBelow3(svgFolderRow);
     svgFolderRow.addText((t) => {
       var _a2;
@@ -24049,13 +25961,13 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
       (b) => b.setButtonText("Ensure folder").onClick(() => {
         var _a2;
         const ext = this.plugin.settings;
-        const folder = (0, import_obsidian29.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
+        const folder = (0, import_obsidian30.normalizePath)(((_a2 = ext.faFolderPath) == null ? void 0 : _a2.trim()) || "ZoomMap/SVGs");
         if (!this.app.vault.getAbstractFileByPath(folder)) {
           void this.app.vault.createFolder(folder).then(() => {
-            new import_obsidian29.Notice(`Created folder: ${folder}`, 2e3);
+            new import_obsidian30.Notice(`Created folder: ${folder}`, 2e3);
           });
         } else {
-          new import_obsidian29.Notice("Folder already exists.", 1500);
+          new import_obsidian30.Notice("Folder already exists.", 1500);
         }
       })
     );
@@ -24064,7 +25976,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         this.plugin.rescanSvgFolder();
       })
     );
-    const svgDownloadRow = new import_obsidian29.Setting(containerEl).setName("Download icon packs").setDesc("Download common SVG packs into the configured folder.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
+    const svgDownloadRow = new import_obsidian30.Setting(containerEl).setName("Download icon packs").setDesc("Download common SVG packs into the configured folder.").setClass("zoommap-setting--desc-below zoommap-setting--wrap-control");
     moveSettingDescriptionBelow3(svgDownloadRow);
     svgDownloadRow.addButton(
       (b) => b.setButtonText("Download font awesome free").onClick(() => {
@@ -24078,16 +25990,16 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     );
   }
   renderImageIconSettings(containerEl) {
-    new import_obsidian29.Setting(containerEl).setName("Image icons").setHeading();
+    new import_obsidian30.Setting(containerEl).setName("Image icons").setHeading();
     const allLinkSuggestions = this.buildIconLinkSuggestions();
-    new import_obsidian29.Setting(containerEl).setName("Add new icon or sort the list").setDesc("Create a new image-based icon entry, or sort the image icon list alphabetically.").addButton(
+    new import_obsidian30.Setting(containerEl).setName("Add new icon or sort the list").setDesc("Create a new image-based icon entry, or sort the image icon list alphabetically.").addButton(
       (b) => b.setButtonText("Sort a\u2192z").onClick(() => {
         var _a2;
         const icons = (_a2 = this.plugin.settings.icons) != null ? _a2 : [];
         if (icons.length === 0) return;
         const imgIcons = icons.filter((icon) => !this.isSvgIcon(icon));
         if (imgIcons.length <= 1) {
-          new import_obsidian29.Notice("No image icons to sort.", 2e3);
+          new import_obsidian30.Notice("No image icons to sort.", 2e3);
           return;
         }
         const keyOf = (i2) => {
@@ -24104,7 +26016,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         this.plugin.settings.icons = next;
         void this.plugin.saveSettings().then(() => {
           renderIcons == null ? void 0 : renderIcons();
-          new import_obsidian29.Notice(`Sorted ${sorted.length} image icons.`, 2e3);
+          new import_obsidian30.Notice(`Sorted ${sorted.length} image icons.`, 2e3);
         });
       })
     ).addButton(
@@ -24132,15 +26044,15 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
     imgIconsHead.createSpan({ text: "Size" });
     const headImgAX = imgIconsHead.createSpan({ cls: "zm-icohead" });
     const axIco = headImgAX.createSpan();
-    (0, import_obsidian29.setIcon)(axIco, "anchor");
+    (0, import_obsidian30.setIcon)(axIco, "anchor");
     headImgAX.appendText(" X");
     const headImgAY = imgIconsHead.createSpan({ cls: "zm-icohead" });
     const ayIco = headImgAY.createSpan();
-    (0, import_obsidian29.setIcon)(ayIco, "anchor");
+    (0, import_obsidian30.setIcon)(ayIco, "anchor");
     headImgAY.appendText(" Y");
     imgIconsHead.createSpan({ text: "Angle" });
     const headImgTrash = imgIconsHead.createSpan();
-    (0, import_obsidian29.setIcon)(headImgTrash, "trash");
+    (0, import_obsidian30.setIcon)(headImgTrash, "trash");
     const imgIconsGrid = containerEl.createDiv({ cls: "zm-icons-grid zm-grid zm-icons-grid--img" });
     let renderIcons;
     renderIcons = () => {
@@ -24178,7 +26090,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
             return;
           }
           const file = this.app.vault.getAbstractFileByPath(src);
-          previewImg.src = file instanceof import_obsidian29.TFile ? this.app.vault.getResourcePath(file) : src;
+          previewImg.src = file instanceof import_obsidian30.TFile ? this.app.vault.getResourcePath(file) : src;
         };
         if (showPreview) {
           previewImg = row.createEl("img", {
@@ -24199,7 +26111,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
           attr: { title: "Choose file\u2026" }
         });
         pick.classList.add("zm-icon-btn");
-        (0, import_obsidian29.setIcon)(pick, "folder-open");
+        (0, import_obsidian30.setIcon)(pick, "folder-open");
         pick.onclick = () => {
           new ImageFileSuggestModal(this.app, (file) => {
             icon.pathOrDataUrl = file.path;
@@ -24271,7 +26183,7 @@ var ZoomMapSettingTab = class extends import_obsidian29.PluginSettingTab {
         };
         const del = row.createEl("button", { attr: { title: "Delete" } });
         del.addClass("zm-icon-btn");
-        (0, import_obsidian29.setIcon)(del, "trash");
+        (0, import_obsidian30.setIcon)(del, "trash");
         del.onclick = () => {
           this.plugin.settings.icons = this.plugin.settings.icons.filter((candidate) => candidate !== icon);
           void this.plugin.saveSettings();

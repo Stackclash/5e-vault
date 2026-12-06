@@ -64,9 +64,9 @@ steps:
   - text: >-
       Gousse's investigation of the green pool: what it was feeding, and where its energy went.
     completed:
-      Midnight Covenant: false
-    status: planned
-    outcome: ""
+      Midnight Covenant: true
+    status: played
+    outcome: "The party and Lyssandra Veil helped Gousse bleed off the pool's overload before a third glyph-stone broke; the next morning at the Umbral Athenaeum, Gousse explained what the distillate is, its Pull toward other distillate, and the risk of carried vials detonating together ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16]])."
   - text: >-
       Velmont's endgame: with the Ascendency's grip on the ring broken, he quietly moves to reclaim it for himself.
     completed:
@@ -188,6 +188,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > ## Plan Changelog
 > > - 2026-12-05 (after S15): backfilled steps for HfV S11–S15 as played (Cinderworks, Duskferry, Greyfen Hollow); added planned steps for Gousse's green-pool investigation and Velmont's endgame. Quest stays active while both are live (DM review).
+> > - 2026-12-05 (after S16): step "Gousse's investigation of the green pool" marked played — resolved at the Umbral Athenaeum the morning after the pool was stabilized. Velmont's endgame step remains planned, untouched this session (DM review).
 
 ```meta-bind-button
 label: ""

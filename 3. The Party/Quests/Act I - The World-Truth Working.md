@@ -28,16 +28,16 @@ steps:
       Midnight Covenant: true
     status: played
     outcome: Closed out in HfV S10 with Marrow dead, its frame-man in custody, and the last Bruokdon shipment intercepted ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S10 The Other Roark.md|S10 The Other Roark]]).
-  - text: "**The Second Ledger** *(unplanned extension of step 1, HfV S11–S15)* — [[The Second Ledger]]: Velmont resumes his own identity and the party follows the Ascendency pipeline upriver to its end."
+  - text: "**The Second Ledger** *(unplanned extension of step 1, HfV S11–S16)* — [[The Second Ledger]]: Velmont resumes his own identity and the party follows the Ascendency pipeline upriver to its end."
     completed:
       Midnight Covenant: true
     status: played
-    outcome: "The party took the Cinderworks and Hesper Crane (S11), worked the Tallyman at Duskferry (S12), broke into the caves beneath Greyfen Hollow, smashed the feed pipes to the green pool and the dormant Wardens, and freed Izek from Vecna; the severed Hand of Vecna escaped back to its master ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]])."
+    outcome: "The party took the Cinderworks and Hesper Crane (S11), worked the Tallyman at Duskferry (S12), broke into the caves beneath Greyfen Hollow, smashed the feed pipes to the green pool and the dormant Wardens, and freed Izek from Vecna; the severed Hand of Vecna escaped back to its master ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S15 Willed Into Being.md|S15 Willed Into Being]]). The party and Lyssandra Veil then stabilized the overloading pool before a third glyph-stone broke, and the Council secured the surviving casks, closing the thread out cleanly ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16 Supplies for the Crossing]])."
   - text: "**Breather: Bruokdon aftermath** *(low stakes)* — fallout of unmasking Velmont, Council/city reaction, downtime. Candidate slot for a future Eilistraee-shrine side quest (see Active Threads) if the DM wants it here rather than saved for later."
     completed:
-      Midnight Covenant: false
-    status: skipped
-    outcome: "Skipped: the party went straight into Velmont's plan in HfV S11. Reusable as the Greyfen Hollow aftermath beat: Council reaction, Gousse's investigation of the green pool, Izek's debrief, downtime."
+      Midnight Covenant: true
+    status: played
+    outcome: "Landed later than planned, as the Greyfen Hollow aftermath beat instead of the Bruokdon-unmasking one: a long rest back in Bruokdon, Gousse's findings on the distillate, and a supply run at the Umbral Athenaeum ([[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16 Supplies for the Crossing]])."
   - text: "**The Great Library** *(next — [[The Well of Many Worlds]])* — via the Well of Many Worlds, using the rule [[Professor Gousse Windcaller]] gives them to find each crossing themselves (Plane of Water → Feywild → Mechanus → Library), the party catches Silent Ascendency agents mid-operation at the Library. **What exactly they're after there is an open thread — no specific artifact/McGuffin is locked yet.** Hinge point: the party gets the real shape of Vecna's plan."
     completed:
       Midnight Covenant: false
@@ -157,6 +157,7 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > > - 2026-12-05 (after S15): step "Breather: Bruokdon aftermath" marked skipped — the party went straight into The Second Ledger; reusable as the Greyfen aftermath beat (DM review).
 > > - 2026-12-05 (after S15): step "The World-Truth Working" notes lever status — pipeline heavily dismantled, Library lever untouched (DM review).
 > > - 2026-12-05: step "The Great Library" route changed from Limbo to Mechanus; the party finds each crossing itself under Gousse's rule. The Well of Many Worlds is now an arc with four child quests (DM).
+> > - 2026-12-05 (after S16): step "The Second Ledger extension" range extended to S16 — the pool was stabilized and the casks secured. Step "Breather: Bruokdon aftermath" flipped from skipped to played — S16 absorbed it as the Greyfen Hollow aftermath beat (DM review).
 
 ```meta-bind-button
 label: ""

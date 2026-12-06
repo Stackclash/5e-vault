@@ -261,6 +261,8 @@ await dv.view('views/entityHeader', {current: dv.current()})
 > >
 > > **State after HfV S15 (2026-11-14):** Redgrave destroyed the feed lines into the pool, two of the six glyph-stones were destroyed in the fight, and Roark destroyed the dormant Wardens. The pool is still active; Professor Gousse has agreed to investigate it.
 > >
+> > **State after HfV S16 (2026-12-05):** The party and Mistress Lyssandra Veil, aided by Professor Gousse, bled off the overload before a third glyph-stone broke. The boil settled to a sullen simmer; the four surviving stones cooled from white to dull orange. Gousse impounded the surviving casks for the Council. Nothing in C1, C2, C3, D2, or D3 has been looted — all of it, including the Potential Treasure, is still in place.
+> >
 > > #### D2 — Izek's Watch
 > > A side chamber above the Reservoir with a clear view down over the basin. Sparse to the point of bleakness: a cot that hasn't been slept in, a whetstone, an unstoppered bottle of Vallakian wine gone to vinegar, and a battleaxe leaning where a person could reach it without getting up.
 > >

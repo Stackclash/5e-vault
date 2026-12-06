@@ -30,6 +30,12 @@ weather:
     precipitation: false
     wind: 12
     states: Light Wind
+  973-2-32:
+    low: 44.6
+    high: 55
+    precipitation: true
+    wind: 10
+    states: Light Rain, Light Wind
 encounter_tables:
   - "[[5. Mechanics/Tables/Forest Encounters Levels 1116 (XGE).md#^forest-encounters-levels-1116|Forest]]"
 ---

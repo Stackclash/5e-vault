@@ -31,7 +31,7 @@ relationships:
       Midnight Covenant: "[[1. DM Toolkit/Session Journals/Curse of Strahd/S9 The Mob of Vallaki.md|S9 The Mob of Vallaki]]"
 party_relationships:
   Midnight Covenant: Friendly
-location: "[[4. World Almanac/Places of Interest/Greyfen Hollow.md|Greyfen Hollow]]"
+location: "[[4. World Almanac/Places of Interest/The Umbral Athenaeum.md|The Umbral Athenaeum]]"
 gist: "Ireena's brother, his arm the Hand of Vecna; ran Vecna's works at Greyfen Hollow until the party freed him (HfV S15)."
 summary: "A man from Vallaki whom Yevelda flirted with during the mob; he fought beside the party in the werewolf siege at the tower. Long after Barovia they found him guarding a glowing green pool beneath Greyfen Hollow, with a fiendish arm, and fought him. Redgrave cut the arm away, and in Limbo he remade Izek fully human."
 revealed:

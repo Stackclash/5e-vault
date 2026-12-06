@@ -9,17 +9,20 @@ curse: "Volatile. After any use, and whenever the carrier takes lightning or for
 images:
   - z_Assets/Items/Greyfen Distillate.png
 gist: "Raw magic melted out of stolen items in Greyfen Hollow's pool, bottled before the pool died: volatile, versatile, and still pulling toward the rest of the charge."
-summary: ""
+summary: "A volatile distillate of raw magic, melted out of stolen items. A still vial pulls toward more of its kind."
 revealed:
-  Midnight Covenant: false
+  Midnight Covenant: true
 reveal: {}
 facts:
   - text: The distillate is magic melted out of stolen items, and the Silent Ascendency measures it in 'charge'.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16]]"
   - text: A still vial of distillate tilts toward other distillate, and the pull grows stronger as it gets closer.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16]]"
   - text: A shock can set off every vial of distillate carried together.
-    learned: {}
+    learned:
+      Midnight Covenant: "[[1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md|S16]]"
 relationships: []
 aliases:
   - Distillate

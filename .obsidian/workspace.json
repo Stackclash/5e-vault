@@ -8,21 +8,7 @@
         "type": "tabs",
         "children": [
           {
-            "id": "f1ef41fd35b24c59",
-            "type": "leaf",
-            "state": {
-              "type": "markdown",
-              "state": {
-                "file": "4. World Almanac/Places of Interest/Wreckwater Coast.md",
-                "mode": "preview",
-                "source": false
-              },
-              "icon": "lucide-file",
-              "title": "Wreckwater Coast"
-            }
-          },
-          {
-            "id": "cabb4bb18b532611",
+            "id": "a856ed7478fc2069",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -36,21 +22,49 @@
             }
           },
           {
-            "id": "7c3bff2764367921",
+            "id": "80297975219c6f08",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "4. World Almanac/NPCs/Izek Strazni (COS).md",
+                "file": "1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md",
                 "mode": "preview",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Izek Strazni (COS)"
+              "title": "S16 Supplies for the Crossing"
+            }
+          },
+          {
+            "id": "8bd27717ed43543b",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "4. World Almanac/NPCs/Seer Ithildra Moonveil.md",
+                "mode": "preview",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Seer Ithildra Moonveil"
+            }
+          },
+          {
+            "id": "b3063f9a3ddb29d8",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "2. Scratch Notes/S16 Live Session - Improvised Facts.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "S16 Live Session - Improvised Facts"
             }
           }
         ],
-        "currentTab": 2
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -335,46 +349,46 @@
       "calendarium:Open Calendarium": false
     }
   },
-  "active": "7c3bff2764367921",
+  "active": "80297975219c6f08",
   "lastOpenFiles": [
-    "1. DM Toolkit/Configuration.md",
+    "3. The Party/Parties/Midnight Covenant.md",
+    "1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 Supplies for the Crossing.md",
+    "4. World Almanac/Items/Roark's Dragon Amulet.md",
+    "4. World Almanac/Items/Greyfen Distillate.md",
     "1. DM Toolkit/Session Prep/The Hunt for Vecna/2026-12-05.md",
+    "3. The Party/Quests/Where the Sea Comes Through.md",
+    "1. DM Toolkit/Session Journals/The Hunt for Vecna/S16 New Session Journal.md",
+    "2. Scratch Notes/S16 Live Session - Improvised Facts.md",
+    "2. Scratch Notes/S15 Live Session - Improvised Facts.md",
+    "5. Mechanics/Spells/Word Of Recall.md",
+    "1. DM Toolkit/Configuration.md",
+    "4. World Almanac/NPCs/Seer Ithildra Moonveil.md",
+    "5. Mechanics/Spells/Foresight.md",
+    "1. DM Toolkit/Tools/At the Table/Rules & Spells.md",
+    "5. Mechanics/Spells/Contact Other Plane.md",
+    "5. Mechanics/Items/Potion Of Invulnerability.md",
+    "4. World Almanac/Factions/Umbral Athenaeum Council.md",
     "4. World Almanac/NPCs/Izek Strazni (COS).md",
+    "1. DM Toolkit/Tools/At the Table/Session Dashboard.md",
+    "5. Mechanics/Spells/Fireball.md",
+    "1. DM Toolkit/Tools/Generators/Weather Generation.md",
+    "1. DM Toolkit/DM Quick Reference.md",
+    "4. World Almanac/Settlements/Bruokdon.md",
+    "z_Assets/Locations/Greyfen Hollow - Overloading Pool.png",
+    "z_Assets/Locations/Greyfen Hollow - Cold Room.png",
+    "z_Assets/Locations/Wreckwater Coast.png",
+    "z_Assets/Locations/The Drowned Grove.png",
+    "z_Assets/NPCs/Saffir and Hollis.png",
+    "z_Assets/Locations/Plane of Water - Wreck Field.png",
+    "z_Assets/Locations/The Coral Spire.png",
+    "z_Assets/Locations/Plane of Water - Arrival.png",
+    "z_Assets/NPCs/Ondrel.png",
+    "z_Assets/NPCs/Izek Strazni - Human.png",
     "4. World Almanac/Planes/Plane of Water.md",
-    "z_Assets/NPCs/Izek Strazni.png",
     "3. The Party/Quests/The Marid's Curiosity.md",
     "4. World Almanac/Planes/Planes.md",
-    "3. The Party/Quests/Where the Sea Comes Through.md",
-    "1. DM Toolkit/Tools/At the Table/Session Dashboard.md",
-    "1. DM Toolkit/Campaigns/The Hunt for Vecna.md",
-    "4. World Almanac/Items/The Hand of Vecna.md",
-    "4. World Almanac/Items/Teleportation Gem.md",
-    "4. World Almanac/Items/Sunsword.md",
-    "4. World Almanac/Items/Soul-Vessel Core.md",
-    "4. World Almanac/Items/Skull of Argynvost.md",
-    "4. World Almanac/Items/Penguin Token.md",
-    "4. World Almanac/Items/Marrow's Amber Gem.md",
-    "4. World Almanac/Items/Lyssandra's Pendant.md",
-    "4. World Almanac/Items/Khazan's Wand of Secrets.md",
-    "4. World Almanac/Items/Holy Symbol of Ravenkind.md",
-    "4. World Almanac/Items/Gulthias Staff.md",
-    "4. World Almanac/Items/Greyfen Distillate.md",
     "z_Scripts/Dataview/views/campaignRoadmap.js",
-    "4. World Almanac/Items/Dusk Dagger.md",
-    "4. World Almanac/Items/Book of Epic Boredom.md",
-    "z_Assets/Items/Yester Hill Axe.png",
-    "z_Assets/Items/Wizard of Wines Gems.png",
-    "z_Assets/Items/Tome of Strahd.png",
-    "z_Assets/Items/The Splitmask Coin.png",
-    "z_Assets/Items/The Hand of Vecna.png",
-    "z_Assets/Items/Teleportation Gem.png",
-    "z_Assets/Items/Skull of Argynvost.png",
-    "z_Assets/Items/Penguin Token.png",
-    "z_Assets/Items/Marrow's Amber Gem.png",
     "z_Assets/Items",
-    "3. The Party/Players/Roark Battleborn.md",
-    "4. World Almanac/Items/The Splitmask Coin.md",
-    "4. World Almanac/Planes/Lygarheim.md",
     "z_Scripts/JS/addFacts.js",
     "z_Scripts/JS/generatePartials.js",
     "z_Scripts/JS/generateTemplates.js",
