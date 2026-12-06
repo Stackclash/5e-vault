@@ -9,7 +9,7 @@ summary: |-
   Gousse teleported the party back to Bruokdon, where they took a long rest. The next morning, at the Umbral Athenaeum, Gousse explained what he'd learned about the distillate — what it is, how it pulls toward more of itself, and the danger of carrying too much of it at once. Lyssandra handed Roark his dragon amulet, upgraded by Lord Caldris Velmont with fire breath and wings. The party bought potions from Professor Alindra Quicksilver and took scrolls from Seer Ithildra Moonveil to prepare for the journey ahead.
 fc-date: 973-2-31
 fc-end: 973-2-32
-timelines: 
+timelines:
   - HFV
 aat-render-enabled: true
 fc-category: Session
@@ -42,7 +42,7 @@ items:
 factions:
   - "[[4. World Almanac/Factions/Umbral Athenaeum Council.md|Umbral Athenaeum Council]]"
 wrapped: true
-publish: false
+publish: true
 tags:
   - session-journal
 ---
